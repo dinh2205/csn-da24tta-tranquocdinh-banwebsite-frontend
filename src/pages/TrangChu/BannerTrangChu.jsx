@@ -10,11 +10,11 @@ import banner3 from '../../assets/banner-mau-website2.webp';
 const bannerList = [
     { src: bannerChinh, alt: 'Website Design - khám phá mẫu website đẹp, sẵn sàng sử dụng' },
     { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro', viTri: 'left-[7.4%] top-[60%]' } },
+    { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
     // den: bấm vào cả ảnh thì sang trang Mẫu website, chọn sẵn ưu đãi Siêu sale trong bộ lọc
     { src: bannerSale, alt: 'Siêu giảm giá mẫu website, ưu đãi đến 50%, diễn ra từ 01/11 đến 20/11', den: '/mau-website?uudai=dacBiet' },
     // cuonToi: bấm vào cả ảnh thì cuộn xuống khối Flash Sale ngay trên trang chủ
     { src: bannerFlash, alt: 'Flash sale 24h, giảm lên đến 29%', cuonToi: 'flash-sale' },
-    { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
 ];
 // Màu nút mặc định; nut.mau để đổi màu riêng cho banner nền sáng
 const MAU_NUT = 'bg-cyan-400 text-blue-950 shadow-cyan-500/30 hover:bg-cyan-300';

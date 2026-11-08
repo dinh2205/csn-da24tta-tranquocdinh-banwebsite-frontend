@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import nen from '../../assets/gioi-thieu/nen-chung-toi.svg';
+import IconVaiTro from './IconVaiTro';
 // Ảnh 5 nhân vật (nền trong suốt): hiện đang là bóng người tạm (nam, nữ xen kẽ).
 // Có ảnh thật thì ghi đè đúng tên file nhan-vat-1.webp ... nhan-vat-5.webp trong assets/gioi-thieu
 import nv1 from '../../assets/gioi-thieu/nhan-vat-1.webp';
@@ -73,6 +74,8 @@ function ChungToiLaAi() {
                             </button>
                         );
                     })}
+
+                    <IconVaiTro vaiTro={dangChon.vaiTro} />
 
                     {/* Nút mũi tên hai bên */}
                     {[

@@ -4,7 +4,12 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import KhungXacThuc from '../../components/bieumau/KhungXacThuc';
 import TruongNhap from '../../components/bieumau/TruongNhap';
 import TruongMatKhau from '../../components/bieumau/TruongMatKhau';
-import NutGoogle from '../../components/bieumau/NutGoogle';
+import TruongCaptcha from '../../components/bieumau/TruongCaptcha';
+import NutMangXaHoi from '../../components/bieumau/NutMangXaHoi';
+
+// Ký tự của mã captcha: bỏ các ký tự dễ nhầm (0/O, 1/I/L)
+const KY_TU_CAPTCHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const taoMaCaptcha = () => Array.from({ length: 5 }, () => KY_TU_CAPTCHA[Math.floor(Math.random() * KY_TU_CAPTCHA.length)]).join('');
 
 // Trang Đăng nhập (/dang-nhap)
 function DangNhap() {
@@ -21,6 +26,12 @@ function DangNhap() {
     const [ghiNho, setGhiNho] = useState(false);
     const [loi, setLoi] = useState({}); // { email: '...', matKhau: '...' }, rỗng = không có lỗi
     const [baoQuenMatKhau, setBaoQuenMatKhau] = useState(false);
+    const [maCaptcha, setMaCaptcha] = useState(taoMaCaptcha);
+    const [nhapCaptcha, setNhapCaptcha] = useState('');
+    const doiCaptcha = () => {
+        setMaCaptcha(taoMaCaptcha());
+        setNhapCaptcha('');
+    };
 
     const gui = (e) => {
         e.preventDefault();
@@ -29,6 +40,12 @@ function DangNhap() {
         const l = {};
         if (!/^\S+@\S+\.\S+$/.test(email)) l.email = 'Email không hợp lệ';
         if (!matKhau) l.matKhau = 'Vui lòng nhập mật khẩu';
+        // Mã không phân biệt hoa thường; nhập sai thì đổi mã mới
+        if (!nhapCaptcha.trim()) l.captcha = 'Vui lòng nhập mã xác thực';
+        else if (nhapCaptcha.trim().toUpperCase() !== maCaptcha) {
+            l.captcha = 'Mã xác thực không đúng, vui lòng nhập mã mới';
+            doiCaptcha();
+        }
         setLoi(l);
         if (Object.keys(l).length > 0) return;
 
@@ -36,6 +53,7 @@ function DangNhap() {
         const kq = dangNhap(email, matKhau, ghiNho);
         if (!kq.ok) {
             setLoi(kq.loi.startsWith('Email') ? { email: kq.loi } : { matKhau: kq.loi });
+            doiCaptcha();
             return;
         }
         navigate(state?.from ?? (kq.laAdmin ? '/admin' : '/tai-khoan'), { replace: true });
@@ -81,6 +99,17 @@ function DangNhap() {
                     autoComplete="current-password"
                 />
 
+                <TruongCaptcha
+                    ma={maCaptcha}
+                    value={nhapCaptcha}
+                    onChange={(e) => {
+                        setNhapCaptcha(e.target.value);
+                        setLoi({ ...loi, captcha: '' });
+                    }}
+                    loi={loi.captcha}
+                    onDoiMa={doiCaptcha}
+                />
+
                 {/* 2.1 Ghi nhớ + quên mật khẩu (chưa có trang Quên mật khẩu) */}
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
                     <label className="flex cursor-pointer items-center gap-2 text-slate-600">
@@ -108,8 +137,8 @@ function DangNhap() {
                 </button>
             </form>
 
-            {/* 3. ĐĂNG NHẬP BẰNG GOOGLE */}
-            <NutGoogle chu="Tiếp tục với Google" baoLoi="Đăng nhập bằng Google chưa được hỗ trợ, vui lòng dùng email và mật khẩu." />
+            {/* 3. ĐĂNG NHẬP BẰNG GOOGLE / FACEBOOK */}
+            <NutMangXaHoi />
 
             {/* 4. CHUYỂN SANG ĐĂNG KÝ */}
             <p className="mt-6 text-center text-sm text-slate-500">

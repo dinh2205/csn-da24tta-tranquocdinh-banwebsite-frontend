@@ -60,6 +60,23 @@ export function TaiKhoanProvider({ children }) {
         return { ok: true, laAdmin: timThay.vaiTro === 'admin' };
     };
 
+    // Đăng nhập bằng Google / Facebook (hoSo lấy từ utils/dangNhapNgoai.js): lần đầu tạo tài khoản không mật khẩu (matKhau: null);
+    // email đã có tài khoản thì vào đúng tài khoản đó vì Google, Facebook đã xác nhận email. Riêng tài khoản quản trị chỉ vào bằng mật khẩu
+    const dangNhapMangXaHoi = ({ hoTen, email, anh, nguon }) => {
+        const e = chuanEmail(email);
+        const timThay = dsTaiKhoan.find((t) => t.email === e);
+        if (timThay?.vaiTro === 'admin') return { ok: false, loi: 'Tài khoản quản trị chỉ đăng nhập bằng mật khẩu' };
+        if (!timThay) {
+            const ok = luuDs([...dsTaiKhoan, { hoTen: hoTen.trim(), email: e, sdt: '', matKhau: null, nguon, ngaySinh: '', gioiTinh: '', anh }]);
+            if (!ok) return { ok: false, loi: 'Chưa lưu được tài khoản, bạn vui lòng thử lại' };
+        }
+        xoa(KHOA_DANG_NHAP);
+        xoa(KHOA_DANG_NHAP, sessionStorage);
+        ghi(KHOA_DANG_NHAP, e, sessionStorage);
+        setEmailDangNhap(e);
+        return { ok: true };
+    };
+
     const dangXuat = () => {
         xoa(KHOA_DANG_NHAP);
         xoa(KHOA_DANG_NHAP, sessionStorage);
@@ -83,7 +100,7 @@ export function TaiKhoanProvider({ children }) {
     };
 
     return (
-        <TaiKhoanContext.Provider value={{ user, laAdmin, taiKhoan, dangKy, dangNhap, dangXuat, capNhatHoSo, doiMatKhau }}>
+        <TaiKhoanContext.Provider value={{ user, laAdmin, taiKhoan, dangKy, dangNhap, dangNhapMangXaHoi, dangXuat, capNhatHoSo, doiMatKhau }}>
             {children}
         </TaiKhoanContext.Provider>
     );

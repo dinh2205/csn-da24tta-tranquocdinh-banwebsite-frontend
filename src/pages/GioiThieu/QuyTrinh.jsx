@@ -4,10 +4,10 @@ import Icon from '../../components/chung/Icon';
 // 5. QUY TRÌNH MUA MẪU
 function QuyTrinh() {
     return (
-        // Nền giống phần "Vì sao chọn": xanh rất nhạt chuyển trắng, lưới chấm mờ dần, 2 quầng sáng xanh hai bên
-        <section id="quy-trinh" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-white">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#c7d7fe_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-            <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-cyan-200/40 blur-3xl" />
+        // Nền cùng kiểu phần "Vì sao chọn" nhưng đầu khối là trắng để hòa vào phần đó (đáy phần đó cũng trắng); lưới chấm hiện dần rồi mờ dần, 2 quầng sáng xanh hai bên
+        <section id="quy-trinh" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-white via-blue-50/80 to-white">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#c7d7fe_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,transparent,black_20%,transparent_75%)]" />
+            <div className="pointer-events-none absolute -left-24 top-32 h-72 w-72 rounded-full bg-cyan-200/40 blur-3xl" />
             <div className="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-blue-300/30 blur-3xl" />
             <div className="relative mx-auto max-w-trang px-4 py-16 sm:px-6">
                 <div className="text-center">

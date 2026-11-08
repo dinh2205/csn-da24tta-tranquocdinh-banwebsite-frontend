@@ -1,3 +1,4 @@
+import { apGiaFlash } from '../utils/flashSale';
 
 const tatCaAnh = import.meta.glob('../assets/mau-noi-bat/*.webp', { eager: true, import: 'default' });
 
@@ -6,7 +7,7 @@ const layAnh = (id) => tatCaAnh[`../assets/mau-noi-bat/${id}.webp`] ?? '#';
 export const mauGoc = [
   {
     id: 'BanCayXanh',
-    ten: 'Bán Cây Xanh',
+    ten: 'Bán cây xanh',
     luotBanCoSan: 74, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'ban-hang',
     nganh: 'thuc-pham',
@@ -35,7 +36,7 @@ export const mauGoc = [
   },
   {
     id: 'KhoaHocIelt',
-    ten: 'Trung Tâm IELTS EduRise',
+    ten: 'Trung tâm IELTS EduRise',
     luotBanCoSan: 112, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'landing-page',
     nganh: 'giao-duc',
@@ -62,7 +63,7 @@ export const mauGoc = [
   },
   {
     id: 'LDBacSi',
-    ten: 'Phòng Khám MedCare',
+    ten: 'Phòng khám MedCare',
     luotBanCoSan: 63, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'landing-page',
     nganh: 'y-te',
@@ -89,7 +90,7 @@ export const mauGoc = [
   },
   {
     id: 'LDBacSi1',
-    ten: 'Phòng Khám VitaCare',
+    ten: 'Phòng khám VitaCare',
     luotBanCoSan: 41, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'landing-page',
     nganh: 'y-te',
@@ -115,7 +116,7 @@ export const mauGoc = [
   },
   {
     id: 'LDFashion',
-    ten: 'Thời Trang ASHA',
+    ten: 'Thời trang ASHA',
     luotBanCoSan: 49, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'landing-page',
     nganh: 'thoi-trang',
@@ -142,7 +143,7 @@ export const mauGoc = [
   
   {
     id: 'LDNoiThat',
-    ten: 'Nội Thất Cam Home',
+    ten: 'Nội thất Cam Home',
     luotBanCoSan: 27, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'landing-page',
     nganh: 'noi-that',
@@ -168,12 +169,13 @@ export const mauGoc = [
   },
   {
     id: 'LDNuocNgot',
-    ten: 'Nước Trái Cây Zest Citrus',
+    ten: 'Nước trái cây Zest Citrus',
     luotBanCoSan: 86, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'landing-page',
     nganh: 'thuc-pham',
     mau: 'xanh-la',
-    gia: 100000,
+    gia: 50000,
+    giaGoc: 100000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Landing page thương hiệu nước trái cây thiên nhiên phong cách tươi mát: giới thiệu thương hiệu, sản phẩm theo vị, khuyến mãi, lợi ích, cảm nhận khách hàng, giỏ hàng và đăng ký nhận tin.',
     danhGia: { diem: 4.9, luot: 10 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-17',
@@ -222,7 +224,7 @@ export const mauGoc = [
   },
   {
     id: 'TT001',
-    ten: 'Báo Điện Tử Bản Tin 24H',
+    ten: 'Báo điện tử Bản tin 24H',
     luotBanCoSan: 32, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'tin-tuc',
     nganh: 'khac',
@@ -252,12 +254,13 @@ export const mauGoc = [
   },
   {
     id: 'VanPhongPham',
-    ten: 'Văn Phòng Phẩm',
+    ten: 'Văn phòng phẩm',
     luotBanCoSan: 58, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'ban-hang',
     nganh: 'khac',
     mau: 'xanh-duong',
-    gia: 510000,
+    gia: 255000,
+    giaGoc: 510000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website văn phòng phẩm: giới thiệu, sản phẩm, hệ thống cửa hàng, khuyến mãi, giỏ hàng và đặt hàng.',
     danhGia: { diem: 4.5, luot: 4 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-09-25',
@@ -279,7 +282,7 @@ export const mauGoc = [
   },
   {
     id: 'WSVanHoa',
-    ten: 'Tinh Hoa Nghệ Nhân Việt',
+    ten: 'Tinh hoa nghệ nhân Việt',
     luotBanCoSan: 97, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'gioi-thieu',
     nganh: 'du-lich',
@@ -309,12 +312,13 @@ export const mauGoc = [
   },
   {
     id: 'DBclb',
-    ten: 'TVU CLUB – Quản lý CLB Sinh viên',
+    ten: 'TVU CLUB – Quản lý CLB sinh viên',
     luotBanCoSan: 21, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'admin-dashboard',
     nganh: 'giao-duc',
     mau: 'xanh-duong',
-    gia: 400000,
+    gia: 200000,
+    giaGoc: 400000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Hệ thống quản lý câu lạc bộ sinh viên Trường Đại học Trà Vinh: sinh viên xem CLB, đăng ký hoạt động, theo dõi điểm rèn luyện; ban chủ nhiệm quản lý thành viên, hoạt động, điểm danh QR; ban quản lý trường duyệt hoạt động và xem báo cáo thống kê; quản trị viên phân quyền tài khoản.',
     danhGia: { diem: 4.8, luot: 5 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
@@ -344,12 +348,13 @@ export const mauGoc = [
   },
   {
     id: 'GTcar',
-    ten: 'AutoVela – Showroom Ô tô',
+    ten: 'AutoVela – Showroom ô tô',
     luotBanCoSan: 128, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'gioi-thieu',
     nganh: 'doanh-nghiep',
     mau: 'toi',
-    gia: 350000,
+    gia: 175000,
+    giaGoc: 350000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website giới thiệu showroom ô tô giao diện tối hiện đại: danh sách xe có lọc theo dòng xe, hãng, khoảng giá; trang chi tiết xe chọn màu, thông số; dịch vụ bảo dưỡng, tin tức, liên hệ và đặt lịch lái thử lưu lại trên trình duyệt.',
     danhGia: { diem: 5.0, luot: 3 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-31',
@@ -370,6 +375,273 @@ export const mauGoc = [
     ],
     demo: '/mau-web/GTcar/ban-build/index.html',
     nguonZip: '/mau-web/GTcar/nguon.zip',
+  },
+  {
+    id: 'BHElearn',
+    ten: 'Elearn Academy – Học online',
+    luotBanCoSan: 18, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'ban-hang',
+    nganh: 'giao-duc',
+    mau: 'xanh-dam',
+    gia: 450000,
+    giaGoc: 600000, // giá gốc (có = đang khuyến mãi)
+    moTa: 'Website bán khóa học trực tuyến: danh sách khóa học có lọc theo danh mục, mức giá, trình độ; trang chi tiết khóa học, combo ưu đãi, giảng viên, blog, giỏ hàng, đăng nhập / đăng ký, trang học tập và lịch sử đơn hàng.',
+    danhGia: { diem: 4.9, luot: 4 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, menu trên cùng, có giỏ hàng và tài khoản học viên',
+    soTrang: '15+ trang (Trang chủ, Khóa học, Chi tiết khóa học, Combo, Giảng viên, Blog, Giỏ hàng, Tài khoản, Học tập, Liên hệ...)',
+    bienThe: 'Xanh dương đậm, vàng chanh',
+    anh: [layAnh('BHElearn')],
+    anhToanTrang: { 'may-tinh': '/mau-web/BHElearn/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/BHElearn/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Khóa học', anh: '/mau-web/BHElearn/anh-trang-tu-dong/02-Khóa học.webp' },
+      { ten: 'Chi tiết khóa học', anh: '/mau-web/BHElearn/anh-trang-tu-dong/03-Chi tiết khóa học.webp' },
+      { ten: 'Combo ưu đãi', anh: '/mau-web/BHElearn/anh-trang-tu-dong/04-Combo ưu đãi.webp' },
+      { ten: 'Giảng viên', anh: '/mau-web/BHElearn/anh-trang-tu-dong/05-Giảng viên.webp' },
+      { ten: 'Blog', anh: '/mau-web/BHElearn/anh-trang-tu-dong/06-Blog.webp' },
+      { ten: 'Giỏ hàng', anh: '/mau-web/BHElearn/anh-trang-tu-dong/07-Giỏ hàng.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/BHElearn/anh-trang-tu-dong/08-Liên hệ.webp' },
+    ],
+    demo: '/mau-web/BHElearn/ban-build/index.html',
+    nguonZip: '/mau-web/BHElearn/nguon.zip',
+  },
+  {
+    id: 'LDHaneul',
+    ten: 'Haneul Academy – Tiếng Hàn',
+    luotBanCoSan: 23, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'landing-page',
+    nganh: 'giao-duc',
+    mau: 'xanh-duong',
+    gia: 250000,
+    giaGoc: 350000, // giá gốc (có = đang khuyến mãi)
+    moTa: 'Landing page trung tâm tiếng Hàn: khóa học TOPIK lọc theo cấp độ, hoạt động văn hóa Hàn Quốc, đội ngũ giảng viên, đánh giá học viên, giỏ hàng, thanh toán khóa học và form đăng ký tư vấn.',
+    danhGia: { diem: 4.8, luot: 5 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Landing page một trang cuộn dọc, có giỏ hàng',
+    soTrang: '1 trang, 6 mục (Trang chủ, Khóa học, Hoạt động, Giảng viên, Đánh giá, Liên hệ) + giỏ hàng, thanh toán',
+    bienThe: 'Xanh dương, cam',
+    anh: [layAnh('LDHaneul')],
+    anhToanTrang: { 'may-tinh': '/mau-web/LDHaneul/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/LDHaneul/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Khóa học', anh: '/mau-web/LDHaneul/anh-trang-tu-dong/02-Khóa học.webp' },
+      { ten: 'Hoạt động', anh: '/mau-web/LDHaneul/anh-trang-tu-dong/03-Hoạt động.webp' },
+      { ten: 'Giảng viên', anh: '/mau-web/LDHaneul/anh-trang-tu-dong/04-Giảng viên.webp' },
+      { ten: 'Đánh giá', anh: '/mau-web/LDHaneul/anh-trang-tu-dong/05-Đánh giá.webp' },
+      { ten: 'Đăng ký tư vấn', anh: '/mau-web/LDHaneul/anh-trang-tu-dong/06-Đăng ký tư vấn.webp' },
+    ],
+    demo: '/mau-web/LDHaneul/ban-build/index.html',
+    nguonZip: '/mau-web/LDHaneul/nguon.zip',
+  },
+  {
+    id: 'LDKohi',
+    ten: 'Kohi – Tiếng Nhật & Du học',
+    luotBanCoSan: 15, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'landing-page',
+    nganh: 'giao-duc',
+    mau: 'do',
+    gia: 200000,
+    moTa: 'Landing page khóa học tiếng Nhật N5 – N2 và tư vấn du học Nhật Bản: lộ trình học theo cấp độ, lý do chọn trung tâm, ưu đãi có đếm ngược, giảng viên, cảm nhận học viên, câu hỏi thường gặp và form đăng ký lưu lịch sử.',
+    danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Landing page một trang cuộn dọc',
+    soTrang: '1 trang, 7 mục (Trang chủ, Lộ trình, Lý do, Ưu đãi, Giảng viên, Cảm nhận, Đăng ký) + hộp chi tiết lộ trình',
+    bienThe: 'Đỏ, trắng',
+    anh: [layAnh('LDKohi')],
+    anhToanTrang: { 'may-tinh': '/mau-web/LDKohi/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/LDKohi/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Lộ trình học', anh: '/mau-web/LDKohi/anh-trang-tu-dong/02-Lộ trình học.webp' },
+      { ten: 'Lý do chọn Kohi', anh: '/mau-web/LDKohi/anh-trang-tu-dong/03-Lý do chọn Kohi.webp' },
+      { ten: 'Ưu đãi', anh: '/mau-web/LDKohi/anh-trang-tu-dong/04-Ưu đãi.webp' },
+      { ten: 'Giảng viên', anh: '/mau-web/LDKohi/anh-trang-tu-dong/05-Giảng viên.webp' },
+      { ten: 'Cảm nhận', anh: '/mau-web/LDKohi/anh-trang-tu-dong/06-Cảm nhận.webp' },
+      { ten: 'Đăng ký', anh: '/mau-web/LDKohi/anh-trang-tu-dong/07-Đăng ký.webp' },
+    ],
+    demo: '/mau-web/LDKohi/ban-build/index.html',
+    nguonZip: '/mau-web/LDKohi/nguon.zip',
+  },
+  {
+    id: 'PLLoran',
+    ten: 'Loran. – Portfolio scrapbook',
+    luotBanCoSan: 12, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'portfolio',
+    nganh: 'khac',
+    mau: 'xanh-la',
+    gia: 150000,
+    giaGoc: 300000, // giá gốc (có = đang khuyến mãi)
+    moTa: 'Portfolio cá nhân phong cách scrapbook thiên nhiên cho nhiếp ảnh gia, content creator: giới thiệu, dự án nổi bật (trang chi tiết từng dự án), dịch vụ, đối tác, liên hệ; có trang tùy chỉnh nội dung và ảnh ngay trên trình duyệt.',
+    danhGia: { diem: 4.9, luot: 3 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Một trang cuộn dọc dạng thẻ, có trang chi tiết dự án và trang tùy chỉnh',
+    soTrang: '1 trang, 5 mục (Trang chủ, Giới thiệu, Dự án, Dịch vụ, Liên hệ) + chi tiết dự án, tùy chỉnh',
+    bienThe: 'Xanh rêu, kem',
+    anh: [layAnh('PLLoran')],
+    anhToanTrang: { 'may-tinh': '/mau-web/PLLoran/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/PLLoran/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Giới thiệu', anh: '/mau-web/PLLoran/anh-trang-tu-dong/02-Giới thiệu.webp' },
+      { ten: 'Dự án', anh: '/mau-web/PLLoran/anh-trang-tu-dong/03-Dự án.webp' },
+      { ten: 'Dịch vụ', anh: '/mau-web/PLLoran/anh-trang-tu-dong/04-Dịch vụ.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/PLLoran/anh-trang-tu-dong/05-Liên hệ.webp' },
+      { ten: 'Chi tiết dự án', anh: '/mau-web/PLLoran/anh-trang-tu-dong/06-Chi tiết dự án.webp' },
+      { ten: 'Tùy chỉnh nội dung', anh: '/mau-web/PLLoran/anh-trang-tu-dong/07-Tùy chỉnh nội dung.webp' },
+    ],
+    demo: '/mau-web/PLLoran/ban-build/index.html',
+    nguonZip: '/mau-web/PLLoran/nguon.zip',
+  },
+  {
+    id: 'GTThanDong',
+    ten: 'Ngoại ngữ Thần Đồng',
+    luotBanCoSan: 20, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'gioi-thieu',
+    nganh: 'giao-duc',
+    mau: 'cam',
+    gia: 350000,
+    moTa: 'Website giới thiệu trung tâm tiếng Anh cho trẻ em và thanh thiếu niên: giới thiệu trung tâm, khóa học lọc theo độ tuổi và trình độ, trang chi tiết khóa học, hoạt động ngoại khóa, tin tức, hệ thống cơ sở và form đăng ký tư vấn.',
+    danhGia: { diem: 4.8, luot: 6 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, menu trên cùng, có trang chi tiết khóa học, hoạt động, bài viết',
+    soTrang: '6 trang chính (Trang chủ, Giới thiệu, Khóa học, Hoạt động, Tin tức, Liên hệ) + trang chi tiết',
+    bienThe: 'Cam, hồng, xanh dương',
+    anh: [layAnh('GTThanDong')],
+    anhToanTrang: { 'may-tinh': '/mau-web/GTThanDong/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Giới thiệu', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/02-Giới thiệu.webp' },
+      { ten: 'Khóa học', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/03-Khóa học.webp' },
+      { ten: 'Chi tiết khóa học', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/04-Chi tiết khóa học.webp' },
+      { ten: 'Hoạt động', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/05-Hoạt động.webp' },
+      { ten: 'Tin tức', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/06-Tin tức.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/GTThanDong/anh-trang-tu-dong/07-Liên hệ.webp' },
+    ],
+    demo: '/mau-web/GTThanDong/ban-build/index.html',
+    nguonZip: '/mau-web/GTThanDong/nguon.zip',
+  },
+  {
+    id: 'BHNovaTech',
+    ten: 'NovaTech – Siêu thị công nghệ',
+    luotBanCoSan: 26, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'ban-hang',
+    nganh: 'cong-nghe',
+    mau: 'xanh-dam',
+    gia: 600000,
+    giaGoc: 800000, // giá gốc (có = đang khuyến mãi)
+    moTa: 'Website bán thiết bị điện tử giao diện tối: sản phẩm lọc theo danh mục, giá, thương hiệu; chi tiết sản phẩm chọn màu và phiên bản, kho voucher khuyến mãi, tin tức, giỏ hàng, tài khoản và trang quản trị sản phẩm, đơn hàng, danh mục.',
+    danhGia: { diem: 4.9, luot: 5 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, menu trên cùng, có khu quản trị riêng',
+    soTrang: '15+ trang (cửa hàng + quản trị: Tổng quan, Sản phẩm, Đơn hàng, Danh mục)',
+    bienThe: 'Xanh navy, xanh neon',
+    anh: [layAnh('BHNovaTech')],
+    anhToanTrang: { 'may-tinh': '/mau-web/BHNovaTech/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Sản phẩm', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/02-Sản phẩm.webp' },
+      { ten: 'Chi tiết sản phẩm', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/03-Chi tiết sản phẩm.webp' },
+      { ten: 'Khuyến mãi', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/04-Khuyến mãi.webp' },
+      { ten: 'Tin tức', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/05-Tin tức.webp' },
+      { ten: 'Giỏ hàng', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/06-Giỏ hàng.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/07-Liên hệ.webp' },
+      { ten: 'Quản trị', anh: '/mau-web/BHNovaTech/anh-trang-tu-dong/08-Quản trị.webp' },
+    ],
+    demo: '/mau-web/BHNovaTech/ban-build/index.html',
+    nguonZip: '/mau-web/BHNovaTech/nguon.zip',
+  },
+  {
+    id: 'BHTechBazaar',
+    ten: 'TechBazaar – Cửa hàng công nghệ',
+    luotBanCoSan: 17, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'ban-hang',
+    nganh: 'cong-nghe',
+    mau: 'toi',
+    gia: 550000,
+    moTa: 'Website bán thiết bị công nghệ phong cách neon: menu danh mục bên trái, giỏ hàng luôn hiện bên phải, flash sale đếm ngược, hàng mới, chi tiết sản phẩm, thanh toán, theo dõi đơn hàng, yêu thích, tài khoản và trang quản trị.',
+    danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Bố cục 3 cột (danh mục, nội dung, giỏ hàng), có khu quản trị riêng',
+    soTrang: '20+ trang (cửa hàng + quản trị: Tổng quan, Sản phẩm, Danh mục, Đơn hàng, Khuyến mãi)',
+    bienThe: 'Nền tối, xanh neon',
+    anh: [layAnh('BHTechBazaar')],
+    anhToanTrang: { 'may-tinh': '/mau-web/BHTechBazaar/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Sản phẩm', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/02-Sản phẩm.webp' },
+      { ten: 'Chi tiết sản phẩm', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/03-Chi tiết sản phẩm.webp' },
+      { ten: 'Khuyến mãi', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/04-Khuyến mãi.webp' },
+      { ten: 'Hàng mới', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/05-Hàng mới.webp' },
+      { ten: 'Giỏ hàng', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/06-Giỏ hàng.webp' },
+      { ten: 'Tài khoản', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/07-Tài khoản.webp' },
+      { ten: 'Quản trị', anh: '/mau-web/BHTechBazaar/anh-trang-tu-dong/08-Quản trị.webp' },
+    ],
+    demo: '/mau-web/BHTechBazaar/ban-build/index.html',
+    nguonZip: '/mau-web/BHTechBazaar/nguon.zip',
+  },
+  {
+    id: 'LDNesiPhoto',
+    ten: 'NesiPhoto – Studio chụp ảnh',
+    luotBanCoSan: 11, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'landing-page',
+    nganh: 'khac',
+    mau: 'hong',
+    gia: 150000,
+    moTa: 'Landing page HTML cho studio chụp ảnh: dịch vụ chụp, portfolio xem ảnh lớn, lý do chọn studio, cảm nhận khách hàng, bảng giá các gói chụp và form đặt lịch.',
+    danhGia: { diem: 4.8, luot: 4 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Landing page HTML một trang cuộn dọc',
+    soTrang: '1 trang, 7 mục (Trang chủ, Dịch vụ, Portfolio, Ưu điểm, Bảng giá, Đánh giá, Đặt lịch)',
+    bienThe: 'Hồng, trắng',
+    anh: [layAnh('LDNesiPhoto')],
+    anhToanTrang: { 'may-tinh': '/mau-web/LDNesiPhoto/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Dịch vụ', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/02-Dịch vụ.webp' },
+      { ten: 'Portfolio', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/03-Portfolio.webp' },
+      { ten: 'Ưu điểm', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/04-Ưu điểm.webp' },
+      { ten: 'Bảng giá', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/05-Bảng giá.webp' },
+      { ten: 'Đánh giá', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/06-Đánh giá.webp' },
+      { ten: 'Đặt lịch', anh: '/mau-web/LDNesiPhoto/anh-trang-tu-dong/07-Đặt lịch.webp' },
+    ],
+    demo: '/mau-web/LDNesiPhoto/ban-build/index.html',
+    nguonZip: '/mau-web/LDNesiPhoto/nguon.zip',
+  },
+  {
+    id: 'GTSouth',
+    ten: 'SOUTH – Bất động sản cao cấp',
+    luotBanCoSan: 8, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'gioi-thieu',
+    nganh: 'bat-dong-san',
+    mau: 'toi',
+    gia: 400000,
+    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
+    moTa: 'Website giới thiệu công ty bất động sản cao cấp phong cách sang trọng nền tối: bộ lọc tìm nhà nhiều tiêu chí (thành phố, loại hình, diện tích, phòng ngủ...), danh mục biệt thự và căn hộ bán / cho thuê, xem chi tiết từng bất động sản, lưu yêu thích, đổi giá VND / USD, đội ngũ môi giới, bản tin thị trường và đặt lịch xem nhà.',
+    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-08',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Một trang cuộn dọc nền tối, menu chuyển mục, có hộp chi tiết bất động sản và đặt lịch',
+    soTrang: '1 trang, 6 mục (Trang chủ, Tìm kiếm, Danh mục bất động sản, Đội ngũ, Bản tin, Liên hệ) + chi tiết, đã lưu, đặt lịch',
+    bienThe: 'Đen, vàng đồng',
+    anh: [layAnh('GTSouth')],
+    anhToanTrang: { 'may-tinh': '/mau-web/GTSouth/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/GTSouth/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Tìm kiếm bất động sản', anh: '/mau-web/GTSouth/anh-trang-tu-dong/02-Tìm kiếm bất động sản.webp' },
+      { ten: 'Danh mục bất động sản', anh: '/mau-web/GTSouth/anh-trang-tu-dong/03-Danh mục bất động sản.webp' },
+      { ten: 'Đội ngũ môi giới', anh: '/mau-web/GTSouth/anh-trang-tu-dong/04-Đội ngũ môi giới.webp' },
+      { ten: 'Bản tin', anh: '/mau-web/GTSouth/anh-trang-tu-dong/05-Bản tin.webp' },
+      { ten: 'Đặt lịch xem nhà', anh: '/mau-web/GTSouth/anh-trang-tu-dong/06-Đặt lịch xem nhà.webp' },
+    ],
+    demo: '/mau-web/GTSouth/ban-build/index.html',
+    nguonZip: '/mau-web/GTSouth/nguon.zip',
   },
 ];
 
@@ -400,7 +672,7 @@ const dsNghe = new Set();
 
 export const lamMoiMau = () => {
   const { sua, them, an } = docQuanLyMau();
-  const ds = [...mauGoc.map((m) => ({ ...m, tuThuMuc: true, ...sua[m.id] })), ...them].map((m) => ({ ...m, daAn: an.includes(m.id) }));
+  const ds = apGiaFlash([...mauGoc.map((m) => ({ ...m, tuThuMuc: true, ...sua[m.id] })), ...them].map((m) => ({ ...m, daAn: an.includes(m.id) })));
   tatCaMau.splice(0, tatCaMau.length, ...ds);
   mauWeb.splice(0, mauWeb.length, ...ds.filter((m) => !m.daAn));
   phienBan += 1;
@@ -418,6 +690,17 @@ export const layPhienBanMau = () => phienBan;
 // Tab khác của trình duyệt sửa mẫu thì tab này cũng làm mới
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (e) => e.key === KHOA_QUAN_LY_MAU && lamMoiMau());
+
+  // Đang mở trang mà qua 0 giờ thì hết đợt Flash Sale: đổi sang 5 mẫu mới, không cần tải lại
+  const henQuaNgay = () => {
+    const nuaDem = new Date();
+    nuaDem.setHours(24, 0, 0, 0);
+    setTimeout(() => {
+      lamMoiMau();
+      henQuaNgay();
+    }, nuaDem - Date.now() + 500);
+  };
+  henQuaNgay();
 }
 
 // Tìm cả mẫu đã ẩn, để lịch sử mua / trang chi tiết của người đã mua vẫn mở được

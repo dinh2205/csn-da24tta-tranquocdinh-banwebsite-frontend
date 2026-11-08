@@ -6,19 +6,18 @@ export const laKhuyenMai = (mau) => !!mau.giaGoc && mau.giaGoc > mau.gia;
 export const phanTramGiam = (mau) => (laKhuyenMai(mau) ? Math.round((1 - mau.gia / mau.giaGoc) * 100) : 0);
 
 // Siêu sale: sự kiện đặc biệt, chỉ mẫu giảm ĐÚNG GIAM_DAC_BIET %.
-// Giảm nhiều hơn hay ít hơn mức này đều là Khuyến mãi thường (thẻ nền trắng, lọc ở "Khuyến mãi")
 export const GIAM_DAC_BIET = 50;
 export const laDacBiet = (mau) => phanTramGiam(mau) === GIAM_DAC_BIET;
 // Thời gian sự kiện Siêu sale (ghi trên banner), dạng YYYY-MM-DD
 export const SIEU_SALE = { batDau: '2026-11-01', ketThuc: '2026-11-20' };
+// Thời điểm hết sự kiện (cuối ngày kết thúc), tính bằng mili giây
+export const HET_SALE = new Date(`${SIEU_SALE.ketThuc}T23:59:59`).getTime();
 // Số ngày còn lại của sự kiện, tính cả hôm nay (0 = đã kết thúc)
-export const soNgayConSale = (homNay = new Date()) => {
-    const het = new Date(`${SIEU_SALE.ketThuc}T23:59:59`);
-    return Math.max(0, Math.ceil((het - homNay) / 86400000));
-};
+export const soNgayConSale = (homNay = new Date()) => Math.max(0, Math.ceil((HET_SALE - homNay) / 86400000));
 
-// Khuyến mãi thường (không gồm Siêu sale)
-export const laKhuyenMaiThuong = (mau) => laKhuyenMai(mau) && !laDacBiet(mau);
+// Flash Sale: mẫu giảm từ GIAM_FLASH_TOI_DA % trở xuống; mỗi đợt chỉ 5 mẫu được giảm, còn lại về giá gốc (utils/flashSale.js)
+export const GIAM_FLASH_TOI_DA = 29;
+export const laFlashSale = (mau) => laKhuyenMai(mau) && phanTramGiam(mau) <= GIAM_FLASH_TOI_DA;
 
 // Mới: có cờ moi: true (không tính theo ngày)
 export const laMoi = (mau) => mau.moi === true;

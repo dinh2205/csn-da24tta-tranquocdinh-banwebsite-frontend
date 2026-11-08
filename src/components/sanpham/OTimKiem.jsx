@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { loaiList } from '../../data/danhmuc';
+import { tuKhoaTimNhieu } from '../../data/timKiem';
 import { locTheoTuKhoa } from '../../pages/MauWeb/timKiemMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
@@ -12,10 +13,11 @@ const SO_GOI_Y = 5;
 // Màu khung gợi ý mặc định (xanh ngọc, giống nút Tìm kiếm mặc định)
 const GOI_Y_MAC_DINH = { vien: 'border-cyan-400', nen: 'bg-cyan-50' };
 
-// Ô tìm kiếm dùng chung. Trang Mẫu website: gõ tới đâu lọc tới đó; trang khác: bấm Tìm kiếm để chuyển trang
+// Ô tìm kiếm dùng chung, trang nào cũng có khung gợi ý. Trang Mẫu website: gõ tới đâu lọc tới đó; trang khác: bấm Tìm kiếm để chuyển trang
 // className: thêm lớp cho khung ngoài (vd khoảng cách, vị trí)
 // mauGoiY: { vien, nen } màu viền khung gợi ý + nền dòng đang chọn, cùng tông nút Tìm kiếm
-function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGoiY = GOI_Y_MAC_DINH }) {
+// gon: kiểu đặt trên đầu trang (header): ô trắng bo góc, nút tròn kính lúp; bấm vào ô trống thì hiện từ khóa tìm nhiều
+function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGoiY = GOI_Y_MAC_DINH, gon = false }) {
   const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -25,18 +27,20 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
   const tuKhoaUrl = searchParams.get('tim') ?? '';
   const [dangGo, setDangGo] = useState(tuKhoaUrl);
 
-  // GỢI Ý (chỉ ngoài trang Mẫu website, vd trang chủ): gõ tới đâu hiện tối đa 5 mẫu khớp nhất
+  // GỢI Ý (mọi trang): gõ tới đâu hiện tối đa 5 mẫu khớp nhất
   // (cùng cách chấm điểm với danh sách), bỏ mẫu đã mua
   const { daMua, mauCoLuotBan } = useDonHang();
   const [moGoiY, setMoGoiY] = useState(false);
   const [dongChon, setDongChon] = useState(-1); // dòng đang chọn bằng phím lên / xuống
   const chuGo = dangGo.trim();
   const ketQuaGoiY = useMemo(
-    () => (chuGo && !oTrangMau ? locTheoTuKhoa(mauCoLuotBan.filter((m) => !daMua(m.id)), chuGo) : []),
-    [chuGo, oTrangMau, mauCoLuotBan, daMua],
+    () => (chuGo ? locTheoTuKhoa(mauCoLuotBan.filter((m) => !daMua(m.id)), chuGo) : []),
+    [chuGo, mauCoLuotBan, daMua],
   );
   const goiY = ketQuaGoiY.slice(0, SO_GOI_Y);
-  const hienGoiY = !oTrangMau && moGoiY && chuGo !== '';
+  const hienGoiY = moGoiY && chuGo !== '';
+  // Ô gọn còn trống mà đang bấm vào: hiện từ khóa tìm nhiều
+  const hienTimNhieu = gon && moGoiY && chuGo === '';
 
   const dongGoiY = () => {
     setMoGoiY(false);
@@ -97,46 +101,108 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     navigate(`/mau-website?tim=${encodeURIComponent(chu)}`);
   };
 
+  // Thuộc tính chung của ô nhập (2 kiểu chỉ khác lớp CSS)
+  const oNhap = {
+    type: 'text',
+    value: dangGo,
+    onChange: (e) => {
+      setDangGo(e.target.value);
+      setMoGoiY(true);
+      setDongChon(-1);
+    },
+    onFocus: () => setMoGoiY(true),
+    onKeyDown: xuLyPhim,
+    role: 'combobox',
+    'aria-expanded': hienGoiY || hienTimNhieu,
+    'aria-autocomplete': 'list',
+    'aria-label': 'Tìm mẫu website',
+    placeholder,
+  };
+
   return (
     <form
       onSubmit={xuLyTim}
       // Bấm ra ngoài ô + khung gợi ý thì đóng gợi ý
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && dongGoiY()}
-      className={`relative mx-auto max-w-2xl ${className}`}
+      role="search"
+      className={`relative ${gon ? 'w-full' : 'mx-auto max-w-2xl'} ${className}`}
     >
-      <input
-        type="text"
-        value={dangGo}
-        onChange={(e) => {
-          setDangGo(e.target.value);
-          setMoGoiY(true);
-          setDongChon(-1);
-        }}
-        onFocus={() => setMoGoiY(true)}
-        onKeyDown={xuLyPhim}
-        role="combobox"
-        aria-expanded={hienGoiY}
-        aria-autocomplete="list"
-        placeholder={placeholder}
-        className={`w-full rounded-2xl border-0 bg-white py-[1.1rem] pl-14 pr-40 text-base text-slate-800 shadow-xl shadow-blue-950/30 outline-none ring-1 ring-white/60 transition placeholder:text-slate-400 hover:ring-2 hover:ring-cyan-300 focus:ring-4 focus:ring-cyan-300/60`}
-      />
-      {/* Nút ✕ xóa chữ */}
-      {dangGo && (
-        <button
-          type="button"
-          onClick={() => setDangGo('')}
-          aria-label="Xóa từ khóa"
-          className="absolute right-32 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-        >
-          ✕
-        </button>
+      {gon ? (
+        <>
+          <input
+            {...oNhap}
+            className="w-full rounded-full border-0 bg-white py-3 pl-6 pr-24 text-base text-slate-800 outline-none ring-1 ring-white/30 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300"
+          />
+          {/* Nút ✕ xóa chữ */}
+          {dangGo && (
+            <button
+              type="button"
+              onClick={() => setDangGo('')}
+              aria-label="Xóa từ khóa"
+              className="absolute right-12 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-xs text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            >
+              ✕
+            </button>
+          )}
+          {/* Kiểu gọn: nút tròn kính lúp nằm trong ô */}
+          <button
+            type="submit"
+            aria-label="Tìm kiếm"
+            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cyan-400 text-blue-950 transition hover:scale-105 hover:bg-cyan-300 active:scale-95"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+        </>
+      ) : (
+        <>
+          <input
+            {...oNhap}
+            className="w-full rounded-2xl border-0 bg-white py-[1.1rem] pl-14 pr-40 text-base text-slate-800 shadow-xl shadow-blue-950/30 outline-none ring-1 ring-white/60 transition placeholder:text-slate-400 hover:ring-2 hover:ring-cyan-300 focus:ring-4 focus:ring-cyan-300/60"
+          />
+          {/* Nút ✕ xóa chữ */}
+          {dangGo && (
+            <button
+              type="button"
+              onClick={() => setDangGo('')}
+              aria-label="Xóa từ khóa"
+              className="absolute right-32 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            >
+              ✕
+            </button>
+          )}
+          <button
+            type="submit"
+            className="absolute right-2 top-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-blue-950 shadow-md transition hover:bg-cyan-300 active:scale-95"
+          >
+            Tìm kiếm
+          </button>
+        </>
       )}
-      <button
-        type="submit"
-        className={`absolute right-2 top-2 rounded-xl px-5 py-2.5 text-sm font-bold shadow-md transition active:scale-95 bg-cyan-400 text-blue-950 hover:bg-cyan-300`}
-      >
-        Tìm kiếm
-      </button>
+
+      {/* Ô trống: từ khóa tìm nhiều (bấm là tìm luôn) */}
+      {hienTimNhieu && (
+        <div className={`absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border-2 bg-white px-4 py-3 text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Tìm nhiều</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {tuKhoaTimNhieu.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => {
+                  dongGoiY();
+                  navigate(`/mau-website?tim=${encodeURIComponent(t)}`);
+                }}
+                className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700 transition hover:bg-cyan-100 hover:text-blue-900"
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Khung gợi ý xổ xuống dưới ô, viền cùng màu nút Tìm kiếm */}
       {hienGoiY && (

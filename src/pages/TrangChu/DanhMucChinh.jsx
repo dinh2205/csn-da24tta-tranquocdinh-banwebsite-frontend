@@ -1,26 +1,21 @@
 import { Link } from 'react-router-dom';
 import { loaiList } from '../../data/danhmuc';
-import mauWeb from '../../data/mauWeb';
 import { moTaDanhMuc } from '../../data/trangChu';
-import { mauChuTheoLoai } from '../MauWeb/bannerDanhMuc';
 
 
-// Màu theo tông ảnh từng danh mục: viền khung khi rê chuột | khung chú thích | chữ nút
+// Màu theo tông ảnh từng danh mục: khung chú thích | chữ nút
 const tongMau = {
-    'ban-hang': ['hover:border-orange-400', 'border-orange-400 bg-orange-50 text-orange-900', 'text-orange-600'],
-    portfolio: ['hover:border-emerald-500', 'border-emerald-500 bg-emerald-50 text-emerald-900', 'text-emerald-700'],
-    'gioi-thieu': ['hover:border-blue-500', 'border-blue-500 bg-blue-50 text-blue-900', 'text-blue-700'],
-    'tin-tuc': ['hover:border-red-500', 'border-red-500 bg-red-50 text-red-900', 'text-red-600'],
-    'landing-page': ['hover:border-violet-500', 'border-violet-500 bg-violet-50 text-violet-900', 'text-violet-700'],
-    'admin-dashboard': ['hover:border-slate-500', 'border-slate-500 bg-slate-50 text-slate-800', 'text-slate-800'],
+    'ban-hang': ['border-orange-400 bg-orange-50 text-orange-900', 'text-orange-600'],
+    portfolio: ['border-emerald-500 bg-emerald-50 text-emerald-900', 'text-emerald-700'],
+    'gioi-thieu': ['border-blue-500 bg-blue-50 text-blue-900', 'text-blue-700'],
+    'tin-tuc': ['border-red-500 bg-red-50 text-red-900', 'text-red-600'],
+    'landing-page': ['border-violet-500 bg-violet-50 text-violet-900', 'text-violet-700'],
+    'admin-dashboard': ['border-slate-500 bg-slate-50 text-slate-800', 'text-slate-800'],
 };
 const TONG_MAC_DINH = tongMau['gioi-thieu'];
 
 // 3. DANH MỤC WEBSITE
 function DanhMucChinh() {
-    // Số mẫu từng loại + loại nhiều mẫu nhất (gắn nhãn "Phổ biến"). Đếm lúc vẽ để quản trị thêm / ẩn mẫu là cập nhật
-    const soMau = Object.fromEntries(loaiList.map((l) => [l.id, mauWeb.filter((m) => m.loai === l.id).length]));
-    const loaiPhoBien = loaiList.reduce((a, b) => (soMau[b.id] > soMau[a.id] ? b : a)).id;
     return (
         <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-white py-14">
             {/* Nền: chấm lưới mờ dần + 2 vệt sáng */}
@@ -32,43 +27,18 @@ function DanhMucChinh() {
                 <h2 className="mx-auto w-fit bg-gradient-to-r from-[#0b3393] via-blue-700 to-cyan-500 bg-clip-text pb-1 text-center text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">
                     Danh mục chính
                 </h2>
-                <p className="mx-auto mt-3 max-w-2xl text-balance text-center text-slate-500">
-                    Chọn đúng loại website bạn cần, xem danh sách mẫu phù hợp ngay.
-                </p>
 
                 <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {loaiList.map((l) => {
-                        const [vien, khungChuThich, chuNut] = tongMau[l.id] ?? TONG_MAC_DINH;
+                        const [khungChuThich, chuNut] = tongMau[l.id] ?? TONG_MAC_DINH;
                         return (
                         <Link
                             key={l.id}
                             to={`/mau-website?loai=${l.id}`}
-                            className={`group relative block rounded-2xl border-2 border-slate-200 bg-white p-2.5 shadow-sm transition duration-300 hover:z-20 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-900/10 ${vien}`}
+                            className="group relative block rounded-2xl shadow-md shadow-blue-900/20 transition duration-300 hover:z-20 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-900/30"
                         >
-                            {l.id === loaiPhoBien && (
-                                <span className="absolute -right-2 -top-2 z-10 flex items-center gap-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-2.5 py-1 text-xs font-bold text-white shadow-md">
-                                    🔥 Phổ biến
-                                </span>
-                            )}
-
-                            {/* Khung trình duyệt: 3 chấm | tên danh mục (giữa) | số mẫu */}
-                            <div className="overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200">
-                                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-slate-100 px-3 py-2">
-                                    <div className="flex gap-1.5">
-                                        <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                                    </div>
-                                    {/* Tên danh mục căn giữa thanh, chữ đậm tô màu theo tông banner của danh mục */}
-                                    <span className={`truncate bg-gradient-to-r ${mauChuTheoLoai[l.id] ?? 'from-[#0b3393] via-blue-700 to-cyan-500'} bg-clip-text text-center text-base font-extrabold text-transparent`}>
-                                        {l.ten}
-                                    </span>
-                                    <span className="justify-self-end rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 ring-1 ring-blue-100">
-                                        {soMau[l.id]} mẫu
-                                    </span>
-                                </div>
-
-                                <div className="relative overflow-hidden">
+                            {/* Chỉ hiện ảnh, bo góc */}
+                                <div className="relative overflow-hidden rounded-2xl">
                                     {/* Ảnh đã có sẵn tên danh mục (khung 16:9); rê chuột thì phóng nhẹ */}
                                     <img
                                         src={moTaDanhMuc[l.id]?.anh}
@@ -86,7 +56,6 @@ function DanhMucChinh() {
                                         </span>
                                     </div>
                                 </div>
-                            </div>
 
                             {/* Rê chuột: chú thích hiện phía trên, góc trái thẻ, khung cùng tông màu */}
                             <div className={`pointer-events-none absolute bottom-full left-0 mb-2.5 w-72 max-w-full translate-y-1 rounded-xl border-2 px-4 py-3 text-left text-sm font-semibold leading-relaxed opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 ${khungChuThich}`}>
@@ -104,7 +73,7 @@ function DanhMucChinh() {
                         to="/mau-website#khu-loc"
                         className="inline-block rounded-xl bg-cyan-400 px-6 py-3 text-sm font-bold text-blue-950 shadow-md transition hover:bg-cyan-300 active:scale-95"
                     >
-                        Xem Tất Cả
+                        Xem tất cả
                     </Link>
                 </div>
             </div>

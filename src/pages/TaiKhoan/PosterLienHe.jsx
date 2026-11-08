@@ -22,17 +22,17 @@ function PosterLienHe() {
                 <span className="h-10 w-px flex-none bg-slate-200" aria-hidden="true" />
                 <ul className="min-w-0 space-y-0.5 text-[11px] leading-tight text-slate-700">
                     <li>
-                        <a href="tel:19006868" className="flex items-center gap-1.5 hover:text-blue-700">
+                        <a href="tel:0989264583" className="flex items-center gap-1.5 hover:text-blue-700">
                             <Icon d={ICON_DIEN_THOAI} className="h-3.5 w-3.5 flex-none text-blue-700" strokeWidth={1.8} />
                             <span>
-                                Liên hệ: <b className="text-sm font-extrabold text-[#0b1f4d]">1900 6868</b>
+                                Liên hệ: <b className="text-sm font-extrabold text-[#0b1f4d]">0989 264 583</b>
                             </span>
                         </a>
                     </li>
                     <li>
-                        <a href="mailto:hotro@websitedesign.vn" className="flex items-center gap-1.5 truncate hover:text-blue-700">
+                        <a href="mailto:quocdinhvta@gmail.com" className="flex items-center gap-1.5 truncate hover:text-blue-700">
                             <Icon d={ICON_THU} className="h-3.5 w-3.5 flex-none text-blue-700" strokeWidth={1.8} />
-                            hotro@websitedesign.vn
+                            quocdinhvta@gmail.com
                         </a>
                     </li>
                     <li>

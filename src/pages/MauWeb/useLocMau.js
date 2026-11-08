@@ -3,14 +3,11 @@ import { useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { GIA_TOI_DA } from '../../data/danhmuc';
 import { locTheoTuKhoa } from './timKiemMau';
-import { laDacBiet, laKhuyenMaiThuong } from '../../utils/nhanMau';
+import { laDacBiet, laFlashSale } from '../../utils/nhanMau';
 import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
 
 // uuDai: ưu đãi đang chọn, rỗng = Tất cả
 const boLocBanDau = { nganh: '', mau: '', giaToiThieu: 0, giaToiDa: GIA_TOI_DA, uuDai: '' };
-
-// Điều kiện từng loại ưu đãi; "Khuyến mãi" không gồm Siêu sale
-const kiemTraUuDai = { dacBiet: laDacBiet, khuyenMai: laKhuyenMaiThuong };
 
 // Cách sắp xếp ("phu-hop" giữ thứ tự điểm khớp)
 const cachSapXep = {
@@ -31,6 +28,9 @@ function useLocMau() {
     const { daMua, mauCoLuotBan } = useDonHang();
     const dsMau = mauCoLuotBan.filter((m) => !daMua(m.id));
     const soDaMua = mauCoLuotBan.length - dsMau.length;
+
+    // Điều kiện từng loại ưu đãi
+    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale };
 
     // Quay lại từ trang chi tiết thì lấy lại bộ lọc, sắp xếp đã chọn
     const laQuayLai = useLaQuayLai();
@@ -81,7 +81,7 @@ function useLocMau() {
         if (loai && m.loai !== loai) return false;
         if (boLoc.nganh && m.nganh !== boLoc.nganh) return false;
         if (boLoc.mau && m.mau !== boLoc.mau) return false;
-        if (boLoc.uuDai && !kiemTraUuDai[boLoc.uuDai](m)) return false;
+        if (kiemTraUuDai[boLoc.uuDai]?.(m) === false) return false; // ?.: bộ lọc đã lưu có thể là ưu đãi không còn nữa
         return m.gia >= boLoc.giaToiThieu && m.gia <= boLoc.giaToiDa;
     });
     const timDuoc = locTheoTuKhoa(quaBoLoc, tuKhoa);
@@ -93,7 +93,7 @@ function useLocMau() {
     return {
         loai, tuKhoa, ketQua, soLocDangBat, dsMau, soDaMua,
         boLoc, setBoLoc, sapXep, setSapXep, moBoLoc, setMoBoLoc, trang, setTrang,
-        doiThamSo, xoaTatCa,
+        doiThamSo, xoaTatCa, kiemTraUuDai,
     };
 }
 

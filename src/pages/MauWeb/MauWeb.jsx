@@ -14,7 +14,7 @@ function MauWeb() {
 
     // Cuộn tới 1 khung, trừ chiều cao thanh menu
     const cuonToi = (khung) => {
-        const caoMenu = document.querySelector('header')?.offsetHeight ?? 0;
+        const caoMenu = document.getElementById('thanh-menu')?.offsetHeight || document.querySelector('header')?.offsetHeight || 0; // phần đang bám trên cùng: tầng menu, điện thoại là header
         window.scrollTo(0, khung.current.getBoundingClientRect().top + window.scrollY - caoMenu);
     };
 
@@ -52,7 +52,7 @@ function MauWeb() {
     }, []);
 
     return (
-        <div>
+        <div className="bg-[#ebedf4]">
             <div ref={khuLoc}>
                 <KhuLocMau loc={loc} />
             </div>

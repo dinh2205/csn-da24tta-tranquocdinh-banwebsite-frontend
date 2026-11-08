@@ -6,9 +6,9 @@ import iconDienThoai from '../../assets/gioi-thieu/icon-dien-thoai.svg';
 import logoGmail from '../../assets/gioi-thieu/logo-gmail.webp';
 
 // Địa chỉ văn phòng (theo Google Maps)
-const DIA_CHI = '126 Nguyễn Thiện Thành, Hòa Thuận, Vĩnh Long';
-// Điểm ghim trên bản đồ + chỉ đường: tòa Khoa Kỹ thuật và Công nghệ trong khuôn viên Trường Đại học Trà Vinh
-const VI_TRI = 'Khoa Kỹ thuật và Công nghệ, Trường Đại học Trà Vinh, 126 Nguyễn Thiện Thành, Hòa Thuận, Vĩnh Long';
+const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
+// Điểm ghim trên bản đồ + chỉ đường
+const VI_TRI = DIA_CHI;
 const MA_VI_TRI = encodeURIComponent(VI_TRI);
 
 const ICON = {
@@ -19,10 +19,10 @@ const ICON = {
 
 // anh: icon màu thật (assets/gioi-thieu), giaTri: dòng chính, phu: dòng phụ nhỏ bên dưới
 const thongTin = [
-    { anh: iconBanDo, nhan: 'Địa chỉ', giaTri: 'Khoa Kỹ thuật và Công nghệ', phu: DIA_CHI },
+    { anh: iconBanDo, nhan: 'Địa chỉ', giaTri: 'Văn phòng Website Design', phu: DIA_CHI },
     { anh: iconDongHo, nhan: 'Giờ làm việc', giaTri: 'Thứ 2 – Thứ 6', phu: '8:00 – 17:00' },
-    { anh: iconDienThoai, nhan: 'Hotline', giaTri: '1900 6868', phu: 'Gọi trước khi đến', href: 'tel:19006868' },
-    { anh: logoGmail, nhan: 'Email', giaTri: 'hotro@websitedesign.vn', phu: 'Trả lời trong 24 giờ', href: 'mailto:hotro@websitedesign.vn' },
+    { anh: iconDienThoai, nhan: 'Hotline / Zalo', giaTri: '0989 264 583', phu: 'Gọi trước khi đến', href: 'tel:0989264583' },
+    { anh: logoGmail, nhan: 'Email', giaTri: 'quocdinhvta@gmail.com', phu: 'Trả lời trong 24 giờ', href: 'mailto:quocdinhvta@gmail.com' },
 ];
 
 // 6. BẢN ĐỒ VĂN PHÒNG: thông tin bên trái, bản đồ bên phải tràn tới mép màn hình (không đè lên phần thông tin).
@@ -77,7 +77,7 @@ function BanDo() {
                             Chỉ đường
                         </a>
                         <a
-                            href="tel:19006868"
+                            href="tel:0989264583"
                             className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-blue-400 hover:text-blue-600"
                         >
                             <Icon d={ICON.dienThoai} />

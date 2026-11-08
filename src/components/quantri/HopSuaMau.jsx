@@ -34,10 +34,12 @@ const O_CHON = 'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5
 
 function HopSuaMau({ mau, onDong, onXong }) {
   const laThem = !mau;
+  // Mẫu đang nghỉ Flash Sale tạm về giá gốc: form vẫn hiện giá đã khai báo
+  const giaKhaiBao = mau?.giaDaNghi ?? mau;
   const [du, setDu] = useState({
     ten: mau?.ten ?? '',
-    gia: mau ? String(mau.gia) : '',
-    giaGoc: mau?.giaGoc ? String(mau.giaGoc) : '',
+    gia: mau ? String(giaKhaiBao.gia) : '',
+    giaGoc: giaKhaiBao?.giaGoc ? String(giaKhaiBao.giaGoc) : '',
     moTa: mau?.moTa ?? '',
     loai: mau?.loai ?? loaiList[0].id,
     nganh: mau?.nganh ?? nganhList[0].id,

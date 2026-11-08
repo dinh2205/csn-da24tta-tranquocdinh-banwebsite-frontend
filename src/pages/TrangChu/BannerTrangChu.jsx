@@ -2,23 +2,26 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
 import bannerChinh from '../../assets/banner-trang-chinh.webp';
-import banner1 from '../../assets/banner-mau-website.webp';
+import bannerSale from '../../assets/banner-sieu-sale-trang-chu.webp';
+import bannerFlash from '../../assets/banner-flash-sale-lon.webp';
 import banner2 from '../../assets/banner-mau-website1.webp';
 import banner3 from '../../assets/banner-mau-website2.webp';
 
 const bannerList = [
     { src: bannerChinh, alt: 'Website Design - khám phá mẫu website đẹp, sẵn sàng sử dụng' },
-    { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro', viTri: 'left-[7.4%] top-[66%]' } },
+    { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro', viTri: 'left-[7.4%] top-[60%]' } },
     // den: bấm vào cả ảnh thì sang trang Mẫu website, chọn sẵn ưu đãi Siêu sale trong bộ lọc
-    { src: banner1, alt: 'Siêu giảm giá mẫu website, xem các mẫu Siêu sale', den: '/mau-website?uudai=dacBiet', nut: { chu: 'Săn sale ngay', den: '/mau-website?uudai=dacBiet', viTri: 'left-1/2 top-[76%] -translate-x-1/2 max-sm:hidden', mau: 'bg-gradient-to-r from-orange-500 to-amber-400 text-white shadow-orange-600/40 hover:from-orange-400 hover:to-amber-300' } },
+    { src: bannerSale, alt: 'Siêu giảm giá mẫu website, ưu đãi đến 50%, diễn ra từ 01/11 đến 20/11', den: '/mau-website?uudai=dacBiet' },
+    // cuonToi: bấm vào cả ảnh thì cuộn xuống khối Flash Sale ngay trên trang chủ
+    { src: bannerFlash, alt: 'Flash sale 24h, giảm lên đến 29%', cuonToi: 'flash-sale' },
     { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
 ];
-// Màu nút mặc định; nut.mau để đổi màu riêng cho banner nền sáng (vd banner Siêu giảm giá)
+// Màu nút mặc định; nut.mau để đổi màu riêng cho banner nền sáng
 const MAU_NUT = 'bg-cyan-400 text-blue-950 shadow-cyan-500/30 hover:bg-cyan-300';
 
 // Nút trên banner: link sang trang nut.den (vd Liên hệ ngay, Săn sale ngay)
 function NutTrenAnh({ nut, hien }) {
-    const kieu = `absolute ${nut.viTri} inline-flex items-center gap-[0.5em] whitespace-nowrap rounded-full px-[1.4em] py-[0.6em] text-[clamp(0.625rem,1.25vw,1.25rem)] font-bold shadow-lg transition active:scale-95 ${nut.mau ?? MAU_NUT}`;
+    const kieu = `absolute ${nut.viTri} inline-flex items-center gap-[0.6em] whitespace-nowrap rounded-full px-[1.7em] py-[0.7em] text-[clamp(0.75rem,1.7vw,1.5rem)] font-bold leading-none lg:text-[clamp(0.875rem,1.2vw,1.375rem)] shadow-lg transition active:scale-95 ${nut.mau ?? MAU_NUT}`;
     const noiDung = (
         <>
             {nut.chu}
@@ -37,7 +40,7 @@ function NutTrenAnh({ nut, hien }) {
 
 const THOI_GIAN = 5000; // 5 giây đổi banner
 
-// 1. BANNER: 4 ảnh (2560 x 801) tự chuyển, có nút trái / phải
+// 1. BANNER: 5 ảnh (rộng 2000, tỉ lệ khoảng 2,55:1) tự chuyển, có nút trái / phải
 function BannerTrangChu() {
     const [hienTai, setHienTai] = useState(0);
     const [dungLai, setDungLai] = useState(false);
@@ -53,7 +56,7 @@ function BannerTrangChu() {
     return (
         // Chỉ tính chuột, không tính chạm trên điện thoại
         <section
-            className="relative overflow-hidden"
+            className="relative overflow-hidden rounded-xl"
             onPointerEnter={(e) => e.pointerType === 'mouse' && setDungLai(true)}
             onPointerLeave={() => setDungLai(false)}
         >
@@ -66,12 +69,23 @@ function BannerTrangChu() {
                                 <img
                                     src={b.src}
                                     alt={b.alt}
-                                    width={2560}
-                                    height={801}
+                                    width={2000}
+                                    height={784}
                                     fetchPriority={i === 0 ? 'high' : 'auto'} // ảnh đầu tải trước
-                                    className="block aspect-2560/801 h-auto w-full object-cover"
+                                    className="block aspect-255/100 h-auto w-full object-cover"
                                 />
                             );
+                            if (b.cuonToi) {
+                                const cuon = (e) => {
+                                    e.preventDefault();
+                                    document.getElementById(b.cuonToi)?.scrollIntoView({ behavior: 'smooth' });
+                                };
+                                return (
+                                    <a href={`#${b.cuonToi}`} onClick={cuon} tabIndex={i === hienTai ? 0 : -1} className="block w-full">
+                                        {anh}
+                                    </a>
+                                );
+                            }
                             // Banner có den: cả ảnh là 1 link
                             return b.den ? (
                                 <Link to={b.den} tabIndex={i === hienTai ? 0 : -1} className="block w-full">
@@ -89,6 +103,15 @@ function BannerTrangChu() {
 
             <NutChuyenBanner huong="trai" onClick={() => chuyen(-1)} />
             <NutChuyenBanner huong="phai" onClick={() => chuyen(1)} />
+
+            {/* Chấm chỉ trang: mỗi ảnh 1 chấm, ảnh đang xem là vạch dài; nền mờ để thấy rõ trên cả ảnh sáng */}
+            <div className="absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 items-center rounded-full bg-black/30 px-1 backdrop-blur-sm sm:bottom-3">
+                {bannerList.map((b, i) => (
+                    <button key={b.src} type="button" onClick={() => setHienTai(i)} aria-label={`Xem banner ${i + 1}`} aria-current={i === hienTai} className="group/cham p-1 sm:p-1.5">
+                        <span className={`block h-1.5 rounded-full transition-all duration-300 sm:h-2 ${i === hienTai ? 'w-5 bg-white sm:w-6' : 'w-1.5 bg-white/55 group-hover/cham:bg-white/90 sm:w-2'}`} />
+                    </button>
+                ))}
+            </div>
         </section>
     );
 }

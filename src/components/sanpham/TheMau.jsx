@@ -5,7 +5,23 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { useYeuThich } from '../../context/YeuThichContext';
 import { tongHopDanhGia } from '../../data/chiTietMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { laDacBiet, laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
+import { laDacBiet, laFlashSale, laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
+
+// Dấu Flash Sale góc phải ảnh: mảng lượn sóng xanh + vàng như banner. Vẽ theo khung ảnh 16:10 nên tự co theo cỡ thẻ
+function DauFlashSale() {
+  return (
+    <svg viewBox="0 0 160 100" role="img" aria-label="Flash sale" className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-md">
+      <path fill="#fbd43b" d="M160 0C155 13 145 20 131 24 114 29 103 39 103 58 103 76 111 90 122 100H160Z" />
+      <path fill="#2440aa" d="M160 5C156 17 148 25 136 29 120 34 109 43 109 59 109 76 117 90 128 100H160Z" />
+      <path fill="#1f277d" d="M160 62C150 76 139 84 124 94 126 96 127 98 128 100H160Z" />
+      <path fill="#fbd43b" d="M136.5 33 129 43.5h5.2L133 51l8.3-11h-5.4L136.5 33Z" />
+      <g textAnchor="middle" fontWeight="900" fontStyle="italic" fontSize="14.5">
+        <text x="135" y="66" fill="#fbd43b">Flash</text>
+        <text x="136" y="81" fill="#ffffff">sale</text>
+      </g>
+    </svg>
+  );
+}
 
 // nho: thẻ nhỏ gọn (chữ, nhãn, giá nhỏ hơn) cho lưới nhiều cột, vd 5 mẫu / hàng ở Mẫu yêu thích
 function TheMau({ mau, nho = false }) {
@@ -32,7 +48,7 @@ function TheMau({ mau, nho = false }) {
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl bg-white transition hover:-translate-y-1 hover:shadow-lg ${
+      className={`group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 hover:shadow-lg ${
         dacBiet ? 'shadow-md shadow-sky-400/30' : 'shadow-sm'
       }`}
     >
@@ -58,6 +74,8 @@ function TheMau({ mau, nho = false }) {
               )}
             </div>
           )}
+
+          {laFlashSale(mau) && <DauFlashSale />}
 
           {/* Nhãn "Đặc biệt" (mẫu Siêu sale) góc phải: chữ in hoa trên nền xanh ngọc cùng màu thân thẻ */}
           {dacBiet && (
@@ -115,7 +133,7 @@ function TheMau({ mau, nho = false }) {
 
         {/* Giá bán + giá gốc gạch ngang, sao đánh giá bên phải */}
         <div className={`mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ${nho ? 'pt-2' : 'pt-3'}`}>
-          <p className={`flex items-center ${nho ? 'gap-1.5' : 'gap-2'}`}>
+          <p className={`flex flex-wrap items-center ${nho ? 'gap-x-1.5' : 'gap-x-2'}`}>
             <span
               className={`whitespace-nowrap font-bold text-red-600 ${nho ? 'text-base' : 'text-lg'} ${dacBiet ? `rounded-lg bg-white py-0.5 font-extrabold shadow-sm shadow-cyan-700/30 ${nho ? 'px-1.5' : 'px-2.5'}` : ''}`}
             >

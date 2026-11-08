@@ -1,10 +1,10 @@
 export const loaiList = [
-  { id: 'landing-page', ten: 'Landing Page' },
+  { id: 'landing-page', ten: 'Landing page' },
   { id: 'gioi-thieu', ten: 'Website giới thiệu' },
   { id: 'ban-hang', ten: 'Website bán hàng' },
   { id: 'tin-tuc', ten: 'Tin tức' },
   { id: 'portfolio', ten: 'Portfolio' },
-  { id: 'admin-dashboard', ten: 'Admin Dashboard' },
+  { id: 'admin-dashboard', ten: 'Admin dashboard' },
 ];
 
 // Lĩnh vực (trường nganh)

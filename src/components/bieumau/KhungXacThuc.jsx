@@ -64,7 +64,7 @@ function KhungXacThuc({ children }) {
             <div className="border-t border-slate-200 px-6 py-4 text-center text-sm text-slate-500">
               Một sản phẩm của <span className="font-semibold text-blue-600">Website Design</span>
               <br />
-              Hỗ trợ: <a href="mailto:hotro@websitedesign.vn" className="text-blue-600 hover:underline">hotro@websitedesign.vn</a>
+              Hỗ trợ: <a href="mailto:quocdinhvta@gmail.com" className="text-blue-600 hover:underline">quocdinhvta@gmail.com</a>
             </div>
           </div>
         </div>

@@ -53,6 +53,21 @@
     transform: none;
   }
 }
+/* Chữ chạy liên tục trên dải thông báo; người dùng tắt hiệu ứng chuyển động trong máy thì đứng yên */
+@keyframes chu-chay {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.chu-chay {
+  animation: chu-chay 110s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chu-chay {
+    animation: none;
+  }
+}
+
 .tb-truot {
   animation: tb-truot 0.2s ease-out;
 }

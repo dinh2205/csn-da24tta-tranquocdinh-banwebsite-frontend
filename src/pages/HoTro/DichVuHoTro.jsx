@@ -167,7 +167,7 @@ function DichVuHoTro() {
                                     </p>
                                     {/* Gửi yêu cầu qua email, tiêu đề ghi sẵn tên dịch vụ */}
                                     <a
-                                        href={`mailto:hotro@websitedesign.vn?subject=${encodeURIComponent(`Đặt dịch vụ: ${d.ten}`)}`}
+                                        href={`mailto:quocdinhvta@gmail.com?subject=${encodeURIComponent(`Đặt dịch vụ: ${d.ten}`)}`}
                                         className={`inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-bold shadow-sm transition hover:bg-white/90 active:scale-95 ${d.chuNut}`}
                                     >
                                         Đặt dịch vụ

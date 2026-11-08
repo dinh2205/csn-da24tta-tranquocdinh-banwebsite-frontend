@@ -7,7 +7,7 @@ const bannerTheoLoai = import.meta.glob('../../assets/banner-danh-muc/*.webp', {
 export const layBannerDanhMuc = (loai) => bannerTheoLoai[`../../assets/banner-danh-muc/${loai}.webp`];
 
 // Màu cố định (xanh ngọc chữ navy) cho mọi danh mục: nút lĩnh vực, dòng danh mục đang chọn, nút Xóa tất cả bộ lọc
-export const MAU_CHON = 'bg-cyan-400 text-blue-950';
+export const MAU_CHON = 'bg-blue-600 text-white';
 
 // Chữ tên danh mục (chuyển màu) theo tông banner, dùng ở thẻ Danh mục chính trang chủ
 export const mauChuTheoLoai = {
@@ -29,9 +29,15 @@ export const mauNhanTheoLoai = {
     'admin-dashboard': 'bg-indigo-100 text-indigo-800',
 };
 
-// Thanh "Tìm thấy … mẫu" + thanh phân trang: màu cố định giống dòng danh mục đang chọn ở Bộ lọc (xanh ngọc, chữ navy).
+// Thanh "Tìm thấy … mẫu" + thanh phân trang: màu cố định giống dòng danh mục đang chọn ở Bộ lọc (xanh dương, chữ trắng).
 // Có cả lớp before: (nền kéo tràn trên máy tính) và [&>p] (dòng mô tả của PhanTrang)
-export const MAU_THANH = 'border-cyan-400 bg-cyan-400 text-blue-950 lg:before:border-cyan-400 lg:before:bg-cyan-400 [&>p]:!text-blue-950';
+export const MAU_THANH = 'border-blue-600 bg-blue-600 text-white lg:before:border-blue-600 lg:before:bg-blue-600 [&>p]:!text-white';
+
+// Màu thanh kết quả khi đang lọc ưu đãi, theo banner của từng sự kiện
+export const MAU_THANH_UU_DAI = {
+    dacBiet: 'border-cyan-400 bg-cyan-400 text-blue-950 lg:before:border-cyan-400 lg:before:bg-cyan-400 [&>p]:!text-blue-950',
+    flashSale: '[background-origin:border-box] lg:before:[background-origin:border-box] border-transparent bg-[#2440aa] text-white sm:bg-[linear-gradient(100deg,#2440aa_0_60%,#fbd43b_60%_100%)] lg:bg-none lg:before:border-transparent lg:before:bg-[linear-gradient(100deg,#2440aa_0_calc(100%_-_100vw_-_340px),#fbd43b_calc(100%_-_100vw_-_340px)_100%)] sm:[&_label]:text-[#1f277d] [&>p]:!text-white', // xanh + vàng như banner; nền máy tính kéo dài 100vw về bên phải nên mốc vàng tính từ mép phải
+};
 
 // Tất cả banner đang có, theo thứ tự danh mục (cho slider khi chọn "Tất cả")
 export const tatCaBannerDanhMuc = loaiList

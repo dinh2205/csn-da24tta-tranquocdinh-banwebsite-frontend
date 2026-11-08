@@ -34,8 +34,6 @@ const cot = [
   },
 ];
 
-const mangXaHoi = ['f', '▶', '♪', 'IG', '…'];
-
 // Kiểu chữ tiêu đề footer
 const TIEU_DE = 'text-sm font-bold uppercase tracking-wide text-white';
 
@@ -55,14 +53,14 @@ const Footer = () => {
             </p>
             <ul className="mt-5 space-y-2.5">
               <li>
-                <span className="font-semibold text-white">1900 6868</span> (8:00 – 22:00)
+                <span className="font-semibold text-white">0989 264 583</span> (8:00 – 22:00)
               </li>
-              <li>hotro@websitedesign.vn</li>
-              <li>126 Nguyễn Thiện Thành, Hòa Thuận, Vĩnh Long</li>
+              <li>quocdinhvta@gmail.com</li>
+              <li>327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long</li>
             </ul>
           </div>
 
-          {cot.map((c, i) => (
+          {cot.map((c) => (
             <div key={c.tieuDe}>
               <h4 className={`border-b border-slate-700 pb-2 ${TIEU_DE}`}>{c.tieuDe}</h4>
               <ul className="mt-4 space-y-2.5">
@@ -74,23 +72,6 @@ const Footer = () => {
                   </li>
                 ))}
               </ul>
-              {i === cot.length - 1 && (
-                <div className="mt-6">
-                  <p className={TIEU_DE}>Kết nối với chúng tôi</p>
-                  <div className="mt-3 flex gap-2">
-                    {mangXaHoi.map((m) => (
-                      // Chưa có link mạng xã hội nên chỉ để icon
-                      <span
-                        key={m}
-                        title="Đang cập nhật"
-                        className="flex h-9 w-9 cursor-default items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-slate-300"
-                      >
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           ))}
         </div>

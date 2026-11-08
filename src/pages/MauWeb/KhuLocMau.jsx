@@ -1,39 +1,45 @@
 import { useLayoutEffect, useRef } from 'react';
+import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import bannerSieuSale from '../../assets/banner-mau-website.webp';
 import TabLinhVuc from './TabLinhVuc';
 import BoLoc from './BoLoc';
 import DanhSachMau from './DanhSachMau';
 import { layBannerDanhMuc, tatCaBannerDanhMuc } from './bannerDanhMuc';
-import OTimKiem from '../../components/sanpham/OTimKiem';
 import SliderBannerDanhMuc from './SliderBannerDanhMuc';
+
+// Ưu đãi có banner riêng: chọn ưu đãi nào thì đầu trang hiện banner của ưu đãi đó
+const BANNER_UU_DAI = {
+    dacBiet: { src: bannerSieuSale, alt: 'Siêu giảm giá mẫu website' },
+    flashSale: { src: bannerFlashSale, alt: 'Flash sale 24h, giảm lên đến 29%' },
+};
 
 // 3–5. KHU LỌC MẪU: tab lĩnh vực + bộ lọc + danh sách.
 // loc: kết quả useLocMau() do trang cha (MauWeb.jsx) truyền xuống
 function KhuLocMau({ loc }) {
-    // Đang lọc ưu đãi Siêu sale (-50%): banner Siêu giảm giá (giống banner ở trang chủ), không phụ thuộc danh mục.
+    // Đang lọc Siêu sale hoặc Flash sale: banner của sự kiện đó, không phụ thuộc danh mục.
     // Không thì: đang chọn 1 danh mục → banner của danh mục đó (có thể chưa có); "Tất cả" → slider mọi banner
-    const laSieuSale = loc.boLoc.uuDai === 'dacBiet';
-    const bannerLoai = laSieuSale ? bannerSieuSale : loc.loai ? layBannerDanhMuc(loc.loai) : null;
-    const coBanner = laSieuSale || (loc.loai ? Boolean(bannerLoai) : tatCaBannerDanhMuc.length > 0);
+    const uuDai = loc.boLoc.uuDai;
+    const bannerUuDai = BANNER_UU_DAI[uuDai];
+    const bannerLoai = bannerUuDai?.src ?? (loc.loai ? layBannerDanhMuc(loc.loai) : null);
+    const coBanner = Boolean(bannerUuDai) || (loc.loai ? Boolean(bannerLoai) : tatCaBannerDanhMuc.length > 0);
 
     // Chọn bộ lọc thì trang đứng yên, không bị kéo lên đầu.
-    // Đổi danh mục / bật tắt Siêu sale làm banner phía trên đổi chiều cao → bù lại độ cuộn để khung lọc giữ nguyên chỗ trên màn hình
+    // Đổi danh mục / bật tắt ưu đãi có banner làm banner phía trên đổi chiều cao → bù lại độ cuộn để khung lọc giữ nguyên chỗ trên màn hình
     const khungLoc = useRef(null);
     const viTriTruoc = useRef(null);
     const nhoViTri = () => {
         viTriTruoc.current = khungLoc.current?.getBoundingClientRect().top ?? null;
     };
-    // Lần ĐẦU bật Siêu sale trong mỗi lần vào trang: cuộn lên đầu trang để thấy banner Siêu giảm giá.
+    // Lần ĐẦU bật từng ưu đãi có banner trong mỗi lần vào trang: cuộn lên đầu trang để thấy banner.
     // Các lần bật / tắt sau đứng yên như bộ lọc khác. Vào lại trang Mẫu website (component mới) thì tính lại từ đầu.
-    // Mở trang đã sẵn Siêu sale (vd nút "Săn sale ngay" ở trang chủ) thì coi như đã thấy banner
-    const daXemBannerSale = useRef(laSieuSale);
+    // Mở trang đã sẵn ưu đãi đó (vd nút "Săn sale ngay" ở trang chủ) thì coi như đã thấy banner
+    const daXemBanner = useRef(new Set([uuDai]));
     const cuonLenDau = useRef(false);
-    // Đổi bộ lọc: bật / tắt Siêu sale thì nhớ vị trí trước khi banner đổi (hoặc đánh dấu cuộn lên đầu nếu là lần đầu bật)
+    // Đổi bộ lọc: bật / tắt ưu đãi có banner thì nhớ vị trí trước khi banner đổi (hoặc đánh dấu cuộn lên đầu nếu là lần đầu bật)
     const doiBoLoc = (moi) => {
-        const batSale = moi.uuDai === 'dacBiet';
-        if (batSale !== laSieuSale) {
-            if (batSale && !daXemBannerSale.current) {
-                daXemBannerSale.current = true;
+        if (moi.uuDai !== uuDai && (BANNER_UU_DAI[moi.uuDai] || bannerUuDai)) {
+            if (BANNER_UU_DAI[moi.uuDai] && !daXemBanner.current.has(moi.uuDai)) {
+                daXemBanner.current.add(moi.uuDai);
                 cuonLenDau.current = true;
             } else nhoViTri();
         }
@@ -48,25 +54,19 @@ function KhuLocMau({ loc }) {
         if (viTriTruoc.current == null || !khungLoc.current) return;
         window.scrollBy(0, khungLoc.current.getBoundingClientRect().top - viTriTruoc.current);
         viTriTruoc.current = null;
-    }, [loc.loai, laSieuSale]);
+    }, [loc.loai, uuDai]);
 
     return (
-        <section className="overflow-x-clip bg-slate-50">
-            {/* Banner tràn hết bề ngang màn hình: danh mục đang chọn (giữ nguyên tỉ lệ ảnh), "Tất cả" thì slider mọi danh mục.
-                Ô tìm kiếm đè lên mép dưới */}
+        <section className="overflow-x-clip bg-[#ebedf4]">
+            {/* Banner tràn hết bề ngang màn hình: danh mục đang chọn hoặc ưu đãi có banner (cùng 1 khung cao như nhau), "Tất cả" thì slider mọi danh mục.
+                Ô tìm kiếm nằm trên thanh menu (Header), gõ tới đâu lọc danh sách tới đó */}
             {coBanner && (
                 <div className="relative">
-                    {bannerLoai ? <img src={bannerLoai} alt={laSieuSale ? 'Siêu giảm giá mẫu website' : ''} className="block h-auto w-full" /> : <SliderBannerDanhMuc />}
-                    <div className="absolute inset-x-0 bottom-0 z-10 translate-y-1/2 px-4">
-                        <OTimKiem />
-                    </div>
+                    {bannerLoai ? <img src={bannerLoai} alt={bannerUuDai?.alt ?? ''} className="block aspect-2560/705 h-auto w-full object-cover" /> : <SliderBannerDanhMuc />}
                 </div>
             )}
 
-            <div className={`mx-auto max-w-trang px-4 pb-8 sm:px-6 lg:pb-0 ${coBanner ? 'pt-16' : 'pt-8'}`}>
-                {/* Chưa có banner thì ô tìm kiếm nằm trên cùng */}
-                {!coBanner && <OTimKiem className="mb-6" />}
-
+            <div className="mx-auto max-w-trang px-4 pb-8 pt-8 sm:px-6 lg:pb-0">
                 {/* 3. TAB LĨNH VỰC */}
                 <TabLinhVuc nganh={loc.boLoc.nganh} onChon={(id) => loc.setBoLoc({ ...loc.boLoc, nganh: id })} />
 
@@ -82,6 +82,7 @@ function KhuLocMau({ loc }) {
                         }}
                         onXoa={loc.xoaTatCa}
                         hien={loc.moBoLoc}
+                        kiemTraUuDai={loc.kiemTraUuDai}
                         dsMau={loc.dsMau}
                     />
 

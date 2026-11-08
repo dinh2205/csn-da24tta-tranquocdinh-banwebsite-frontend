@@ -2,7 +2,6 @@
 import logoGmail from '../assets/ho-tro/logo-gmail.webp';
 import logoZalo from '../assets/ho-tro/logo-zalo.svg';
 import iconHotline from '../assets/ho-tro/icon-hotline.svg';
-import iconDonHang from '../assets/ho-tro/icon-don-hang.svg';
 import nenChinhSua from '../assets/ho-tro/nen-chinh-sua-noi-dung.svg';
 import nenBanner from '../assets/ho-tro/nen-thiet-ke-banner.svg';
 import nenLogo from '../assets/ho-tro/nen-thiet-ke-logo.svg';
@@ -19,12 +18,11 @@ export const ICON_HT = {
     muiTen: 'M5 12h14M13 6l6 6-6 6',
 };
 
-// Kênh liên hệ nhanh (dưới banner). logo: ảnh logo thương hiệu thay cho ô icon màu, logoDay: logo tự có nền nên lấp kín ô
+// Kênh liên hệ (bên trái form ở cuối trang). logo: ảnh logo thương hiệu thay cho ô icon màu, logoDay: logo tự có nền nên lấp kín ô
 export const kenhNhanh = [
-    { icon: ICON_HT.dienThoai, logo: iconHotline, logoDay: true, ten: 'Hotline 1900 6868', moTa: '8:00 – 22:00 mỗi ngày', href: 'tel:19006868', mau: 'bg-blue-600' },
-    { icon: ICON_HT.chat, logo: logoZalo, logoDay: true, ten: 'Chat Zalo', moTa: 'Phản hồi trong vài phút', href: 'https://zalo.me/19006868', ngoai: true, mau: 'bg-sky-500' },
-    { icon: ICON_HT.thu, logo: logoGmail, ten: 'hotro@websitedesign.vn', moTa: 'Trả lời trong 24 giờ', href: 'mailto:hotro@websitedesign.vn', mau: 'bg-cyan-600' },
-    { icon: ICON_HT.donHang, logo: iconDonHang, logoDay: true, ten: 'Đơn hàng của tôi', moTa: 'Tải file, xem lại mẫu đã mua', to: '/tai-khoan/don-hang', mau: 'bg-emerald-600' },
+    { icon: ICON_HT.dienThoai, logo: iconHotline, logoDay: true, ten: 'Hotline 0989 264 583', moTa: '8:00 – 22:00 mỗi ngày', href: 'tel:0989264583', mau: 'bg-blue-600' },
+    { icon: ICON_HT.chat, logo: logoZalo, logoDay: true, ten: 'Zalo 0989 264 583', moTa: 'Phản hồi trong vài phút', href: 'https://zalo.me/0989264583', ngoai: true, mau: 'bg-sky-500' },
+    { icon: ICON_HT.thu, logo: logoGmail, ten: 'quocdinhvta@gmail.com', moTa: 'Trả lời trong 24 giờ', href: 'mailto:quocdinhvta@gmail.com', mau: 'bg-cyan-600' },
 ];
 
 // Video hướng dẫn đi kèm mọi mẫu đã mua.
@@ -111,5 +109,5 @@ export const cauHoi = [
     { id: 'hoi-doi-mau', nhom: 'su-dung', hoi: 'Có thể đổi màu chủ đạo và font chữ không?', dap: 'Có. Màu và font được khai báo tập trung trong file cấu hình Tailwind, đổi một chỗ là cả website đổi theo.' },
     { id: 'hoi-trang-trang', nhom: 'ky-thuat', hoi: 'Website bị trắng trang sau khi tải lên hosting?', dap: 'Thường do đường dẫn gốc chưa đúng. Kiểm tra mục base trong vite.config và cấu hình chuyển mọi đường dẫn về index.html trên hosting.' },
     { id: 'hoi-anh-cham', nhom: 'ky-thuat', hoi: 'Hình ảnh tải chậm, phải làm sao?', dap: 'Đổi ảnh sang định dạng WebP và giảm kích thước về đúng khung hiển thị. Bạn cũng có thể đặt dịch vụ "Tối ưu SEO & tốc độ" để đội ngũ làm giúp.' },
-    { id: 'hoi-gap-loi', nhom: 'ky-thuat', hoi: 'Gặp lỗi không có trong hướng dẫn thì liên hệ ai?', dap: 'Gửi email kèm ảnh chụp lỗi tới hotro@websitedesign.vn hoặc gọi 1900 6868. Lỗi có sẵn trong mẫu được sửa miễn phí.' },
+    { id: 'hoi-gap-loi', nhom: 'ky-thuat', hoi: 'Gặp lỗi không có trong hướng dẫn thì liên hệ ai?', dap: 'Gửi email kèm ảnh chụp lỗi tới quocdinhvta@gmail.com hoặc gọi 0989 264 583. Lỗi có sẵn trong mẫu được sửa miễn phí.' },
 ];

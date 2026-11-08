@@ -1,6 +1,6 @@
 import { GIA_TOI_DA, mauList, loaiList } from '../../data/danhmuc';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { GIAM_DAC_BIET, laDacBiet, laKhuyenMaiThuong } from '../../utils/nhanMau';
+import { GIAM_DAC_BIET } from '../../utils/nhanMau';
 import { MAU_CHON } from './bannerDanhMuc';
 
 // Bước kéo giá: 50.000 đ
@@ -8,13 +8,13 @@ const BUOC_GIA = 50000;
 
 // Các lựa chọn Ưu đãi (điều kiện lọc ở useLocMau.js)
 const uuDaiList = [
-    { id: 'dacBiet', nhan: `-${GIAM_DAC_BIET}%`, mau: 'bg-cyan-400 text-[#0b1f4d]', ten: 'Siêu sale', kiemTra: laDacBiet },
-    { id: 'khuyenMai', nhan: '%', mau: 'bg-red-500 text-white', ten: 'Khuyến mãi', kiemTra: laKhuyenMaiThuong },
+    { id: 'dacBiet', nhan: `-${GIAM_DAC_BIET}%`, mau: 'bg-cyan-400 text-[#0b1f4d]', ten: 'Siêu sale' },
+    { id: 'flashSale', nhan: <svg viewBox="0 0 24 24" className="ml-2.5 h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8L13.5 2Z" /></svg>, mau: 'bg-[linear-gradient(100deg,#2440aa_0_68%,#fbd43b_68%_100%)] text-[#fbd43b]', ten: 'Flash sale' }, // xanh + vàng như banner; tia sét đặt lệch trái để nằm trên phần xanh
 ];
 
 // 4. BỘ LỌC: bấm là lọc ngay. Điện thoại chỉ hiện khi bấm nút "Bộ lọc"
 // dsMau: mẫu chưa mua, dùng để đếm số mẫu cạnh mỗi lựa chọn (khớp với số mẫu hiện ra khi chọn)
-function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, hien, dsMau }) {
+function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, hien, dsMau, kiemTraUuDai }) {
     return (
         <aside className={`${hien ? 'block' : 'hidden'} h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:relative lg:z-10 lg:block lg:h-auto lg:rounded-none lg:border-0 lg:shadow-none lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-[100vw] lg:before:bg-white lg:before:content-['']`}>
             <div className="mb-5 flex items-center justify-between">
@@ -42,7 +42,7 @@ function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, hien, dsMau }) {
                                         name="danh-muc"
                                         checked={dangChon}
                                         onChange={() => onChonLoai(l.id)}
-                                        className={`h-4 w-4 cursor-pointer ${dangChon ? 'accent-blue-950' : 'accent-blue-600'}`}
+                                        className={`h-4 w-4 cursor-pointer ${dangChon ? 'accent-white' : 'accent-blue-600'}`}
                                     />
                                     <span className="flex-1">{l.ten}</span>
                                     <span className={`text-xs ${dangChon ? 'opacity-80' : 'text-slate-400'}`}>
@@ -71,7 +71,7 @@ function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, hien, dsMau }) {
                                 />
                                 <span className={`w-12 flex-none rounded-md py-0.5 text-center text-xs font-bold ${u.mau}`}>{u.nhan}</span>
                                 <span className="flex-1">{u.ten}</span>
-                                <span className="text-xs text-slate-400">{dsMau.filter(u.kiemTra).length}</span>
+                                <span className="text-xs text-slate-400">{dsMau.filter(kiemTraUuDai[u.id]).length}</span>
                             </label>
                         ))}
                     </div>

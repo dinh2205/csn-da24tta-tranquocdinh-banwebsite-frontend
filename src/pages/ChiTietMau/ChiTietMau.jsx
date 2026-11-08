@@ -12,6 +12,7 @@ import ThongTinMua from './ThongTinMua';
 import ThanhMuaDienThoai from './ThanhMuaDienThoai';
 import MauLienQuan from './MauLienQuan';
 import { docDanhSach } from '../MauWeb/nhoDanhSach';
+import { ghiLuotXem } from '../../utils/flashSale';
 
 // Vào từ trang khác (vd giỏ hàng) thì link gửi kèm state.quayVe = { to, ten }: nút quay về đúng trang đó.
 // Không có thì quay về danh sách đúng bộ lọc, đúng chỗ đang xem (nhớ ở nhoDanhSach.js)
@@ -39,9 +40,10 @@ function ChiTietMau() {
     const timThay = timMau(id);
     const mau = timThay && (!timThay.daAn || daMua(id) || laAdmin) ? timThay : null;
 
-    // Mở mẫu khác thì cuộn lên đầu
+    // Mở mẫu khác thì cuộn lên đầu và tính 1 lượt xem
     useEffect(() => {
         window.scrollTo(0, 0);
+        ghiLuotXem(id);
     }, [id]);
 
     if (!mau) {

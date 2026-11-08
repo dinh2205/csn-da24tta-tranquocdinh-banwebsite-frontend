@@ -6,10 +6,10 @@ import { sapXepList } from '../../data/danhmuc';
 import nenSieuSale from '../../assets/nen-sieu-sale.svg';
 import { dinhDangNgay } from '../../utils/chuyenDoi';
 import { GIAM_DAC_BIET, SIEU_SALE, soNgayConSale } from '../../utils/nhanMau';
-import { MAU_CHON, MAU_THANH } from './bannerDanhMuc';
+import { MAU_CHON, MAU_THANH, MAU_THANH_UU_DAI } from './bannerDanhMuc';
 
 // Tên ưu đãi hiện trên nhãn ở thanh kết quả (Siêu sale có dải sự kiện riêng)
-const TEN_UU_DAI = { khuyenMai: 'Khuyến mãi' };
+const TEN_UU_DAI = { flashSale: 'Flash sale' };
 
 const SO_MAU_MOI_TRANG = 9;
 
@@ -22,6 +22,8 @@ const THANH_TRAN = "relative isolate rounded-none lg:border-transparent lg:bg-tr
 // uuDai: ưu đãi đang lọc ('' = không), onBoUuDai: bỏ lọc ưu đãi, onXemTatCa: xóa hết bộ lọc (nút ở dải Siêu sale)
 function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa, sapXep, setSapXep, soLocDangBat, onBatTatBoLoc, onXoaTatCa, dsMau, soDaMua, trang, setTrang }) {
     const dauDanhSach = useRef(null);
+    // Đang lọc ưu đãi thì thanh kết quả đổi màu theo sự kiện, còn lại giữ màu xanh mặc định
+    const mauThanh = MAU_THANH_UU_DAI[uuDai] ?? MAU_THANH;
     // Không có kết quả thì gợi ý 3 mẫu bán chạy (trong số mẫu chưa mua)
     const goiY = [...dsMau].sort((a, b) => b.luotBan - a.luotBan).slice(0, 3);
 
@@ -42,17 +44,17 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa
     return (
         <div ref={dauDanhSach} className={`min-w-0 scroll-mt-24 ${coPhanTrang ? '' : 'lg:pb-8'}`}>
             {/* 5.1 Thanh trên: khung ngang mỏng viền xanh, số kết quả bên trái, sắp xếp bên phải */}
-            <div className={`mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${MAU_THANH} ${THANH_TRAN}`}>
+            <div className={`mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${THANH_TRAN}`}>
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                     <span>
                         Tìm thấy <strong className="font-extrabold">{ketQua.length}</strong> mẫu website
                     </span>
-                    {/* Nhãn ưu đãi đang lọc (Khuyến mãi, Mẫu mới), bấm để bỏ */}
+                    {/* Nhãn ưu đãi đang lọc, bấm để bỏ */}
                     {TEN_UU_DAI[uuDai] && (
                         <button
                             type="button"
                             onClick={onBoUuDai}
-                            className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-red-300 hover:text-red-600"
+                            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${uuDai === 'flashSale' ? 'border-[#fbd43b] bg-[#fbd43b] font-bold text-[#1f277d] hover:border-amber-300 hover:bg-amber-300' : 'border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:text-red-600'}`}
                         >
                             Ưu đãi: {TEN_UU_DAI[uuDai]} ✕
                         </button>
@@ -108,7 +110,7 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa
                                     </option>
                                 ))}
                             </select>
-                            <span className="pointer-events-none absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-cyan-100 text-cyan-800" aria-hidden="true">
+                            <span className="pointer-events-none absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-blue-100 text-blue-700" aria-hidden="true">
                                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
                                     <path d="m5.5 8 4.5 4.5L14.5 8" />
                                 </svg>
@@ -184,8 +186,8 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa
                     {/* 5.3 Phân trang (máy tính: dính sát footer) */}
                     {coPhanTrang && (
                     <PhanTrang
-                        khung={`${MAU_THANH} ${THANH_TRAN}`}
-                        nutChon="border-white bg-blue-950 text-white shadow-md"
+                        khung={`${mauThanh} ${THANH_TRAN}`}
+                        nutChon="border-blue-950 bg-blue-950 text-white shadow-md"
                         trang={trangHienTai}
                         soTrang={soTrang}
                         onDoiTrang={doiTrang}

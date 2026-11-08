@@ -60,8 +60,8 @@ export function TaiKhoanProvider({ children }) {
         return { ok: true, laAdmin: timThay.vaiTro === 'admin' };
     };
 
-    // Đăng nhập bằng Google / Facebook (hoSo lấy từ utils/dangNhapNgoai.js): lần đầu tạo tài khoản không mật khẩu (matKhau: null);
-    // email đã có tài khoản thì vào đúng tài khoản đó vì Google, Facebook đã xác nhận email. Riêng tài khoản quản trị chỉ vào bằng mật khẩu
+    // Đăng nhập bằng Google (hoSo lấy từ utils/dangNhapNgoai.js): lần đầu tạo tài khoản không mật khẩu (matKhau: null);
+    // email đã có tài khoản thì vào đúng tài khoản đó vì Google đã xác nhận email. Riêng tài khoản quản trị chỉ vào bằng mật khẩu
     const dangNhapMangXaHoi = ({ hoTen, email, anh, nguon }) => {
         const e = chuanEmail(email);
         const timThay = dsTaiKhoan.find((t) => t.email === e);

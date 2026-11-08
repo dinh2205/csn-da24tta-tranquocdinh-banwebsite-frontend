@@ -5,7 +5,7 @@ import KhungXacThuc from '../../components/bieumau/KhungXacThuc';
 import TruongNhap from '../../components/bieumau/TruongNhap';
 import TruongMatKhau from '../../components/bieumau/TruongMatKhau';
 import TruongCaptcha from '../../components/bieumau/TruongCaptcha';
-import NutMangXaHoi from '../../components/bieumau/NutMangXaHoi';
+import NutGoogle from '../../components/bieumau/NutGoogle';
 
 // Ký tự của mã captcha: bỏ các ký tự dễ nhầm (0/O, 1/I/L)
 const KY_TU_CAPTCHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -137,8 +137,8 @@ function DangNhap() {
                 </button>
             </form>
 
-            {/* 3. ĐĂNG NHẬP BẰNG GOOGLE / FACEBOOK */}
-            <NutMangXaHoi />
+            {/* 3. ĐĂNG NHẬP BẰNG GOOGLE */}
+            <NutGoogle />
 
             {/* 4. CHUYỂN SANG ĐĂNG KÝ */}
             <p className="mt-6 text-center text-sm text-slate-500">

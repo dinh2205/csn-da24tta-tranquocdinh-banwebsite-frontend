@@ -5,7 +5,7 @@ import KhungXacThuc from '../../components/bieumau/KhungXacThuc';
 import TruongNhap from '../../components/bieumau/TruongNhap';
 import TruongMatKhau from '../../components/bieumau/TruongMatKhau';
 import DoManhMatKhau from '../../components/bieumau/DoManhMatKhau';
-import NutMangXaHoi from '../../components/bieumau/NutMangXaHoi';
+import NutGoogle from '../../components/bieumau/NutGoogle';
 
 const formBanDau = { hoTen: '', email: '', sdt: '', matKhau: '', xacNhan: '' };
 
@@ -140,8 +140,8 @@ function DangKy() {
                 </button>
             </form>
 
-            {/* 3. ĐĂNG KÝ BẰNG GOOGLE / FACEBOOK */}
-            <NutMangXaHoi />
+            {/* 3. ĐĂNG KÝ BẰNG GOOGLE */}
+            <NutGoogle />
 
             {/* 4. CHUYỂN SANG ĐĂNG NHẬP */}
             <p className="mt-5 text-center text-sm text-slate-500">

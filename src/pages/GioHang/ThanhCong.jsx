@@ -20,6 +20,11 @@ const PHAO = [
 const daPhat = new Set();
 
 function ThanhCong({ don }) {
+    // Thanh toán xong (đang ở giữa / cuối trang giỏ hàng) thì cuộn lên đầu để thấy ngay thanh 3 bước + khung "Thanh toán thành công"
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [don.ma]);
+
     useEffect(() => {
         if (daPhat.has(don.ma)) return;
         daPhat.add(don.ma);

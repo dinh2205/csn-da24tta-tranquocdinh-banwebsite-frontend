@@ -59,8 +59,8 @@ function AdminLayout() {
   if (!laAdmin) return <Navigate to="/admin/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Tài khoản đang đăng nhập không có quyền quản trị' }} />;
 
   return (
-    // Tông navy giống khu Tài khoản: nền trang #0f1b45, thanh bên + thanh trên #0b163a, thẻ nội dung vẫn trắng
-    <div className={`khu-admin ${toi ? 'admin-toi' : ''} flex min-h-screen bg-[#0f1b45] text-slate-800`}>
+    // Tông navy: nền trang trắng xám #eef1f5, thanh bên + thanh trên #0b163a, thẻ nội dung vẫn trắng
+    <div className={`khu-admin ${toi ? 'admin-toi' : ''} flex min-h-screen bg-[#0b163a] text-slate-800`}>
       {/* Logo khởi động mỗi lần vừa vào khu quản trị (chuyển giữa các mục bên trong không chạy lại) */}
       <ManHinhKhoiDong />
       {/* 1. THANH BÊN: cố định trên máy tính, trượt ra khi bấm nút ☰ trên màn hẹp.
@@ -136,7 +136,8 @@ function AdminLayout() {
         </header>
 
         {/* 3. NỘI DUNG TRANG CON */}
-        <main className="min-w-0 flex-1 p-4 sm:p-6">
+        {/* Vùng nội dung: nền trắng xám, bo góc trái trên (nền navy của menu + thanh trên lộ ra ở góc), overflow-clip để khung trắng bên trong cũng bo theo */}
+        <main className="vung-noi-dung min-w-0 flex-1 overflow-clip rounded-tl-3xl bg-[#eef1f5] p-4 sm:p-6">
           <Outlet />
         </main>
       </div>

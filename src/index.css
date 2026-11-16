@@ -247,7 +247,7 @@
   color-scheme: light;
 }
 .khu-admin.khu-admin main h1 {
-  color: #3b9cff;
+  color: #1d4ed8;
   letter-spacing: -0.01em;
 }
 .khu-admin.khu-admin main h2,
@@ -255,11 +255,12 @@
   color: #0f172a;
 }
 /* Tiêu đề nằm thẳng trên nền navy (không trong thẻ trắng) */
-.khu-admin.khu-admin main h2.tren-nen { color: #4f9dff; }
+.khu-admin.khu-admin main h2.tren-nen { color: #0f172a; }
 
 /* Trang quản trị – chế độ TỐI (.admin-toi, bật bằng nút mặt trăng ở thanh trên).
    Không sửa từng trang: đổi các màu sáng dùng chung sang tông tối ngay tại đây */
-.khu-admin.admin-toi { color-scheme: dark; background-color: #0b0e14; color: #cbd5e1; }
+.khu-admin.admin-toi { color-scheme: dark; background-color: #10141c; color: #cbd5e1; }
+.admin-toi main.vung-noi-dung { background-color: #0b0e14; }
 .admin-toi .bg-white,
 .admin-toi .focus\:bg-white:focus { background-color: #151a24; }
 .admin-toi aside.bg-white { background-color: #10141c; }

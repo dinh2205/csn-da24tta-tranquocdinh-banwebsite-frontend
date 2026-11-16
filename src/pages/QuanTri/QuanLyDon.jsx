@@ -145,12 +145,13 @@ const BAO_KET_NOI = {
     'sai-khoa': ['bg-red-500', 'Sai khóa quản trị, nhập lại giúp mình'],
     loi: ['bg-red-500', 'Chưa kết nối được máy chủ (chưa cài kho lưu trữ hoặc đang chạy thử trên máy)'],
 };
-function KetNoiMayChu() {
+// mo / setMo do trang Đơn hàng giữ: khung nhập khóa chỉ hiện khi bấm nút "Kết nối máy chủ" ở hàng tiêu đề
+function KetNoiMayChu({ mo, setMo }) {
     const { ketNoi, khoaQT, datKhoaQuanTri } = useDonHang();
-    const [mo, setMo] = useState(!khoaQT);
     const [chu, setChu] = useState('');
     const [cham, bao] = BAO_KET_NOI[ketNoi.trangThai] ?? [];
 
+    if (!khoaQT && !mo) return null;
     if (khoaQT && !mo && ketNoi.trangThai !== 'sai-khoa')
         return (
             <div className={`flex flex-wrap items-center gap-3 px-5 py-3 text-sm ${THE}`}>
@@ -185,7 +186,7 @@ function KetNoiMayChu() {
                 <button type="submit" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500">
                     Kết nối
                 </button>
-                {khoaQT && (
+                {(
                     <button type="button" onClick={() => setMo(false)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">
                         Hủy
                     </button>
@@ -246,7 +247,8 @@ const SO_DONG = 10;
 
 function QuanLyDon() {
     const { taiKhoan } = useTaiKhoan();
-    const { donHang, donChoXacNhan, donDaHuy, xacNhanDon, huyDon } = useDonHang();
+    const { donHang, donChoXacNhan, donDaHuy, xacNhanDon, huyDon, khoaQT } = useDonHang();
+    const [moKetNoi, setMoKetNoi] = useState(false); // khung nhập khóa quản trị (mở bằng nút "Kết nối máy chủ")
     const [thamSo] = useSearchParams();
     const timUrl = thamSo.get('tim') ?? '';
     const [tim, setTim] = useState(timUrl);
@@ -282,12 +284,21 @@ function QuanLyDon() {
             {/* 1. TIÊU ĐỀ + XUẤT CSV */}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">Đơn hàng</h1>
+                <div className="flex flex-wrap items-center gap-2">
+                {/* Chưa nhập khóa quản trị: nút nhỏ mở khung kết nối máy chủ (xem đơn khách mua ở mọi máy) */}
+                {!khoaQT && (
+                    <button type="button" onClick={() => setMoKetNoi(!moKetNoi)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-blue-300 hover:text-blue-700">
+                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6H8v3H5v-3H3v-3h8.5A4 4 0 0 1 15 7ZM15 11h.01" /></svg>
+                        Kết nối máy chủ
+                    </button>
+                )}
                 <button type="button" onClick={() => xuatCSV(loc)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-blue-300 hover:text-blue-700">
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
                     </svg>
                     Xuất CSV
                 </button>
+                </div>
             </div>
 
             {/* 2. 4 Ô SỐ LIỆU */}
@@ -298,7 +309,7 @@ function QuanLyDon() {
                 <OThongKe ten="Doanh thu" so={dinhDangGia(daTra.reduce((t, d) => t + d.tong, 0))} phu="Từ đơn đã thanh toán" mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
             </div>
 
-            <KetNoiMayChu />
+            <KetNoiMayChu mo={moKetNoi} setMo={setMoKetNoi} />
 
             {/* 3. BẢNG ĐƠN: tab trạng thái, ô tìm, chọn thời gian */}
             <section className={`min-w-0 ${THE}`}>

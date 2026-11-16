@@ -216,7 +216,7 @@ function QuanLyKhuyenMai() {
                         <h2 className="tren-nen text-lg font-bold">Sự kiện khuyến mãi</h2>
                     </div>
                     <span className="flex items-center gap-4">
-                        <Link to="/admin/mau-website" className="text-sm font-semibold text-sky-300 hover:text-white">Sửa giá mẫu</Link>
+                        <Link to="/admin/mau-website" className="text-sm font-semibold text-blue-600 hover:text-blue-700">Sửa giá mẫu</Link>
                         <button type="button" onClick={() => setSuaSK(null)} className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgb(37_99_235/0.8)] transition hover:bg-blue-700 active:scale-95">
                             <Icon d="M12 5v14M5 12h14" className="h-4 w-4" />
                             Tạo sự kiện

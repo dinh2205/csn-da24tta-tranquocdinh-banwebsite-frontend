@@ -148,6 +148,18 @@ function DangNhap() {
                     Đăng ký ngay
                 </Link>
             </p>
+
+            {/* 5. LỐI VÀO QUẢN TRỊ: sang trang đăng nhập quản trị riêng */}
+            <Link
+                to="/admin/dang-nhap"
+                className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+            >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z" />
+                    <path d="M9.5 12l1.8 1.8L15 10" />
+                </svg>
+                Đăng nhập quản trị
+            </Link>
         </KhungXacThuc>
     );
 }

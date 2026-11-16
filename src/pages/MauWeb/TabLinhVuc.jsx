@@ -4,7 +4,7 @@ import { MAU_CHON } from './bannerDanhMuc';
 // Thêm "Tất cả" lên đầu
 const tabList = [{ id: '', ten: 'Tất cả' }, ...nganhList];
 
-// 3. TAB LĨNH VỰC: lưới nút rộng bằng nhau (14 nút: máy tính 7 cột x 2 hàng, điện thoại 2 cột).
+// 3. TAB LĨNH VỰC: lưới nút rộng bằng nhau (14 nút: Tất cả + 13 lĩnh vực, máy tính 7 cột x 2 hàng vừa khít, điện thoại 2 cột).
 // Khung trắng không bo góc, nền kéo tràn 2 bên màn hình (lớp before:), nút vẫn thẳng hàng với nội dung trang
 // Nút đang chọn: màu cố định giống dòng danh mục đang chọn ở Bộ lọc
 function TabLinhVuc({ nganh, onChon }) {

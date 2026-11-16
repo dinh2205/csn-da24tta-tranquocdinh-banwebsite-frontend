@@ -1,9 +1,10 @@
+import { nganhList } from '../../data/danhmuc';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { GIA_TOI_DA } from '../../data/danhmuc';
 import { locTheoTuKhoa } from './timKiemMau';
-import { laDacBiet, laFlashSale } from '../../utils/nhanMau';
+import { daHetBlackFriday, laBlackFriday, laDacBiet, laFlashSale } from '../../utils/nhanMau';
 import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
 
 // uuDai: ưu đãi đang chọn, rỗng = Tất cả
@@ -17,6 +18,34 @@ const cachSapXep = {
     'gia-giam': (a, b) => b.gia - a.gia,
 };
 
+// Mẫu ghim ở mục "Tất cả" (sắp xếp mặc định Mới nhất, chưa lọc gì), đúng thứ tự dưới đây.
+// 9 mẫu / trang: 9 id đầu là trang 1, 9 id sau là trang 2. Muốn đổi mẫu ghim chỉ cần sửa danh sách id này
+const MAU_GHIM_DAU = [
+    // Trang 1
+    'LDBacSi1', 'LDNoiThat', 'GTLauAnVien', 'PLBaoNgoc', 'PLHiros', 'PLPortaFolio', 'GTDaiKim', 'GTVietRoof', 'LDFashion',
+    // Trang 2
+    'PLQuocDinh', 'PLMinhChau', 'TTNhaTrang247', 'GTLumiSpa', 'LDTechZone', 'PLMinhKhoa', 'GTTrangAn', 'GTVietPipe', 'BHLocoFashion',
+    // Trang 3
+    'LDSonMinhPhat', 'BHLunaFashion', 'GTTvuClub', 'GTNovaMode', 'GTVerdon', 'GTElysian', 'BHGlowSkin', 'BHMocVan', 'DBclb',
+    // Trang 4
+    'VanPhongPham', 'GTMekong', 'LDAnNhien',
+];
+const thuTuGhim = (m, ds = MAU_GHIM_DAU) => {
+    const i = ds.indexOf(m.id);
+    return i === -1 ? ds.length : i;
+};
+
+// Mẫu ghim đầu / cuối từng danh mục (đang chọn danh mục đó, sắp xếp Mới nhất), đúng thứ tự dưới đây
+const MAU_GHIM_LOAI = {
+    'tin-tuc': ['TTNhaTrang247', 'TT001'],
+    portfolio: ['PLBaoNgoc', 'PLHiros', 'PLPortaFolio'],
+};
+const MAU_CUOI_LOAI = {
+    'tin-tuc': ['TTSongXanh', 'TTTinTuc24h'],
+};
+// Mẫu không nằm trong danh sách cuối = -1 (giữ chỗ), có thì xếp sau cùng theo đúng thứ tự
+const thuTuCuoi = (m, ds) => ds?.indexOf(m.id) ?? -1;
+
 // Hook lọc trang Mẫu website; ?loai= và ?tim= nằm trên URL
 function useLocMau() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -29,8 +58,8 @@ function useLocMau() {
     const dsMau = mauCoLuotBan.filter((m) => !daMua(m.id));
     const soDaMua = mauCoLuotBan.length - dsMau.length;
 
-    // Điều kiện từng loại ưu đãi
-    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale };
+    // Điều kiện từng loại ưu đãi; Black Friday hết hạn thì không còn lọc được (Bộ lọc hiện dòng xám "Đã kết thúc")
+    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale, ...(daHetBlackFriday() ? {} : { blackFriday: laBlackFriday }) };
 
     // Quay lại từ trang chi tiết thì lấy lại bộ lọc, sắp xếp đã chọn
     const laQuayLai = useLaQuayLai();
@@ -38,10 +67,20 @@ function useLocMau() {
 
     // ?uudai=dacBiet (vd bấm banner ưu đãi) thì chọn sẵn ưu đãi đó lúc mở trang
     const [boLoc, setBoLoc] = useState(() => {
-        if (daLuu.boLoc) return daLuu.boLoc;
+        // Bộ lọc đã lưu: ưu đãi hết hạn hoặc lĩnh vực không còn (đã gộp / đổi tên) thì bỏ chọn
+        if (daLuu.boLoc) return { ...daLuu.boLoc, uuDai: kiemTraUuDai[daLuu.boLoc.uuDai] ? daLuu.boLoc.uuDai : '', nganh: nganhList.some((n) => n.id === daLuu.boLoc.nganh) ? daLuu.boLoc.nganh : '' };
         const uuDai = searchParams.get('uudai') ?? '';
         return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : '' };
     });
+    // Đang ở trang này mà bấm link ?uudai= (vd "Săn sale ngay" trên dải chữ chạy): trang không mở lại nên phải tự chọn ưu đãi đó.
+    // Theo key vì bấm lại đúng link cũ thì URL không đổi nhưng key đổi
+    const { key: khoaTrang } = useLocation();
+    const [khoaTrangCu, setKhoaTrangCu] = useState(khoaTrang);
+    if (khoaTrang !== khoaTrangCu) {
+        setKhoaTrangCu(khoaTrang);
+        const uuDaiMoi = searchParams.get('uudai');
+        if (kiemTraUuDai[uuDaiMoi]) setBoLoc({ ...boLocBanDau, uuDai: uuDaiMoi });
+    }
     // Có từ khóa thì xếp "Phù hợp nhất", không thì "Mới nhất"
     const [sapXep, setSapXep] = useState(daLuu.sapXep ?? (tuKhoa ? 'phu-hop' : 'moi-nhat'));
     // Đổi từ khóa thì đặt lại cách sắp xếp
@@ -65,6 +104,7 @@ function useLocMau() {
 
     const doiThamSo = (khoa, giaTri) => {
         const moi = new URLSearchParams(searchParams);
+        moi.delete('uudai'); // ?uudai= chỉ dùng lúc bấm link, bỏ đi để đổi danh mục / từ khóa không chọn lại ưu đãi
         if (giaTri) moi.set(khoa, giaTri);
         else moi.delete(khoa);
         setSearchParams(moi, { replace: true });
@@ -85,7 +125,19 @@ function useLocMau() {
         return m.gia >= boLoc.giaToiThieu && m.gia <= boLoc.giaToiDa;
     });
     const timDuoc = locTheoTuKhoa(quaBoLoc, tuKhoa);
-    const ketQua = cachSapXep[sapXep] ? [...timDuoc].sort(cachSapXep[sapXep]) : timDuoc;
+    // Mục Tất cả, Mới nhất, không lọc / không từ khóa: mẫu ghim đứng đầu, còn lại xếp mới nhất như thường
+    const laTatCaMacDinh = sapXep === 'moi-nhat' && !loai && !tuKhoa && !boLoc.nganh && !boLoc.mau && !boLoc.uuDai
+        && boLoc.giaToiThieu === 0 && boLoc.giaToiDa === GIA_TOI_DA;
+    // Đang chọn danh mục có mẫu ghim riêng (vd Tin tức), Mới nhất, không từ khóa: mẫu ghim của danh mục đứng đầu
+    const ghimLoai = sapXep === 'moi-nhat' && !tuKhoa && MAU_GHIM_LOAI[loai];
+    const daSapXep = laTatCaMacDinh
+        ? [...timDuoc].sort((a, b) => thuTuGhim(a) - thuTuGhim(b) || cachSapXep['moi-nhat'](a, b))
+        : ghimLoai
+        ? [...timDuoc].sort((a, b) => thuTuCuoi(a, MAU_CUOI_LOAI[loai]) - thuTuCuoi(b, MAU_CUOI_LOAI[loai]) || thuTuGhim(a, ghimLoai) - thuTuGhim(b, ghimLoai) || cachSapXep['moi-nhat'](a, b))
+        : cachSapXep[sapXep] ? [...timDuoc].sort(cachSapXep[sapXep]) : timDuoc;
+    // Mẫu Admin dashboard luôn xuống cuối danh sách (mọi bộ lọc / cách sắp xếp, kể cả mẫu thêm sau này), các mẫu khác giữ thứ tự đã sắp xếp
+    const laDashboard = (m) => (m.loai === 'admin-dashboard' ? 1 : 0);
+    const ketQua = [...daSapXep].sort((a, b) => laDashboard(a) - laDashboard(b));
 
     // Số bộ lọc đang bật (nút "Bộ lọc" ở điện thoại)
     const soLocDangBat = (loai ? 1 : 0) + (boLoc.nganh ? 1 : 0) + (boLoc.mau ? 1 : 0) + (boLoc.giaToiThieu > 0 || boLoc.giaToiDa < GIA_TOI_DA ? 1 : 0) + (boLoc.uuDai ? 1 : 0);

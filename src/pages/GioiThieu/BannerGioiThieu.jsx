@@ -5,14 +5,16 @@ import banner from '../../assets/gioi-thieu/banner.webp';
 function BannerGioiThieu() {
     return (
         <section
-            className="relative flex min-h-[380px] items-center overflow-hidden bg-[#005db1] bg-cover bg-right bg-no-repeat sm:aspect-[6614/2613] sm:min-h-0"
-            style={{ backgroundImage: `url(${banner})` }}
+            className="khung-troi relative flex min-h-[520px] items-center overflow-hidden bg-[#005db1] sm:aspect-[2/1] sm:min-h-0"
         >
-            
+            {/* Ảnh nền trôi chậm hơn lúc cuộn trang (.anh-troi trong index.css) */}
+            <div className="anh-troi absolute inset-0 bg-cover bg-right bg-no-repeat" style={{ backgroundImage: `url(${banner})` }} aria-hidden="true" />
             <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#00306b]/85 from-15% via-[#00306b]/55 via-45% to-transparent to-85%"
                 aria-hidden="true"
             />
+            {/* Điện thoại: chữ nằm đè lên ngọn hải đăng nên phủ tối thêm cho dễ đọc */}
+            <div className="pointer-events-none absolute inset-0 bg-[#00306b]/50 sm:hidden" aria-hidden="true" />
             {/* Đáy banner tan dần vào màu mép trên của khối "Chúng tôi là ai?" (màu đổi dần từ trái sang phải; điện thoại ảnh nền khối đó bị cắt khác nên có dải màu riêng) */}
             <div
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(to_right,#0790d4,#0895d9_50%,#0a99dd)] sm:bg-[linear-gradient(to_right,#168fcc,#1891d0_12%,#068fd2_32%,#0895d9_50%,#0b9ce0_71%,#0da1e5_87%,#0ea5e9)] [mask-image:linear-gradient(to_bottom,transparent,black)] sm:h-32"
@@ -36,12 +38,6 @@ function BannerGioiThieu() {
                             Khám phá mẫu website
                         </Link>
                        
-                        <a
-                            href="#ly-do"
-                            className="rounded-xl border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-                        >
-                            Vì sao chọn chúng tôi?
-                        </a>
                     </div>
                 </div>
             </div>

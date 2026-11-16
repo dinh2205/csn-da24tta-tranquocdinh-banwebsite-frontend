@@ -10,18 +10,34 @@ const BUOC_GIA = 50000;
 const uuDaiList = [
     { id: 'dacBiet', nhan: `-${GIAM_DAC_BIET}%`, mau: 'bg-cyan-400 text-[#0b1f4d]', ten: 'Siêu sale' },
     { id: 'flashSale', nhan: <svg viewBox="0 0 24 24" className="ml-2.5 h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8L13.5 2Z" /></svg>, mau: 'bg-[linear-gradient(100deg,#2440aa_0_68%,#fbd43b_68%_100%)] text-[#fbd43b]', ten: 'Flash sale' }, // xanh + vàng như banner; tia sét đặt lệch trái để nằm trên phần xanh
+    { id: 'blackFriday', nhan: 'BF', mau: 'bg-gradient-to-r from-[#03185a] to-[#0b47c4] text-[#22e3ff]', ten: 'Black Friday' }, // navy + xanh ngọc như banner
 ];
 
 // 4. BỘ LỌC: bấm là lọc ngay. Điện thoại chỉ hiện khi bấm nút "Bộ lọc"
 // dsMau: mẫu chưa mua, dùng để đếm số mẫu cạnh mỗi lựa chọn (khớp với số mẫu hiện ra khi chọn)
-function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, hien, dsMau, kiemTraUuDai }) {
+// onAn: nút ẩn (máy tính) thu bộ lọc lại để danh sách rộng ra 4 mẫu / hàng
+function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, onAn, hien, dsMau, kiemTraUuDai }) {
     return (
         <aside className={`${hien ? 'block' : 'hidden'} h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:relative lg:z-10 lg:block lg:h-auto lg:rounded-none lg:border-0 lg:shadow-none lg:before:absolute lg:before:inset-y-0 lg:before:right-full lg:before:w-[100vw] lg:before:bg-white lg:before:content-['']`}>
             <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-lg font-bold text-slate-900">Bộ lọc</h2>
-                <button type="button" onClick={onXoa} className="text-xs text-slate-500 transition hover:text-red-600">
-                    ✕ Xóa bộ lọc
-                </button>
+                <div className="flex items-center gap-3">
+                    <button type="button" onClick={onXoa} className="text-xs text-slate-500 transition hover:text-red-600">
+                        ✕ Xóa bộ lọc
+                    </button>
+                    {/* Ẩn bộ lọc (chỉ máy tính) */}
+                    <button
+                        type="button"
+                        onClick={onAn}
+                        title="Ẩn bộ lọc"
+                        aria-label="Ẩn bộ lọc"
+                        className="hidden h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-[#1863ff] hover:bg-[#1863ff] hover:text-white lg:flex"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                            <path d="m12 5-5 5 5 5" />
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <div className="space-y-6">
@@ -59,21 +75,29 @@ function BoLoc({ boLoc, setBoLoc, loai, onChonLoai, onXoa, hien, dsMau, kiemTraU
                 <div>
                     <h3 className="mb-3 text-sm font-bold text-slate-900">Ưu đãi</h3>
                     <div className="space-y-3.5">
-                        {uuDaiList.map((u) => (
-                            <label key={u.id} className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
-                                <input
-                                    type="radio"
-                                    name="uu-dai"
-                                    checked={boLoc.uuDai === u.id}
-                                    readOnly
-                                    onClick={() => setBoLoc({ ...boLoc, uuDai: boLoc.uuDai === u.id ? '' : u.id })}
-                                    className="h-4 w-4 cursor-pointer accent-blue-600"
-                                />
-                                <span className={`w-12 flex-none rounded-md py-0.5 text-center text-xs font-bold ${u.mau}`}>{u.nhan}</span>
-                                <span className="flex-1">{u.ten}</span>
-                                <span className="text-xs text-slate-400">{dsMau.filter(kiemTraUuDai[u.id]).length}</span>
-                            </label>
-                        ))}
+                        {uuDaiList.map((u) => {
+                            // Sự kiện đã hết hạn thì không có điều kiện lọc: dòng xám, không bấm được
+                            const daHet = !kiemTraUuDai[u.id];
+                            return (
+                                <label key={u.id} className={`flex items-center gap-3 text-sm ${daHet ? 'cursor-not-allowed text-slate-400' : 'cursor-pointer text-slate-700'}`}>
+                                    <input
+                                        type="radio"
+                                        name="uu-dai"
+                                        checked={boLoc.uuDai === u.id}
+                                        readOnly
+                                        disabled={daHet}
+                                        onClick={() => setBoLoc({ ...boLoc, uuDai: boLoc.uuDai === u.id ? '' : u.id })}
+                                        className={`h-4 w-4 accent-blue-600 ${daHet ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                                    />
+                                    <span className={`w-12 flex-none rounded-md py-0.5 text-center text-xs font-bold ${daHet ? 'bg-slate-200 text-slate-400' : u.mau}`}>{u.nhan}</span>
+                                    <span className="flex-1 whitespace-nowrap">
+                                        {u.ten}
+                                        {daHet && <span className="block text-xs">Đã kết thúc</span>}
+                                    </span>
+                                    {!daHet && <span className="text-xs text-slate-400">{dsMau.filter(kiemTraUuDai[u.id]).length}</span>}
+                                </label>
+                            );
+                        })}
                     </div>
                 </div>
 

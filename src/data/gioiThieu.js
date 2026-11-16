@@ -1,38 +1,28 @@
-import anhDaDangMau from '../assets/gioi-thieu/ly-do-da-dang-mau.webp';
-import anhXemTruoc from '../assets/gioi-thieu/ly-do-xem-truoc.webp';
-import anhNhanMauNhanh from '../assets/gioi-thieu/ly-do-nhan-mau-nhanh.webp';
-import anhHoTro from '../assets/gioi-thieu/ly-do-ho-tro.webp';
-
-
-// Khung Vì sao chọn
+// Khung Vì sao chọn Website Design: 4 thẻ, icon là đường vẽ SVG 24x24 (dùng với components/chung/Icon), mau: màu ô biểu tượng
 export const lyDo = [
     {
-        anh: anhDaDangMau,
-        mauNhat: 'from-blue-100 to-blue-50',
-        mauChu: 'text-blue-600',
-        tieuDe: 'Đa dạng mẫu',
-        moTa: 'Hàng chục mẫu website cho bán hàng, doanh nghiệp, portfolio... trải dài hơn 10 ngành nghề khác nhau.',
+        icon: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+        mau: 'from-cyan-400 to-sky-600',
+        tieuDe: 'Xem demo trước khi mua',
+        moTa: 'Bấm thử từng trang của mẫu như website thật, ưng ý rồi mới thanh toán.',
     },
     {
-        anh: anhXemTruoc,
-        mauNhat: 'from-violet-100 to-violet-50',
-        mauChu: 'text-violet-600',
-        tieuDe: 'Xem trước dễ dàng',
-        moTa: 'Thử trực tiếp mẫu trên máy tính, máy tính bảng, điện thoại ngay trên trình duyệt, ưng ý mới quyết định.',
+        icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
+        mau: 'from-violet-400 to-indigo-600',
+        tieuDe: 'Nhận mã nguồn',
+        moTa: 'Thanh toán xong tải ngay toàn bộ mã nguồn, tự do chỉnh sửa theo ý bạn.',
     },
     {
-        anh: anhNhanMauNhanh,
-        mauNhat: 'from-orange-100 to-amber-50',
-        mauChu: 'text-orange-600',
-        tieuDe: 'Nhận mẫu nhanh',
-        moTa: 'Thanh toán xong là có thể xem và tải mẫu về ngay, không phải chờ đợi xử lý thủ công.',
+        icon: 'M3 4h13a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM6 19h7M9.5 15v4M19 9h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z',
+        mau: 'from-emerald-400 to-teal-600',
+        tieuDe: 'Giao diện tương thích nhiều thiết bị',
+        moTa: 'Hiển thị đẹp trên máy tính, máy tính bảng và điện thoại.',
     },
     {
-        anh: anhHoTro,
-        mauNhat: 'from-emerald-100 to-emerald-50',
-        mauChu: 'text-emerald-600',
-        tieuDe: 'Hỗ trợ tận tình',
-        moTa: 'Đội ngũ hỗ trợ đồng hành từ lúc chọn mẫu đến khi website của bạn hoạt động ổn định.',
+        icon: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2V4ZM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7V4Z',
+        mau: 'from-amber-400 to-orange-600',
+        tieuDe: 'Hướng dẫn sử dụng',
+        moTa: 'Kèm video từng bước đổi chữ, hình ảnh và đưa website lên mạng.',
     },
 ];
 

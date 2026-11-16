@@ -37,6 +37,7 @@ export const MAU_THANH = 'border-blue-600 bg-blue-600 text-white lg:before:borde
 export const MAU_THANH_UU_DAI = {
     dacBiet: 'border-cyan-400 bg-cyan-400 text-blue-950 lg:before:border-cyan-400 lg:before:bg-cyan-400 [&>p]:!text-blue-950',
     flashSale: '[background-origin:border-box] lg:before:[background-origin:border-box] border-transparent bg-[#2440aa] text-white sm:bg-[linear-gradient(100deg,#2440aa_0_60%,#fbd43b_60%_100%)] lg:bg-none lg:before:border-transparent lg:before:bg-[linear-gradient(100deg,#2440aa_0_calc(100%_-_100vw_-_340px),#fbd43b_calc(100%_-_100vw_-_340px)_100%)] sm:[&_label]:text-[#1f277d] [&>p]:!text-white', // xanh + vàng như banner; nền máy tính kéo dài 100vw về bên phải nên mốc vàng tính từ mép phải
+    blackFriday: 'border-transparent bg-[linear-gradient(90deg,#03185a,#0b47c4)] text-white lg:bg-none lg:before:border-transparent lg:before:bg-[linear-gradient(90deg,#03185a,#06308f_45%,#0b47c4)] [&>p]:!text-white', // navy + xanh điện như banner
 };
 
 // Tất cả banner đang có, theo thứ tự danh mục (cho slider khi chọn "Tất cả")

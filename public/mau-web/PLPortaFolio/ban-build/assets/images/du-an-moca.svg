@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Minh họa Bộ nhận diện thương hiệu Moca Tea">
+  <defs>
+    <linearGradient id="bgMoca" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A90F17" />
+      <stop offset="100%" stop-color="#78090C" />
+    </linearGradient>
+    <filter id="shadowMoca" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#230F0A" flood-opacity="0.28" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgMoca)" />
+  <!-- Cream Tabletop -->
+  <path d="M0 355 Q400 335 800 355 L800 500 L0 500 Z" fill="#F2D2BF" />
+  <ellipse cx="320" cy="402" rx="115" ry="22" fill="#C99A85" fill-opacity="0.45" />
+  <ellipse cx="540" cy="410" rx="95" ry="18" fill="#C99A85" fill-opacity="0.45" />
+
+  <!-- Large Cup -->
+  <g filter="url(#shadowMoca)">
+    <path d="M225 140 L415 140 L388 392 Q320 408 252 392 Z" fill="#EBD0B3" />
+    <path d="M236 210 L404 210 L391 340 L249 340 Z" fill="#FFF9ED" opacity="0.5" />
+    <!-- Cup Lid -->
+    <rect x="214" y="112" width="212" height="32" rx="14" fill="#FFF9ED" />
+    <rect x="228" y="96" width="184" height="20" rx="10" fill="#F5E5CF" />
+    <rect x="305" y="48" width="14" height="58" rx="6" fill="#E7C64B" transform="rotate(8 312 77)" />
+    <!-- Red Heart Brand Emblem -->
+    <path d="M320 296 C265 262 252 204 290 190 C310 183 320 202 320 202 C320 202 330 183 350 190 C388 204 375 262 320 296 Z" fill="#A90F17" />
+    <text x="320" y="232" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="26" fill="#FFF9ED">Moca</text>
+    <text x="320" y="256" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#E7C64B">TEA</text>
+    <!-- Cute Mascot Doodle -->
+    <circle cx="320" cy="342" r="22" fill="#FFF4DD" stroke="#272321" stroke-width="2.5" />
+    <circle cx="313" cy="338" r="2.5" fill="#272321" />
+    <circle cx="327" cy="338" r="2.5" fill="#272321" />
+    <path d="M315 346 Q320 351 325 346" fill="none" stroke="#272321" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Smaller Cup -->
+  <g filter="url(#shadowMoca)">
+    <path d="M468 200 L612 200 L592 398 Q540 412 488 398 Z" fill="#EBD0B3" />
+    <rect x="460" y="176" width="160" height="26" rx="12" fill="#FFF9ED" />
+    <rect x="474" y="164" width="132" height="16" rx="8" fill="#F5E5CF" />
+    <path d="M540 318 C496 290 486 244 516 234 C532 228 540 243 540 243 C540 243 548 228 564 234 C594 244 584 290 540 318 Z" fill="#A90F17" />
+    <text x="540" y="268" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="20" fill="#FFF9ED">Moca</text>
+    <text x="540" y="287" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#E7C64B">TEA</text>
+  </g>
+</svg>

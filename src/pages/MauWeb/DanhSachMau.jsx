@@ -1,51 +1,59 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import PhanTrang from '../../components/chung/PhanTrang';
 import TheMau from '../../components/sanpham/TheMau';
 import { sapXepList } from '../../data/danhmuc';
-import nenSieuSale from '../../assets/nen-sieu-sale.svg';
-import { dinhDangNgay } from '../../utils/chuyenDoi';
-import { GIAM_DAC_BIET, SIEU_SALE, soNgayConSale } from '../../utils/nhanMau';
 import { MAU_CHON, MAU_THANH, MAU_THANH_UU_DAI } from './bannerDanhMuc';
 
-// Tên ưu đãi hiện trên nhãn ở thanh kết quả (Siêu sale có dải sự kiện riêng)
-const TEN_UU_DAI = { flashSale: 'Flash sale' };
+// Tên ưu đãi hiện trên nhãn ở thanh kết quả (bấm ✕ để bỏ lọc ưu đãi)
+const TEN_UU_DAI = { dacBiet: 'Siêu sale -50%', flashSale: 'Flash sale', blackFriday: 'Black Friday' };
 
-const SO_MAU_MOI_TRANG = 9;
+// Lần đầu hiện 9 mẫu (3 hàng x 3); ẩn bộ lọc thì 12 mẫu (3 hàng x 4).
+// Mỗi lần bấm "Xem thêm" hiện thêm 24 mẫu (chia hết cho 3 và 4 nên luôn tròn hàng)
+const SO_MAU_MOI_LAN = 9;
+const SO_MAU_MOI_LAN_RONG = 12;
+const SO_MAU_XEM_THEM = 24;
 
-// Thanh trên + thanh phân trang: không bo góc. Máy tính: nền kéo tràn sang phải hết màn hình,
+// Thanh trên: không bo góc. Máy tính: nền kéo tràn sang phải hết màn hình,
 // bên trái kéo qua khe 32px cho sát khung Bộ lọc
-const THANH_TRAN = "relative isolate rounded-none lg:border-transparent lg:bg-transparent lg:before:absolute lg:before:-inset-y-px lg:before:-left-8 lg:before:-right-[100vw] lg:before:-z-10 lg:before:border-y lg:before:content-['']";
+// anLoc (bộ lọc đang ẩn): nền kéo tràn cả sang trái tới mép màn hình, giống bên phải
+const thanhTran = (anLoc) => `relative isolate rounded-none lg:border-transparent lg:bg-transparent lg:before:absolute lg:before:-inset-y-px ${anLoc ? 'lg:before:-left-[100vw]' : 'lg:before:-left-8'} lg:before:-right-[100vw] lg:before:-z-10 lg:before:border-y lg:before:content-['']`;
 
 // 5. DANH SÁCH MẪU
 // dsMau: mẫu chưa mua (đã bỏ mẫu tài khoản đã mua), soDaMua: số mẫu bị ẩn vì đã mua
-// uuDai: ưu đãi đang lọc ('' = không), onBoUuDai: bỏ lọc ưu đãi, onXemTatCa: xóa hết bộ lọc (nút ở dải Siêu sale)
-function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa, sapXep, setSapXep, soLocDangBat, onBatTatBoLoc, onXoaTatCa, dsMau, soDaMua, trang, setTrang }) {
+// uuDai: ưu đãi đang lọc ('' = không), onBoUuDai: bỏ lọc ưu đãi
+function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, setSapXep, soLocDangBat, onBatTatBoLoc, onXoaTatCa, dsMau, soDaMua, trang, setTrang, anLoc, onHienLoc }) {
     const dauDanhSach = useRef(null);
+    const moiLan = anLoc ? SO_MAU_MOI_LAN_RONG : SO_MAU_MOI_LAN;
+    // Ẩn bộ lọc: máy tính lớn 4 mẫu / hàng
+    const luoi = `grid gap-x-8 gap-y-10 sm:grid-cols-2 ${anLoc ? 'lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6' : 'xl:grid-cols-3'}`;
     // Đang lọc ưu đãi thì thanh kết quả đổi màu theo sự kiện, còn lại giữ màu xanh mặc định
     const mauThanh = MAU_THANH_UU_DAI[uuDai] ?? MAU_THANH;
     // Không có kết quả thì gợi ý 3 mẫu bán chạy (trong số mẫu chưa mua)
     const goiY = [...dsMau].sort((a, b) => b.luotBan - a.luotBan).slice(0, 3);
 
-    // Phân trang: 9 mẫu / trang
-    const soTrang = Math.max(1, Math.ceil(ketQua.length / SO_MAU_MOI_TRANG));
-    const trangHienTai = Math.min(trang, soTrang);
-    const batDau = (trangHienTai - 1) * SO_MAU_MOI_TRANG;
-    const mauHienThi = ketQua.slice(batDau, batDau + SO_MAU_MOI_TRANG);
-    // Thanh phân trang chỉ hiện khi có từ 10 mẫu (hơn 1 trang)
-    const coPhanTrang = ketQua.length > SO_MAU_MOI_TRANG;
-
-    // Đổi trang: cuộn mượt lên đầu danh sách, không phải kéo tay lên
-    const doiTrang = (so) => {
-        setTrang(so);
-        dauDanhSach.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    // "trang" = số lần đã hiện (lần đầu 9 / 12 mẫu, mỗi lần sau thêm 24); bấm Xem thêm thì cộng 1, đổi bộ lọc thì về 1
+    const mauHienThi = ketQua.slice(0, moiLan + (Math.max(1, trang) - 1) * SO_MAU_XEM_THEM);
+    const conLai = ketQua.length - mauHienThi.length;
 
     return (
-        <div ref={dauDanhSach} className={`min-w-0 scroll-mt-24 ${coPhanTrang ? '' : 'lg:pb-8'}`}>
+        <div ref={dauDanhSach} className="min-w-0 scroll-mt-24 pb-8">
             {/* 5.1 Thanh trên: khung ngang mỏng viền xanh, số kết quả bên trái, sắp xếp bên phải */}
-            <div className={`mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${THANH_TRAN}`}>
+            <div className={`mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${thanhTran(anLoc)}`}>
                 <div className="flex flex-wrap items-center gap-2 text-sm">
+                    {/* Bộ lọc đang ẩn (máy tính): nút hiện lại, nằm bên trái đúng chỗ bộ lọc cũ */}
+                    {anLoc && (
+                        <button
+                            type="button"
+                            onClick={onHienLoc}
+                            className="hidden items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 lg:mr-2 lg:flex"
+                        >
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-4 w-4" aria-hidden="true">
+                                <path d="M3 5h14M6 10h8M8.5 15h3" />
+                            </svg>
+                            Hiện bộ lọc
+                            {soLocDangBat > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-xs text-white">{soLocDangBat}</span>}
+                        </button>
+                    )}
                     <span>
                         Tìm thấy <strong className="font-extrabold">{ketQua.length}</strong> mẫu website
                     </span>
@@ -54,7 +62,7 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa
                         <button
                             type="button"
                             onClick={onBoUuDai}
-                            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${uuDai === 'flashSale' ? 'border-[#fbd43b] bg-[#fbd43b] font-bold text-[#1f277d] hover:border-amber-300 hover:bg-amber-300' : 'border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:text-red-600'}`}
+                            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${uuDai === 'flashSale' ? 'border-[#fbd43b] bg-[#fbd43b] font-bold text-[#1f277d] hover:border-amber-300 hover:bg-amber-300' : uuDai === 'blackFriday' ? 'border-[#22e3ff] bg-[#22e3ff] font-bold text-[#03185a] hover:border-[#5aecff] hover:bg-[#5aecff]' : 'border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:text-red-600'}`}
                         >
                             Ưu đãi: {TEN_UU_DAI[uuDai]} ✕
                         </button>
@@ -120,39 +128,6 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa
                 </div>
             </div>
 
-            {/* 5.1.1 Đang xem sự kiện Siêu sale: dải nền họa tiết xanh nói rõ đây chỉ là mẫu trong sự kiện,
-                kèm nút quay lại xem mọi mẫu, để người xem không tưởng cửa hàng chỉ có vài mẫu */}
-            {uuDai === 'dacBiet' && (
-                <div className="relative mb-6 overflow-hidden rounded-2xl bg-blue-700 text-white shadow-md shadow-blue-900/20">
-                    {/* Ảnh nền họa tiết xanh (assets/nen-sieu-sale.svg) + phủ tối nhẹ bên trái cho chữ rõ */}
-                    <img src={nenSieuSale} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1f4d]/45 via-[#0b1f4d]/10 to-transparent" aria-hidden="true" />
-                    <div className="relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                    <div className="flex items-center gap-3">
-                        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white/15 text-cyan-300 ring-1 ring-white/20" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
-                        </span>
-                        <div>
-                            <p className="font-extrabold text-white">
-                                Bạn đang xem sự kiện <span className="text-cyan-300">Siêu sale -{GIAM_DAC_BIET}%</span>
-                            </p>
-                            <p className="text-sm text-blue-100">
-                                {dinhDangNgay(SIEU_SALE.batDau)} – {dinhDangNgay(SIEU_SALE.ketThuc)}
-                                {soNgayConSale() > 0 ? ` · Còn ${soNgayConSale()} ngày` : ' · Đã kết thúc'} · Chỉ hiện {ketQua.length} mẫu đang giảm {GIAM_DAC_BIET}%
-                            </p>
-                        </div>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={onXemTatCa}
-                        className="flex-none rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-blue-700 shadow-sm transition hover:bg-blue-50 active:scale-95"
-                    >
-                        Xem tất cả mẫu →
-                    </button>
-                    </div>
-                </div>
-            )}
-
             {/* 5.2 Lưới mẫu, rỗng thì báo + gợi ý */}
             {ketQua.length === 0 ? (
                 <div>
@@ -177,23 +152,45 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, onXemTatCa, tuKhoa, onXoaTuKhoa
                 </div>
             ) : (
                 <>
-                    <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className={luoi}>
                         {mauHienThi.map((m) => (
-                            <TheMau key={m.id} mau={m} />
+                            <TheMau key={m.id} mau={m} blackFriday={uuDai === 'blackFriday'} />
                         ))}
                     </div>
 
-                    {/* 5.3 Phân trang (máy tính: dính sát footer) */}
-                    {coPhanTrang && (
-                    <PhanTrang
-                        khung={`${mauThanh} ${THANH_TRAN}`}
-                        nutChon="border-blue-950 bg-blue-950 text-white shadow-md"
-                        trang={trangHienTai}
-                        soTrang={soTrang}
-                        onDoiTrang={doiTrang}
-                        moTa={`Hiển thị ${batDau + 1} - ${batDau + mauHienThi.length} trong ${ketQua.length} mẫu`}
-                    />
-                    )}
+                    {/* 5.3 Nút Xem thêm: mỗi lần hiện thêm 24 mẫu; hiện hết thì nút Thu gọn */}
+                    <div className="mt-10 flex flex-col items-center gap-3">
+                        <p className="text-sm text-slate-500">
+                            Đang hiện <strong className="text-slate-800">{mauHienThi.length}</strong> / {ketQua.length} mẫu
+                        </p>
+                        {conLai > 0 && (
+                            <button
+                                type="button"
+                                onClick={() => setTrang(Math.max(1, trang) + 1)}
+                                className="flex items-center gap-2 rounded-full bg-[#1863ff] px-7 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-600/40 active:scale-95"
+                            >
+                                Xem thêm {Math.min(conLai, SO_MAU_XEM_THEM)} mẫu
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                                    <path d="m5.5 8 4.5 4.5L14.5 8" />
+                                </svg>
+                            </button>
+                        )}
+                        {conLai === 0 && ketQua.length > moiLan && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setTrang(1);
+                                    dauDanhSach.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }}
+                                className="flex items-center gap-2 rounded-full bg-[#1863ff] px-7 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-600/40 active:scale-95"
+                            >
+                                Thu gọn
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                                    <path d="m5.5 12 4.5-4.5 4.5 4.5" />
+                                </svg>
+                            </button>
+                        )}
+                    </div>
                 </>
             )}
         </div>

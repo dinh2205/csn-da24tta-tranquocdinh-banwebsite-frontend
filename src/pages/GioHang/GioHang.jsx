@@ -11,17 +11,25 @@ import { loaiList } from '../../data/danhmuc';
 import { kiemTraMa } from '../../data/maGiam';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laKhuyenMai } from '../../utils/nhanMau';
+import { doc, ghi } from '../../utils/luuTru';
 import ThanhBuoc from './ThanhBuoc';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
+import anhGioTrong from '../../assets/gio-hang-trong.svg';
 import TomTatDon from './TomTatDon';
 import ThanhCong from './ThanhCong';
 import MoiDangNhap from './MoiDangNhap';
+import HopQRThanhToan from './HopQRThanhToan';
 
 // Gửi kèm khi mở chi tiết mẫu từ giỏ: nút "Quay lại" bên đó sẽ về giỏ hàng
 const TU_GIO_HANG = { quayVe: { to: '/gio-hang', ten: 'giỏ hàng' } };
 const ICON_XOA = 'M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3';
 
 const SO_MAU_MOI_TRANG = 3;
+
+// Nhớ họ tên + SĐT khách đã điền ở lần mua trước (theo email tài khoản), lần sau vào giỏ tự điền sẵn, không bắt nhập lại
+const KHOA_NGUOI_MUA = 'wd_nguoi_mua';
+const docNguoiMua = (email) => (email ? doc(KHOA_NGUOI_MUA, {})?.[email] : null) ?? {};
+const luuNguoiMua = (email, hoTen, sdt) => email && ghi(KHOA_NGUOI_MUA, { ...doc(KHOA_NGUOI_MUA, {}), [email]: { hoTen, sdt } });
 
 // Trang Giỏ hàng + thanh toán (/gio-hang), 3 bước trên 1 trang:
 //   bước 1 Giỏ hàng → bước 2 Thông tin (điền đủ họ tên, email, SĐT) → bước 3 Hoàn tất (sau khi thanh toán)
@@ -30,10 +38,13 @@ const SO_MAU_MOI_TRANG = 3;
 function GioHang() {
     const { user } = useTaiKhoan();
     const { items, xoaKhoiGio, xoaNhieu } = useGioHang();
-    const { taoDon } = useDonHang();
+    const { taoDon, maDonTiep } = useDonHang();
 
-    // Điền sẵn từ hồ sơ khi đã đăng nhập
-    const [khach, setKhach] = useState({ hoTen: user?.hoTen ?? '', sdt: user?.sdt ?? '', ghiChu: '' });
+    // Điền sẵn: thông tin lần mua trước của tài khoản này, không có thì lấy từ hồ sơ
+    const [khach, setKhach] = useState(() => {
+        const truoc = docNguoiMua(user?.email);
+        return { hoTen: truoc.hoTen || user?.hoTen || '', sdt: truoc.sdt || user?.sdt || '', ghiChu: '' };
+    });
     const [loi, setLoi] = useState({});
     // Hộp hỏi lại đang mở: { loai: 'xoa', mau } hoặc { loai: 'thanhToan' }, null = không mở
     const [canXacNhan, setCanXacNhan] = useState(null);
@@ -82,30 +93,38 @@ function GioHang() {
     // Đang ở bước mấy: đủ 3 ô bắt buộc thì sang bước 2
     const buoc = khach.hoTen && user?.email && khach.sdt ? 2 : 1;
     const capNhat = (truong) => (e) => {
-        setKhach({ ...khach, [truong]: e.target.value });
+        const moi = { ...khach, [truong]: e.target.value };
+        setKhach(moi);
         setLoi({ ...loi, [truong]: '' });
+        // Lưu luôn khi đang gõ: khách rời giỏ đi chọn thêm mẫu rồi quay lại vẫn còn (ghi chú không lưu)
+        if (truong !== 'ghiChu') luuNguoiMua(user?.email, moi.hoTen, moi.sdt);
     };
 
-    // Bấm "Thanh toán mô phỏng": kiểm tra thông tin trước, hợp lệ mới mở hộp xác nhận
+    // Bấm "Thanh toán": kiểm tra thông tin trước, hợp lệ mới mở hộp mã QR chuyển khoản
     const batDauThanhToan = () => {
         const l = {};
         if (!khach.hoTen.trim()) l.hoTen = 'Vui lòng nhập họ và tên';
         if (!/^0\d{9}$/.test(khach.sdt)) l.sdt = 'Số điện thoại gồm 10 số, bắt đầu bằng 0';
         setLoi(l);
-        if (Object.keys(l).length === 0) setCanXacNhan({ loai: 'thanhToan' });
+        // Mã đơn lấy 1 lần lúc mở hộp QR (giữ nguyên dù trang vẽ lại) để mã QR không đổi giữa chừng
+        if (Object.keys(l).length === 0) setCanXacNhan({ loai: 'thanhToan', ma: maDonTiep() });
     };
 
-    // Xác nhận xong: tạo đơn với các mẫu đã chọn (lưu localStorage) → bỏ các mẫu đó khỏi giỏ → hiện màn hình Thành công
-    const hoanTatThanhToan = () => {
+    // Tạo đơn với các mẫu đã chọn → bỏ các mẫu đó khỏi giỏ → hiện màn hình Hoàn tất.
+    // daTra = true: máy chủ báo đã nhận đủ tiền (tự động); false: khách bấm "Tôi đã chuyển khoản" khi tiền chưa về
+    const hoanTatThanhToan = (daTra = false) => {
         const ma = taoDon({
+            ma: canXacNhan.ma,
             items: daChon,
             maGiam: giamGia > 0 ? maDung : '',
             giamGia,
             nguoiMua: { hoTen: khach.hoTen.trim(), sdt: khach.sdt, ghiChu: khach.ghiChu.trim() },
+            daTra,
         });
+        luuNguoiMua(user?.email, khach.hoTen.trim(), khach.sdt);
         xoaNhieu(daChon.map((m) => m.id));
         setCanXacNhan(null);
-        setDonDaTao({ ma, tong: tongCong, maGiam: giamGia > 0 ? maDung : null, giamGia });
+        setDonDaTao({ ma, tong: tongCong, maGiam: giamGia > 0 ? maDung : null, giamGia, choXacNhan: !daTra });
         setMaDung(null);
     };
 
@@ -116,14 +135,10 @@ function GioHang() {
         return (
             <div className="flex min-h-[65vh] items-center justify-center bg-[#1c7fe8] bg-cover bg-center px-4 py-16 sm:px-6" style={{ backgroundImage: `url(${nenGioHang})` }}>
                 <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">
-                    <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-600 ring-1 ring-cyan-100" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="9" cy="21" r="1" />
-                            <circle cx="20" cy="21" r="1" />
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                        </svg>
-                    </span>
-                    <h1 className="mt-5 text-2xl font-extrabold text-slate-900">Giỏ hàng trống</h1>
+                    {/* Hình giỏ hàng trống kiểu 3D (assets/gio-hang-trong.svg) thay icon nét mảnh */}
+                    <img src={anhGioTrong} alt="" width="200" height="170" className="mx-auto h-auto w-40 drop-shadow-md sm:w-44" />
+
+                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Giỏ hàng trống</h1>
                     <p className="mt-2 text-slate-500">Bạn chưa chọn mẫu website nào.</p>
                     <Link
                         to="/mau-website"
@@ -280,7 +295,7 @@ function GioHang() {
                     />
                 </div>
 
-                {/* HỘP HỎI LẠI: xóa mẫu khỏi giỏ / xác nhận thanh toán */}
+                {/* HỘP HỎI LẠI xóa mẫu khỏi giỏ / HỘP MÃ QR thanh toán */}
                 {canXacNhan?.loai === 'xoa' && (
                     <HopXacNhan
                         tieuDe="Xóa khỏi giỏ hàng?"
@@ -294,24 +309,7 @@ function GioHang() {
                         onHuy={() => setCanXacNhan(null)}
                     />
                 )}
-                {canXacNhan?.loai === 'thanhToan' && (
-                    <HopXacNhan
-                        tieuDe="Xác nhận thanh toán"
-                        noiDung={
-                            <>
-                                Thanh toán {daChon.length} sản phẩm với tổng cộng
-                                {/* Giá nằm riêng 1 dòng, không bị ngắt giữa số và chữ đ */}
-                                <strong className="my-1 block whitespace-nowrap text-3xl font-extrabold text-red-600">{dinhDangGia(tongCong)}</strong>
-                                {giamGia > 0 && <span className="block">Đã giảm {dinhDangGia(giamGia)} với mã {maDung}</span>}
-                                Đây là thanh toán mô phỏng, không trừ tiền thật.
-                            </>
-                        }
-                        nutXacNhan="Thanh toán"
-                        icon="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7ZM3 10h18M7 15h4"
-                        onXacNhan={hoanTatThanhToan}
-                        onHuy={() => setCanXacNhan(null)}
-                    />
-                )}
+                {canXacNhan?.loai === 'thanhToan' && <HopQRThanhToan maDon={canXacNhan.ma} soTien={tongCong} soMau={daChon.length} onXong={hoanTatThanhToan} onHuy={() => setCanXacNhan(null)} />}
             </div>
         </div>
     );

@@ -23,7 +23,7 @@ const dieuKienMatKhau = ({ cu, moi }) => [
 ];
 
 // Hai khung Hồ sơ và Đổi mật khẩu: nền trắng
-const KHUNG = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6';
+const KHUNG = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10';
 
 // Dòng báo xanh sau khi bấm lưu: có dấu tích và hiệu ứng trượt xuống (tb-truot trong index.css)
 function BaoThanhCong({ chu }) {
@@ -128,10 +128,10 @@ function ThongTinCaNhan() {
 
     return (
         <div className="space-y-6">
-            <TieuDeTrang mau="blue" ten="Thông tin cá nhân" />
+            <TieuDeTrang mau="xam" ten="Thông tin cá nhân" />
 
             {/* 1. HỒ SƠ: máy tính chia 2 cột (ảnh đại diện | form), điện thoại xếp dọc */}
-            <form onSubmit={luuHoSo} noValidate className={`grid gap-6 md:grid-cols-[12rem_minmax(0,1fr)] ${KHUNG}`}>
+            <form onSubmit={luuHoSo} noValidate className={`grid gap-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10 ${KHUNG}`}>
                 {/* 1.1 Ảnh đại diện */}
                 <div className="flex flex-col items-center gap-3 text-center">
                     <span className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 text-white ring-4 ring-blue-100 shadow-lg shadow-blue-500/20">

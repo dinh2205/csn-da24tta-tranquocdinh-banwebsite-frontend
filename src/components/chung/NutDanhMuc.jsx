@@ -62,7 +62,11 @@ function NutDanhMuc() {
               key={l.id}
               to={`/mau-website?loai=${l.id}`}
               role="menuitem"
-              onClick={() => setMo(false)}
+              onClick={() => {
+                setMo(false);
+                // Đang ở giữa / cuối trang (vd đang lướt danh sách mẫu) thì cuộn lên đầu trang để thấy ngay danh mục vừa chọn
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-blue-100 transition hover:bg-blue-600 hover:text-white"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

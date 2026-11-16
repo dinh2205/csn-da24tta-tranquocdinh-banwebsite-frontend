@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC2626"/><stop offset="1" stop-color="#7F1D1D"/></linearGradient>
+    <path id="arc" d="M40 104 A60 60 0 0 0 160 104"/>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 5"/>
+  <circle cx="100" cy="100" r="62" fill="#fff"/>
+  <g transform="translate(100 92)"><g><circle cy="-26" r="9" fill="#B91C1C"/><path d="M-4 -16 L6 -16 L4 6 L20 30 L12 34 L0 14 L-12 34 L-20 30 L-6 6 L-8 -6 L-30 -14 L-27 -21z" fill="#B91C1C"/><path d="M-12 -2 h26" stroke="#111827" stroke-width="5"/></g></g>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#7F1D1D" text-anchor="middle" letter-spacing="1"><textPath href="#arc" startOffset="50%">TVU · MARTIAL</textPath></text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#92400E"/></linearGradient>
+    <path id="arc" d="M40 104 A60 60 0 0 0 160 104"/>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 5"/>
+  <circle cx="100" cy="100" r="62" fill="#fff"/>
+  <g transform="translate(100 92)"><g><path d="M0 -34 C20 -34 30 -18 30 -4 C30 8 22 14 18 22 H-18 C-22 14 -30 8 -30 -4 C-30 -18 -20 -34 0 -34z" fill="#F59E0B"/><rect x="-14" y="26" width="28" height="8" rx="3" fill="#92400E"/><path d="M-8 4 L0 -12 L8 4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#92400E" text-anchor="middle" letter-spacing="1"><textPath href="#arc" startOffset="50%">TVU · SKILLS</textPath></text>
+</svg>

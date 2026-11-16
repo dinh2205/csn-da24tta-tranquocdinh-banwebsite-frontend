@@ -5,7 +5,7 @@ import HopDanhGia, { ICON_SAO, NHAN_SAO } from './HopDanhGia';
 
 function Sao({ to, className = 'h-5 w-5' }) {
     return (
-        <svg viewBox="0 0 24 24" className={`${className} ${to ? 'text-amber-400' : 'text-slate-200'}`} fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className={`${className} ${to ? 'text-amber-400 drop-shadow-[0_1px_2px_rgba(245,158,11,0.45)]' : 'text-amber-400/80'}`} fill={to ? 'currentColor' : 'rgb(251 191 36 / 0.15)'} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
             <path d={ICON_SAO} />
         </svg>
     );
@@ -53,7 +53,7 @@ function DanhGiaSao({ mau }) {
                             </button>
                         ))}
                     </div>
-                    <span className="text-slate-500">{reChuot ? NHAN_SAO[reChuot] : 'Đánh giá mẫu này'}</span>
+                    <span className={reChuot ? 'font-semibold text-amber-600' : 'font-medium text-slate-600'}>{reChuot ? NHAN_SAO[reChuot] : 'Đánh giá mẫu này'}</span>
                 </>
             )}
 

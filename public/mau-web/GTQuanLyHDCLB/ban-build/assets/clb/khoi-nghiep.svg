@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+    <path id="arc" d="M40 104 A60 60 0 0 0 160 104"/>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 5"/>
+  <circle cx="100" cy="100" r="62" fill="#fff"/>
+  <g transform="translate(100 92)"><g><path d="M0 -36 C18 -22 20 0 12 16 H-12 C-20 0 -18 -22 0 -36z" fill="#6D28D9"/><circle cy="-12" r="7" fill="#fff"/><path d="M-12 6 L-24 22 L-10 18z M12 6 L24 22 L10 18z" fill="#A78BFA"/><path d="M-6 18 L0 34 L6 18z" fill="#F59E0B"/></g></g>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#4C1D95" text-anchor="middle" letter-spacing="1"><textPath href="#arc" startOffset="50%">TVU · STARTUP</textPath></text>
+</svg>

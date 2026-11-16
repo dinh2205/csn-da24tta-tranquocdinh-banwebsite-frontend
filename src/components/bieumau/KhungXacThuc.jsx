@@ -61,11 +61,6 @@ function KhungXacThuc({ children }) {
         <div className="w-full max-w-[34rem] justify-self-center">
           <div className="overflow-hidden rounded-2xl bg-white shadow-2xl shadow-blue-900/15 ring-1 ring-slate-200">
             <div className="p-6 sm:p-9">{children}</div>
-            <div className="border-t border-slate-200 px-6 py-4 text-center text-sm text-slate-500">
-              Một sản phẩm của <span className="font-semibold text-blue-600">Website Design</span>
-              <br />
-              Hỗ trợ: <a href="mailto:quocdinhvta@gmail.com" className="text-blue-600 hover:underline">quocdinhvta@gmail.com</a>
-            </div>
           </div>
         </div>
       </div>

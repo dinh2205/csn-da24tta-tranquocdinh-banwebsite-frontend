@@ -40,7 +40,7 @@ function ChiTietMau() {
     const timThay = timMau(id);
     const mau = timThay && (!timThay.daAn || daMua(id) || laAdmin) ? timThay : null;
 
-    // Mở mẫu khác thì cuộn lên đầu và tính 1 lượt xem
+    // Mở mẫu khác thì cuộn lên đầu và tính 1 lượt xem (mỗi mẫu 1 lần / phiên, xem utils/flashSale.js)
     useEffect(() => {
         window.scrollTo(0, 0);
         ghiLuotXem(id);

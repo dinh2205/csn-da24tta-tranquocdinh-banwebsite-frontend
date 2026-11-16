@@ -1,23 +1,56 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { dinhDangGia } from '../../utils/chuyenDoi';
+import { phatAmThanhThanhCong } from '../../utils/amThanh';
 import ThanhBuoc from './ThanhBuoc';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
 import anhThanhCong from '../../assets/gio-hang/thanh-toan-thanh-cong.svg';
 
 // 5. THANH TOÁN THÀNH CÔNG (bước 3): hiện ngay trên trang Giỏ hàng sau khi tạo đơn.
 // Cùng ảnh nền xanh với trang Giỏ hàng, cao gần hết màn hình cho nền không bị cụt.
-// don: { ma, tong, maGiam, giamGia } do GioHang.jsx gửi xuống
+// don: { ma, tong, maGiam, giamGia, choXacNhan } do GioHang.jsx gửi xuống.
+// choXacNhan: khách vừa chuyển khoản, đơn chờ đội ngũ đối chiếu tiền về rồi mới chốt (tải mã nguồn)
+
+// Pháo giấy bung ra quanh biểu tượng: [hướng x, hướng y (px), màu]
+const PHAO = [
+    [-120, -70, '#f43f5e'], [-90, -120, '#fbbf24'], [-40, -140, '#22c55e'], [40, -140, '#3b82f6'], [90, -120, '#a855f7'], [120, -70, '#06b6d4'],
+    [-140, 10, '#fbbf24'], [140, 10, '#f43f5e'], [-100, 70, '#3b82f6'], [100, 70, '#22c55e'],
+];
+// Mỗi mã đơn chỉ phát âm thanh 1 lần (StrictMode chạy effect 2 lần ở chế độ dev)
+const daPhat = new Set();
+
 function ThanhCong({ don }) {
+    useEffect(() => {
+        if (daPhat.has(don.ma)) return;
+        daPhat.add(don.ma);
+        phatAmThanhThanhCong();
+    }, [don.ma]);
+
     return (
         <div className="bg-[#1c7fe8] bg-cover bg-center" style={{ backgroundImage: `url(${nenGioHang})` }}>
             <div className="mx-auto min-h-[calc(100vh-5rem)] max-w-trang px-4 py-10 sm:px-6">
                 <ThanhBuoc buoc={3} nenToi />
-                <div className="mx-auto max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">
-                    {/* Hình minh họa: túi mua sắm có dấu tích + pháo giấy (assets/gio-hang) */}
-                    <img src={anhThanhCong} alt="" aria-hidden="true" className="mx-auto h-28 w-28" />
-                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Thanh toán thành công</h1>
-                    <p className="mt-2 text-slate-500">
-                        Mã đơn <span className="font-semibold text-slate-800">#{don.ma}</span> · Tổng{' '}
+                <div className="tc-hien mx-auto max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">
+                    {/* Hình minh họa: túi mua sắm có dấu tích (bật nảy) + pháo giấy bung ra */}
+                    <div className="relative mx-auto h-28 w-28">
+                        {PHAO.map(([x, y, mau], i) => (
+                            <span
+                                key={i}
+                                aria-hidden="true"
+                                className="tc-phao absolute left-1/2 top-1/2 h-2.5 w-1.5 rounded-sm"
+                                style={{ background: mau, '--x': `${x}px`, '--y': `${y}px`, '--r': `${(i % 2 ? 1 : -1) * (180 + i * 40)}deg`, animationDelay: `${0.3 + (i % 3) * 0.05}s` }}
+                            />
+                        ))}
+                        <img src={anhThanhCong} alt="" aria-hidden="true" className="tc-nay relative h-28 w-28" />
+                    </div>
+                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{don.choXacNhan ? 'Đã ghi nhận đơn hàng' : 'Thanh toán thành công'}</h1>
+                    {/* Mã đơn nổi bật để khách lưu lại / gửi khi cần hỗ trợ */}
+                    <div className="mx-auto mt-4 w-fit rounded-2xl bg-blue-50 px-6 py-3 ring-1 ring-blue-100">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-blue-500">Mã đơn hàng</p>
+                        <p className="text-2xl font-black tracking-wide text-blue-700">#{don.ma}</p>
+                    </div>
+                    <p className="mt-3 text-slate-500">
+                        Tổng{' '}
                         <span className="font-bold text-red-600">{dinhDangGia(don.tong)}</span>
                     </p>
                     {don.maGiam && (
@@ -25,7 +58,12 @@ function ThanhCong({ don }) {
                             Đã áp dụng mã {don.maGiam}, tiết kiệm {dinhDangGia(don.giamGia)}
                         </p>
                     )}
-                    <p className="mt-1 text-sm text-slate-400">Đây là giao dịch mô phỏng, không có thanh toán thật.</p>
+                    {don.choXacNhan && (
+                        <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full bg-amber-100 px-3.5 py-1.5 text-sm font-bold text-amber-700">
+                            <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden="true" />
+                            Chờ xác nhận thanh toán
+                        </p>
+                    )}
                     <div className="mt-7 grid gap-3 sm:grid-cols-2">
                         <Link to="/tai-khoan/don-hang" className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-blue-950 shadow-md shadow-cyan-500/30 transition hover:bg-cyan-300">
                             Xem đơn hàng

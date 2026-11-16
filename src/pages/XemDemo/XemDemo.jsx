@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import logo from '../../assets/logo-website-design.webp';
 import Icon from '../../components/chung/Icon';
@@ -9,6 +9,7 @@ import { timMau } from '../../data/mauWeb';
 import { useDonHang } from '../../context/DonHangContext';
 import { thietBiList } from '../../data/xemDemo';
 import { dinhDangGia } from '../../utils/chuyenDoi';
+import { ghiLuotXem } from '../../utils/flashSale';
 import ManHinhDemo from './ManHinhDemo';
 
 // Trang Xem demo: toàn màn hình, không header / footer
@@ -20,6 +21,10 @@ function XemDemo() {
     const timThay = timMau(id);
     const mau = timThay && (!timThay.daAn || daMua(id)) ? timThay : null;
     const [thietBiId, setThietBiId] = useState('may-tinh');
+    // Mở demo cũng tính 1 lượt xem (đã xem trang chi tiết mẫu này trong phiên thì không cộng nữa, xem utils/flashSale.js)
+    useEffect(() => {
+        ghiLuotXem(id);
+    }, [id]);
 
     if (!mau || !mau.demo || mau.demo === '#') {
         return (
@@ -45,7 +50,7 @@ function XemDemo() {
                     to={`/mau-website/${mau.id}`}
                     state={state} // trả lại state.quayVe cho trang chi tiết
                     aria-label="Quay lại trang chi tiết mẫu"
-                    className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-blue-100 transition hover:bg-white/10 hover:text-white"
+                    className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-blue-100 transition hover:bg-white/10 hover:text-cyan-300"
                 >
                     <Icon d="M19 12H5M12 19l-7-7 7-7" strokeWidth={2.2} />
                     <span className="hidden sm:inline">Quay lại</span>
@@ -55,13 +60,20 @@ function XemDemo() {
                 </Link>
 
                 {/* Menu ngắn (chỉ máy tính) */}
-                <nav className="ml-2 hidden items-center gap-5 text-sm font-medium text-blue-200 lg:flex">
-                    <Link to="/mau-website" className="transition hover:text-white">
-                        Mẫu website
-                    </Link>
-                    <Link to="/tai-khoan/don-hang" className="transition hover:text-white">
-                        Đơn hàng
-                    </Link>
+                {/* Cùng hiệu ứng menu chính (Header.jsx): rê chuột chữ xanh ngọc + gạch chân xanh ngọc hiện ra */}
+                <nav className="ml-2 hidden items-center gap-6 lg:flex">
+                    {[
+                        ['/mau-website', 'Mẫu website'],
+                        ['/tai-khoan/don-hang', 'Đơn hàng'],
+                    ].map(([to, ten]) => (
+                        <Link
+                            key={to}
+                            to={to}
+                            className="border-b-2 border-transparent pb-1 pt-1.5 text-base font-medium text-white/85 transition-colors hover:border-cyan-300 hover:text-cyan-300"
+                        >
+                            {ten}
+                        </Link>
+                    ))}
                 </nav>
 
                 {/* 1.2 Chọn thiết bị */}

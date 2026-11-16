@@ -7,7 +7,7 @@ import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
 // Trang Mẫu website: mỗi phần 1 file, xử lý lọc ở useLocMau.js
 function MauWeb() {
     const [searchParams] = useSearchParams();
-    const { hash, search } = useLocation();
+    const { hash, search, key } = useLocation();
     const laQuayLai = useLaQuayLai();
     const khuLoc = useRef(null);
     const loc = useLocMau();
@@ -50,6 +50,16 @@ function MauWeb() {
         // Chỉ chạy lúc mở trang
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    // Đang ở trang này mà bấm link ?uudai= thì cũng cuộn tới banner sự kiện + khung lọc như lúc mở từ trang khác
+    const khoaCu = useRef(key);
+    useEffect(() => {
+        if (key === khoaCu.current) return;
+        khoaCu.current = key;
+        if (searchParams.get('uudai')) cuonToi(khuLoc);
+        // Chỉ chạy khi có lần chuyển trang mới
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key]);
 
     return (
         <div className="bg-[#ebedf4]">

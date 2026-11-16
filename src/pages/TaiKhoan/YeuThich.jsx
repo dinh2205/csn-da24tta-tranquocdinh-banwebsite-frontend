@@ -27,7 +27,7 @@ function YeuThich() {
 
     return (
         <div className="space-y-6">
-            <TieuDeTrang mau="hong" ten="Mẫu yêu thích" />
+            <TieuDeTrang mau="hong-xam" ten="Mẫu yêu thích" />
 
             {dsYeuThich.length === 0 ? (
                 // Chưa thích mẫu nào

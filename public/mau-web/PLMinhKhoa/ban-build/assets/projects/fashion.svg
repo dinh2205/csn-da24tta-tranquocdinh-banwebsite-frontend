@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fashionBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="50%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#fashionBg)"/>
+  
+  <!-- Stylized luxury store browser window header -->
+  <rect x="30" y="25" width="740" height="400" rx="16" fill="#ffffff" filter="drop-shadow(0 15px 30px rgba(0,0,0,0.08))"/>
+  
+  <!-- Top bar of browser -->
+  <path d="M30,41 C30,32 37,25 46,25 L754,25 C763,25 770,32 770,41 L770,68 L30,68 Z" fill="#f8fafc"/>
+  <circle cx="55" cy="46" r="6" fill="#ef4444"/>
+  <circle cx="75" cy="46" r="6" fill="#f59e0b"/>
+  <circle cx="95" cy="46" r="6" fill="#10b981"/>
+  <rect x="130" y="36" width="340" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="145" y="51" font-family="'Be Vietnam Pro', sans-serif" font-size="11" fill="#64748b">https://fashio-store.vn/autumn-collection</text>
+  
+  <!-- Hero banner inside app -->
+  <rect x="55" y="85" width="690" height="180" rx="12" fill="#18181b"/>
+  <text x="85" y="145" font-family="'Be Vietnam Pro', sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">NEW SEASON</text>
+  <text x="85" y="175" font-family="'Be Vietnam Pro', sans-serif" font-size="15" fill="#f59e0b" font-weight="600">AUTUMN / WINTER 2025 LOOKBOOK</text>
+  <rect x="85" y="195" width="130" height="36" rx="18" fill="#ff9900"/>
+  <text x="150" y="218" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">MUA NGAY →</text>
+  
+  <!-- Minimalist fashion model silhouette -->
+  <g transform="translate(560, 95)">
+    <circle cx="60" cy="45" r="30" fill="#fcd34d"/>
+    <path d="M20,165 Q60,85 100,165 Z" fill="#3f3f46"/>
+    <circle cx="60" cy="55" r="18" fill="#fde68a"/>
+    <path d="M40,55 Q60,30 80,55 Q75,35 60,35 Q45,35 40,55 Z" fill="#18181b"/>
+  </g>
+
+  <!-- Product grid cards preview -->
+  <g transform="translate(55, 280)">
+    <rect x="0" y="0" width="215" height="125" rx="8" fill="#f1f5f9"/>
+    <rect x="15" y="12" width="185" height="65" rx="6" fill="#e2e8f0"/>
+    <text x="15" y="94" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Áo Blazer Cổ Điển</text>
+    <text x="15" y="112" font-family="'Be Vietnam Pro', sans-serif" font-size="12" font-weight="600" fill="#ff9900">1.250.000 đ</text>
+    <circle cx="190" cy="100" r="14" fill="#0755ae"/>
+    <text x="190" y="105" font-family="'Be Vietnam Pro', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  </g>
+  <g transform="translate(290, 280)">
+    <rect x="0" y="0" width="215" height="125" rx="8" fill="#f1f5f9"/>
+    <rect x="15" y="12" width="185" height="65" rx="6" fill="#fed7aa"/>
+    <text x="15" y="94" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Đầm Lụa Midi Nữ</text>
+    <text x="15" y="112" font-family="'Be Vietnam Pro', sans-serif" font-size="12" font-weight="600" fill="#ff9900">890.000 đ</text>
+    <circle cx="190" cy="100" r="14" fill="#0755ae"/>
+    <text x="190" y="105" font-family="'Be Vietnam Pro', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  </g>
+  <g transform="translate(525, 280)">
+    <rect x="0" y="0" width="220" height="125" rx="8" fill="#f1f5f9"/>
+    <rect x="15" y="12" width="190" height="65" rx="6" fill="#cbd5e1"/>
+    <text x="15" y="94" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="700" fill="#0f172a">Túi Da Minimalist</text>
+    <text x="15" y="112" font-family="'Be Vietnam Pro', sans-serif" font-size="12" font-weight="600" fill="#ff9900">650.000 đ</text>
+    <circle cx="195" cy="100" r="14" fill="#0755ae"/>
+    <text x="195" y="105" font-family="'Be Vietnam Pro', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">+</text>
+  </g>
+</svg>

@@ -15,15 +15,30 @@ function Sao({ diem, className = 'h-4 w-4' }) {
 }
 
 // Đánh giá của khách hàng: điểm + số lượt = mau.danhGia gộp với đánh giá người dùng gửi ở trang Đơn hàng (giống trên thẻ mẫu).
-// Danh sách: đánh giá của người dùng lên trước (mới nhất trước), sau đó là vài nhận xét mẫu
+// Danh sách: đánh giá của người dùng lên trước (mới nhất trước), sau đó là vài nhận xét mẫu.
+// Nhận xét mẫu chỉ hiện đúng bằng số lượt đánh giá có sẵn của mẫu (mau.danhGia.luot): mẫu mới tải lên (admin thêm, luot 0) không có nhận xét giả
 function DanhGiaKhachHang({ mau }) {
     const { danhGiaCuaMau } = useDonHang();
     const cuaNguoiDung = danhGiaCuaMau(mau.id);
     const { diem, luot: soLuot } = tongHopDanhGia(mau, cuaNguoiDung);
+    const soNhanXetMau = mau.danhGia ? mau.danhGia.luot : danhGiaMau.length;
     const dsHien = [
         ...cuaNguoiDung.map((d) => ({ id: d.email, hoTen: d.hoTen, sao: d.sao, ngay: d.ngay, noiDung: d.nhanXet, laCuaToi: d.laCuaToi })),
-        ...danhGiaMau,
+        ...danhGiaMau.slice(0, soNhanXetMau),
     ];
+
+    // Chưa ai đánh giá: không hiện điểm 0.0, chỉ báo chưa có đánh giá
+    if (dsHien.length === 0) {
+        return (
+            <section className="mt-10">
+                <h2 className="text-xl font-bold text-slate-900">Đánh giá của khách hàng</h2>
+                <div className="mt-4 rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center shadow-sm">
+                    <p className="font-semibold text-slate-700">Chưa có đánh giá nào</p>
+                    <p className="mt-1 text-sm text-slate-500">Mẫu mới được cập nhật. Mua mẫu và là người đầu tiên đánh giá nhé!</p>
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section className="mt-10">

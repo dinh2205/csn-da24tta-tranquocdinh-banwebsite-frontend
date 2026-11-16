@@ -8,7 +8,7 @@ const cot = [
     tieuDe: 'Về chúng tôi',
     muc: [
       ['Giới thiệu', '/gioi-thieu'],
-      ['Đội ngũ', '/gioi-thieu#ve-chung-toi'],
+      ['Đội ngũ của chúng tôi', '/gioi-thieu#ve-chung-toi'],
       ['Văn phòng', '/gioi-thieu#van-phong'],
       ['Liên hệ', '/ho-tro#lien-he'],
     ],
@@ -16,7 +16,6 @@ const cot = [
   {
     tieuDe: 'Hỗ trợ khách hàng',
     muc: [
-      ['Hướng dẫn mua mẫu', '/gioi-thieu#quy-trinh'],
       ['Thanh toán & hóa đơn', '/ho-tro#hoi-thanh-toan'],
       ['Tải xuống & cài đặt', '/ho-tro#video-huong-dan'],
       ['Yêu cầu chỉnh sửa mẫu', '/ho-tro#dich-vu'],

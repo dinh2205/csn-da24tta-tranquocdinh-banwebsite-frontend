@@ -5,6 +5,7 @@ import Footer from '../components/chung/Footer'
 import CuonTrang from '../components/chung/CuonTrang'
 import ThongBaoGioHang from '../components/chung/ThongBaoGioHang'
 import NutLenDau from '../components/chung/NutLenDau'
+import KhungChat from '../components/chung/KhungChat'
 
 function MainLayout() {
   return (
@@ -26,6 +27,8 @@ function MainLayout() {
       {/* Thông báo "Đã thêm vào giỏ" ở góc phải, dùng chung cho mọi trang */}
       <ThongBaoGioHang />
       <NutLenDau />
+      {/* Chat với đội ngũ hỗ trợ (góc dưới phải), admin trả lời ở Quản trị → Tin nhắn hỗ trợ */}
+      <KhungChat />
     </div>
   )
 }

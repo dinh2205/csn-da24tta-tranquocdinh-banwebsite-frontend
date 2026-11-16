@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="50%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="mountain1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="mountain2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="800" height="260" fill="url(#skyGrad)"/>
+  <!-- Sun -->
+  <circle cx="680" cy="80" r="45" fill="#fef08a" opacity="0.85"/>
+  <circle cx="680" cy="80" r="70" fill="#fef08a" opacity="0.25"/>
+  
+  <!-- Distant karst mountains -->
+  <path d="M-50,260 Q80,70 200,260 Q320,50 480,260 Q620,60 760,260 Q820,110 880,260 L880,260 L-50,260 Z" fill="#047857" opacity="0.45"/>
+  <path d="M50,260 Q180,90 320,260 Q450,80 600,260 Q720,100 850,260 L850,260 L50,260 Z" fill="url(#mountain2)" opacity="0.75"/>
+  
+  <!-- Foreground karst mountains with dramatic peaks -->
+  <path d="M-30,260 Q60,40 160,110 Q240,160 300,260 L-30,260 Z" fill="url(#mountain1)"/>
+  <path d="M520,260 Q620,30 720,90 Q800,140 850,260 L520,260 Z" fill="url(#mountain1)"/>
+
+  <!-- Water -->
+  <rect y="240" width="800" height="210" fill="url(#waterGrad)"/>
+  
+  <!-- Water ripples -->
+  <ellipse cx="400" cy="290" rx="260" ry="8" fill="#10b981" opacity="0.3"/>
+  <ellipse cx="360" cy="340" rx="340" ry="12" fill="#34d399" opacity="0.2"/>
+  <ellipse cx="420" cy="390" rx="300" ry="10" fill="#6ee7b7" opacity="0.15"/>
+  
+  <!-- Traditional Vietnamese sampan boats with tourists -->
+  <g transform="translate(320, 310) scale(0.9)">
+    <path d="M-50,20 Q0,32 50,20 Q60,12 70,8 Q50,15 0,16 Q-50,15 -70,8 Q-60,12 -50,20 Z" fill="#78350f"/>
+    <!-- Rowers & passengers -->
+    <circle cx="-15" cy="4" r="5" fill="#fde047"/>
+    <path d="M-22,4 L-8,4 L-15,-4 Z" fill="#fef08a"/>
+    <rect x="-18" y="9" width="6" height="10" rx="2" fill="#0284c7"/>
+    <circle cx="15" cy="6" r="4.5" fill="#fde047"/>
+    <path d="M8,6 L22,6 L15,-2 Z" fill="#fef08a"/>
+    <rect x="12" y="10" width="6" height="9" rx="2" fill="#e11d48"/>
+    <!-- Paddle -->
+    <line x1="-35" y1="5" x2="-55" y2="28" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(480, 350) scale(1.15)">
+    <path d="M-50,20 Q0,32 50,20 Q60,12 70,8 Q50,15 0,16 Q-50,15 -70,8 Q-60,12 -50,20 Z" fill="#78350f"/>
+    <circle cx="-10" cy="4" r="5" fill="#fde047"/>
+    <path d="M-17,4 L-3,4 L-10,-4 Z" fill="#fef08a"/>
+    <rect x="-13" y="9" width="6" height="10" rx="2" fill="#16a34a"/>
+    <circle cx="18" cy="5" r="4.5" fill="#fde047"/>
+    <path d="M11,5 L25,5 L18,-3 Z" fill="#fef08a"/>
+    <rect x="15" y="9" width="6" height="9" rx="2" fill="#ea580c"/>
+    <line x1="-30" y1="5" x2="-50" y2="28" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title overlay pill badge -->
+  <rect x="24" y="24" width="220" height="42" rx="21" fill="rgba(7, 85, 174, 0.85)" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="134" y="50" font-family="'Be Vietnam Pro', sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">TRANG AN HERITAGE</text>
+</svg>

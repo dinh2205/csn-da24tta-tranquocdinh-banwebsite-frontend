@@ -8,7 +8,7 @@ const KHOA_DOT_FLASH = 'wd_dot_flash';
 // Mỗi đợt Flash Sale (hết 0 giờ đêm là hết đợt) luôn đúng 5 mẫu, vừa 1 hàng thẻ trên máy tính
 const SO_MAU_MOI_DOT = 5;
 
-const docLuotXem = () => {
+export const docLuotXem = () => {
     try {
         return JSON.parse(localStorage.getItem(KHOA_LUOT_XEM)) ?? {};
     } catch {
@@ -16,7 +16,29 @@ const docLuotXem = () => {
     }
 };
 
+// Lượt xem hiển thị (trang quản trị): lượt xem có sẵn cố định theo mẫu (như luotBanCoSan, tính từ mã mẫu và lượt bán)
+// cộng lượt xem thật trên trình duyệt này. Mẫu quản trị tự thêm (không có tuThuMuc) chỉ tính lượt xem thật, bắt đầu từ 0
+export const tinhLuotXem = (mau, luotXemThat = docLuotXem()) => {
+    const that = luotXemThat[mau.id] ?? 0;
+    if (!mau.tuThuMuc) return that;
+    const bam = [...mau.id].reduce((t, c) => (t * 31 + c.charCodeAt(0)) % 1000, 7);
+    return 120 + (bam % 380) + (mau.luotBanCoSan ?? 0) * 18 + that;
+};
+
+// Ghi 1 lượt xem khi mở trang chi tiết hoặc trang Xem demo.
+// Mỗi mẫu chỉ tính 1 lần trong 1 phiên (tab đang mở): xem chi tiết rồi bấm Xem demo, tải lại trang
+// hay React chạy effect 2 lần ở chế độ dev đều không cộng thêm
+const KHOA_DA_XEM = 'wd_da_xem_phien';
+const daXemTam = new Set(); // dự phòng khi trình duyệt chặn sessionStorage
 export const ghiLuotXem = (id) => {
+    try {
+        const daXem = JSON.parse(sessionStorage.getItem(KHOA_DA_XEM)) ?? [];
+        if (daXem.includes(id)) return;
+        sessionStorage.setItem(KHOA_DA_XEM, JSON.stringify([...daXem, id]));
+    } catch {
+        if (daXemTam.has(id)) return;
+        daXemTam.add(id);
+    }
     try {
         const luotXem = docLuotXem();
         localStorage.setItem(KHOA_LUOT_XEM, JSON.stringify({ ...luotXem, [id]: (luotXem[id] ?? 0) + 1 }));

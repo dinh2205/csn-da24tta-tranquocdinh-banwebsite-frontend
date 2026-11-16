@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { boDau } from '../../utils/chuyenDoi';
 
 // Bảng dữ liệu dùng chung cho các trang quản trị (Mẫu website, Đơn hàng, Khách hàng):
@@ -14,7 +15,13 @@ const SO_DONG = 10;
 const AN = { sm: 'hidden sm:table-cell', md: 'hidden md:table-cell', lg: 'hidden lg:table-cell', xl: 'hidden xl:table-cell' };
 
 function BangQuanTri({ cot, du, timTheo, khoa, boLoc, goiYTim, onChon, tenDuLieu = 'dòng' }) {
-  const [tim, setTim] = useState('');
+  // ?tim= trên URL (bấm kết quả ở ô tìm của thanh trên): điền sẵn vào ô tìm
+  const [thamSo] = useSearchParams();
+  const timUrl = thamSo.get('tim') ?? '';
+  const [tim, setTim] = useState(timUrl);
+  useEffect(() => {
+    if (timUrl) setTim(timUrl);
+  }, [timUrl]);
   const [trang, setTrang] = useState(1);
   const tu = boDau(tim.trim());
   const loc = tu ? du.filter((d) => boDau(timTheo(d)).includes(tu)) : du;

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../components/chung/Icon';
+import { useTaiKhoan } from '../context/TaiKhoanContext';
+import { useSoMoi } from '../utils/yeuCauDichVu';
 
 // Các mục menu bên trái khu Tài khoản: thêm trang mới chỉ cần thêm 1 dòng
 const MENU = [
@@ -12,15 +14,16 @@ const MENU = [
         ten: 'Mẫu yêu thích',
         icon: 'M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z',
     },
+    { to: '/tai-khoan/yeu-cau-dich-vu', ten: 'Yêu cầu dịch vụ', chamDo: 'yeuCau', icon: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 13l2 2 4-4' },
 ];
 
 const ICON_DANG_XUAT = 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4';
 
-// Kiểu 1 mục menu (thanh bên nền trắng). Mục đang mở: nền xanh nhạt + vạch xanh bên trái
+// Kiểu 1 mục menu (thanh bên nền navy đậm). Mục đang mở: nền sáng mờ + chữ và vạch xanh ngọc bên trái
 const kieuMuc = ({ isActive }) =>
     `relative flex flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-[15px] font-semibold transition ${isActive
-        ? 'bg-blue-50 text-blue-700 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-blue-600'
-        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+        ? 'bg-white/10 text-cyan-300 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-cyan-400'
+        : 'text-blue-100/75 hover:bg-white/5 hover:text-white'
     }`;
 
 // Khung chung của khu Tài khoản: thanh menu nền trắng sát mép trái (máy tính), trang con (Outlet) bên phải.
@@ -28,6 +31,10 @@ const kieuMuc = ({ isActive }) =>
 function TaiKhoanLayout() {
     const navigate = useNavigate();
     const { pathname } = useLocation();
+    const { user } = useTaiKhoan();
+    // Số yêu cầu dịch vụ đội ngũ vừa cập nhật (báo giá, bắt đầu làm...) mà khách chưa xem: số đỏ ở mục menu
+    const soMoi = { yeuCau: useSoMoi('khach', user?.email) };
+    const tongMoi = soMoi.yeuCau;
     const [hoiDangXuat, setHoiDangXuat] = useState(false);
     const [khuRong, setKhuRong] = useState(null);
     // Điện thoại: menu gập lại thành 1 thanh (nút ☰ + tên trang đang mở), bấm mới xổ xuống
@@ -43,9 +50,9 @@ function TaiKhoanLayout() {
     const thoat = () => navigate('/dang-xuat', { replace: true });
 
     return (
-        <div className="bg-slate-50 lg:flex">
+        <div className="bg-[#0f1b45] lg:flex">
             {/* 1. THANH MENU BÊN TRÁI: nền trắng. Máy tính: cao bằng phần nội dung bên phải */}
-            <aside className="border-b border-slate-200 bg-white lg:w-64 lg:flex-none lg:border-b-0 lg:border-r">
+            <aside className="border-b border-white/10 bg-[#0b163a] lg:w-64 lg:flex-none lg:border-b-0 lg:border-r">
                 <nav className="flex flex-col p-3 lg:h-full lg:p-4">
                     {/* 1.1 Điện thoại: thanh ☰ + tên trang, bấm để xổ danh sách dọc. Máy tính: luôn hiện dọc */}
                     <button
@@ -53,30 +60,36 @@ function TaiKhoanLayout() {
                         onClick={() => setMoMenu(!moMenu)}
                         aria-expanded={moMenu}
                         aria-controls="menu-tai-khoan"
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-slate-900 transition hover:bg-slate-50 lg:hidden"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-white transition hover:bg-white/5 lg:hidden"
                     >
-                        <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                        <span className="relative flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white/10 text-cyan-300">
                             <Icon d={moMenu ? 'M6 6l12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} className="h-5 w-5" strokeWidth={2} />
+                            {tongMoi > 0 && !moMenu && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#0b163a]" aria-label="Có cập nhật mới" />}
                         </span>
                         <span className="min-w-0 flex-1">
-                            <span className="block text-xs font-medium text-slate-400">Tài khoản</span>
+                            <span className="block text-xs font-medium text-blue-200/60">Tài khoản</span>
                             <span className="block truncate">{mucDangMo.ten}</span>
                         </span>
-                        <Icon d="m6 9 6 6 6-6" className={`h-5 w-5 flex-none text-slate-400 transition ${moMenu ? 'rotate-180' : ''}`} />
+                        <Icon d="m6 9 6 6 6-6" className={`h-5 w-5 flex-none text-blue-200/60 transition ${moMenu ? 'rotate-180' : ''}`} />
                     </button>
-                    <div id="menu-tai-khoan" className={`${moMenu ? 'mt-2 flex border-t border-slate-100 pt-2' : 'hidden'} flex-col gap-1 lg:mt-0 lg:flex lg:flex-1 lg:border-0 lg:pt-0`}>
+                    <div id="menu-tai-khoan" className={`${moMenu ? 'mt-2 flex border-t border-white/10 pt-2' : 'hidden'} flex-col gap-1 lg:mt-0 lg:flex lg:flex-1 lg:border-0 lg:pt-0`}>
                         {MENU.map((m) => (
                             <NavLink key={m.to} to={m.to} end={m.end} className={kieuMuc}>
                                 <Icon d={m.icon} className="h-5 w-5 flex-none" strokeWidth={1.8} />
                                 {m.ten}
+                                {m.chamDo && soMoi[m.chamDo] > 0 && (
+                                    <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white" title={`${soMoi[m.chamDo]} mục có cập nhật mới`}>
+                                        {soMoi[m.chamDo]}
+                                    </span>
+                                )}
                             </NavLink>
                         ))}
                         {/* Đăng xuất: máy tính đẩy xuống đáy thanh (mt-auto), tách bằng đường kẻ, chữ đỏ */}
-                        <div className="mt-1 border-t border-slate-100 pt-1 lg:mt-auto lg:pt-3" />
+                        <div className="mt-1 border-t border-white/10 pt-1 lg:mt-auto lg:pt-3" />
                         <button
                             type="button"
                             onClick={() => setHoiDangXuat(true)}
-                            className="flex flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-left text-[15px] font-semibold text-red-600 transition hover:bg-red-50 hover:text-red-700"
+                            className="flex flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-left text-[15px] font-semibold text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
                         >
                             <Icon d={ICON_DANG_XUAT} className="h-5 w-5 flex-none" strokeWidth={1.8} />
                             Đăng xuất
@@ -87,7 +100,8 @@ function TaiKhoanLayout() {
 
             {/* 2. TRANG CON (Tổng quan / Thông tin cá nhân / Lịch sử mua hàng / Mẫu yêu thích) */}
             {/* khuRong: trang con gửi nội dung vào ô trải hết bề ngang bên dưới (vd Mẫu web đã mua ở Tổng quan) */}
-            <div className="min-w-0 flex-1 bg-gradient-to-b from-blue-50 to-slate-50">
+            {/* Nền: Tổng quan giữ navy giống trang chủ, các trang con còn lại nền xám nhạt. Nội dung từng trang nằm trong thẻ trắng */}
+            <div className={`khu-tai-khoan min-w-0 flex-1 ${pathname.replace(/\/+$/, '') === '/tai-khoan' ? 'bg-[#0f1b45]' : 'bg-[#eef1f5]'}`}>
                 <div className="mx-auto grid max-w-trang grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:px-8">
                     <div className="min-w-0">
                         <Outlet context={{ khuRong }} />

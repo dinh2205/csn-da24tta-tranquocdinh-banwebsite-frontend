@@ -7,23 +7,24 @@ export const loaiList = [
   { id: 'admin-dashboard', ten: 'Admin dashboard' },
 ];
 
-// Lĩnh vực (trường nganh)
+// Lĩnh vực (trường nganh): tên 1 chủ đề đứng trước, tên ghép "A – B" đứng sau, Khác luôn cuối
+// Lĩnh vực cũ đã gộp / đổi tên: xem DOI_NGANH_CU bên dưới
 export const nganhList = [
-  { id: 'doanh-nghiep', ten: 'Doanh nghiệp' },
   { id: 'giao-duc', ten: 'Giáo dục' },
   { id: 'y-te', ten: 'Y tế' },
-  { id: 'nha-hang', ten: 'Nhà hàng' },
-  { id: 'bat-dong-san', ten: 'Bất động sản' },
-  { id: 'cong-nghe', ten: 'Công nghệ' },
   { id: 'thoi-trang', ten: 'Thời trang' },
-  { id: 'spa-my-pham', ten: 'Spa – Mỹ phẩm' },
+  { id: 'lam-dep', ten: 'Làm đẹp' },
   { id: 'noi-that', ten: 'Nội thất' },
   { id: 'xay-dung', ten: 'Xây dựng' },
-  { id: 'du-lich', ten: 'Du lịch' },
-  { id: 'thuc-pham', ten: 'Thực phẩm' },
-  // Mẫu không thuộc lĩnh vực nào ở trên, luôn để cuối
+  { id: 'cong-nghe', ten: 'Công nghệ – Điện tử' },
+  { id: 'du-lich', ten: 'Du lịch – Văn hóa' },
+  // Mẫu không thuộc lĩnh vực nào ở trên (portfolio, báo điện tử...), luôn để cuối
   { id: 'khac', ten: 'Khác' },
 ];
+
+// Mã lĩnh vực cũ (dữ liệu quản trị đã lưu trên trình duyệt) → mã mới.
+// Ẩm thực (nha-hang), Nước giải khát (do-uong), Ô tô – Xe (o-to), Cửa hàng – Bán lẻ (ban-le) đã bỏ: mẫu của các lĩnh vực này chuyển sang Khác
+export const DOI_NGANH_CU = { 'thuc-pham': 'khac', 'nha-hang': 'khac', 'do-uong': 'khac', 'o-to': 'khac', 'ban-le': 'khac', 'spa-my-pham': 'lam-dep', 'doanh-nghiep': 'khac', 'truyen-thong': 'khac', 'ca-nhan': 'khac' };
 
 // Màu chủ đạo (trường mau)
 export const mauList = [
@@ -33,6 +34,7 @@ export const mauList = [
   { id: 'cam', ten: 'Cam', swatch: 'bg-orange-500' },
   { id: 'vang', ten: 'Vàng', swatch: 'bg-yellow-400' },
   { id: 'xanh-la', ten: 'Xanh lá', swatch: 'bg-emerald-600' },
+  { id: 'xanh-ngoc', ten: 'Xanh ngọc', swatch: 'bg-teal-600' },
   { id: 'hong', ten: 'Hồng', swatch: 'bg-pink-500' },
   { id: 'tim', ten: 'Tím', swatch: 'bg-violet-600' },
   { id: 'toi', ten: 'Tối', swatch: 'bg-slate-900' },

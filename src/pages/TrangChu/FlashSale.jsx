@@ -2,7 +2,8 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { laFlashSale, phanTramGiam } from '../../utils/nhanMau';
+import { anGoc, laFlashSale, phanTramGiam } from '../../utils/nhanMau';
+import { docSuaGoc, useSuKienKM } from '../../data/suKienKM';
 
 // Bộ lọc "Flash sale" ở trang Mẫu website: tất cả mẫu đang Flash Sale
 const LINK_FLASH = '/mau-website?uudai=flashSale';
@@ -15,7 +16,7 @@ const cuoiNgay = (luc) => {
 };
 
 // Tách riêng để mỗi giây chỉ vẽ lại đồng hồ, không vẽ lại cả dải thẻ
-function DemNguocTrongNgay() {
+export function DemNguocTrongNgay() {
     const [bayGio, setBayGio] = useState(() => Date.now());
     useEffect(() => {
         const hen = setInterval(() => setBayGio(Date.now()), 1000);
@@ -63,7 +64,7 @@ function TheFlash({ mau, banNhieuNhat }) {
                     <span className="font-extrabold text-red-600">{dinhDangGia(mau.gia)}</span>
                     <span className="text-xs text-slate-400 line-through">{dinhDangGia(mau.giaGoc)}</span>
                 </span>
-                <span className="mb-2 mt-1 w-fit rounded bg-red-500 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">-{phanTramGiam(mau)}%</span>
+                <span className="mb-2 mt-1 w-fit rounded-md bg-red-500 px-2 py-0.5 text-sm font-bold text-white">-{phanTramGiam(mau)}%</span>
                 <span className="relative mt-auto block h-5 overflow-hidden rounded-full bg-blue-100">
                     <span className="block h-full rounded-full bg-gradient-to-r from-sky-500 to-blue-600" style={{ width: `${doDai}%` }} />
                     <span className="absolute inset-y-0 left-2 flex items-center text-[11px] font-semibold text-white">Đã bán {mau.luotBan}</span>
@@ -93,28 +94,41 @@ function NutCuon({ huong, onClick, an }) {
 function FlashSale() {
     const { mauCoLuotBan } = useDonHang();
     const dai = useRef(null);
-    const mauSale = mauCoLuotBan.filter(laFlashSale);
-    if (mauSale.length === 0) return null;
+    useSuKienKM(); // vẽ lại khi admin sửa sự kiện (cả tab khác)
+    const mauSale = mauCoLuotBan.filter((m) => !m.daAn && laFlashSale(m));
+    // Admin bấm "Tạm ẩn khỏi Trang chủ" ở /admin/khuyen-mai thì ẩn cả khối; đổi tên thì tiêu đề đổi theo
+    if (mauSale.length === 0 || anGoc('flash-sale')) return null;
+    const tieuDe = docSuaGoc('flash-sale')?.ten || 'Flash sale 24h';
 
     const banNhieuNhat = Math.max(...mauSale.map((m) => m.luotBan));
+    const giamNhieuNhat = Math.max(...mauSale.map(phanTramGiam));
     // Cuộn đúng 1 thẻ (chiều rộng thẻ + khoảng cách 12px)
     const cuon = (huong) => dai.current?.scrollBy({ left: huong * ((dai.current.firstElementChild?.offsetWidth ?? 0) + 12), behavior: 'smooth' });
     const itThe = mauSale.length <= 5; // máy tính vừa đủ 5 thẻ thì không cần mũi tên
 
     return (
-        // scroll-mt-20: chừa chỗ thanh menu khi bấm banner Flash Sale cuộn tới
+        // scroll-mt-menu: bấm banner Flash Sale thì khung dừng ngay dưới thanh menu
         // Tông xanh đậm + vàng giống ảnh banner Flash Sale, nền sát hai mép màn hình
-        <section id="flash-sale" className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-[#2440aa] to-[#1f277d]">
+        <section id="flash-sale" className="relative scroll-mt-menu overflow-hidden bg-gradient-to-br from-[#2440aa] to-[#1f277d]">
             {/* Mảng vàng chéo góc phải (máy tính; màn nhỏ đồng hồ xuống hàng, vào mảng vàng sẽ khó đọc nên ẩn) */}
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-br from-[#fbd43b] to-[#f9ce16] [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)] lg:block" aria-hidden="true" />
 
             {/* Nội dung giữ khung giữa như các khối khác */}
-            <div className="relative mx-auto max-w-trang px-4 py-4 sm:px-6 sm:py-6">
+            <div className="relative mx-auto max-w-trang px-trang py-8 sm:py-12">
                 {/* Máy tính: tên bên trái, đồng hồ chính giữa, nút bên phải. Màn nhỏ hơn: tự xuống hàng */}
                 <div className="relative flex flex-wrap items-center gap-x-8 gap-y-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-                    <h2 className="w-fit rounded-xl bg-gradient-to-b from-[#faaa04] to-orange-500 px-4 py-1 text-2xl font-black uppercase italic tracking-tight text-white shadow-md shadow-black/30 sm:text-3xl">
-                        Flash sale 24h
-                    </h2>
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <h2 className="w-fit rounded-xl bg-gradient-to-b from-[#faaa04] to-orange-500 px-4 py-1 text-2xl font-black uppercase italic tracking-tight text-white shadow-md shadow-black/30 sm:text-3xl">
+                            {tieuDe}
+                        </h2>
+                        {/* Mức giảm cao nhất trong đợt, số to cho dễ nhớ */}
+                        <p className="flex items-center gap-2 whitespace-nowrap text-white">
+                            <span className="text-sm font-extrabold uppercase leading-tight sm:text-base">Giảm<br />đến</span>
+                            <span className="text-5xl font-black italic leading-none tracking-tight text-[#fbd43b] drop-shadow-[0_3px_0_rgba(0,0,0,0.3)] sm:text-6xl">
+                                {giamNhieuNhat}<span className="text-3xl sm:text-4xl">%</span>
+                            </span>
+                        </p>
+                    </div>
                     <DemNguocTrongNgay />
                     <Link to={LINK_FLASH} className="ml-auto inline-flex items-center gap-1 justify-self-end rounded-lg bg-[#fbd43b] px-4 py-2 text-sm font-bold text-[#1f277d] shadow-sm transition hover:bg-amber-300 lg:bg-[#1f277d] lg:text-white lg:hover:bg-[#2440aa]">
                         Xem tất cả

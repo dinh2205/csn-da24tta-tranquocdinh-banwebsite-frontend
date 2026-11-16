@@ -5,6 +5,7 @@ import { useGioHang } from '../../context/GioHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import OTimKiem from '../sanpham/OTimKiem';
 import AnhDaiDien from './AnhDaiDien';
+import { useSoMoi } from '../../utils/yeuCauDichVu';
 import NutDanhMuc from './NutDanhMuc';
 
 // Thứ tự menu: Trang chủ → Giới thiệu → Sản phẩm (Mẫu website) → Hỗ trợ → Đơn hàng của người dùng
@@ -28,6 +29,7 @@ const MENU_TAI_KHOAN = [
   ['/tai-khoan', 'Tổng quan', 'M3.5 10.5 12 4l8.5 6.5M5.5 9v10a1 1 0 0 0 1 1H10v-5.5h4V20h3.5a1 1 0 0 0 1-1V9'],
   ['/tai-khoan/thong-tin', 'Thông tin cá nhân', 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0'],
   ['/tai-khoan/don-hang', 'Lịch sử mua hàng', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z'],
+  ['/tai-khoan/yeu-cau-dich-vu', 'Yêu cầu dịch vụ', 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 13l2 2 4-4'],
   ['/tai-khoan/yeu-thich', 'Mẫu yêu thích', 'M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z'],
 ];
 
@@ -39,9 +41,11 @@ function IconNho({ d }) {
   );
 }
 
+// Chỉ mục của trang đang mở mới in đậm. Lớp after: là bản chữ đậm ẩn (lấy từ data-chu) giữ sẵn bề rộng,
+// nên đổi trang chữ đậm/thường không làm các mục xô lệch
 const kieuMenu = ({ isActive }) =>
-  `whitespace-nowrap border-b-2 pb-1 text-[17px] font-semibold text-white transition-colors hover:text-cyan-300 ${
-    isActive ? 'border-cyan-300' : 'border-transparent'
+  `inline-flex flex-col whitespace-nowrap border-b-2 pb-1 text-base transition-colors hover:text-cyan-300 after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-chu)] ${
+    isActive ? 'border-cyan-300 font-bold text-white' : 'border-transparent font-medium text-white/85'
   }`;
 
 function Header() {
@@ -49,6 +53,9 @@ function Header() {
 
   const { soLuong: soLuongGio } = useGioHang();
   const { user, laAdmin } = useTaiKhoan();
+  // Yêu cầu dịch vụ đội ngũ vừa cập nhật mà khách chưa xem: chấm đỏ trên ảnh đại diện + số đỏ trong menu xổ
+  const soMoiTheoMuc = { '/tai-khoan/yeu-cau-dich-vu': useSoMoi('khach', user?.email) };
+  const soYeuCauMoi = Object.values(soMoiTheoMuc).reduce((a, b) => a + b, 0);
 
   // Menu tài khoản (bấm vào tên): bấm ra ngoài, bấm Esc hoặc đổi trang thì tự đóng
   const [moTaiKhoan, setMoTaiKhoan] = useState(false);
@@ -80,18 +87,20 @@ function Header() {
       <header className="sticky top-0 z-50 bg-[#0b1f4d] max-md:shadow-md md:relative">
         {/* Tầng 1: logo | ô tìm kiếm | giỏ hàng + tài khoản (z-10 để menu tài khoản, gợi ý tìm kiếm phủ lên tầng 2) */}
         <div className="relative z-10">
-        <div className="mx-auto flex max-w-trang items-center gap-6 px-4 py-3 sm:px-6 lg:gap-10">
-          <Link to="/" className="flex-none">
+        {/* Máy tính (lg): lưới 3 cột (logo | ô tìm kiếm | giỏ hàng + tài khoản), 2 cột bên rộng bằng nhau nên ô tìm kiếm
+            nằm chính giữa trang, thẳng hàng với menu tầng 2. Ô rộng tối đa 48rem, màn hẹp hơn thì thu lại chừa chỗ 2 bên */}
+        <div className="mx-auto flex max-w-trang items-center gap-6 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+          <Link to="/" className="flex-none justify-self-start">
             <img src={logo} alt="Website Design" width="480" height="199" className="h-10 w-auto sm:h-12 lg:h-14" />
           </Link>
 
-          {/* Ô tìm kiếm (từ máy tính bảng): lệch về phía giỏ hàng.
+          {/* Ô tìm kiếm (từ máy tính bảng; máy tính bảng lệch về phía giỏ hàng, máy tính ở giữa).
               Trang nào cũng hiện gợi ý. Ở trang Mẫu website gõ tới đâu lọc danh sách tới đó; trang khác Enter để sang trang Mẫu website */}
-          <div className="hidden min-w-0 flex-1 justify-end md:flex">
-            <OTimKiem gon className="max-w-3xl" placeholder="Tìm mẫu website: bán hàng, y tế..." />
+          <div className="hidden min-w-0 flex-1 justify-end md:flex lg:block lg:w-[min(48rem,calc(100vw-40rem))]">
+            <OTimKiem gon className="max-w-3xl lg:max-w-none" placeholder="Tìm mẫu website: bán hàng, y tế..." />
           </div>
 
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <div className="ml-auto flex items-center gap-2 justify-self-end sm:gap-3">
             {/* Màn hình nhỏ: nút kính lúp mở thanh tìm kiếm */}
             <button
               type="button"
@@ -128,7 +137,15 @@ function Header() {
                   aria-haspopup="menu"
                   className="flex items-center gap-2 rounded-full py-1 pl-1 pr-1 text-sm font-semibold text-white transition hover:bg-white/10 sm:pr-3"
                 >
-                  <AnhDaiDien user={user} className="h-9 w-9 text-sm" />
+                  <span className="relative flex-none">
+                    <AnhDaiDien user={user} className="h-9 w-9 text-sm" />
+                    {soYeuCauMoi > 0 && (
+                      <span className="absolute -right-0.5 -top-0.5 flex h-3 w-3" aria-label={`${soYeuCauMoi} yêu cầu dịch vụ có cập nhật mới`}>
+                        <span className="absolute inset-0 animate-ping rounded-full bg-red-500 opacity-75" />
+                        <span className="relative h-3 w-3 rounded-full bg-red-500 ring-2 ring-[#0b1f4d]" />
+                      </span>
+                    )}
+                  </span>
                   <span className="hidden max-w-[10rem] truncate sm:inline">{user.hoTen}</span>
                   <svg viewBox="0 0 24 24" className={`hidden h-4 w-4 text-blue-200 transition sm:block ${moTaiKhoan ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="m6 9 6 6 6-6" />
@@ -153,6 +170,9 @@ function Header() {
                       <Link key={to} to={to} role="menuitem" className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-blue-100 transition hover:bg-blue-600 hover:text-white">
                         <IconNho d={icon} />
                         {ten}
+                        {soMoiTheoMuc[to] > 0 && (
+                          <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white">{soMoiTheoMuc[to]}</span>
+                        )}
                       </Link>
                     ))}
                     {/* /dang-xuat: đăng xuất rồi về Trang chủ. Chỉ chữ đỏ, không nền */}
@@ -214,7 +234,7 @@ function Header() {
                 end={m.end}
                 onClick={() => setMoMenu(false)}
                 className={({ isActive }) =>
-                  `block border-b border-white/10 py-3 font-semibold ${isActive ? 'text-cyan-300' : 'text-white'}`
+                  `block border-b border-white/10 py-3 ${isActive ? 'font-bold text-cyan-300' : 'font-medium text-white'}`
                 }
               >
                 {m.ten}
@@ -239,7 +259,7 @@ function Header() {
           <NutDanhMuc />
           <div className="flex items-center justify-center gap-6 lg:gap-12">
             {MENU.map((m) => (
-              <NavLink key={m.to} to={m.to} end={m.end} className={kieuMenu}>
+              <NavLink key={m.to} to={m.to} end={m.end} className={kieuMenu} data-chu={m.ten}>
                 {m.ten}
               </NavLink>
             ))}

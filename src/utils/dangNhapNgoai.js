@@ -1,7 +1,5 @@
-// Đăng nhập bằng tài khoản Google thật: mở cửa sổ của chính Google, web không bao giờ thấy mật khẩu.
-// Mã ứng dụng đặt trong file .env.local (xem .env.example): VITE_GOOGLE_CLIENT_ID.
-// dangNhapGoogle trả về { hoTen, email, anh }; người dùng đóng cửa sổ thì trả về null; lỗi thì ném Error có câu báo tiếng Việt.
-// Lưu ý: chưa có backend nên kết quả không được kiểm tra lại ở máy chủ, web chạy thật cần thêm bước đó.
+
+
 export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '';
 
 const SDK_GOOGLE = 'https://accounts.google.com/gsi/client';

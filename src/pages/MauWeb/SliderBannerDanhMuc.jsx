@@ -2,29 +2,23 @@ import { useEffect, useState } from 'react';
 import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
 import { tatCaBannerDanhMuc } from './bannerDanhMuc';
 
-const THOI_GIAN = 5000; // 5 giây đổi banner
+const THOI_GIAN = 3000; // 3 giây đổi banner
 
-// Chọn "Tất cả": banner của mọi danh mục trượt ngang, tự chuyển, có nút trái / phải
+// Chọn "Tất cả": banner của mọi danh mục trượt ngang, tự chuyển mỗi 3 giây (rê chuột vẫn chạy), có nút trái / phải.
+// Bấm nút thì đếm lại từ đầu để banner vừa chọn không bị đổi ngay
 function SliderBannerDanhMuc() {
     const [hienTai, setHienTai] = useState(0);
-    const [dungLai, setDungLai] = useState(false);
     const soBanner = tatCaBannerDanhMuc.length;
     const chuyen = (buoc) => setHienTai((i) => (i + buoc + soBanner) % soBanner);
 
-    // Rê chuột vào thì không đếm; rời ra hoặc đổi banner thì đếm lại từ đầu
     useEffect(() => {
-        if (dungLai) return;
+        if (soBanner < 2) return undefined;
         const hen = setTimeout(() => setHienTai((i) => (i + 1) % soBanner), THOI_GIAN);
         return () => clearTimeout(hen);
-    }, [hienTai, dungLai, soBanner]);
+    }, [hienTai, soBanner]);
 
     return (
-        // Chỉ tính chuột, không tính chạm trên điện thoại
-        <div
-            className="relative overflow-hidden"
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setDungLai(true)}
-            onPointerLeave={() => setDungLai(false)}
-        >
+        <div className="relative overflow-hidden">
             <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${hienTai * 100}%)` }}>
                 {tatCaBannerDanhMuc.map((b, i) => (
                     // Các banner cao lệch nhau vài px: cùng 1 khung tỉ lệ cho khỏi giật

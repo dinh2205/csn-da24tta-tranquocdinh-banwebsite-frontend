@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Minh họa Poster Summer Festival">
+  <defs>
+    <linearGradient id="bgPoster" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A90F17" />
+      <stop offset="100%" stop-color="#78090C" />
+    </linearGradient>
+    <filter id="shadowPoster" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#230F0A" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgPoster)" />
+
+  <!-- Secondary Flyer Sheet Behind -->
+  <g transform="rotate(6 560 250)" filter="url(#shadowPoster)">
+    <rect x="445" y="75" width="235" height="330" rx="8" fill="#FFF9ED" />
+    <rect x="462" y="95" width="201" height="60" rx="6" fill="#75BCE6" />
+    <rect x="462" y="170" width="94" height="100" rx="6" fill="#E7C64B" />
+    <rect x="569" y="170" width="94" height="100" rx="6" fill="#568B38" />
+    <rect x="462" y="286" width="201" height="98" rx="6" fill="#F6E8D5" />
+    <text x="562" y="132" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18" fill="#FFF9ED">LINEUP 2026</text>
+  </g>
+
+  <!-- Main Illustrated Poster -->
+  <g transform="rotate(-4 300 250)" filter="url(#shadowPoster)">
+    <rect x="145" y="54" width="320" height="392" rx="10" fill="#FFF9ED" />
+    <!-- Sky Panel -->
+    <rect x="161" y="70" width="288" height="360" rx="6" fill="#75BCE6" />
+    <!-- Sun & Clouds -->
+    <circle cx="388" cy="134" r="34" fill="#E7C64B" />
+    <ellipse cx="215" cy="118" rx="36" ry="16" fill="#FFFFFF" opacity="0.9" />
+    <ellipse cx="242" cy="114" rx="24" ry="14" fill="#FFFFFF" opacity="0.9" />
+
+    <!-- Poster Title -->
+    <text x="305" y="142" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="38" fill="#FFF9ED" stroke="#A90F17" stroke-width="3">SUMMER</text>
+    <text x="305" y="182" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="34" fill="#E7C64B" stroke="#272321" stroke-width="2">FESTIVAL</text>
+
+    <!-- Rolling Hills & Stage -->
+    <path d="M161 320 Q245 275 320 315 Q390 345 449 305 L449 430 L161 430 Z" fill="#568B38" />
+    <path d="M161 360 Q290 330 449 368 L449 430 L161 430 Z" fill="#E7C64B" />
+
+    <!-- Stylized Festival Figures -->
+    <circle cx="245" cy="298" r="14" fill="#FFF4DD" />
+    <rect x="235" y="314" width="20" height="34" rx="8" fill="#A90F17" />
+    <circle cx="305" cy="288" r="15" fill="#FFF4DD" />
+    <rect x="294" y="305" width="22" height="38" rx="9" fill="#278CC8" />
+    <circle cx="366" cy="300" r="14" fill="#FFF4DD" />
+    <rect x="356" y="316" width="20" height="32" rx="8" fill="#E7C64B" />
+
+    <!-- Bunting Flags -->
+    <path d="M168 212 Q305 245 442 212" fill="none" stroke="#272321" stroke-width="2" />
+    <polygon points="195,217 212,219 203,234" fill="#A90F17" />
+    <polygon points="240,224 258,225 248,241" fill="#E7C64B" />
+    <polygon points="295,228 313,228 304,244" fill="#FFF9ED" />
+    <polygon points="350,225 368,223 359,240" fill="#568B38" />
+    <polygon points="400,219 418,216 410,234" fill="#A90F17" />
+  </g>
+</svg>

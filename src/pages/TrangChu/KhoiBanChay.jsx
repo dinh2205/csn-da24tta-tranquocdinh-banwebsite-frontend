@@ -1,6 +1,6 @@
 import KhungBanChay from '../../components/sanpham/KhungBanChay';
 
-// 2. MẪU BÁN CHẠY: nền navy tràn hết chiều ngang, top 5 kiểu bục vinh danh, hạng 1 ở giữa (KhungBanChay).
+// 2. MẪU BÁN CHẠY: nền navy tràn hết chiều ngang, 6 mẫu bán chạy chạy ngang liên tục trong 1 khung cha (KhungBanChay).
 // Ô tìm kiếm đã chuyển lên thanh menu, có ở mọi trang
 function KhoiBanChay() {
   return (

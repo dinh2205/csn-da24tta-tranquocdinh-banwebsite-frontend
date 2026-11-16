@@ -1,11 +1,19 @@
-import { createContext, useContext, useState, useSyncExternalStore } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
+import { tinhTienDon } from '../data/donHang';
 import mauWeb, { layPhienBanMau, ngheThayDoiMau } from '../data/mauWeb';
+import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, kiemTraThanhToan, layDonTheoMa, layTatCaDonMay, luuKhoaQuanTri, taoMaDon } from '../data/thanhToan';
 import { doc, ghi } from '../utils/luuTru';
+import { useDongBo } from '../utils/useDongBo';
 import { useTaiKhoan } from './TaiKhoanContext';
 
 // Đơn hàng đã thanh toán của mọi tài khoản, lưu chung 1 khóa; mỗi đơn ghi email người mua.
-//   wd_don_hang: [{ ma, email, ngay, items: [{ id, gia }], maGiam, giamGia, nguoiMua: { hoTen, sdt, ghiChu } }]
-// Thanh toán là mô phỏng: bấm thanh toán xong là tạo đơn "Đã thanh toán" luôn, không có bước chờ.
+//   wd_don_hang: [{ ma, email, ngay, items: [{ id, gia }], maGiam, giamGia, nguoiMua: { hoTen, sdt, ghiChu }, trangThai, ngayXacNhan }]
+// Thanh toán bằng QR chuyển khoản (data/thanhToan.js): SePay báo tiền về → đơn tự 'da-thanh-toan' (tuDong: true).
+// Khách bấm "Tôi đã chuyển khoản" trước khi tiền về → 'cho-xac-nhan', web tự hỏi lại máy chủ; admin vẫn chốt tay được.
+// Đơn cũ không có trangThai tính là đã thanh toán.
+// Chỉ đơn đã thanh toán mới tính doanh thu, lượt bán và mở khóa tải mã nguồn (donHang, donCuaToi, daMua)
+export const daThanhToan = (d) => d.trangThai !== 'cho-xac-nhan' && d.trangThai !== 'da-huy';
+const SU_KIEN_DON = 'wd-don-hang-doi';
 const KHOA_DON = 'wd_don_hang';
 const KHOA_DANH_GIA = 'wd_danh_gia';
 
@@ -18,8 +26,19 @@ const homNay = () => {
 };
 
 export function DonHangProvider({ children }) {
-    const { user } = useTaiKhoan();
-    const [tatCa, setTatCa] = useState(() => doc(KHOA_DON, []));
+    const { user, laAdmin } = useTaiKhoan();
+    const [tatCaDon, setTatCa] = useState(() => doc(KHOA_DON, []));
+    // Admin xác nhận ở tab khác thì đơn của khách tự cập nhật
+    useDongBo(KHOA_DON, SU_KIEN_DON, () => setTatCa(doc(KHOA_DON, [])));
+    const tatCa = tatCaDon.filter(daThanhToan);
+    const donChoXacNhan = tatCaDon.filter((d) => d.trangThai === 'cho-xac-nhan').reverse();
+    const donDaHuy = tatCaDon.filter((d) => d.trangThai === 'da-huy').reverse(); // trang Đơn hàng (quản trị) hiện cả đơn đã hủy
+    const donChoCuaToi = user ? donChoXacNhan.filter((d) => d.email === user.email) : [];
+    const luuDon = (moi) => {
+        setTatCa(moi);
+        ghi(KHOA_DON, moi);
+        window.dispatchEvent(new Event(SU_KIEN_DON));
+    };
     // Quản trị thêm / sửa / ẩn mẫu thì vẽ lại (mauCoLuotBan và các trang dùng mauWeb lấy dữ liệu mới)
     useSyncExternalStore(ngheThayDoiMau, layPhienBanMau);
 
@@ -33,17 +52,95 @@ export function DonHangProvider({ children }) {
     // luotBanCoSan (mauWeb.js): lượt bán có sẵn cố định của mỗi mẫu, cộng thêm lượt bán đếm từ đơn thật
     const mauCoLuotBan = mauWeb.map((m) => ({ ...m, luotBan: (m.luotBanCoSan ?? 0) + (demLuotBan[m.id] ?? 0) }));
 
-    // Tạo đơn mới sau khi "thanh toán", trả về mã đơn để trang Thành công hiện ra.
-    // Mã đơn: DH + số thứ tự 3 chữ số, tăng dần trên toàn hệ thống, vd DH001, DH002...
-    const taoDon = ({ items, maGiam, giamGia, nguoiMua }) => {
-        const ngay = homNay();
-        const soLonNhat = Math.max(0, ...tatCa.map((d) => (/^DH\d+$/.test(d.ma) ? Number(d.ma.slice(2)) : 0)));
-        const ma = `DH${String(soLonNhat + 1).padStart(3, '0')}`;
-        const don = { ma, email: user.email, ngay, items: items.map((m) => ({ id: m.id, gia: m.gia })), maGiam, giamGia, nguoiMua };
-        const moi = [...tatCa, don];
-        setTatCa(moi);
-        ghi(KHOA_DON, moi);
+    // Mã đơn mới, ngẫu nhiên DH + 6 ký tự (vd DH7K3F9Q): lấy 1 lần lúc mở hộp QR để in lên nội dung chuyển khoản.
+    // Ngẫu nhiên (không đánh số 001, 002) vì đơn lưu trên máy từng khách, đánh số sẽ trùng mã giữa các khách
+    const maDonTiep = () => taoMaDon(tatCaDon.map((d) => d.ma));
+    // Tạo đơn: daTra = true khi máy chủ đã báo nhận đủ tiền (tự động), false khi khách bấm "Tôi đã chuyển khoản" (chờ đối chiếu)
+    const taoDon = ({ ma, items, maGiam, giamGia, nguoiMua, daTra = false }) => {
+        const bayGio = new Date().toISOString();
+        const don = {
+            ma,
+            email: user.email,
+            ngay: homNay(),
+            items: items.map((m) => ({ id: m.id, gia: m.gia })),
+            maGiam,
+            giamGia,
+            nguoiMua,
+            trangThai: daTra ? 'da-thanh-toan' : 'cho-xac-nhan',
+            lucDat: bayGio,
+            ...(daTra && { ngayXacNhan: bayGio, tuDong: true }),
+        };
+        luuDon([...doc(KHOA_DON, []), don]);
+        // Gửi lên máy chủ để admin ở máy khác thấy (máy chủ luôn lưu là chờ, tự tính đã trả từ tin báo SePay)
+        guiDonLenMay(don);
         return ma;
+    };
+    // Đổi trạng thái 1 đơn trong bản lưu trên trình duyệt
+    const datTrangThai = (ma, trangThai, them = {}) =>
+        luuDon(doc(KHOA_DON, []).map((x) => (x.ma === ma ? { ...x, trangThai, ...(trangThai === 'da-thanh-toan' && { ngay: homNay(), ngayXacNhan: new Date().toISOString() }), ...them } : x)));
+
+    // Đơn đang chờ của khách: cứ 15 giây hỏi máy chủ 1 lần. Đã trả (SePay báo) / admin chốt / admin hủy thì cập nhật theo
+    // (khách bấm "Tôi đã chuyển khoản" trước khi tiền về, hoặc đóng hộp QR giữa chừng)
+    const maCho = donChoCuaToi.map((d) => d.ma).join(',');
+    useEffect(() => {
+        if (!maCho) return;
+        const kiem = async () => {
+            const cho = doc(KHOA_DON, []).filter((x) => x.trangThai === 'cho-xac-nhan' && maCho.includes(x.ma));
+            if (cho.length === 0) return;
+            const kq = await layDonTheoMa(cho.map((d) => d.ma));
+            if (kq.ok) {
+                // Đơn cũ tạo trước khi có máy chủ chung (máy chủ chưa biết): gửi bù lên
+                cho.filter((d) => !kq.don.some((x) => x.ma === d.ma)).forEach((d) => guiDonLenMay(d));
+                kq.don.filter((x) => x.trangThai !== 'cho-xac-nhan').forEach((x) => datTrangThai(x.ma, x.trangThai, x.tuDong ? { tuDong: true } : {}));
+                return;
+            }
+            // Chưa có kho đơn hàng chung: chỉ hỏi tin báo tiền như trước
+            for (const d of cho) {
+                const tt = await kiemTraThanhToan(d.ma);
+                if (tt.daTra && tt.soTien >= tinhTienDon(d).tong) datTrangThai(d.ma, 'da-thanh-toan', { tuDong: true });
+            }
+        };
+        kiem();
+        const h = setInterval(kiem, 15000);
+        return () => clearInterval(h);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [maCho]);
+
+    // ADMIN: lấy tất cả đơn của mọi khách từ máy chủ (cần khóa quản trị), 20 giây làm mới 1 lần, gộp vào bản trên máy admin.
+    // ketNoi: 'chua-co-khoa' | 'dang-tai' | 'ok' | 'sai-khoa' | 'loi'
+    const [khoaQT, setKhoaQT] = useState(docKhoaQuanTri);
+    const [ketNoi, setKetNoi] = useState({ trangThai: khoaQT ? 'dang-tai' : 'chua-co-khoa', soDon: 0 });
+    useEffect(() => {
+        if (!laAdmin || !khoaQT) return;
+        const tai = async () => {
+            const kq = await layTatCaDonMay(khoaQT);
+            if (!kq.ok) return setKetNoi({ trangThai: kq.maLoi === 401 ? 'sai-khoa' : 'loi', soDon: 0 });
+            const theoMa = new Map(doc(KHOA_DON, []).map((d) => [d.ma, d]));
+            kq.don.forEach((d) => theoMa.set(d.ma, { ...theoMa.get(d.ma), ...d, tuMay: true }));
+            luuDon([...theoMa.values()].sort((a, b) => (a.lucDat ?? a.ngay).localeCompare(b.lucDat ?? b.ngay)));
+            setKetNoi({ trangThai: 'ok', soDon: kq.don.length });
+        };
+        tai();
+        const h = setInterval(tai, 20000);
+        return () => clearInterval(h);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [laAdmin, khoaQT]);
+    const datKhoaQuanTri = (k) => {
+        luuKhoaQuanTri(k.trim());
+        setKhoaQT(k.trim());
+        setKetNoi({ trangThai: k.trim() ? 'dang-tai' : 'chua-co-khoa', soDon: 0 });
+    };
+
+    // Admin: đã nhận tiền → chốt đơn (tính doanh thu, khách tải được mã nguồn) / khách không chuyển → hủy đơn.
+    // Có kết nối máy chủ thì ghi lên máy chủ luôn để máy khách cũng cập nhật
+    const doiTrenMay = (ma, trangThai) => khoaQT && doiTrangThaiDonMay(khoaQT, ma, trangThai);
+    const xacNhanDon = (ma) => {
+        datTrangThai(ma, 'da-thanh-toan');
+        doiTrenMay(ma, 'da-thanh-toan');
+    };
+    const huyDon = (ma) => {
+        datTrangThai(ma, 'da-huy');
+        doiTrenMay(ma, 'da-huy');
     };
 
     // Đánh giá của người mua cho từng mẫu đã mua, lưu theo email:
@@ -76,7 +173,7 @@ export function DonHangProvider({ children }) {
         ghi(KHOA_DANH_GIA, moi);
     };
 
-    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia }}>{children}</DonHangContext.Provider>;
+    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia }}>{children}</DonHangContext.Provider>;
 }
 
 export const useDonHang = () => useContext(DonHangContext);

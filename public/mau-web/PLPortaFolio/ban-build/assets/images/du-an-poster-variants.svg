@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Bộ ấn phẩm mở rộng Summer Festival">
+  <rect width="800" height="500" fill="#75BCE6" />
+  <rect x="44" y="44" width="712" height="412" rx="16" fill="#FFF9ED" />
+  <text x="76" y="88" font-family="sans-serif" font-weight="800" font-size="22" fill="#272321">Hệ thống ấn phẩm truyền thông — Summer Festival</text>
+
+  <!-- Ticket Pass -->
+  <rect x="76" y="122" width="310" height="150" rx="14" fill="#E7C64B" />
+  <circle cx="76" cy="197" r="14" fill="#FFF9ED" />
+  <circle cx="386" cy="197" r="14" fill="#FFF9ED" />
+  <text x="108" y="176" font-family="sans-serif" font-weight="900" font-size="24" fill="#A90F17">VÉ THAM DỰ</text>
+  <text x="108" y="206" font-family="sans-serif" font-weight="700" font-size="15" fill="#272321">SUMMER FESTIVAL · KHU SÂN KHẤU</text>
+  <rect x="108" y="226" width="180" height="12" rx="4" fill="#FFF9ED" />
+
+  <!-- Wristband -->
+  <rect x="76" y="302" width="310" height="118" rx="14" fill="#568B38" />
+  <text x="108" y="352" font-family="sans-serif" font-weight="800" font-size="20" fill="#FFF9ED">Vòng tay &amp; Sticker Sự kiện</text>
+  <text x="108" y="382" font-family="sans-serif" font-size="14" fill="#FFF4DD">Bộ hình dán nhân vật &amp; cờ dây trang trí</text>
+
+  <!-- Social Post Vertical -->
+  <rect x="424" y="122" width="296" height="298" rx="14" fill="#A90F17" />
+  <rect x="446" y="144" width="252" height="150" rx="10" fill="#75BCE6" />
+  <circle cx="572" cy="218" r="40" fill="#E7C64B" />
+  <text x="446" y="332" font-family="sans-serif" font-weight="800" font-size="22" fill="#FFF9ED">Social Key Visual</text>
+  <text x="446" y="362" font-family="sans-serif" font-size="14" fill="#FFF4DD">Định dạng vuông &amp; banner ngang đồng bộ</text>
+</svg>

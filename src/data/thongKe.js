@@ -4,10 +4,12 @@ import { boDau } from '../utils/chuyenDoi';
 
 // Số liệu cho các trang quản trị (/admin). Chưa có backend nên gộp 2 nguồn:
 //   - đơn thật: đơn khách thanh toán trên web (DonHangContext, lưu localStorage wd_don_hang)
-//   - đơn mẫu: ~12 tháng đơn giả lập, sinh cố định từ hạt giống, để bảng doanh thu có số liệu khi chạy demo
+//   - đơn mẫu: đơn giả lập từ ngày mở bán (NGAY_MO_BAN) đến hôm nay, sinh cố định từ hạt giống, để bảng doanh thu có số liệu khi chạy demo
 // Khách mua thật thì số trên trang quản trị tăng theo.
 
 const NGAY = 86400000;
+// Ngày website bắt đầu bán: trước ngày này không có đơn nào, bảng doanh thu cũng không hiện các tháng trước đó
+export const NGAY_MO_BAN = '2026-11-01';
 
 // Số ngẫu nhiên có hạt giống (cùng hạt giống thì luôn ra cùng dãy số → số liệu không đổi mỗi lần tải)
 const taoNgauNhien = (hat) => {
@@ -26,7 +28,7 @@ const docNgay = (s) => new Date(`${s.slice(0, 10)}T12:00:00`);
 const HO = ['Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Võ', 'Đặng', 'Bùi', 'Huỳnh', 'Ngô'];
 const DEM_TEN = ['Minh Anh', 'Thị Bảo Ngọc', 'Quang Huy', 'Thị Mai', 'Văn Dũng', 'Gia Hân', 'Đức Huy', 'Thanh Tâm', 'Ngọc Lan', 'Hoàng Nam', 'Thu Hà', 'Quốc Bảo'];
 
-// Đơn mẫu: mỗi ngày trong 365 ngày gần nhất có 0–2 đơn, số đơn tăng dần theo thời gian (shop đang lớn).
+// Đơn mẫu: mỗi ngày từ ngày mở bán đến hôm nay có 0–2 đơn.
 // Sinh từ mẫu gốc (mauGoc) để quản trị sửa giá / thêm / ẩn mẫu không làm đổi các đơn đã có
 const taoDonMau = () => {
     const ds = mauGoc;
@@ -36,8 +38,9 @@ const taoDonMau = () => {
     homNay.setHours(12, 0, 0, 0);
     const khach = [];
     const don = [];
-    for (let i = 364; i >= 0; i--) {
-        const tiLe = 0.25 + ((364 - i) / 364) * 0.55; // xác suất có đơn trong ngày tăng dần 25% → 80%
+    const soNgay = Math.max(-1, Math.round((homNay - docNgay(NGAY_MO_BAN)) / NGAY));
+    for (let i = soNgay; i >= 0; i--) {
+        const tiLe = 0.8; // xác suất có đơn trong ngày
         const soDon = r() < tiLe ? (r() < 0.3 ? 2 : 1) : 0;
         for (let k = 0; k < soDon; k++) {
             const mau = ds[Math.floor(r() * ds.length)];
@@ -112,6 +115,7 @@ export const layKhachHang = (donThat, taiKhoan) => {
         k.soDon += 1;
         k.tongChi += d.tong;
         k.ganNhat = d.ngay;
+        k.dauTien ??= d.ngay; // đơn đầu tiên = "khách từ" (duyệt từ đơn cũ nhất)
         theoEmail.set(d.email, k);
     });
     taiKhoan
@@ -162,7 +166,10 @@ export const layDoanhThuTheoKy = (donThat, nam, thang = null) => {
     for (let i = dauTien; i < dauTien + soKy; i++) {
         const [tu, den] = ky(i);
         if (tu > bayGio) break;
-        dong.push({ so: thang == null ? i + 1 : i, ...tinh(tu, den), truoc: tinh(...ky(i - 1)).doanhThu });
+        if (den < docNgay(NGAY_MO_BAN)) continue; // chưa mở bán: không hiện dòng
+        // Kỳ liền trước nằm trước ngày mở bán thì không so sánh (truoc = null)
+        const [, denTruoc] = ky(i - 1);
+        dong.push({ so: thang == null ? i + 1 : i, ...tinh(tu, den), truoc: denTruoc < docNgay(NGAY_MO_BAN) ? null : tinh(...ky(i - 1)).doanhThu });
     }
     return dong;
 };

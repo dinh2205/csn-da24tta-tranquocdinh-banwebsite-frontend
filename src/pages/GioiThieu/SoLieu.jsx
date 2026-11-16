@@ -3,13 +3,12 @@ import mauWeb from '../../data/mauWeb';
 import { useDonHang } from '../../context/DonHangContext';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
-// 3. SỐ LIỆU
+// 2. KHUNG SỐ LIỆU: khung bo tròn xanh dương #2563EB → #3B82F6 nằm giữa nền xanh nhạt (nối "Hình thành" với "Sứ mệnh"),
+// 5 con số lấy từ dữ liệu thật, vòng tròn xanh nhạt trang trí hai góc
 function SoLieu() {
-
     const { mauCoLuotBan } = useDonHang();
     const tongLuotMua = mauCoLuotBan.reduce((tong, m) => tong + m.luotBan, 0);
     const giaThapNhat = Math.min(...mauWeb.map((m) => m.gia));
-   
     const soNganh = new Set(mauWeb.map((m) => m.nganh)).size;
 
     const soLieu = [
@@ -21,19 +20,20 @@ function SoLieu() {
     ];
 
     return (
-        // Nền navy giống khối Mẫu bán chạy ở trang chủ: chấm lưới mờ dần + 2 vệt sáng
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#0f2b66] via-[#0a1d47] to-[#02123a]">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#3f62b8_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
-            <div className="pointer-events-none absolute -left-24 top-1/2 h-40 w-72 -translate-y-1/2 rounded-full bg-cyan-400/15 blur-3xl" />
-            <div className="pointer-events-none absolute -right-24 top-1/2 h-40 w-80 -translate-y-1/2 rounded-full bg-blue-500/20 blur-3xl" />
-
-            <div className="relative mx-auto grid max-w-trang grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-5">
-                {soLieu.map((s) => (
-                    <div key={s.nhan} className="text-center">
-                        <p className="text-2xl font-extrabold text-cyan-300 sm:text-3xl">{s.so}</p>
-                        <p className="mt-1 text-sm text-blue-100/80">{s.nhan}</p>
+        <section className="bg-white">
+            <div className="mx-auto max-w-trang px-trang pb-4 pt-2">
+                <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#2563EB] to-[#3B82F6] px-5 py-9 shadow-[0_24px_50px_-24px_rgb(37_99_235/0.75)] sm:px-8 sm:py-11">
+                    <span className="pointer-events-none absolute -left-12 -top-16 h-44 w-44 rounded-full bg-[#93C5FD]/25" aria-hidden="true" />
+                    <span className="pointer-events-none absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-[#93C5FD]/20" aria-hidden="true" />
+                    <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5">
+                        {soLieu.map((s, i) => (
+                            <div key={s.nhan} data-hien style={{ '--tre': `${i * 90}ms` }} className="text-center last:col-span-2 lg:border-l lg:border-white/25 lg:first:border-l-0 lg:last:col-span-1">
+                                <p className="whitespace-nowrap text-3xl font-black tracking-tight text-white sm:text-4xl">{s.so}</p>
+                                <p className="mt-1.5 text-sm font-semibold text-[#F0F9FF]/90">{s.nhan}</p>
+                            </div>
+                        ))}
                     </div>
-                ))}
+                </div>
             </div>
         </section>
     );

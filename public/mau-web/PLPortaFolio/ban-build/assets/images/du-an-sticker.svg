@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Bộ sticker và ấn phẩm thủ công Scrapbook">
+  <rect width="800" height="500" fill="#FFF4DD" />
+  <rect x="64" y="54" width="672" height="392" rx="18" fill="#FFF9ED" stroke="#DDCBB4" stroke-width="2" />
+  <!-- Washi Strips -->
+  <rect x="110" y="96" width="180" height="34" rx="4" fill="#E7C64B" transform="rotate(-4 200 113)" />
+  <rect x="490" y="96" width="180" height="34" rx="4" fill="#75BCE6" transform="rotate(5 580 113)" />
+  <!-- Sticker Sheet -->
+  <circle cx="230" cy="250" r="68" fill="#A90F17" />
+  <path d="M230 202 L242 232 L274 232 L248 250 L258 282 L230 264 L202 282 L212 250 L186 232 L218 232 Z" fill="#E7C64B" />
+  <rect x="350" y="184" width="310" height="132" rx="16" fill="#F9D7DC" />
+  <text x="505" y="242" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="30" fill="#A90F17">Sticker Handmade</text>
+  <text x="505" y="278" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#272321">Bộ hình dán sổ tay &amp; thiệp minh họa</text>
+</svg>

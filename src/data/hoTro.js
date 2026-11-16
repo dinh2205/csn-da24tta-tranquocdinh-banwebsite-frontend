@@ -28,12 +28,34 @@ export const kenhNhanh = [
 // Video hướng dẫn đi kèm mọi mẫu đã mua.
 // youtube: mã video YouTube (phần sau "v=" trong link, vd 'dQw4w9WgXcQ'); để trống = khung video báo "đang cập nhật"
 export const videoHuongDan = [
-    { ten: 'Tải mã nguồn & chạy website trên máy', thoiLuong: '08:20', moTa: 'Tổng quan mã nguồn, tải file ở Lịch sử mua hàng, cài Node.js, VS Code và mở website trên localhost.', youtube: '' },
-    { ten: 'Đăng nhập admin & đổi mật khẩu', thoiLuong: '03:40', moTa: 'Đăng nhập tài khoản quản trị có sẵn, đổi ngay mật khẩu mặc định để người khác không vào được.', youtube: '' },
-    { ten: 'Làm quen trang quản trị', thoiLuong: '07:30', moTa: 'Giới thiệu từng phần, từng nút trong trang admin và chức năng của chúng.', youtube: '' },
-    { ten: 'Đổi nội dung & hình ảnh cho phù hợp', thoiLuong: '10:15', moTa: 'Thay chữ, hình ảnh, logo, thông tin liên hệ theo cửa hàng của bạn; chọn ảnh đúng kích thước để web tải nhanh.', youtube: '' },
-    { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '07:15', moTa: 'Tạo tài khoản Vercel, tải website lên để ai cũng truy cập được qua đường link miễn phí.', youtube: '' },
-    { ten: 'Mua tên miền & hosting riêng (tùy chọn)', thoiLuong: '09:00', moTa: 'Khi muốn địa chỉ riêng như tencuahang.vn: chọn nhà cung cấp, đăng ký và gắn vào website. Phần này có trả phí cho nhà cung cấp, không tự làm được thì đặt dịch vụ bên dưới.', youtube: '' },
+    { ten: 'Tải về & mở website trên máy', thoiLuong: '02:30', moTa: 'Tải file zip ở Lịch sử mua hàng, giải nén, bấm đúp index.html. Nên dùng Chrome hoặc Edge. Không cần cài gì thêm.', youtube: '' },
+    { ten: 'Đăng nhập quản trị & đổi mật khẩu', thoiLuong: '03:00', moTa: 'Nút "Đăng nhập" trên menu hoặc ở chân trang. Tài khoản admin / admin123. Đổi tên đăng nhập và mật khẩu ngay từ thanh quản trị.', youtube: '' },
+    { ten: 'Làm quen chế độ chỉnh sửa', thoiLuong: '05:00', moTa: 'Nút Sửa màu cam, ẩn/hiện, ▲▼ đổi thứ tự, ô "+ Thêm". Khung sửa bên trái, xem trước bên phải, Lưu/Hủy. "Xem như khách". Các nút trên thanh quản trị.', youtube: '' },
+    { ten: 'Thay chữ, hình ảnh & thông tin phòng khám', thoiLuong: '10:00', moTa: 'Banner, giới thiệu, dịch vụ; bác sĩ, chuyên khoa, khung giờ, cơ sở; tải ảnh và canh ảnh; tên thương hiệu, logo, hotline, mạng xã hội, SEO.', youtube: '' },
+    { ten: 'Sao lưu & chuyển sang máy khác', thoiLuong: '04:00', moTa: 'Nút Sao lưu và Khôi phục. Xóa lịch sử trình duyệt sẽ mất nội dung đã sửa. Bộ nhớ có hạn (khoảng 5MB).', youtube: '' },
+    { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '06:00', moTa: 'Tạo tài khoản Vercel, tải thư mục website lên để có đường link miễn phí cho mọi người xem. Lưu ý: nội dung đã sửa nằm trong trình duyệt của bạn, nên Sao lưu rồi Khôi phục lại trên trang vừa đưa lên.', youtube: '' },
+];
+
+// GÓC MẸO HAY: video mẹo thiết kế, xem miễn phí (không cần mua mẫu). Mới nhất tự xếp lên đầu.
+// Có video mới thì THÊM 1 DÒNG vào cuối danh sách:
+//   ten: tên video · chuDe: 1 trong các id ở chuDeMeo · ngay: ngày đăng 'năm-tháng-ngày' (đăng trong 14 ngày gần nhất hiện nhãn "Mới")
+//   thoiLuong: độ dài · moTa: 1-2 câu · youtube: mã video YouTube (phần sau "v=" trong link); để trống = "Video đang cập nhật"
+//   kenh: tên kênh YouTube gốc · kenhLink: link kênh · kenhDangKy: số người đăng ký (vd "4,68 N")
+//   ảnh kênh: public/kenh-yt/<mã video>.webp (không có thì hiện chữ cái đầu tên kênh)
+export const chuDeMeo = [
+    { id: 'mau-sac', ten: 'Màu sắc', mau: 'from-fuchsia-500 to-violet-600', icon: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.8.7-1.4 1.5-1.4H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8ZM7.5 11h.01M10 7.5h.01M14.5 7.5h.01M17 11h.01' },
+    { id: 'hinh-anh', ten: 'Hình ảnh', mau: 'from-sky-500 to-blue-600', icon: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM21 15l-5-5L5 20' },
+    { id: 'chu-noi-dung', ten: 'Chữ & nội dung', mau: 'from-amber-400 to-orange-500', icon: 'M4 7V5h16v2M9 19h6M12 5v14' },
+    { id: 'toc-do', ten: 'Tốc độ web', mau: 'from-emerald-400 to-teal-600', icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8Z' },
+];
+
+export const meoHay = [
+    { ten: 'Chọn tone màu hợp với ngành nghề', chuDe: 'mau-sac', ngay: '2026-10-12', thoiLuong: '06:40', moTa: 'Ngành nào hợp màu nào: xanh cho công nghệ, xanh lá cho thực phẩm sạch, hồng pastel cho mỹ phẩm và cách tránh phối màu rối mắt.', youtube: 'nRYOc7GQtnA', kenh: 'Thầy Hộ Fpoly', kenhLink: 'https://www.youtube.com/@ThayHoFpoly', kenhDangKy: '9,12 N' },
+    { ten: 'Phối màu theo quy tắc 60 – 30 – 10', chuDe: 'mau-sac', ngay: '2026-10-19', thoiLuong: '05:10', moTa: 'Chia tỉ lệ màu nền, màu phụ và màu nhấn để website nhìn hài hòa, nút bấm nổi bật đúng chỗ.', youtube: 'QpfnhvKhK2w', kenh: 'Paige Brunton Business', kenhLink: 'https://www.youtube.com/@PaigeBrunton', kenhDangKy: '23,9 N' },
+    { ten: 'Xóa phông nền ảnh sản phẩm miễn phí', chuDe: 'hinh-anh', ngay: '2026-10-26', thoiLuong: '04:55', moTa: 'Tách nền ảnh chỉ vài giây bằng công cụ miễn phí trên web, xuất ảnh nền trong suốt để đặt lên website.', youtube: 'nnpFd8fSCR4', kenh: 'Phần mềm dạy học online', kenhLink: 'https://www.youtube.com/@Phầnmềmdạyhọconline', kenhDangKy: '344' },
+    { ten: 'Cải thiện chất lượng ảnh mờ, ảnh vỡ', chuDe: 'hinh-anh', ngay: '2026-11-02', thoiLuong: '07:20', moTa: 'Làm nét ảnh chụp điện thoại, phóng to ảnh nhỏ mà không vỡ hạt, chỉnh sáng cho ảnh tối.', youtube: 'nJrceG6qC7s', kenh: 'Yohuy Vlog', kenhLink: 'https://www.youtube.com/@YohuyVlog', kenhDangKy: '12,1 N' },
+    { ten: 'Chọn font chữ tiếng Việt đẹp, dễ đọc', chuDe: 'chu-noi-dung', ngay: '2026-11-05', thoiLuong: '05:35', moTa: 'Font nào hiển thị đủ dấu tiếng Việt, cách ghép 1 font tiêu đề với 1 font nội dung cho chuyên nghiệp.', youtube: 'IkwXbw-BFj4', kenh: 'Something Good Channel', kenhLink: 'https://www.youtube.com/@SomethingGoodChannel', kenhDangKy: '4,68 N' },
+    { ten: 'Nén ảnh nhẹ mà vẫn nét để web tải nhanh', chuDe: 'toc-do', ngay: '2026-11-08', thoiLuong: '04:30', moTa: 'Đổi ảnh sang WebP, giảm kích thước đúng khung hiển thị: ảnh nhẹ hơn tới 80% mà mắt thường không thấy khác.', youtube: 'uvlDg2JiQgs', kenh: 'Phan Văn Cương', kenhLink: 'https://www.youtube.com/@hocwebdilam', kenhDangKy: '1,61 N' },
 ];
 
 // Dịch vụ làm thêm: khách không tự làm được thì đặt đội ngũ làm giúp. gia: giá khởi điểm
@@ -98,15 +120,17 @@ export const nhomCauHoi = [
 
 // id: mã để link thẳng tới câu hỏi (vd /ho-tro#hoi-hoan-tien mở sẵn câu đó, dùng ở footer)
 export const cauHoi = [
-    { id: 'hoi-nhan-file', nhom: 'mua-hang', hoi: 'Mua mẫu xong thì nhận file ở đâu?', dap: 'Sau khi thanh toán, vào Tài khoản → Lịch sử mua hàng, bấm "Tải xuống" ở mẫu đã mua. File gồm mã nguồn và tài liệu hướng dẫn.' },
-    { id: 'hoi-thanh-toan', nhom: 'mua-hang', hoi: 'Thanh toán như thế nào?', dap: 'Thêm mẫu vào giỏ hàng, điền thông tin người mua ở bước Thanh toán rồi xác nhận đặt hàng. Đơn được ghi nhận ngay và mẫu hiện trong Lịch sử mua hàng.' },
-    { id: 'hoi-ban-quyen', nhom: 'mua-hang', hoi: 'Một mẫu dùng được cho bao nhiêu website?', dap: 'Mỗi lần mua được dùng cho 1 website (1 tên miền). Cần dùng cho nhiều website, bạn liên hệ để nhận giá ưu đãi.' },
-    { id: 'hoi-bao-mat', nhom: 'mua-hang', hoi: 'Thông tin cá nhân của tôi được bảo mật thế nào?', dap: 'Thông tin tài khoản và đơn hàng chỉ dùng để giao mẫu và hỗ trợ bạn, không chia sẻ cho bên thứ ba. Bạn có thể sửa thông tin hoặc đổi mật khẩu bất cứ lúc nào ở trang Tài khoản.' },
-    { id: 'hoi-dieu-khoan', nhom: 'mua-hang', hoi: 'Điều khoản sử dụng mẫu gồm những gì?', dap: 'Bạn được tự do chỉnh sửa và dùng mẫu cho website của mình. Không được bán lại hay chia sẻ mã nguồn gốc cho người khác dưới dạng mẫu website.' },
-    { id: 'hoi-hoan-tien', nhom: 'mua-hang', hoi: 'Tôi có được hoàn tiền không?', dap: 'Nếu mẫu bị lỗi mà đội ngũ kỹ thuật không khắc phục được trong 7 ngày kể từ lúc mua, bạn được hoàn tiền 100%.' },
-    { id: 'hoi-khong-biet-code', nhom: 'su-dung', hoi: 'Tôi không biết lập trình, có tự dùng được không?', dap: 'Được. Mỗi mẫu có video hướng dẫn từng bước để đổi chữ, hình ảnh, màu sắc. Gặp khó, bạn gọi hotline để được hướng dẫn trực tiếp.' },
-    { id: 'hoi-ten-mien', nhom: 'su-dung', hoi: 'Làm sao đưa website lên tên miền của tôi?', dap: 'Mẫu là website React (Vite). Bạn chạy lệnh build rồi tải thư mục dist lên hosting, hoặc dùng Vercel / Netlify miễn phí. Tài liệu đi kèm có hướng dẫn chi tiết.' },
-    { id: 'hoi-doi-mau', nhom: 'su-dung', hoi: 'Có thể đổi màu chủ đạo và font chữ không?', dap: 'Có. Màu và font được khai báo tập trung trong file cấu hình Tailwind, đổi một chỗ là cả website đổi theo.' },
+    { id: 'hoi-thanh-toan', nhom: 'mua-hang', hoi: 'Thanh toán như thế nào?', dap: 'Thêm mẫu vào giỏ hàng, đăng nhập rồi bấm thanh toán. Web hiện mã QR đã điền sẵn số tiền và nội dung chuyển khoản, bạn quét bằng app ngân hàng, ZaloPay hoặc MoMo. Tiền về là đơn tự chuyển sang "Đã thanh toán", thường chỉ mất vài giây.' },
+    { id: 'hoi-cho-xac-nhan', nhom: 'mua-hang', hoi: 'Đã chuyển khoản mà đơn vẫn báo "Chờ xác nhận thanh toán"?', dap: 'Thường do tiền chưa về kịp. Web sẽ tự kiểm tra lại, hoặc đội ngũ đối chiếu và xác nhận giúp bạn. Nếu chờ quá lâu, gọi hotline 0989 264 583 kèm mã đơn (dạng DH + 6 ký tự).' },
+    { id: 'hoi-nhan-file', nhom: 'mua-hang', hoi: 'Mua mẫu xong thì nhận file ở đâu?', dap: 'Khi đơn đã thanh toán, vào Tài khoản → Lịch sử mua hàng và bấm "Tải xuống" ở mẫu đã mua. Bạn nhận 1 file .zip chứa toàn bộ mã nguồn website. Có thể tải lại bất cứ lúc nào.' },
+    { id: 'hoi-ban-quyen', nhom: 'mua-hang', hoi: 'Mua mẫu rồi tôi được dùng như thế nào?', dap: 'Mỗi tài khoản mua một mẫu một lần, sau đó dùng lâu dài. Bạn được sửa thoải mái và đưa lên mạng làm website của mình. Không được bán lại hay chia sẻ mã nguồn cho người khác.' },
+    { id: 'hoi-bao-mat', nhom: 'mua-hang', hoi: 'Thông tin cá nhân của tôi được bảo mật thế nào?', dap: 'Thông tin tài khoản và đơn hàng chỉ dùng để giao mẫu và hỗ trợ bạn, không chia sẻ cho bên thứ ba. Bạn có thể sửa thông tin hoặc đổi mật khẩu bất cứ lúc nào ở Tài khoản → Thông tin cá nhân.' },
+    { id: 'hoi-dieu-khoan', nhom: 'mua-hang', hoi: 'Điều khoản sử dụng mẫu gồm những gì?', dap: 'Bạn được tự do chỉnh sửa và dùng mẫu cho website của mình. Không được bán lại, chia sẻ mã nguồn hay đăng lại mẫu dưới dạng mẫu website.' },
+    { id: 'hoi-hoan-tien', nhom: 'mua-hang', hoi: 'Tôi có được hoàn tiền không?', dap: 'Nếu mẫu có lỗi sẵn mà đội ngũ không sửa được trong 7 ngày kể từ lúc mua, bạn được hoàn tiền 100%. Liên hệ hotline hoặc email kèm mã đơn để được xử lý.' },
+    { id: 'hoi-khong-biet-code', nhom: 'su-dung', hoi: 'Tôi không biết lập trình, có tự dùng được không?', dap: 'Mẫu là mã nguồn React, nên cần biết lập trình web cơ bản để tự sửa. Nếu không rành, bạn đặt dịch vụ "Chỉnh sửa nội dung" ở trang này, đội ngũ sẽ thay chữ, hình ảnh, thông tin giúp bạn.' },
+    { id: 'hoi-chay-thu', nhom: 'su-dung', hoi: 'Tải về rồi làm sao mở website trên máy?', dap: 'Giải nén file .zip, cài Node.js, mở thư mục bằng Terminal rồi chạy "npm install" và "npm run dev". Website sẽ mở ở trình duyệt để bạn xem và sửa.' },
+    { id: 'hoi-ten-mien', nhom: 'su-dung', hoi: 'Làm sao đưa website lên mạng?', dap: 'Cách đơn giản nhất là tải thư mục mẫu lên Vercel hoặc Netlify (miễn phí) để có đường link. Muốn dùng tên miền riêng, bạn mua tên miền rồi gắn vào, hoặc đặt dịch vụ "Đăng ký tên miền & hosting" để đội ngũ làm giúp.' },
+    { id: 'hoi-doi-mau', nhom: 'su-dung', hoi: 'Có thể đổi màu chủ đạo và font chữ không?', dap: 'Có, vì bạn nhận đầy đủ mã nguồn. Màu và font thường nằm trong file src/index.css hoặc các file giao diện của mẫu. Nếu không rành, bạn đặt dịch vụ "Chỉnh sửa nội dung" để đội ngũ đổi giúp.' },
     { id: 'hoi-trang-trang', nhom: 'ky-thuat', hoi: 'Website bị trắng trang sau khi tải lên hosting?', dap: 'Thường do đường dẫn gốc chưa đúng. Kiểm tra mục base trong vite.config và cấu hình chuyển mọi đường dẫn về index.html trên hosting.' },
     { id: 'hoi-anh-cham', nhom: 'ky-thuat', hoi: 'Hình ảnh tải chậm, phải làm sao?', dap: 'Đổi ảnh sang định dạng WebP và giảm kích thước về đúng khung hiển thị. Bạn cũng có thể đặt dịch vụ "Tối ưu SEO & tốc độ" để đội ngũ làm giúp.' },
     { id: 'hoi-gap-loi', nhom: 'ky-thuat', hoi: 'Gặp lỗi không có trong hướng dẫn thì liên hệ ai?', dap: 'Gửi email kèm ảnh chụp lỗi tới quocdinhvta@gmail.com hoặc gọi 0989 264 583. Lỗi có sẵn trong mẫu được sửa miễn phí.' },

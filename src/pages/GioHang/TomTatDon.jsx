@@ -108,7 +108,7 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                     disabled={soMau === 0}
                     className="mt-5 w-full rounded-xl bg-cyan-400 py-3 text-sm font-bold text-blue-950 shadow-md transition hover:bg-cyan-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
                 >
-                    {soMau === 0 ? 'Chọn mẫu để thanh toán' : 'Thanh toán mô phỏng'}
+                    {soMau === 0 ? 'Chọn mẫu để thanh toán' : 'Thanh toán bằng QR'}
                 </button>
             ) : (
                 <div className="mt-5">
@@ -127,7 +127,7 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                     </p>
                 </div>
             )}
-            <p className="mt-4 rounded-lg bg-blue-50 p-3 text-xs leading-relaxed text-blue-700">Đây là giao diện mô phỏng, không có thanh toán thật.</p>
+            <p className="mt-4 rounded-lg bg-blue-50 p-3 text-xs leading-relaxed text-blue-700">Quét mã QR bằng ZaloPay, MoMo hoặc app ngân hàng bất kỳ. Đơn được chốt khi đội ngũ nhận được tiền.</p>
         </section>
     );
 }

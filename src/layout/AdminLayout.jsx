@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo-website-design.webp';
-import AnhDaiDien from '../components/chung/AnhDaiDien';
 import HopXacNhan from '../components/chung/HopXacNhan';
+import ManHinhKhoiDong from '../components/quantri/ManHinhKhoiDong';
+import ThanhTrenAdmin from '../components/quantri/ThanhTrenAdmin';
 import { useTaiKhoan } from '../context/TaiKhoanContext';
+import { useSoPhieuMoi } from '../utils/phieuHoTro';
+import { useSoMoi } from '../utils/yeuCauDichVu';
+import { doc, ghi } from '../utils/luuTru';
 
 // Khung trang quản trị (/admin): thanh bên trái (menu) + thanh trên (về trang bán hàng, tài khoản).
+// Tông sáng: nền xám rất nhạt, thanh bên trắng, điểm nhấn xanh dương (mục đang chọn là viên xanh chuyển màu).
 // Chỉ tài khoản quản trị (vaiTro = 'admin') mới vào được: chưa đăng nhập thì sang Đăng nhập, người thường thì về Trang chủ.
 
 function Icon({ d, className = 'h-5 w-5' }) {
@@ -21,7 +26,11 @@ const menu = [
   { ten: 'Mẫu website', to: '/admin/mau-website', icon: 'M4 4h16v16H4zM4 9h16M9 9v11' },
   { ten: 'Đơn hàng', to: '/admin/don-hang', icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6' },
   { ten: 'Khách hàng', to: '/admin/khach-hang', icon: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0' },
+  { ten: 'Khuyến mãi', to: '/admin/khuyen-mai', icon: 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01' },
+  { ten: 'Yêu cầu dịch vụ', to: '/admin/yeu-cau-dich-vu', icon: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 13l2 2 4-4', demMoi: 'yeuCau' },
+  { ten: 'Tin nhắn hỗ trợ', to: '/admin/phieu-ho-tro', icon: 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z', demMoi: 'phieu' },
 ];
+
 
 function AdminLayout() {
   const { user, laAdmin } = useTaiKhoan();
@@ -29,52 +38,89 @@ function AdminLayout() {
   const navigate = useNavigate();
   const [moMenu, setMoMenu] = useState(false);
   const [hoiDangXuat, setHoiDangXuat] = useState(false);
+  // Máy tính: thu gọn thanh menu chỉ còn icon (nội dung giãn ra), nhớ lựa chọn ở máy
+  const [thuGon, setThuGon] = useState(() => doc('wd_admin_thu_gon', false));
+  const doiThuGon = () => {
+    ghi('wd_admin_thu_gon', !thuGon);
+    setThuGon(!thuGon);
+  };
+  // Giao diện tối / sáng (nút mặt trời – mặt trăng ở thanh trên), nhớ lựa chọn ở máy
+  const [toi, setToi] = useState(() => doc('wd_admin_toi', false));
+  const doiGiaoDien = () => {
+    ghi('wd_admin_toi', !toi);
+    setToi(!toi);
+  };
+  // Chữ trong thanh menu ẩn khi thu gọn (chỉ máy tính; điện thoại menu trượt ra luôn đầy đủ)
+  const anChu = thuGon ? 'lg:hidden' : '';
+  // Số yêu cầu dịch vụ khách vừa gửi / vừa phản hồi mà admin chưa mở xem (số đỏ trên menu)
+  const soMoi = { yeuCau: useSoMoi('admin'), phieu: useSoPhieuMoi('admin') };
 
-  if (!user) return <Navigate to="/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Vui lòng đăng nhập tài khoản quản trị' }} />;
-  if (!laAdmin) return <Navigate to="/" replace />;
+  if (!user) return <Navigate to="/admin/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Vui lòng đăng nhập tài khoản quản trị' }} />;
+  if (!laAdmin) return <Navigate to="/admin/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Tài khoản đang đăng nhập không có quyền quản trị' }} />;
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    // Tông navy giống khu Tài khoản: nền trang #0f1b45, thanh bên + thanh trên #0b163a, thẻ nội dung vẫn trắng
+    <div className={`khu-admin ${toi ? 'admin-toi' : ''} flex min-h-screen bg-[#0f1b45] text-slate-800`}>
+      {/* Logo khởi động mỗi lần vừa vào khu quản trị (chuyển giữa các mục bên trong không chạy lại) */}
+      <ManHinhKhoiDong />
       {/* 1. THANH BÊN: cố định trên máy tính, trượt ra khi bấm nút ☰ trên màn hẹp.
-          Cùng tông với thanh menu trang bán hàng: nền #0b1f4d, mục đang chọn chữ trắng + vạch xanh ngọc */}
+          Nền navy đậm, mục đang chọn: nền sáng mờ + chữ và vạch xanh ngọc bên trái */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/10 bg-[#0b1f4d] transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${moMenu ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+        className={`thanh-ben fixed inset-y-0 left-0 z-40 flex w-64 flex-none flex-col border-r border-white/10 bg-[#0b163a] transition-[transform,width] duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${thuGon ? 'lg:w-[4.75rem]' : ''} ${moMenu ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
           }`}
       >
-        <Link to="/" className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-          <img src={logo} alt="Website Design" className="h-9 w-auto" />
-          <span className="leading-tight">
-            <span className="block text-sm font-extrabold text-white">Quản trị</span>
-            <span className="block text-xs text-blue-200">Hệ thống bán website</span>
-          </span>
+        {/* Vùng logo */}
+        <Link
+          to="/"
+          className={`vung-logo relative flex h-[4.5rem] items-center justify-center -mr-px overflow-hidden border-b border-white/10 bg-[#0b163a] px-5 ${thuGon ? 'lg:px-2' : ''}`}
+        >
+          <img src={logo} alt="Website Design – về trang bán hàng" className={`relative h-10 w-auto ${thuGon ? 'lg:h-6' : ''}`} />
         </Link>
-        <nav className="flex-1 space-y-1 p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {menu.map((m) => (
             <NavLink
               key={m.ten}
               to={m.to}
               end
               onClick={() => setMoMenu(false)}
+              title={thuGon ? m.ten : undefined}
               className={({ isActive }) =>
-                `relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${isActive
-                  ? 'bg-white/10 text-white before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-cyan-400'
-                  : 'text-blue-200 hover:bg-white/5 hover:text-white'
+                `relative flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-semibold transition ${thuGon ? 'lg:justify-center lg:px-0' : ''} ${isActive
+                  ? 'muc-dang-chon bg-white/10 text-cyan-300 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-cyan-400'
+                  : 'muc-menu text-blue-100/75 hover:bg-white/5 hover:text-white'
                 }`
               }
             >
               <Icon d={m.icon} />
-              {m.ten}
+              <span className={`whitespace-nowrap ${anChu}`}>{m.ten}</span>
+              {m.demMoi && soMoi[m.demMoi] > 0 && (
+                <span className={`ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ring-2 ring-[#0b163a] ${thuGon ? 'lg:absolute lg:right-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]' : ''}`} title={`${soMoi[m.demMoi]} mục có phản hồi mới`}>
+                  {soMoi[m.demMoi]}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-white/10 p-3">
+        <div className="space-y-1 border-t border-white/10 p-3">
+          {/* Thu gọn / mở rộng thanh menu (chỉ máy tính) */}
+          <button
+            type="button"
+            onClick={doiThuGon}
+            title={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
+            aria-label={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
+            className={`hidden w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-blue-100/70 transition hover:bg-white/5 hover:text-white lg:flex ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
+          >
+            <Icon d={thuGon ? 'M13 6l6 6-6 6M5 6l6 6-6 6' : 'M11 18l-6-6 6-6M19 18l-6-6 6-6'} />
+            <span className={`whitespace-nowrap ${anChu}`}>Thu gọn menu</span>
+          </button>
           <button
             type="button"
             onClick={() => setHoiDangXuat(true)}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-blue-200 transition hover:bg-red-500/15 hover:text-red-300"
+            title={thuGon ? 'Đăng xuất' : undefined}
+            className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300 ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
           >
             <Icon d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" />
-            Đăng xuất
+            <span className={`whitespace-nowrap ${anChu}`}>Đăng xuất</span>
           </button>
         </div>
       </aside>
@@ -82,24 +128,11 @@ function AdminLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* 2. THANH TRÊN */}
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-white/10 bg-[#0b1f4d]/95 px-4 py-3 shadow-md shadow-blue-950/20 backdrop-blur sm:px-6">
-          <button type="button" onClick={() => setMoMenu(true)} aria-label="Mở menu" className="rounded-lg p-2 text-white hover:bg-white/10 lg:hidden">
+        <header className="thanh-tren sticky top-0 z-20 flex h-[4.5rem] items-center gap-3 border-b border-white/10 bg-[#0b163a] px-4 sm:px-6">
+          <button type="button" onClick={() => setMoMenu(true)} aria-label="Mở menu" className="relative rounded-lg p-2 text-white hover:bg-white/10 lg:hidden">
             <Icon d="M4 6h16M4 12h16M4 18h16" />
           </button>
-          <Link
-            to="/"
-            className="hidden items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-50 hover:text-blue-600 active:scale-95 sm:inline-flex"
-          >
-            <Icon d="M19 12H5M12 19l-7-7 7-7" className="h-4 w-4" />
-            Về trang bán hàng
-          </Link>
-          <div className="ml-auto flex items-center gap-3">
-            <AnhDaiDien user={user} className="h-9 w-9 text-sm" />
-            <span className="hidden leading-tight sm:block">
-              <span className="block text-sm font-semibold text-white">{user.hoTen}</span>
-              <span className="block text-xs text-blue-200">Quản trị viên</span>
-            </span>
-          </div>
+          <ThanhTrenAdmin user={user} onDangXuat={() => setHoiDangXuat(true)} toi={toi} onDoiGiaoDien={doiGiaoDien} />
         </header>
 
         {/* 3. NỘI DUNG TRANG CON */}

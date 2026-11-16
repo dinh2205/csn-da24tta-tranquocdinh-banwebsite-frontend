@@ -1,10 +1,14 @@
-// Màu theo từng trang: [vạch nhỏ, tên trang chuyển màu]
+// Màu theo từng trang: [vạch nhỏ, tên trang chuyển màu]; tông sáng vì khu Tài khoản nền navy
 const TONG_MAU = {
-    xanh: ['from-cyan-400 to-sky-500', 'from-[#0b1f4d] via-blue-700 to-cyan-500'],
-    navy: ['from-blue-600 to-[#0b1f4d]', 'from-[#0b1f4d] to-blue-600'],
-    ngoc: ['from-cyan-400 to-cyan-500', 'from-cyan-500 to-sky-500'],
-    hong: ['from-rose-400 to-red-500', 'from-rose-600 to-red-500'],
-    blue: ['from-blue-500 to-blue-700', 'from-blue-700 to-blue-500'],
+    xanh: ['from-cyan-400 to-sky-500', 'from-cyan-300 to-sky-400'],
+    navy: ['from-blue-400 to-cyan-300', 'from-white to-blue-200'],
+    ngoc: ['from-cyan-400 to-cyan-500', 'from-cyan-300 to-sky-400'],
+    hong: ['from-rose-400 to-red-500', 'from-rose-300 to-pink-400'],
+    blue: ['from-blue-400 to-blue-600', 'from-sky-300 to-blue-400'],
+    // Trang nền xám nhạt: 1 màu đơn (vạch + chữ cùng màu, không chuyển màu), theo tông của trang
+    xam: ['from-[#1d4ed8] to-[#1d4ed8]', 'from-[#1d4ed8] to-[#1d4ed8]'], // xanh dương (Thông tin cá nhân, Yêu cầu dịch vụ)
+    'hong-xam': ['from-[#db2777] to-[#db2777]', 'from-[#db2777] to-[#db2777]'], // hồng (Mẫu yêu thích)
+    'ngoc-xam': ['from-cyan-400 to-cyan-400', 'from-cyan-400 to-cyan-400'], // xanh ngọc giống ô biểu tượng giỏ hàng (Lịch sử mua hàng)
 };
 
 // Tiêu đề chung cho các trang trong khu Tài khoản: vạch màu nhỏ + tên trang.

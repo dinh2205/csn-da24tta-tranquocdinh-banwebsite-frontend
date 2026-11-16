@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" role="img" aria-label="Khung ảnh chân dung Polaroid sẵn sàng thay thế">
+  <defs>
+    <linearGradient id="bgSlot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7EBD7" />
+      <stop offset="100%" stop-color="#EAD8BC" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="440" fill="url(#bgSlot)" />
+  <!-- Subtle Grid -->
+  <path d="M0 80 H360 M0 160 H360 M0 240 H360 M0 320 H360 M80 0 V440 M180 0 V440 M280 0 V440" stroke="#DDCBB4" stroke-width="1" opacity="0.55" />
+
+  <!-- Cute Scrapbook Desk Illustration (Non-portrait, replaceable frame) -->
+  <circle cx="180" cy="172" r="78" fill="#FFF9ED" stroke="#DDCBB4" stroke-width="3" />
+  <!-- Camera Icon Illustration -->
+  <rect x="132" y="144" width="96" height="66" rx="12" fill="#A90F17" />
+  <rect x="156" y="132" width="48" height="16" rx="6" fill="#78090C" />
+  <circle cx="180" cy="177" r="21" fill="#FFF4DD" />
+  <circle cx="180" cy="177" r="13" fill="#272321" />
+  <circle cx="185" cy="172" r="4" fill="#FFFFFF" />
+  <circle cx="212" cy="156" r="4.5" fill="#E7C64B" />
+
+  <!-- Decorative Stars -->
+  <path d="M92 108 L97 120 L110 120 L100 128 L104 140 L92 133 L80 140 L84 128 L74 120 L87 120 Z" fill="#E7C64B" />
+  <path d="M276 232 L280 241 L290 241 L282 247 L285 256 L276 251 L267 256 L270 247 L262 241 L272 241 Z" fill="#75BCE6" />
+
+  <!-- Caption Guide -->
+  <text x="180" y="294" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#272321">Ảnh chân dung của bạn</text>
+  <text x="180" y="320" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#665D55">Nhấn để tải ảnh từ máy</text>
+  <text x="180" y="340" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#665D55">hoặc thay file trong dữ liệu</text>
+</svg>

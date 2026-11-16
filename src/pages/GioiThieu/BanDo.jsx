@@ -35,13 +35,13 @@ function BanDo() {
     const [dungBanDo, setDungBanDo] = useState(false);
 
     return (
-        <section id="van-phong" aria-label="Bản đồ văn phòng" className="scroll-mt-16 sm:scroll-mt-[68px]">
+        <section id="van-phong" aria-label="Bản đồ văn phòng" className="scroll-mt-menu">
             {/* Tràn hết bề ngang: thông tin bên trái (canh theo lề nội dung trang), bản đồ chiếm phần còn lại bên phải tới mép màn hình */}
             <div className="bg-white lg:flex lg:h-[40rem]">
                 {/* Cột thông tin: điện thoại nằm trên bản đồ */}
-                <div className="flex flex-col p-6 sm:p-8 lg:w-[calc(24rem+max(1.5rem,(100vw-92rem)/2+1.5rem))] lg:flex-none lg:justify-center lg:py-10 lg:pl-[max(1.5rem,calc((100vw-92rem)/2+1.5rem))] lg:pr-10">
+                <div data-hien="trai" className="flex flex-col p-6 sm:p-8 lg:w-[calc(24rem+max(1.5rem,(100vw-92rem)/2+1.5rem))] lg:flex-none lg:justify-center lg:py-10 lg:pl-[max(1.5rem,calc((100vw-92rem)/2+1.5rem))] lg:pr-10">
                     <p className="text-xs font-bold uppercase tracking-wider text-blue-600">Website Design</p>
-                    <h3 className="mt-1 text-xl font-extrabold text-slate-900">Văn phòng Vĩnh Long</h3>
+                    <h3 className="mt-1 text-xl font-bold text-slate-900">Văn phòng Vĩnh Long</h3>
 
                     {/* 4 dòng thông tin: icon màu thật trong ô trắng viền mảnh, nhãn nhỏ, dòng chính đậm, dòng phụ xám; vạch mảnh ngăn giữa các dòng */}
                     <ul className="mt-5 divide-y divide-slate-100">
@@ -53,11 +53,11 @@ function BanDo() {
                                 <div className="min-w-0">
                                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{t.nhan}</p>
                                     {t.href ? (
-                                        <a href={t.href} className="block break-words font-bold text-slate-900 hover:text-blue-600">
+                                        <a href={t.href} className="block break-words font-semibold text-slate-900 hover:text-blue-600">
                                             {t.giaTri}
                                         </a>
                                     ) : (
-                                        <p className="break-words font-bold text-slate-900">{t.giaTri}</p>
+                                        <p className="break-words font-semibold text-slate-900">{t.giaTri}</p>
                                     )}
                                     <p className="text-sm text-slate-500">{t.phu}</p>
                                 </div>
@@ -71,14 +71,14 @@ function BanDo() {
                             href={`https://www.google.com/maps/dir/?api=1&destination=${MA_VI_TRI}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/30 transition hover:bg-blue-500"
                         >
                             <Icon d={ICON.chiDuong} />
                             Chỉ đường
                         </a>
                         <a
                             href="tel:0989264583"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-blue-400 hover:text-blue-600"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600"
                         >
                             <Icon d={ICON.dienThoai} />
                             Gọi trước khi đến

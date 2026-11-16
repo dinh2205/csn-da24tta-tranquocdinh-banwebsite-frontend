@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import bannerSieuSale from '../../assets/banner-mau-website.webp';
+import bannerBlackFriday from '../../assets/banner-black-friday.webp';
 import TabLinhVuc from './TabLinhVuc';
 import BoLoc from './BoLoc';
 import DanhSachMau from './DanhSachMau';
@@ -11,6 +12,7 @@ import SliderBannerDanhMuc from './SliderBannerDanhMuc';
 const BANNER_UU_DAI = {
     dacBiet: { src: bannerSieuSale, alt: 'Siêu giảm giá mẫu website' },
     flashSale: { src: bannerFlashSale, alt: 'Flash sale 24h, giảm lên đến 29%' },
+    blackFriday: { src: bannerBlackFriday, alt: 'Black Friday, siêu sale giảm 50%, từ 20.11 đến 30.11' },
 };
 
 // 3–5. KHU LỌC MẪU: tab lĩnh vực + bộ lọc + danh sách.
@@ -25,6 +27,23 @@ function KhuLocMau({ loc }) {
 
     // Chọn bộ lọc thì trang đứng yên, không bị kéo lên đầu.
     // Đổi danh mục / bật tắt ưu đãi có banner làm banner phía trên đổi chiều cao → bù lại độ cuộn để khung lọc giữ nguyên chỗ trên màn hình
+    // Ẩn bộ lọc (máy tính): danh sách rộng ra 4 mẫu / hàng. Nhớ lựa chọn trên trình duyệt này
+    const [anLoc, setAnLoc] = useState(() => {
+        try {
+            return localStorage.getItem('wd_an_bo_loc') === '1';
+        } catch {
+            return false;
+        }
+    });
+    const doiAnLoc = (an) => {
+        setAnLoc(an);
+        try {
+            localStorage.setItem('wd_an_bo_loc', an ? '1' : '0');
+        } catch {
+            /* bỏ qua */
+        }
+    };
+
     const khungLoc = useRef(null);
     const viTriTruoc = useRef(null);
     const nhoViTri = () => {
@@ -66,13 +85,17 @@ function KhuLocMau({ loc }) {
                 </div>
             )}
 
-            <div className="mx-auto max-w-trang px-4 pb-8 pt-8 sm:px-6 lg:pb-0">
+            <div className={`mx-auto max-w-trang px-4 pb-8 sm:px-6 lg:pb-0 ${coBanner ? 'pt-0' : 'pt-8'}`}>
+                {/* Có banner thì dải lĩnh vực nằm sát ngay dưới banner, không chừa khoảng trống */}
                 {/* 3. TAB LĨNH VỰC */}
                 <TabLinhVuc nganh={loc.boLoc.nganh} onChon={(id) => loc.setBoLoc({ ...loc.boLoc, nganh: id })} />
 
-                <div ref={khungLoc} className="mt-6 grid gap-8 lg:grid-cols-[250px_1fr]">
+                <div ref={khungLoc} className={`mt-6 grid gap-8 ${anLoc ? '' : 'lg:grid-cols-[250px_1fr]'}`}>
                     {/* 4. BỘ LỌC */}
+                    {/* Ẩn bộ lọc chỉ có tác dụng trên máy tính; điện thoại vẫn mở bằng nút "Bộ lọc" */}
+                    <div className={anLoc ? 'lg:hidden' : 'contents'}>
                     <BoLoc
+                        onAn={() => doiAnLoc(true)}
                         boLoc={loc.boLoc}
                         setBoLoc={doiBoLoc}
                         loai={loc.loai}
@@ -85,6 +108,7 @@ function KhuLocMau({ loc }) {
                         kiemTraUuDai={loc.kiemTraUuDai}
                         dsMau={loc.dsMau}
                     />
+                    </div>
 
                     {/* 5. DANH SÁCH MẪU */}
                     <DanhSachMau
@@ -92,11 +116,6 @@ function KhuLocMau({ loc }) {
                         uuDai={loc.boLoc.uuDai}
                         // Nhãn Khuyến mãi / Mẫu mới: chỉ bỏ lọc ưu đãi, trang đứng yên (không đổi banner)
                         onBoUuDai={() => loc.setBoLoc({ ...loc.boLoc, uuDai: '' })}
-                        // Nút "Xem tất cả mẫu" ở dải Siêu sale: xóa hết bộ lọc (về Tất cả) rồi cuộn lên đầu trang
-                        onXemTatCa={() => {
-                            cuonLenDau.current = true;
-                            loc.xoaTatCa();
-                        }}
                         tuKhoa={loc.tuKhoa}
                         onXoaTuKhoa={() => loc.doiThamSo('tim', '')}
                         sapXep={loc.sapXep}
@@ -106,6 +125,8 @@ function KhuLocMau({ loc }) {
                         onXoaTatCa={loc.xoaTatCa}
                         dsMau={loc.dsMau}
                         soDaMua={loc.soDaMua}
+                        anLoc={anLoc}
+                        onHienLoc={() => doiAnLoc(false)}
                         trang={loc.trang}
                         setTrang={loc.setTrang}
                     />

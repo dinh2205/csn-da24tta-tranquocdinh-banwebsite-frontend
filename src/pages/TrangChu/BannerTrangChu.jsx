@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
 import banner2 from '../../assets/banner-mau-website1.webp';
 import banner3 from '../../assets/banner-mau-website2.webp';
+import bannerQR from '../../assets/banner-thanh-toan-qr.webp';
 
 const bannerList = [
     { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
     { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
+    { src: bannerQR, alt: 'Quét mã QR thanh toán nhanh, nhận mẫu website ngay' },
 ];
 // Màu nút mặc định; nut.mau để đổi màu riêng cho banner nền sáng
 const MAU_NUT = 'bg-cyan-400 text-blue-950 shadow-cyan-500/30 hover:bg-cyan-300';

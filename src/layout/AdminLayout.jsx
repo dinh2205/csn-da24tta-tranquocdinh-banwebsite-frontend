@@ -44,12 +44,10 @@ function AdminLayout() {
     ghi('wd_admin_thu_gon', !thuGon);
     setThuGon(!thuGon);
   };
-  // Giao diện tối / sáng: công tắc ở thanh trên, nhớ lựa chọn ở máy (mặc định tối)
-  const [toi, setToi] = useState(() => doc('wd_admin_toi_v5', true));
-  const doiGiaoDien = () => {
-    ghi('wd_admin_toi_v5', !toi);
-    setToi(!toi);
-  };
+  // Giao diện tối / sáng: công tắc ở thanh trên. Mỗi lần vào trang quản trị luôn bắt đầu bằng giao diện TỐI;
+  // bấm công tắc để chuyển sáng (chỉ trong lần mở đó, không ghi nhớ)
+  const [toi, setToi] = useState(true);
+  const doiGiaoDien = () => setToi(!toi);
   // Chữ trong thanh menu ẩn khi thu gọn (chỉ máy tính; điện thoại menu trượt ra luôn đầy đủ)
   const anChu = thuGon ? 'lg:hidden' : '';
   // Số yêu cầu dịch vụ khách vừa gửi / vừa phản hồi mà admin chưa mở xem (số đỏ trên menu)
@@ -94,14 +92,20 @@ function AdminLayout() {
               <Icon d={m.icon} />
               <span className={`whitespace-nowrap ${anChu}`}>{m.ten}</span>
               {m.demMoi && soMoi[m.demMoi] > 0 && (
-                <span className={`ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ring-2 ring-[#1c1e24] ${thuGon ? 'lg:absolute lg:right-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]' : ''}`} title={`${soMoi[m.demMoi]} mục có phản hồi mới`}>
+                <span className={`ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ${thuGon ? 'lg:absolute lg:right-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]' : ''}`} title={`${soMoi[m.demMoi]} mục có phản hồi mới`}>
                   {soMoi[m.demMoi]}
                 </span>
               )}
             </NavLink>
           ))}
         </nav>
-        <div className="space-y-1 p-4">
+        {/* Đáy menu kiểu footer: nền xanh ở trên, cắt chéo với 2 vạch xanh dương + vàng cam, dưới cùng nền trắng (chứa Thu gọn / Đăng xuất) */}
+        <svg viewBox="0 0 256 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-48 w-full" aria-hidden="true">
+          <polygon points="0,62 256,8 256,200 0,200" fill="#2563eb" />
+          <polygon points="0,76 256,22 256,200 0,200" fill="#f7b733" />
+          <polygon points="0,90 256,36 256,200 0,200" fill="#ffffff" />
+        </svg>
+        <div className="day-menu relative z-10 space-y-1 p-4">
           {/* Thu gọn / mở rộng thanh menu (chỉ máy tính) */}
           <button
             type="button"

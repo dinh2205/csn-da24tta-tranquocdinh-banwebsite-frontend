@@ -518,3 +518,63 @@
 /* Ô nút xem / sửa / ẩn trên ảnh thẻ mẫu: luôn nền tối chữ sáng (cả giao diện sáng) */
 .nut-noi, .nut-noi :is(a, button, span) { color: #f1f5f9 !important; }
 .nut-noi :is(a, button):hover { background-color: rgb(255 255 255 / 0.15) !important; }
+
+
+/* Đáy menu trái nền trắng: chữ Thu gọn / Đăng xuất màu navy */
+aside.thanh-ben .day-menu button { color: #08245e !important; font-weight: 600; }
+aside.thanh-ben .day-menu button:hover { background-color: #eef3fc !important; color: #1d4ed8 !important; }
+aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !important; color: #dc2626 !important; }
+
+/* ===== Giao diện tối: hiệu ứng viền khung kiểu Legion Zone =====
+   - 2 thanh ray mảnh dọc sát mép trái / phải (mờ dần ở 2 đầu)
+   - "tai" hình thang ở giữa mép trên (::before)
+   - "bệ" hình thang sáng mờ ở giữa mép dưới (::after)
+   Tất cả mờ nhẹ, không bắt chuột, không che chữ */
+.admin-toi main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(.khu-sang *):not(article) {
+  position: relative;
+  background:
+    linear-gradient(to bottom, transparent 20%, rgb(148 163 184 / 0.16) 30%, rgb(148 163 184 / 0.16) 70%, transparent 80%) left 7px top 0 / 1px 100% no-repeat,
+    linear-gradient(to bottom, transparent 20%, rgb(148 163 184 / 0.16) 30%, rgb(148 163 184 / 0.16) 70%, transparent 80%) right 7px top 0 / 1px 100% no-repeat,
+    linear-gradient(180deg, #181c23 0%, #0e1015 100%);
+}
+.admin-toi main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(.khu-sang *):not(article)::before {
+  content: ''; position: absolute; top: 0; left: 32%; width: 36%; height: 9px; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+  background: linear-gradient(to top, rgb(148 163 184 / 0.35) 0 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+}
+.admin-toi main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(.khu-sang *):not(article)::after {
+  content: ''; position: absolute; bottom: 0; left: 18%; width: 64%; height: 22px; pointer-events: none;
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgb(148 163 184 / 0.32) 0 1px, transparent 1px), linear-gradient(to bottom, rgb(148 163 184 / 0.10), rgb(148 163 184 / 0.02));
+}
+
+/* Giao diện sáng: cùng hiệu ứng viền kiểu Legion Zone (ray dọc 2 mép, tai trên, bệ dưới) nhưng tông xám xanh nhạt trên nền trắng */
+.khu-admin:not(.admin-toi) main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article) {
+  position: relative;
+  background:
+    linear-gradient(to bottom, transparent 20%, rgb(37 99 235 / 0.16) 30%, rgb(37 99 235 / 0.16) 70%, transparent 80%) left 7px top 0 / 1px 100% no-repeat,
+    linear-gradient(to bottom, transparent 20%, rgb(37 99 235 / 0.16) 30%, rgb(37 99 235 / 0.16) 70%, transparent 80%) right 7px top 0 / 1px 100% no-repeat,
+    #fff;
+}
+.khu-admin:not(.admin-toi) main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article)::before {
+  content: ''; position: absolute; top: 0; left: 32%; width: 36%; height: 9px; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+  background: linear-gradient(to top, rgb(37 99 235 / 0.28) 0 1px, transparent 1px), linear-gradient(to bottom, rgb(37 99 235 / 0.08), rgb(37 99 235 / 0.02));
+}
+.khu-admin:not(.admin-toi) main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article)::after {
+  content: ''; position: absolute; bottom: 0; left: 18%; width: 64%; height: 22px; pointer-events: none;
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgb(37 99 235 / 0.25) 0 1px, transparent 1px), linear-gradient(to bottom, rgb(37 99 235 / 0.07), rgb(37 99 235 / 0.01));
+}
+/* Hiệu ứng viền (tai trên, bệ dưới) nằm SAU nội dung: khung tạo lớp riêng (isolate), 2 lớp trang trí z-index -1
+   → vẫn nằm trên nền khung nhưng dưới chữ / ô nhập / nút, không còn đè lên nội dung ở khung thấp */
+.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article) { isolation: isolate; }
+.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article)::before,
+.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article)::after { z-index: -1; }
+/* Thu nhỏ hiệu ứng viền: tai trên thấp hơn, bệ dưới thấp + hẹp hơn để hiện trọn trong khoảng đệm, không bị nội dung che */
+.khu-admin.khu-admin.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article):not(.x)::before { height: 6px; left: 36%; width: 28%; }
+.khu-admin.khu-admin.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article):not(.x)::after { height: 10px; left: 30%; width: 40%; }
+/* Giao diện tối: đáy hộp (nền xám nhạt trong suốt bg-slate-50/60, bg-slate-50/80…) đổi sang nền tối, không còn mảng xám sáng */
+.admin-toi :is(.bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-100\/60, .bg-slate-100\/80):not(.khu-sang *) { background-color: rgb(255 255 255 / 0.04); }
+/* Thanh cuộn tối trong khu quản trị */
+.admin-toi { scrollbar-color: #334155 transparent; }

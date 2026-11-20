@@ -64,16 +64,15 @@ function HeroTongQuan({ soDonCho = 0 }) {
                 <div className="relative hidden h-[30rem] lg:block" style={{ perspective: '1400px' }} aria-hidden="true">
                     {/* Quầng sáng xanh phía sau ảnh: làm ảnh nổi lên khỏi nền tối */}
                     <div className="pointer-events-none absolute left-[10%] top-1/2 h-[70%] w-[90%] -translate-y-1/2 rounded-full bg-[#2563eb]/35 blur-[80px]" />
+                    {/* Bóng đổ mềm dưới tấm ảnh (như tấm màn hình Legion lơ lửng): vệt tối mờ, lệch xuống dưới */}
+                    <div className="pointer-events-none absolute -right-16 bottom-0 left-4 h-16 translate-y-6 rounded-[50%] bg-black/60 blur-2xl" />
                     <div
-                        className="absolute inset-y-0 -right-24 -left-6 overflow-hidden"
+                        className="absolute inset-y-6 -right-16 left-0 overflow-hidden rounded-md ring-1 ring-white/15"
                         style={{
                             transform: 'rotateY(-24deg) rotateX(10deg) rotateZ(-3deg)',
                             transformOrigin: 'left center',
-                            // Mép phải + mép dưới mờ dần vào nền (hòa với nền), phần giữa giữ nguyên màu (vẫn nổi bật)
-                            maskImage: 'linear-gradient(to right, black 70%, transparent), linear-gradient(to bottom, black 72%, transparent)',
-                            WebkitMaskImage: 'linear-gradient(to right, black 70%, transparent), linear-gradient(to bottom, black 72%, transparent)',
-                            maskComposite: 'intersect',
-                            WebkitMaskComposite: 'source-in',
+                            // Không làm mờ mép: ảnh rõ trọn, nổi lên nhờ bóng đổ sâu + viền sáng mảnh
+                            boxShadow: '0 40px 70px -20px rgb(0 0 0 / 0.85), 0 18px 30px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(96 165 250 / 0.12)',
                         }}
                     >
                         {anh && <img src={anh} alt="" className="h-full w-full object-cover object-top" />}

@@ -56,9 +56,9 @@ const Footer = () => {
       <div className="relative grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* Nửa trái: nền xanh dương đậm, cắt chéo ở mép phải (máy tính) */}
         <div className="relative">
-          {/* 3 lớp cùng 1 đường cắt chéo, xếp chồng: vàng cam (dưới cùng, lệch phải nhiều) → xanh ngọc → xanh dương đậm (trên) */}
+          {/* 3 lớp cùng 1 đường cắt chéo, xếp chồng: vàng cam (dưới cùng, lệch phải nhiều) → xanh dương → xanh dương đậm (trên) */}
           <div className="absolute inset-y-0 left-0 right-[-1.75rem] z-0 hidden bg-[#f7b733] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
-          <div className="absolute inset-y-0 left-0 right-[-0.875rem] z-[1] hidden bg-[#22d3ee] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
+          <div className="absolute inset-y-0 left-0 right-[-0.875rem] z-[1] hidden bg-[#2563eb] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
           <div className="absolute inset-0 z-[2] bg-[#08245e] lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
           <div className="relative z-[3] px-6 py-12 sm:px-10 lg:py-14 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-24">
             <Link to="/" className="inline-flex items-center gap-3">

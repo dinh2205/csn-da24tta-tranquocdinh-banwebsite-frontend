@@ -52,7 +52,7 @@ function useHopXo() {
 }
 
 const HOP = 'tb-truot absolute right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl';
-const SO_DO = 'absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white ring-2 ring-[#16181d]';
+const SO_DO = 'absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white';
 const NUT_ICON = 'nut-tren relative rounded-md p-2.5 text-[#c9ccd3] transition hover:bg-white/10 hover:text-white';
 
 // 1. Ô TÌM KIẾM CHUNG
@@ -207,7 +207,7 @@ function ChuongThongBao() {
                 {ds.length > 0 && <span className={SO_DO}>{ds.length > 9 ? '9+' : ds.length}</span>}
             </button>
             {mo && (
-                <div className={`${HOP} w-[min(22rem,calc(100vw-2rem))]`}>
+                <div className={`${HOP} w-[22rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:mt-0 max-sm:w-auto`}>
                     <p className="border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-900">Thông báo ({ds.length})</p>
                     <div className="max-h-80 overflow-y-auto">
                         {ds.length === 0 && <p className="px-4 py-8 text-center text-sm text-slate-400">Không có thông báo mới</p>}
@@ -242,7 +242,7 @@ function NutTinNhan() {
                 {soMoi > 0 && <span className={SO_DO}>{soMoi > 9 ? '9+' : soMoi}</span>}
             </button>
             {mo && (
-                <div className={`${HOP} w-[min(22rem,calc(100vw-2rem))]`}>
+                <div className={`${HOP} w-[22rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:mt-0 max-sm:w-auto`}>
                     <p className="border-b border-slate-200 px-4 py-3 text-sm font-bold text-slate-900">Tin nhắn hỗ trợ</p>
                     <div className="max-h-80 overflow-y-auto">
                         {ganDay.length === 0 && <p className="px-4 py-8 text-center text-sm text-slate-400">Chưa có tin nhắn nào</p>}

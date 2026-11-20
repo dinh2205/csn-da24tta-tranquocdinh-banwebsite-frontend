@@ -1,5 +1,5 @@
 import { loaiList, mauList, nganhList } from '../../data/danhmuc';
-import { tuDongNghia } from '../../data/timKiem';
+import { chuDeLienQuan, tuDongNghia } from '../../data/timKiem';
 import { boDau } from '../../utils/chuyenDoi';
 
 // Từ thừa trong câu gõ, bỏ đi khi tìm
@@ -74,7 +74,39 @@ const chamDiem = (mau, cacTuTim) => {
     return { diem, soCap };
 };
 
-// Lọc + xếp theo độ phù hợp. Từ 2 từ trở lên phải khớp 1 cặp liền nhau; giữ mẫu đạt từ 60% điểm cao nhất
+// ===== TÌM THEO Ý (chủ đề liên quan) =====
+// Mỗi chủ đề: danh sách cụm từ đã tách + bỏ dấu
+const CHU_DE = chuDeLienQuan.map((c) => ({ nganh: c.nganh, cum: c.tu.map((x) => tachTu(x).map(boDau)) }));
+const coCum = (cacTu, cum) => cacTu.some((_, i) => cum.every((c, j) => (cacTu[i + j] ?? '') === c));
+
+// Chủ đề mà câu gõ nhắc tới (có ít nhất 1 cụm của chủ đề nằm trong câu)
+const timChuDe = (cacTuTim) => {
+    const kd = cacTuTim.map(boDau);
+    return CHU_DE.filter((c) => c.cum.some((cum) => coCum(kd, cum)));
+};
+
+// Điểm liên quan: đúng lĩnh vực +4; mỗi cụm cùng chủ đề có trong tên (×1) / mô tả (×0.5); tối đa 8
+const diemLienQuan = (mau, cacChuDe) => {
+    if (!cacChuDe.length) return 0;
+    const ten = tachTu(mau.ten).map(boDau);
+    const moTa = tachTu(mau.moTa ?? '').map(boDau);
+    let d = 0;
+    for (const c of cacChuDe) {
+        if (mau.nganh === c.nganh) d += 4;
+        for (const cum of c.cum) {
+            if (coCum(ten, cum)) d += 1;
+            else if (coCum(moTa, cum)) d += 0.5;
+        }
+    }
+    return Math.min(d, 8);
+};
+
+// Mức liên quan để hiện nhãn (nếu cần): 'dung' = khớp đúng chữ, 'lien-quan' = cùng chủ đề
+export const MUC_LIEN_QUAN = new WeakMap();
+
+// Lọc + xếp theo độ phù hợp:
+//  1. Mẫu khớp ĐÚNG CHỮ (như cũ: từ 2 từ trở lên phải khớp 1 cặp liền nhau, giữ mẫu đạt từ 60% điểm cao nhất) xếp trước
+//  2. Sau đó là mẫu CÙNG CHỦ ĐỀ (vd gõ "giáo dục": mẫu lĩnh vực Giáo dục, mẫu có "IELTS", "khóa học", "trường"...), điểm liên quan càng cao càng lên trước
 export function locTheoTuKhoa(dsMau, tuKhoa) {
     const tatCaTu = tachTu(tuKhoa);
     if (tatCaTu.length === 0) return dsMau;
@@ -84,13 +116,20 @@ export function locTheoTuKhoa(dsMau, tuKhoa) {
     if (cacTuTim.length === 0) return dsMau;
 
     const canCap = cacTuTim.length >= 2;
-    const coDiem = dsMau
-        .map((m) => ({ m, ...chamDiem(m, cacTuTim) }))
-        .filter((x) => x.diem > 0 && (!canCap || x.soCap > 0));
-    const diemCaoNhat = Math.max(0, ...coDiem.map((x) => x.diem));
+    const cacChuDe = timChuDe([...cacTuTim, ...tatCaTu.filter((t) => !laTuBoQua(t))]);
 
-    return coDiem
-        .filter((x) => x.diem >= diemCaoNhat * 0.6)
-        .sort((a, b) => b.diem - a.diem)
-        .map((x) => x.m);
+    const tatCa = dsMau.map((m) => ({ m, ...chamDiem(m, cacTuTim), lq: diemLienQuan(m, cacChuDe) }));
+    const khopChu = tatCa.filter((x) => x.diem > 0 && (!canCap || x.soCap > 0));
+    const diemCaoNhat = Math.max(0, ...khopChu.map((x) => x.diem));
+    const dung = khopChu.filter((x) => x.diem >= diemCaoNhat * 0.6);
+    const daCo = new Set(dung.map((x) => x.m));
+    const lienQuan = tatCa.filter((x) => !daCo.has(x.m) && x.lq >= 1.5);
+
+    dung.forEach((x) => MUC_LIEN_QUAN.set(x.m, 'dung'));
+    lienQuan.forEach((x) => MUC_LIEN_QUAN.set(x.m, 'lien-quan'));
+
+    return [
+        ...dung.sort((a, b) => b.diem + b.lq - (a.diem + a.lq)),
+        ...lienQuan.sort((a, b) => b.lq - a.lq || b.diem - a.diem),
+    ].map((x) => x.m);
 }

@@ -72,15 +72,21 @@ function DaiThongBao() {
         ))}
       </div>
 
-      {/* Loa thông báo cố định ở góc trái: chữ chạy lướt vào phía sau, mép phải mờ dần cho mượt */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center bg-[#1a6fe0] pl-3 pr-2 sm:pl-5" aria-hidden="true">
-        <span className="loa-rung grid h-7 w-7 place-items-center rounded-full bg-[#fbd43b] text-[#0b4fb8] shadow-[0_0_12px_2px_rgba(251,212,59,0.45)] sm:h-8 sm:w-8">
-          <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-[18px] sm:w-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 10v4a1 1 0 0 0 1 1h3l5 4V5L7 9H4a1 1 0 0 0-1 1Z" fill="currentColor" />
+      {/* Khối "THÔNG BÁO" cố định góc trái (nền navy như chân trang) + 2 mũi tên cam / xanh; chữ chạy lướt vào phía sau */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex" aria-hidden="true">
+        <span className="flex items-center gap-2 bg-[#08245e] pl-3 pr-3 sm:pl-6 sm:pr-5">
+          <svg viewBox="0 0 24 24" className="loa-rung h-[18px] w-[18px] text-[#f7b733] sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1ZM6 15l1 5h2.5l-1-4.2" />
             <path d="M16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" />
           </svg>
+          <span className="hidden whitespace-nowrap text-sm font-black uppercase tracking-wider text-white sm:inline">Thông báo</span>
         </span>
-        <span className="absolute inset-y-0 left-full w-8 bg-gradient-to-r from-[#1a6fe0] to-transparent" />
+        {/* 2 mũi tên chồng nhau: cam rồi xanh sáng */}
+        <span className="relative -ml-px w-7 sm:w-9">
+          <span className="absolute inset-y-0 left-0 w-4 bg-[#08245e] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%)] sm:w-5" />
+          <span className="absolute inset-y-0 left-1.5 w-4 bg-[#f7b733] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%,60%_50%)] sm:left-2 sm:w-5" />
+          <span className="absolute inset-y-0 left-3.5 w-4 bg-[#38b6ff] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%,60%_50%)] sm:left-[1.1rem] sm:w-5" />
+        </span>
       </div>
     </div>
   );

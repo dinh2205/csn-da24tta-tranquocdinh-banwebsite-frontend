@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-website-design.webp';
 
-
 // Link footer: trang#id phần / câu hỏi (CuonTrang.jsx cuộn tới đúng chỗ)
 const cot = [
   {
@@ -33,39 +32,69 @@ const cot = [
   },
 ];
 
-// Kiểu chữ tiêu đề footer
-const TIEU_DE = 'text-sm font-bold uppercase tracking-wide text-white';
+// Icon nét mảnh cho dòng liên hệ
+function Icon({ d }) {
+  return (
+    <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 flex-none text-[#4fd8ff]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
 
+const LIEN_HE = [
+  { icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z', noiDung: '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long' },
+  { icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z', noiDung: (<><b className="font-bold text-white">0989 264 583</b> <span className="text-blue-200/70">(8:00 – 22:00)</span></>), href: 'tel:0989264583' },
+  { icon: 'M4 6h16v12H4zM4 7l8 6 8-6', noiDung: 'quocdinhvta@gmail.com', href: 'mailto:quocdinhvta@gmail.com' },
+];
+
+// FOOTER (cảm hứng footer 2 nửa): trái = khối xanh dương đậm của web (logo, giới thiệu, liên hệ có icon),
+// mép phải cắt chéo với 2 vạch màu nhấn (xanh ngọc + vàng cam như logo); phải = nền trắng, 3 cột link,
+// tiêu đề chữ xanh in hoa + gạch nhấn vàng. Dưới cùng: dải navy đậm ghi bản quyền
 const Footer = () => {
   return (
-    <footer className="bg-slate-900 text-sm leading-relaxed text-slate-400">
-      <div className="mx-auto max-w-trang px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div>
-            <div className="flex items-center gap-3">
+    <footer className="relative overflow-hidden bg-white text-sm leading-relaxed">
+      <div className="relative grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        {/* Nửa trái: nền xanh dương đậm, cắt chéo ở mép phải (máy tính) */}
+        <div className="relative isolate">
+          <div className="absolute inset-0 -z-10 bg-[#0b3a91] lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
+          {/* 2 vạch nhấn chéo: xanh ngọc + vàng cam */}
+          <div className="absolute inset-y-0 right-0 -z-20 hidden w-full bg-[#f7b733] lg:block lg:[clip-path:polygon(0_0,calc(100%+0px)_0,calc(92%+0px)_100%,0_100%)] lg:translate-x-6" aria-hidden="true" />
+          <div className="absolute inset-y-0 right-0 -z-10 hidden w-full bg-[#22d3ee] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)] lg:translate-x-3" aria-hidden="true" />
+          <div className="relative bg-[#0b3a91] px-6 py-12 sm:px-10 lg:bg-transparent lg:py-14 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-24">
+            <Link to="/" className="inline-flex items-center gap-3">
               <img src={logo} alt="Website Design" width="480" height="199" loading="lazy" className="h-14 w-auto" />
-              <p>Mẫu website đẹp – Sẵn sàng sử dụng</p>
-            </div>
-            <p className="mt-4 max-w-md">
-              Nền tảng cung cấp mẫu website chuyên nghiệp cho doanh nghiệp, cửa hàng và cá nhân.
-              Chọn mẫu, xem demo trên mọi thiết bị và nhận mã nguồn ngay sau khi thanh toán.
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f7b733]">Mẫu website đẹp</span>
+            </Link>
+            <p className="mt-5 max-w-md text-[15px] text-blue-100">
+              Nền tảng cung cấp mẫu website chuyên nghiệp cho doanh nghiệp, cửa hàng và cá nhân. Chọn mẫu, xem demo trên mọi thiết bị và nhận mã nguồn ngay sau khi thanh toán.
             </p>
-            <ul className="mt-5 space-y-2.5">
-              <li>
-                <span className="font-semibold text-white">0989 264 583</span> (8:00 – 22:00)
-              </li>
-              <li>quocdinhvta@gmail.com</li>
-              <li>327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long</li>
+            <ul className="mt-6 space-y-3 text-[15px] text-blue-50">
+              {LIEN_HE.map((l, i) => (
+                <li key={i} className="flex gap-3">
+                  <Icon d={l.icon} />
+                  {l.href ? (
+                    <a href={l.href} className="transition hover:text-[#4fd8ff]">{l.noiDung}</a>
+                  ) : (
+                    <span>{l.noiDung}</span>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
+        </div>
 
+        {/* Nửa phải: nền trắng, 3 cột link */}
+        <div className="grid gap-10 px-6 py-12 sm:grid-cols-3 sm:px-10 lg:py-14 lg:pl-14 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
           {cot.map((c) => (
             <div key={c.tieuDe}>
-              <h4 className={`border-b border-slate-700 pb-2 ${TIEU_DE}`}>{c.tieuDe}</h4>
-              <ul className="mt-4 space-y-2.5">
+              <h4 className="relative border-b border-slate-200 pb-3 text-sm font-extrabold uppercase tracking-wide text-[#0b3a91]">
+                {c.tieuDe}
+                <span className="absolute -bottom-px left-0 h-1 w-10 rounded-full bg-[#f7b733]" aria-hidden="true" />
+              </h4>
+              <ul className="mt-5 space-y-3 text-[15px] text-slate-600">
                 {c.muc.map(([ten, to]) => (
                   <li key={ten}>
-                    <Link to={to} className="transition hover:text-white">
+                    <Link to={to} className="transition hover:pl-1 hover:text-[#1863ff]">
                       {ten}
                     </Link>
                   </li>
@@ -74,10 +103,11 @@ const Footer = () => {
             </div>
           ))}
         </div>
+      </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 text-center">
-          <p>© 2026 Website Design · Đồ án Thiết kế frontend cho hệ thống bán website</p>
-        </div>
+      {/* Dải bản quyền */}
+      <div className="bg-[#062a6b] px-6 py-4 text-center text-blue-100">
+        © 2026 <b className="font-extrabold text-[#f7b733]">Website Design</b> · Đồ án Thiết kế frontend cho hệ thống bán website
       </div>
     </footer>
   );

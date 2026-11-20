@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { loaiList } from '../../data/danhmuc';
 import { tuKhoaTimNhieu } from '../../data/timKiem';
-import { locTheoTuKhoa } from '../../pages/MauWeb/timKiemMau';
+import { MUC_LIEN_QUAN, locTheoTuKhoa } from '../../pages/MauWeb/timKiemMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
 // Chờ ngừng gõ (ms) rồi mới lọc
@@ -226,7 +226,15 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
                       <img src={m.anh[0]} alt="" loading="lazy" className="h-10 w-16 flex-none rounded-md object-cover object-top ring-1 ring-slate-200" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-slate-800">{m.ten}</span>
-                        <span className="block truncate text-xs text-slate-500">{loaiList.find((l) => l.id === m.loai)?.ten}</span>
+                        <span className="flex items-center gap-1.5 text-xs text-slate-500">
+                          {/* Mức liên quan: khớp đúng chữ / cùng chủ đề */}
+                          {MUC_LIEN_QUAN.get(m) === 'lien-quan' ? (
+                            <span className="flex-none rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-bold text-slate-500">Liên quan</span>
+                          ) : (
+                            <span className="flex-none rounded-full bg-emerald-50 px-1.5 py-px text-[10px] font-bold text-emerald-600">Phù hợp</span>
+                          )}
+                          <span className="truncate">{loaiList.find((l) => l.id === m.loai)?.ten}</span>
+                        </span>
                       </span>
                       <span className="flex-none text-sm font-bold text-red-600">{dinhDangGia(m.gia)}</span>
                     </button>

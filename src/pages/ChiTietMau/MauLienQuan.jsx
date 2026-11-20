@@ -1,12 +1,15 @@
 import TheMau from '../../components/sanpham/TheMau';
 import { useDonHang } from '../../context/DonHangContext';
 
-// Mẫu liên quan: trùng cả lĩnh vực và loại website. Thẻ nhỏ gọn (nho), 4 thẻ / hàng (điện thoại 2)
+// Mẫu liên quan: luôn đủ 4 mẫu (nếu có). Ưu tiên trùng cả lĩnh vực và loại website,
+// thiếu thì lấy thêm mẫu cùng lĩnh vực, rồi mẫu cùng loại; cùng mức thì bán chạy trước.
+// Thẻ nhỏ gọn (nho), 4 thẻ / hàng (điện thoại 2)
 function MauLienQuan({ mau }) {
     const { mauCoLuotBan } = useDonHang();
+    const mucLienQuan = (m) => (m.nganh === mau.nganh && m.loai === mau.loai ? 3 : m.nganh === mau.nganh ? 2 : m.loai === mau.loai ? 1 : 0);
     const lienQuan = mauCoLuotBan
-        .filter((m) => m.id !== mau.id && m.nganh === mau.nganh && m.loai === mau.loai)
-        .sort((a, b) => b.luotBan - a.luotBan)
+        .filter((m) => m.id !== mau.id && mucLienQuan(m) > 0)
+        .sort((a, b) => mucLienQuan(b) - mucLienQuan(a) || b.luotBan - a.luotBan)
         .slice(0, 4);
 
     if (lienQuan.length === 0) return null;

@@ -28,12 +28,12 @@ export const kenhNhanh = [
 // Video hướng dẫn đi kèm mọi mẫu đã mua.
 // youtube: mã video YouTube (phần sau "v=" trong link, vd 'dQw4w9WgXcQ'); để trống = khung video báo "đang cập nhật"
 export const videoHuongDan = [
-    { ten: 'Tải về & mở website trên máy', thoiLuong: '02:18', moTa: 'Tải file zip ở Lịch sử mua hàng, giải nén, bấm đúp index.html. Nên dùng Chrome hoặc Edge. Không cần cài gì thêm.', youtube: 'D1AANWLh2ak' },
-    { ten: 'Đăng nhập quản trị & đổi mật khẩu', thoiLuong: '01:12', moTa: 'Nút "Đăng nhập" trên menu hoặc ở chân trang. Tài khoản admin / admin123. Đổi tên đăng nhập và mật khẩu ngay từ thanh quản trị.', youtube: 'ZSmF_kuAmy0' },
-    { ten: 'Làm quen chế độ chỉnh sửa', thoiLuong: '08:33', moTa: 'Nút Sửa màu cam, ẩn/hiện, ▲▼ đổi thứ tự, ô "+ Thêm". Khung sửa bên trái, xem trước bên phải, Lưu/Hủy. "Xem như khách". Các nút trên thanh quản trị.', youtube: '7FGIXzgnXCY' },
-    { ten: 'Thay chữ, hình ảnh & thông tin phòng khám', thoiLuong: '02:43', moTa: 'Banner, giới thiệu, dịch vụ; bác sĩ, chuyên khoa, khung giờ, cơ sở; tải ảnh và canh ảnh; tên thương hiệu, logo, hotline, mạng xã hội, SEO.', youtube: 'OEyVBQvCPZA' },
-    { ten: 'Sao lưu & chuyển sang máy khác', thoiLuong: '04:50', moTa: 'Nút Sao lưu và Khôi phục. Xóa lịch sử trình duyệt sẽ mất nội dung đã sửa. Bộ nhớ có hạn (khoảng 5MB).', youtube: '3biN2N7meTI' },
-    { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '05:11', moTa: 'Tạo tài khoản Vercel, tải thư mục website lên để có đường link miễn phí cho mọi người xem. Lưu ý: nội dung đã sửa nằm trong trình duyệt của bạn, nên Sao lưu rồi Khôi phục lại trên trang vừa đưa lên.', youtube: 'X6boIuWzBhg' },
+    { ten: 'Tải về & mở website trên máy', thoiLuong: '02:30', moTa: 'Tải file zip ở Lịch sử mua hàng, giải nén, bấm đúp index.html. Nên dùng Chrome hoặc Edge. Không cần cài gì thêm.', youtube: 'D1AANWLh2ak' },
+    { ten: 'Đăng nhập quản trị & đổi mật khẩu', thoiLuong: '03:00', moTa: 'Nút "Đăng nhập" trên menu hoặc ở chân trang. Tài khoản admin / admin123. Đổi tên đăng nhập và mật khẩu ngay từ thanh quản trị.', youtube: 'ZSmF_kuAmy0' },
+    { ten: 'Làm quen chế độ chỉnh sửa', thoiLuong: '05:00', moTa: 'Nút Sửa màu cam, ẩn/hiện, ▲▼ đổi thứ tự, ô "+ Thêm". Khung sửa bên trái, xem trước bên phải, Lưu/Hủy. "Xem như khách". Các nút trên thanh quản trị.', youtube: '7FGIXzgnXCY' },
+    { ten: 'Thay chữ, hình ảnh & thông tin website', thoiLuong: '10:00', moTa: 'Banner, giới thiệu, sản phẩm / dịch vụ; tải ảnh và canh ảnh; tên thương hiệu, logo, hotline, mạng xã hội, SEO.', youtube: 'OEyVBQvCPZA' },
+    { ten: 'Sao lưu & chuyển sang máy khác', thoiLuong: '04:00', moTa: 'Nút Sao lưu và Khôi phục. Xóa lịch sử trình duyệt sẽ mất nội dung đã sửa. Bộ nhớ có hạn (khoảng 5MB).', youtube: '3biN2N7meTI' },
+    { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '06:00', moTa: 'Tạo tài khoản Vercel, tải thư mục website lên để có đường link miễn phí cho mọi người xem. Lưu ý: nội dung đã sửa nằm trong trình duyệt của bạn, nên Sao lưu rồi Khôi phục lại trên trang vừa đưa lên.', youtube: 'X6boIuWzBhg' },
 ];
 
 // GÓC MẸO HAY: video mẹo thiết kế, xem miễn phí (không cần mua mẫu). Mới nhất tự xếp lên đầu.

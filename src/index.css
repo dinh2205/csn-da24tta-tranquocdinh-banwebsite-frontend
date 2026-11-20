@@ -162,8 +162,20 @@
 .chu-chay {
   animation: chu-chay 110s linear infinite;
 }
+/* Loa thông báo góc trái dải: rung nhẹ từng nhịp */
+@keyframes loa-rung {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-14deg) scale(1.08); }
+  80% { transform: rotate(12deg) scale(1.08); }
+  85% { transform: rotate(-8deg); }
+  90% { transform: rotate(6deg); }
+}
+.loa-rung {
+  animation: loa-rung 2.6s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .chu-chay {
+  .chu-chay,
+  .loa-rung {
     animation: none;
   }
 }

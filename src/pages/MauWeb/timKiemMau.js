@@ -75,27 +75,27 @@ const chamDiem = (mau, cacTuTim) => {
 };
 
 // ===== TÌM THEO Ý (chủ đề liên quan) =====
-// Mỗi chủ đề: danh sách cụm từ đã tách + bỏ dấu
-const CHU_DE = chuDeLienQuan.map((c) => ({ nganh: c.nganh, cum: c.tu.map((x) => tachTu(x).map(boDau)) }));
-const coCum = (cacTu, cum) => cacTu.some((_, i) => cum.every((c, j) => (cacTu[i + j] ?? '') === c));
+// Mỗi chủ đề: danh sách cụm từ đã tách (giữ dấu)
+const CHU_DE = chuDeLienQuan.map((c) => ({ nganh: c.nganh, cum: c.tu.map((x) => tachTu(x)) }));
+// Câu gõ có dấu thì so có dấu (tránh "bán" thành "bàn"); gõ không dấu thì so không dấu
+const giongTu = (go, tu) => (coDau(go) ? go === tu : go === boDau(tu));
+const coCum = (cacTu, cum, so) => cacTu.some((_, i) => cum.every((c, j) => cacTu[i + j] !== undefined && so(cacTu[i + j], c)));
 
 // Chủ đề mà câu gõ nhắc tới (có ít nhất 1 cụm của chủ đề nằm trong câu)
-const timChuDe = (cacTuTim) => {
-    const kd = cacTuTim.map(boDau);
-    return CHU_DE.filter((c) => c.cum.some((cum) => coCum(kd, cum)));
-};
+const timChuDe = (cacTuTim) => CHU_DE.filter((c) => c.cum.some((cum) => coCum(cacTuTim, cum, giongTu)));
+const bang = (a, b) => a === b;
 
 // Điểm liên quan: đúng lĩnh vực +4; mỗi cụm cùng chủ đề có trong tên (×1) / mô tả (×0.5); tối đa 8
 const diemLienQuan = (mau, cacChuDe) => {
     if (!cacChuDe.length) return 0;
-    const ten = tachTu(mau.ten).map(boDau);
-    const moTa = tachTu(mau.moTa ?? '').map(boDau);
+    const ten = tachTu(mau.ten);
+    const moTa = tachTu(mau.moTa ?? '');
     let d = 0;
     for (const c of cacChuDe) {
         if (mau.nganh === c.nganh) d += 4;
         for (const cum of c.cum) {
-            if (coCum(ten, cum)) d += 1;
-            else if (coCum(moTa, cum)) d += 0.5;
+            if (coCum(ten, cum, bang)) d += 1;
+            else if (coCum(moTa, cum, bang)) d += 0.5;
         }
     }
     return Math.min(d, 8);

@@ -13,7 +13,7 @@ export const GIAM_DAC_BIET = 50;
 export const laDacBiet = (mau) => !mau.suKienTuTao && !mau.blackFridayGiam && phanTramGiam(mau) === GIAM_DAC_BIET;
 // Thời gian gốc của 2 sự kiện có sẵn, dạng YYYY-MM-DD (cả ngày: 00:00 ngày đầu → 23:59:59 ngày cuối).
 // Admin sửa ở /admin/khuyen-mai thì lấy bản đã sửa (data/suKienKM.js, docSuaGoc), nên luôn gọi hàm thoiGian...() khi cần, không lưu sẵn
-const GOC_SIEU_SALE = { batDau: '2026-11-01', ketThuc: '2026-11-20' };
+const GOC_SIEU_SALE = { batDau: '2026-11-20', ketThuc: '2026-11-30' };
 const GOC_BLACK_FRIDAY = { batDau: '2026-11-20', ketThuc: '2026-11-30' };
 const thoiGianGoc = (id, goc) => moc(docSuaGoc(id)?.batDau ? docSuaGoc(id) : goc);
 // { batDau, ketThuc } tính bằng mili giây

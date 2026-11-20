@@ -208,10 +208,7 @@ function ThongTinCaNhan() {
                     <div className="max-w-md space-y-4">
                         <BaoThanhCong chu={baoMatKhau} />
                         {khoaMatKhau && (
-                            <p className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
-                                <Icon d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" className="mt-0.5 h-4 w-4 flex-none" />
-                                Bạn đang đăng nhập bằng Google nên không đổi mật khẩu ở đây được.
-                            </p>
+                            <p className="text-sm text-slate-500">Tài khoản này đăng nhập bằng Google nên không có mật khẩu riêng.</p>
                         )}
                         <TruongMatKhau id="matKhauCu" nhan="Mật khẩu hiện tại" value={matKhau.cu} onChange={doiMatKhau('cu')} loi={loiMatKhau.cu} autoComplete="current-password" disabled={khoaMatKhau} />
                         <div>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import laptop from '../../assets/gioi-thieu/thiet-bi-laptop.webp';
 import mayTinhBang from '../../assets/gioi-thieu/thiet-bi-may-tinh-bang.webp';
 import dienThoai from '../../assets/gioi-thieu/thiet-bi-dien-thoai.webp';
-import { DuongSong, MangXanh, SongDuoi } from './HoaVanNen';
+import { MangXanh, SongDuoi } from './HoaVanNen';
 
 // 3. SỨ MỆNH & ƯỚC MƠ: tiêu đề giữa + gạch nhấn; máy tính: trái là cụm 3 thiết bị, phải là câu dẫn xanh dương, 4 đoạn, 3 tiêu chí (điện thoại: chữ trước) bay lơ lửng
 // (.troi-noi trong index.css) trên vòng tròn xanh nhạt. Cùng bảng 3 tông màu với HinhThanh.jsx
@@ -25,24 +25,17 @@ function SuMenh() {
             {/* Trang trí SVG (HoaVanNen.jsx): mảng giọt nước sau cụm thiết bị (trái), chùm sóng mảnh bên phải,
                 sóng navy ở mép dưới nối liền xuống phần "Chúng tôi là ai" */}
             <MangXanh lat className="-left-48 top-24 h-[44rem] w-[44rem]" />
-            <DuongSong className="-right-24 top-10 h-40 w-[56rem] max-w-none" />
             <SongDuoi mau="#0f2b66" />
             <div className="relative mx-auto max-w-trang px-trang pb-28 pt-16 sm:pb-36 sm:pt-20">
-                <div data-hien className="text-center">
-                    <h2 className="text-3xl font-black uppercase tracking-tight text-[#1E293B] sm:text-4xl">
-                        Sứ mệnh <span className="text-[#2563EB]">&amp;</span> ước mơ
-                    </h2>
-                    <span className="mx-auto mt-5 block h-1.5 w-24 rounded-full bg-linear-to-r from-[#2563EB] to-[#93C5FD]" aria-hidden="true" />
-                </div>
-
-                <div className="mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+                <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
                     <div data-hien="phai" className="lg:order-2">
-                        <p className="text-xl font-extrabold leading-snug text-[#2563EB] sm:text-2xl">
-                            Ngay từ ngày đầu,
-                            <br />
-                            Website Design đã chọn cho mình một sứ mệnh
-                        </p>
-                        <div className="mt-6 space-y-5 text-base leading-[1.8] text-[#1E293B]/80 sm:text-[17px]">
+                        {/* Tiêu đề nằm trên cột chữ bên phải, canh giữa cột */}
+                        <div className="mb-8 text-center">
+                            <h2 className="text-3xl font-black uppercase tracking-tight text-[#2563EB] sm:text-4xl">
+                                Sứ mệnh và ước mơ
+                            </h2>
+                        </div>
+                        <div className="space-y-5 text-base leading-[1.8] text-[#1E293B]/80 sm:text-[17px]">
                             <p>
                                 Giúp bất kỳ ai cũng có thể sở hữu một website chuyên nghiệp: chọn mẫu ưng ý, xem demo thật, thanh toán và dùng ngay, không cần biết lập trình.
                             </p>

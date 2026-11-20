@@ -26,7 +26,7 @@ function CacTrangMau({ dsTrang }) {
     return (
         <section className="mt-6">
             <div className="mb-3 flex items-center justify-between gap-4">
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-extrabold text-[#1d4ed8]">
                     Các trang của mẫu <span className="text-sm font-medium text-slate-400">({dsTrang.length})</span>
                 </h2>
                 {dsTrang.length > 4 && (

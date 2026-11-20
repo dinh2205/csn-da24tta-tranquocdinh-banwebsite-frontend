@@ -5,40 +5,39 @@ import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { tinhTienDon } from '../../data/donHang';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { doc, ghi } from '../../utils/luuTru';
+import { GIA_TRI_VOUCHER, MOC_DOI_QUA, doiVoucher, voucherCuaToi } from '../../utils/voucherDiem';
 import nenDiem from '../../assets/nen-diem-thuong.webp';
 
-const MOC_DOI_QUA = 500; // số điểm cho 1 lần đổi
-const GIA_TRI_VOUCHER = 50000;
-// Các lần đã đổi quà, lưu theo email: wd_doi_qua: { 'email@gmail.com': [{ ngay, diem, ma }], ... }
-const KHOA_DOI_QUA = 'wd_doi_qua';
-
-// Mã voucher ngẫu nhiên, vd WD-7K3Q9P
-const taoMaVoucher = () => `WD-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+const ngayVN = (iso) => iso.split('-').reverse().join('/');
 
 // Tổng quan → THẺ ĐIỂM THƯỞNG (nền ảnh hộp quà xanh).
-// 1.000 đ đã chi = 1 điểm, đủ MOC_DOI_QUA điểm thì đổi 1 voucher
+// 1.000 đ đã chi = 1 điểm, đủ MOC_DOI_QUA điểm thì đổi 1 voucher (dùng ở ô mã giảm giá trong giỏ hàng, 1 lần)
 function TheDiemThuong() {
     const { user } = useTaiKhoan();
     const { donCuaToi } = useDonHang();
-    const [doiQua, setDoiQua] = useState(() => doc(KHOA_DOI_QUA, {}));
+    const [lanDaDoi, setLanDaDoi] = useState(() => voucherCuaToi(user.email));
     const [hoiDoi, setHoiDoi] = useState(false);
     const [voucherMoi, setVoucherMoi] = useState(null); // mã vừa đổi xong: hiện hộp báo thành công
+    const [moLichSu, setMoLichSu] = useState(false);
+    const [daChep, setDaChep] = useState(null);
 
     // Điểm còn lại = điểm tích lũy từ các đơn - điểm đã dùng đổi quà
     const diemTichLuy = Math.floor(donCuaToi.reduce((tong, d) => tong + tinhTienDon(d).tong, 0) / 1000);
-    const lanDaDoi = doiQua[user.email] ?? [];
     const diem = diemTichLuy - lanDaDoi.reduce((tong, l) => tong + l.diem, 0);
     const duDiem = diem >= MOC_DOI_QUA;
 
     // Xác nhận đổi: ghi thêm 1 lần đổi (trừ MOC_DOI_QUA điểm, kèm mã voucher) vào localStorage
     const xacNhanDoi = () => {
-        const ma = taoMaVoucher();
-        const moi = { ...doiQua, [user.email]: [...lanDaDoi, { ngay: new Date().toISOString().slice(0, 10), diem: MOC_DOI_QUA, ma }] };
-        setDoiQua(moi);
-        ghi(KHOA_DOI_QUA, moi);
+        const ma = doiVoucher(user.email);
+        setLanDaDoi(voucherCuaToi(user.email));
         setHoiDoi(false);
         setVoucherMoi(ma);
+    };
+
+    const chepMa = (ma) => {
+        navigator.clipboard?.writeText(ma).catch(() => {});
+        setDaChep(ma);
+        setTimeout(() => setDaChep((x) => (x === ma ? null : x)), 1500);
     };
 
     return (
@@ -81,8 +80,57 @@ function TheDiemThuong() {
                     >
                         Đổi quà
                     </button>
-                    {lanDaDoi.length > 0 && <p className="mt-1.5 text-[11px] font-semibold text-white drop-shadow">Đã đổi {lanDaDoi.length} voucher</p>}
+                    {lanDaDoi.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => setMoLichSu(true)}
+                            className="mx-auto mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-white underline-offset-2 drop-shadow hover:underline"
+                        >
+                            Đã đổi {lanDaDoi.length} voucher · Xem lịch sử
+                            <Icon d="M9 6l6 6-6 6" className="h-3 w-3" strokeWidth={2.5} />
+                        </button>
+                    )}
                 </div>
+
+                {/* Hộp LỊCH SỬ ĐỔI QUÀ: các voucher đã đổi (mới nhất trước), trạng thái chưa dùng / đã dùng cho đơn nào */}
+                {moLichSu && (
+                    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={(e) => e.target === e.currentTarget && setMoLichSu(false)}>
+                        <div role="dialog" aria-modal="true" aria-label="Lịch sử đổi quà" className="tb-truot flex max-h-[85vh] w-full max-w-md flex-col rounded-2xl bg-white text-left text-slate-800 shadow-2xl">
+                            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                                <div>
+                                    <h2 className="text-lg font-extrabold text-slate-900">Lịch sử đổi quà</h2>
+                                    <p className="text-xs text-slate-500">Dán mã vào ô "Mã giảm giá" khi thanh toán</p>
+                                </div>
+                                <button type="button" onClick={() => setMoLichSu(false)} aria-label="Đóng" className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
+                                    <Icon d="M6 6l12 12M18 6L6 18" className="h-5 w-5" />
+                                </button>
+                            </div>
+                            {/* Mỗi voucher 1 dòng gọn: tem giá trị | mã + ngày | nút chép (đã dùng thì mờ đi) */}
+                            <ul className="space-y-2 overflow-y-auto p-4">
+                                {[...lanDaDoi].reverse().map((v) => (
+                                    <li key={v.ma} className={`flex items-center gap-3 rounded-xl border p-2.5 ${v.daDung ? 'border-slate-100 bg-slate-50 opacity-60' : 'border-blue-100 bg-blue-50/40'}`}>
+                                        <span className={`flex h-11 w-14 flex-none items-center justify-center rounded-lg text-sm font-black text-white ${v.daDung ? 'bg-slate-400' : 'bg-blue-600'}`}>
+                                            {GIA_TRI_VOUCHER / 1000}K
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                            <p className={`font-mono text-[15px] font-black tracking-wider ${v.daDung ? 'text-slate-500 line-through' : 'text-slate-900'}`}>{v.ma}</p>
+                                            <p className="text-xs text-slate-400">{v.daDung ? `Đã dùng · đơn #${v.daDung.maDon}` : ngayVN(v.ngay)}</p>
+                                        </div>
+                                        {!v.daDung && (
+                                            <button
+                                                type="button"
+                                                onClick={() => chepMa(v.ma)}
+                                                className={`flex-none rounded-lg px-3 py-1.5 text-xs font-bold transition ${daChep === v.ma ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-blue-600 ring-1 ring-blue-200 hover:bg-blue-600 hover:text-white'}`}
+                                            >
+                                                {daChep === v.ma ? 'Đã chép' : 'Chép'}
+                                            </button>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                )}
 
                 {/* Hộp hỏi lại khi bấm Đổi quà */}
                 {hoiDoi && (
@@ -110,7 +158,7 @@ function TheDiemThuong() {
                                 <p className="text-xs font-medium text-slate-500">Mã voucher của bạn</p>
                                 <p className="mt-0.5 text-2xl font-black tracking-widest text-blue-700">{voucherMoi}</p>
                             </div>
-                            <p className="mt-3 text-xs text-slate-400">Mã cũng được gửi về {user.email}</p>
+                            <p className="mt-3 text-xs text-slate-400">Nhập mã ở ô "Mã giảm giá" khi thanh toán. Xem lại mã bất cứ lúc nào ở "Xem lịch sử".</p>
                             <button
                                 type="button"
                                 autoFocus

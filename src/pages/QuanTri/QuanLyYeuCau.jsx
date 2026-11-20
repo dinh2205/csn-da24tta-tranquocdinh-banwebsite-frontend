@@ -6,6 +6,7 @@ import { useDongBo } from '../../utils/useDongBo';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daChotGia, daXong, danhDauDaXem, docYeuCau, tienYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
 import ChiTietYeuCau from './ChiTietYeuCau';
 import { O_NHAP, THE } from './mauQuanTri';
+import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 // Quản trị – Yêu cầu dịch vụ (/admin/yeu-cau-dich-vu): 4 ô số liệu + bảng yêu cầu khách đặt ở trang Hỗ trợ,
 // tab Chờ chốt giá / Đang xử lý / Đã hoàn thành, ô tìm. Bấm 1 dòng mở khung chi tiết (ghi giá, ghi chú, hoàn thành).
@@ -51,14 +52,14 @@ function QuanLyYeuCau() {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            <h1 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">Yêu cầu dịch vụ</h1>
+            <BannerQuanTri tieuDe="Yêu cầu dịch vụ" />
 
             {/* 1. 4 Ô SỐ LIỆU */}
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <OThongKe ten="Chờ chốt giá" so={dem('cho')} phu="Cần báo giá cho khách" mauSo="text-amber-500" mauVach="bg-amber-400" />
-                <OThongKe ten="Đang xử lý" so={dem('dang')} phu={tien.choThu > 0 ? `Chờ thu ${dinhDangGia(tien.choThu)}` : 'Đã chốt giá, đang làm'} mauSo="text-violet-600" mauVach="bg-violet-500" />
-                <OThongKe ten="Đã hoàn thành" so={dem('xong')} phu="Đã bàn giao" mauSo="text-emerald-600" mauVach="bg-emerald-500" />
-                <OThongKe ten="Doanh thu dịch vụ" so={dinhDangGia(tien.daThu)} phu="Từ yêu cầu đã hoàn thành" mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
+                <OThongKe ten="Chờ chốt giá" so={dem('cho')} mauSo="text-amber-500" mauVach="bg-amber-400" />
+                <OThongKe ten="Đang xử lý" so={dem('dang')} mauSo="text-violet-600" mauVach="bg-violet-500" />
+                <OThongKe ten="Đã hoàn thành" so={dem('xong')} mauSo="text-emerald-600" mauVach="bg-emerald-500" />
+                <OThongKe ten="Doanh thu dịch vụ" so={dinhDangGia(tien.daThu)} mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
             </div>
 
             {/* 2. BẢNG YÊU CẦU: tab giai đoạn + ô tìm */}
@@ -100,7 +101,7 @@ function QuanLyYeuCau() {
                 {hien.length === 0 ? (
                     <div className="px-6 py-16 text-center">
                         <p className="font-semibold text-slate-600">{ds.length === 0 ? 'Chưa có yêu cầu nào' : 'Không có yêu cầu phù hợp'}</p>
-                        <p className="mt-1 text-sm text-slate-400">{ds.length === 0 ? 'Khách bấm "Đặt dịch vụ" ở trang Hỗ trợ sẽ hiện ở đây.' : 'Thử bỏ bộ lọc hoặc đổi từ khóa tìm.'}</p>
+                        {ds.length > 0 && <p className="mt-1 text-sm text-slate-400">Thử bỏ bộ lọc hoặc đổi từ khóa tìm.</p>}
                     </div>
                 ) : (
                     <div className="overflow-x-auto">

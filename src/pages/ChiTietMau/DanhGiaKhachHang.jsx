@@ -31,7 +31,7 @@ function DanhGiaKhachHang({ mau }) {
     if (dsHien.length === 0) {
         return (
             <section className="mt-10">
-                <h2 className="text-xl font-bold text-slate-900">Đánh giá của khách hàng</h2>
+                <h2 className="text-xl font-extrabold text-[#1d4ed8]">Đánh giá của khách hàng</h2>
                 <div className="mt-4 rounded-2xl border border-dashed border-slate-200 bg-white p-6 text-center shadow-sm">
                     <p className="font-semibold text-slate-700">Chưa có đánh giá nào</p>
                     <p className="mt-1 text-sm text-slate-500">Mẫu mới được cập nhật. Mua mẫu và là người đầu tiên đánh giá nhé!</p>
@@ -42,7 +42,7 @@ function DanhGiaKhachHang({ mau }) {
 
     return (
         <section className="mt-10">
-            <h2 className="text-xl font-bold text-slate-900">Đánh giá của khách hàng</h2>
+            <h2 className="text-xl font-extrabold text-[#1d4ed8]">Đánh giá của khách hàng</h2>
 
             {/* 4.1 Điểm trung bình */}
             <div className="mt-4 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

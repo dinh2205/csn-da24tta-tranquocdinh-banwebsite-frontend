@@ -117,8 +117,9 @@ function KhungBanChay({ soLuong = 6 }) {
           <span className="pointer-events-none absolute bottom-0 left-full h-3 w-3 bg-[radial-gradient(circle_at_100%_0,transparent_11.5px,#17327a_12px)]" aria-hidden="true" />
           {/* "Khung cá mập": con cá mập ngồi ĐÈ lên góc trái trên của khung chữ (bụng cá phủ lên mép khung),
               khung chữ đè lên trên, viền dày xanh dương cùng màu con cá + viền trắng mảnh như viền sticker của cá */}
-          <ConCaMap className="pointer-events-none absolute -left-2 -top-14 z-20 h-24 w-auto drop-shadow-lg sm:-left-3 sm:-top-[4.75rem] sm:h-32" />
-          <span className="relative z-10 block rounded-full border-[5px] border-[#1d4ed8] bg-[#0a1d47] py-2 pl-10 pr-6 shadow-lg shadow-black/30 ring-2 ring-white sm:py-3 sm:pl-16 sm:pr-10">
+          {/* Cá nằm lệch ra ngoài bên trái khung, chỉ phần bụng + hàm đè lên góc trái trên của khung chữ */}
+          <ConCaMap className="pointer-events-none absolute -left-4 -top-8 z-20 h-[4.75rem] w-auto drop-shadow-lg sm:-left-7 sm:-top-9 sm:h-[6.5rem] lg:-top-10 lg:h-28" />
+          <span className="relative z-10 block rounded-full border-[5px] border-[#1d4ed8] bg-[#0a1d47] py-2 pl-12 pr-6 shadow-lg shadow-black/30 ring-2 ring-white sm:py-3 sm:pl-[4.5rem] sm:pr-12 lg:pl-20">
             Mẫu <span className="text-[#4fd8ff]">bán chạy</span>
           </span>
         </h2>

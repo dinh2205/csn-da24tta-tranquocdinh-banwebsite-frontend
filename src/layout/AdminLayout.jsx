@@ -44,10 +44,10 @@ function AdminLayout() {
     ghi('wd_admin_thu_gon', !thuGon);
     setThuGon(!thuGon);
   };
-  // Giao diện tối / sáng (nút mặt trời – mặt trăng ở thanh trên), nhớ lựa chọn ở máy
-  const [toi, setToi] = useState(() => doc('wd_admin_toi', false));
+  // Giao diện tối / sáng: công tắc ở thanh trên, nhớ lựa chọn ở máy (mặc định tối)
+  const [toi, setToi] = useState(() => doc('wd_admin_toi_v5', true));
   const doiGiaoDien = () => {
-    ghi('wd_admin_toi', !toi);
+    ghi('wd_admin_toi_v5', !toi);
     setToi(!toi);
   };
   // Chữ trong thanh menu ẩn khi thu gọn (chỉ máy tính; điện thoại menu trượt ra luôn đầy đủ)
@@ -59,24 +59,24 @@ function AdminLayout() {
   if (!laAdmin) return <Navigate to="/admin/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Tài khoản đang đăng nhập không có quyền quản trị' }} />;
 
   return (
-    // Tông navy: nền trang trắng xám #eef1f5, thanh bên + thanh trên #0b163a, thẻ nội dung vẫn trắng
-    <div className={`khu-admin ${toi ? 'admin-toi' : ''} flex min-h-screen bg-[#0b163a] text-slate-800`}>
+    // Bố cục kiểu SkillSet: nền tím xám rất nhạt, thanh menu là khung trắng nổi bo góc, thanh trên trong suốt, điểm nhấn tím #2563eb
+    <div className={`khu-admin ${toi ? 'admin-toi' : ''} flex min-h-screen bg-[#16181d] text-slate-800`}>
       {/* Logo khởi động mỗi lần vừa vào khu quản trị (chuyển giữa các mục bên trong không chạy lại) */}
       <ManHinhKhoiDong />
       {/* 1. THANH BÊN: cố định trên máy tính, trượt ra khi bấm nút ☰ trên màn hẹp.
           Nền navy đậm, mục đang chọn: nền sáng mờ + chữ và vạch xanh ngọc bên trái */}
       <aside
-        className={`thanh-ben fixed inset-y-0 left-0 z-40 flex w-64 flex-none flex-col border-r border-white/10 bg-[#0b163a] transition-[transform,width] duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${thuGon ? 'lg:w-[4.75rem]' : ''} ${moMenu ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+        className={`thanh-ben fixed inset-y-0 left-0 z-40 flex w-64 flex-none flex-col bg-[#1c1e24] transition-[transform,width] duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${thuGon ? 'lg:w-[4.75rem]' : ''} ${moMenu ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
           }`}
       >
         {/* Vùng logo */}
         <Link
           to="/"
-          className={`vung-logo relative flex h-[4.5rem] items-center justify-center -mr-px overflow-hidden border-b border-white/10 bg-[#0b163a] px-5 ${thuGon ? 'lg:px-2' : ''}`}
+          className={`vung-logo relative flex h-24 items-center justify-center overflow-hidden px-5 ${thuGon ? 'lg:px-2' : ''}`}
         >
           <img src={logo} alt="Website Design – về trang bán hàng" className={`relative h-10 w-auto ${thuGon ? 'lg:h-6' : ''}`} />
         </Link>
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+        <nav className="flex-1 overflow-y-auto pt-4">
           {menu.map((m) => (
             <NavLink
               key={m.ten}
@@ -85,30 +85,30 @@ function AdminLayout() {
               onClick={() => setMoMenu(false)}
               title={thuGon ? m.ten : undefined}
               className={({ isActive }) =>
-                `relative flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-semibold transition ${thuGon ? 'lg:justify-center lg:px-0' : ''} ${isActive
-                  ? 'muc-dang-chon bg-white/10 text-cyan-300 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-cyan-400'
-                  : 'muc-menu text-blue-100/75 hover:bg-white/5 hover:text-white'
+                `relative flex h-[4.25rem] items-center gap-4 px-7 text-base font-semibold transition ${thuGon ? 'lg:justify-center lg:px-0' : ''} ${isActive
+                  ? 'muc-dang-chon bg-[#2e3038] text-white'
+                  : 'muc-menu text-[#c9ccd3] hover:bg-[#25272e] hover:text-white'
                 }`
               }
             >
               <Icon d={m.icon} />
               <span className={`whitespace-nowrap ${anChu}`}>{m.ten}</span>
               {m.demMoi && soMoi[m.demMoi] > 0 && (
-                <span className={`ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ring-2 ring-[#0b163a] ${thuGon ? 'lg:absolute lg:right-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]' : ''}`} title={`${soMoi[m.demMoi]} mục có phản hồi mới`}>
+                <span className={`ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ring-2 ring-[#1c1e24] ${thuGon ? 'lg:absolute lg:right-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]' : ''}`} title={`${soMoi[m.demMoi]} mục có phản hồi mới`}>
                   {soMoi[m.demMoi]}
                 </span>
               )}
             </NavLink>
           ))}
         </nav>
-        <div className="space-y-1 border-t border-white/10 p-3">
+        <div className="space-y-1 p-4">
           {/* Thu gọn / mở rộng thanh menu (chỉ máy tính) */}
           <button
             type="button"
             onClick={doiThuGon}
             title={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
             aria-label={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
-            className={`hidden w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-blue-100/70 transition hover:bg-white/5 hover:text-white lg:flex ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
+            className={`hidden w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-[#25272e] hover:text-white lg:flex ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
           >
             <Icon d={thuGon ? 'M13 6l6 6-6 6M5 6l6 6-6 6' : 'M11 18l-6-6 6-6M19 18l-6-6 6-6'} />
             <span className={`whitespace-nowrap ${anChu}`}>Thu gọn menu</span>
@@ -117,7 +117,7 @@ function AdminLayout() {
             type="button"
             onClick={() => setHoiDangXuat(true)}
             title={thuGon ? 'Đăng xuất' : undefined}
-            className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300 ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
+            className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-red-500/10 hover:text-red-400 ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
           >
             <Icon d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" />
             <span className={`whitespace-nowrap ${anChu}`}>Đăng xuất</span>
@@ -128,8 +128,9 @@ function AdminLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* 2. THANH TRÊN */}
-        <header className="thanh-tren sticky top-0 z-20 flex h-[4.5rem] items-center gap-3 border-b border-white/10 bg-[#0b163a] px-4 sm:px-6">
-          <button type="button" onClick={() => setMoMenu(true)} aria-label="Mở menu" className="relative rounded-lg p-2 text-white hover:bg-white/10 lg:hidden">
+        {/* Trang Tin nhắn hỗ trợ: ẩn thanh trên trên máy tính để khung chat chiếm trọn màn hình (điện thoại vẫn giữ nút ☰ mở menu) */}
+        <header className={`thanh-tren relative z-20 flex h-20 items-center gap-3 bg-[#16181d] px-4 sm:px-6 ${location.pathname.startsWith('/admin/phieu-ho-tro') ? 'lg:hidden' : ''}`}>
+          <button type="button" onClick={() => setMoMenu(true)} aria-label="Mở menu" className="relative rounded-lg p-2 text-[#c9ccd3] hover:bg-white/10 lg:hidden">
             <Icon d="M4 6h16M4 12h16M4 18h16" />
           </button>
           <ThanhTrenAdmin user={user} onDangXuat={() => setHoiDangXuat(true)} toi={toi} onDoiGiaoDien={doiGiaoDien} />
@@ -137,7 +138,7 @@ function AdminLayout() {
 
         {/* 3. NỘI DUNG TRANG CON */}
         {/* Vùng nội dung: nền trắng xám, bo góc trái trên (nền navy của menu + thanh trên lộ ra ở góc), overflow-clip để khung trắng bên trong cũng bo theo */}
-        <main className="vung-noi-dung min-w-0 flex-1 overflow-clip rounded-tl-3xl bg-[#eef1f5] p-4 sm:p-6">
+        <main className={`vung-noi-dung min-w-0 flex-1 overflow-clip p-4 sm:p-6 ${location.pathname === '/admin' || location.pathname === '/admin/' ? '' : 'trang-con'}`}>
           <Outlet />
         </main>
       </div>

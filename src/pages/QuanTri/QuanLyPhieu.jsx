@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import KhungTraoDoi from '../../components/chung/KhungTraoDoi';
 import ChamDo from '../../components/quantri/ChamDo';
 import { boDau } from '../../utils/chuyenDoi';
 import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, TRANG_THAI_PHIEU, capNhatPhieu, danhDauDaXemPhieu, docPhieu, layTrangThaiPhieu, thuHoiTin } from '../../utils/phieuHoTro';
 import { useDongBo } from '../../utils/useDongBo';
 import { O_NHAP, layMauTT } from './mauQuanTri';
+import { anhKhachMau, themKhachMauMotLan } from '../../data/khachMau';
+import { dichVuThem } from '../../data/hoTro';
+import { themYeuCau } from '../../utils/yeuCauDichVu';
+
+// Phân loại cuộc trò chuyện: "Trò chuyện" (chung) + 6 dịch vụ ở trang Hỗ trợ
+const LOAI_DV = ['Trò chuyện', ...dichVuThem.map((d) => d.ten)];
 
 // Quản trị – Tin nhắn hỗ trợ (/admin/phieu-ho-tro): các cuộc chat khách gửi từ khung chat góc dưới phải trang bán hàng.
 // Dòng có chấm đỏ: khách vừa nhắn. Bấm 1 cuộc: đọc tin, trả lời (khách thấy ngay trong khung chat, nút chat có số đỏ),
@@ -21,13 +27,14 @@ function Icon({ d, className = 'h-5 w-5' }) {
     );
 }
 
-function NhanTT({ id }) {
-    return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${layMauTT(id).nhan}`}>{layTrangThaiPhieu(id).ten}</span>;
+function NhanTT({ id, nho = false }) {
+    return <span className={`inline-block flex-none whitespace-nowrap rounded-full font-bold ${nho ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs'} ${layMauTT(id).nhan}`}>{layTrangThaiPhieu(id).ten}</span>;
 }
 
 // Ảnh đại diện chữ cái đầu tên khách, màu cố định theo tên
 const MAU_AVT = ['bg-cyan-500', 'bg-violet-500', 'bg-rose-500', 'bg-amber-500', 'bg-emerald-500', 'bg-blue-500', 'bg-indigo-500', 'bg-teal-500'];
-function Avt({ ten = '', className = 'h-11 w-11 text-base' }) {
+function Avt({ ten = '', anh, className = 'h-11 w-11 text-base' }) {
+    if (anh) return <img src={anh} alt="" className={`flex-none rounded-full object-cover ${className}`} />;
     const chu = ten.trim().split(/\s+/).pop()?.[0]?.toUpperCase() ?? '?';
     const mau = MAU_AVT[[...ten].reduce((t, c) => t + c.charCodeAt(0), 0) % MAU_AVT.length];
     return <span className={`flex flex-none items-center justify-center rounded-full font-bold text-slate-900 ${mau} ${className}`} aria-hidden="true">{chu}</span>;
@@ -54,21 +61,56 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
         onDoi(p.ma, { trangThai: 'da-tra-loi' }, { noiDung: noiDung.trim() }, 'Đã gửi trả lời cho khách');
         setTraLoi('');
     };
-    const nutDau = 'rounded-lg p-2 text-white/85 transition hover:bg-white/15 hover:text-white';
+    const nutDau = 'rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900';
 
     return (
         <div className="flex min-h-0 min-w-0 flex-col">
             {/* Đầu khung: nền xanh dương đặc */}
-            <div className="flex items-center gap-3 bg-blue-600 px-4 py-3.5 sm:px-5">
+            <div className="flex items-center gap-3 border-b border-slate-200 bg-[#181c23] px-4 py-3.5 sm:px-5">
                 <button type="button" onClick={onDong} aria-label="Quay lại danh sách" className={`${nutDau} lg:hidden`}>
                     <Icon d="M19 12H5M12 19l-7-7 7-7" />
                 </button>
-                <Avt ten={p.hoTen} className="h-11 w-11 text-base ring-2 ring-white/40" />
+                <Avt ten={p.hoTen} anh={anhKhachMau(p.email)} className="h-11 w-11 text-base" />
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-base font-bold text-white sm:text-lg">{p.hoTen}</p>
-                    <p className="truncate text-xs text-blue-100 sm:text-sm">
-                        {p.email || p.sdt || 'Khách chưa để lại liên hệ'} · {p.ma} · {p.loai}
+                    <p className="truncate text-base font-semibold text-slate-900 sm:text-lg">{p.hoTen}</p>
+                    <p className="truncate text-xs text-slate-500 sm:text-sm">
+                        {p.email || p.sdt || 'Khách chưa để lại liên hệ'} · {p.ma}
                     </p>
+                    {/* Phân loại dịch vụ + CHỐT: trao đổi xong admin chọn dịch vụ rồi bấm "Chốt dịch vụ" →
+                        tạo 1 yêu cầu mới ở trang Quản trị → Yêu cầu dịch vụ (lấy tên, email, SĐT của khách), ghi lại mã vào cuộc trò chuyện */}
+                    <span className="mt-1 flex flex-wrap items-center gap-2">
+                        <select
+                            value={LOAI_DV.includes(p.loai) ? p.loai : 'Trò chuyện'}
+                            disabled={!!p.maYeuCau}
+                            onChange={(e) => onDoi(p.ma, { loai: e.target.value }, null, `Đã phân loại: ${e.target.value}`)}
+                            aria-label="Phân loại dịch vụ"
+                            className="max-w-full rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-500 disabled:opacity-70"
+                        >
+                            {LOAI_DV.map((l) => (
+                                <option key={l} value={l}>{l}</option>
+                            ))}
+                        </select>
+                        {p.maYeuCau ? (
+                            <Link to="/admin/yeu-cau-dich-vu" className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-200">
+                                Đã chốt · {p.maYeuCau} →
+                            </Link>
+                        ) : (
+                            LOAI_DV.includes(p.loai) && p.loai !== 'Trò chuyện' && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const dv = dichVuThem.find((d) => d.ten === p.loai);
+                                        const y = themYeuCau({ dichVu: p.loai, giaTu: dv?.gia, hoTen: p.hoTen, sdt: p.sdt ?? '', email: p.email, emailTaiKhoan: p.emailTaiKhoan ?? p.email, tuTinNhan: p.ma });
+                                        if (!y) return;
+                                        onDoi(p.ma, { maYeuCau: y.ma }, { noiDung: `Đã chốt dịch vụ "${p.loai}" (mã ${y.ma}). Đội ngũ sẽ báo giá và xử lý cho bạn.`, heThong: true }, `Đã chốt dịch vụ, tạo yêu cầu ${y.ma}`);
+                                    }}
+                                    className="rounded-md bg-blue-600 px-2.5 py-0.5 text-xs font-bold text-white transition hover:bg-blue-700"
+                                >
+                                    Chốt dịch vụ
+                                </button>
+                            )
+                        )}
+                    </span>
                 </div>
                 <span className="hidden flex-none sm:block"><NhanTT id={p.trangThai} /></span>
                 {p.sdt && (
@@ -82,11 +124,11 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                     </a>
                 )}
                 {daDong ? (
-                    <button type="button" onClick={() => onDoi(p.ma, { trangThai: 'dang-xu-ly' }, { noiDung: 'Cuộc trò chuyện được mở lại', heThong: true }, 'Đã mở lại')} className="flex-none rounded-lg bg-white/15 px-3 py-2 text-xs font-bold text-white transition hover:bg-white/25 sm:text-sm">
+                    <button type="button" onClick={() => onDoi(p.ma, { trangThai: 'dang-xu-ly' }, { noiDung: 'Cuộc trò chuyện được mở lại', heThong: true }, 'Đã mở lại')} className="flex-none rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-200 sm:text-sm">
                         Mở lại
                     </button>
                 ) : (
-                    <button type="button" onClick={() => setHoiDong(true)} title="Đánh dấu đã giải quyết" className="flex-none rounded-lg bg-white/15 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-500 sm:text-sm">
+                    <button type="button" onClick={() => setHoiDong(true)} title="Đánh dấu đã giải quyết" className="flex-none rounded-lg bg-[#0068ff] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0055d4] sm:text-sm">
                         <span className="sm:hidden">✓</span>
                         <span className="hidden sm:inline">Đã giải quyết</span>
                     </button>
@@ -111,8 +153,8 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 </div>
             )}
 
-            {/* Trao đổi */}
-            <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+            {/* Trao đổi: nền tối như các khung khác */}
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[#0e1015] p-4 [scrollbar-width:none] sm:p-5 [&::-webkit-scrollbar]:hidden">
                 <KhungTraoDoi traoDoi={p.traoDoi} toi="admin" tenKhach={p.hoTen} sang tuCuon onThuHoi={(i) => thuHoiTin(p.ma, i)} />
             </div>
 
@@ -155,7 +197,11 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
 }
 
 function QuanLyPhieu() {
-    const [ds, setDs] = useState(docPhieu);
+    // Thêm vài khách + cuộc trò chuyện mẫu (1 lần) để xem thử
+    const [ds, setDs] = useState(() => {
+        themKhachMauMotLan();
+        return docPhieu();
+    });
     // Khách nhắn (tab khác / cùng tab) thì danh sách và cuộc đang mở tự cập nhật
     useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setDs(docPhieu()));
     const [loc, setLoc] = useState('');
@@ -194,7 +240,7 @@ function QuanLyPhieu() {
 
             {/* 2. HAI KHUNG: danh sách cuộc trò chuyện bên trái, khung chat bên phải
                 (điện thoại: chưa chọn thì hiện danh sách, chọn rồi thì hiện khung chat) */}
-            <div className={`grid h-[calc(100dvh-4.5rem)] min-h-[32rem] grid-cols-1 overflow-hidden transition-[grid-template-columns] duration-300 ${thuGon ? 'lg:grid-cols-[4.5rem_1fr]' : 'lg:grid-cols-[22rem_1fr]'} bg-white`}>
+            <div className={`grid h-[calc(100dvh-5rem)] min-h-[32rem] lg:h-dvh grid-cols-1 overflow-hidden bg-linear-to-b from-[#181c23] to-[#0e1015] transition-[grid-template-columns] duration-300 ${thuGon ? 'lg:grid-cols-[4.5rem_1fr]' : 'lg:grid-cols-[22rem_1fr]'} bg-white`}>
                 <div className={`min-h-0 min-w-0 flex-col border-slate-200 lg:flex lg:border-r ${dangMo ? 'hidden' : 'flex'}`}>
                     {/* Tìm + lọc trạng thái */}
                     {/* Nút mở lại khung (chỉ hiện khi đã thu gọn trên máy tính) */}
@@ -238,7 +284,7 @@ function QuanLyPhieu() {
                             <p className="mt-1 text-sm text-slate-400">{ds.length === 0 ? 'Khách nhắn ở khung chat hỗ trợ sẽ hiện ở đây.' : 'Thử bỏ bộ lọc hoặc đổi từ khóa tìm.'}</p>
                         </div>
                     ) : (
-                        <ul className="min-h-0 flex-1 overflow-y-auto">
+                        <ul className="min-h-0 flex-1 space-y-1 overflow-y-auto p-2 [scrollbar-width:thin]">
                             {hien.map((p) => {
                                 const cuoi = p.traoDoi.at(-1);
                                 return (
@@ -248,24 +294,24 @@ function QuanLyPhieu() {
                                             onClick={() => mo(p.ma)}
                                             aria-current={p.ma === maMo ? 'true' : undefined}
                                             title={thuGon ? p.hoTen : undefined}
-                                            className={`flex w-full items-center gap-3 border-b border-slate-200 px-4 py-3.5 text-left transition ${thuGon ? 'lg:justify-center lg:px-0' : ''} ${p.ma === maMo ? 'bg-blue-500/10' : 'hover:bg-slate-50'}`}
+                                            className={`flex w-full items-center gap-3.5 rounded-xl px-3 py-3 text-left transition ${thuGon ? 'lg:justify-center lg:px-0' : ''} ${p.ma === maMo ? 'bg-blue-500/10' : 'hover:bg-slate-50'}`}
                                         >
                                             <span className="relative">
-                                                <Avt ten={p.hoTen} />
+                                                <Avt ten={p.hoTen} anh={anhKhachMau(p.email)} />
                                                 {p.moiChoAdmin && <span className="absolute -right-0.5 -top-0.5 flex"><ChamDo /></span>}
                                             </span>
                                             <span className={`min-w-0 flex-1 ${thuGon ? 'lg:hidden' : ''}`}>
                                                 <span className="flex items-baseline justify-between gap-2">
                                                     <span className={`truncate text-[15px] ${p.moiChoAdmin ? 'font-bold text-slate-900' : 'font-semibold text-slate-800'}`}>{p.hoTen}</span>
-                                                    <span className="flex-none text-xs text-slate-400">{gioNgan(cuoi.luc)}</span>
+                                                    <span className="flex-none text-[11px] text-slate-400">{gioNgan(cuoi.luc)}</span>
                                                 </span>
-                                                <span className={`mt-0.5 block truncate text-sm ${p.moiChoAdmin ? 'font-medium text-red-700' : 'text-slate-500'}`}>
+                                                <span className="mt-1 flex items-center gap-2">
+                                                    <span className={`min-w-0 flex-1 truncate text-[13px] ${p.moiChoAdmin ? 'font-medium text-red-700' : 'text-slate-500'}`}>
                                                     {cuoi.ai === 'admin' && !cuoi.heThong ? 'Bạn: ' : ''}
                                                     {cuoi.thuHoi ? 'Tin nhắn đã được thu hồi' : cuoi.noiDung}
-                                                </span>
-                                                <span className="mt-1.5 flex items-center gap-2">
-                                                    <NhanTT id={p.trangThai} />
-                                                    <span className="truncate text-xs text-slate-400">{p.loai}</span>
+                                                    </span>
+                                                    {/* Trạng thái: nhãn nhỏ gọn cuối dòng tin */}
+                                                    <NhanTT id={p.trangThai} nho />
                                                 </span>
                                             </span>
                                         </button>
@@ -284,7 +330,6 @@ function QuanLyPhieu() {
                             <Icon d="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" className="h-8 w-8" />
                         </span>
                         <p className="font-semibold text-slate-600">Chọn một cuộc trò chuyện</p>
-                        <p className="text-sm text-slate-400">Tin nhắn của khách sẽ hiện ở đây.</p>
                     </div>
                 )}
             </div>

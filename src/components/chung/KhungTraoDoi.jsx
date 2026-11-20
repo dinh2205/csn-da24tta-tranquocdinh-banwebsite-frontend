@@ -19,7 +19,7 @@ function mocGio(iso) {
 //   toi: bên đang xem (tin của mình bên phải, nền xanh)
 //   tuCuon: mở lên là cuộn xuống tin mới nhất. Có tin mới thì luôn cuộn tới
 //   onThuHoi(chiSo): có thì tin của mình hiện nút "Thu hồi" khi rê chuột / chạm (hỏi lại trước khi thu hồi)
-function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, onThuHoi }) {
+function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, onThuHoi, zalo = false }) {
     const cuoi = useRef(null);
     const lanDau = useRef(true);
     const [dangHoi, setDangHoi] = useState(null);
@@ -101,7 +101,7 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                                     <p
                                         title={ngayGio(t.luc)}
                                         className={`whitespace-pre-line break-words px-3.5 py-2 text-sm leading-relaxed ${goc} ${
-                                            cuaToi ? 'bg-blue-600 text-white' : sang ? 'bg-slate-200/70 text-slate-800' : 'bg-white/[0.07] text-[#e8eaf0]'
+                                            zalo ? (cuaToi ? 'bg-[#dbebff] text-[#081c36] shadow-sm ring-1 ring-[#c3dbfb]' : 'bg-[#ffffff] text-[#081c36] shadow-sm ring-1 ring-[#e1e4ea]') : cuaToi ? 'bg-blue-600 text-white' : sang ? 'bg-slate-200/70 text-slate-800' : 'bg-white/[0.07] text-[#e8eaf0]'
                                         }`}
                                     >
                                         {t.noiDung}

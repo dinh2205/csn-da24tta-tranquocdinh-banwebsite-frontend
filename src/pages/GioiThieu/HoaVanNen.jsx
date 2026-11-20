@@ -52,7 +52,7 @@ export function DuongSong({ className = '' }) {
 export function SongDuoi({ mau, className = '' }) {
     return (
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={`pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full sm:h-24 ${className}`} aria-hidden="true">
-            <path d="M0 70C180 20 360 10 540 40s360 80 540 60 270-60 360-70v90H0Z" fill={mau} fillOpacity="0.35" />
+            <path d="M0 72c200-40 400-50 600-20s400 60 560 40 220-40 280-50v78H0Z" fill={mau} fillOpacity="0.35" />
             <path d="M0 90c200-40 400-50 600-20s400 60 560 40 220-40 280-50v60H0Z" fill={mau} />
         </svg>
     );

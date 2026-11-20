@@ -13,6 +13,7 @@ import { layChuongTrinh } from '../../utils/chuongTrinhKM';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { useDongBo } from '../../utils/useDongBo';
 import { O_NHAP, THE } from './mauQuanTri';
+import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 // Quản trị – Khuyến mãi (/admin/khuyen-mai):
 //  1. Số liệu: chương trình đang chạy, mã đang bật, lượt dùng mã, tiền đã giảm cho khách
@@ -179,15 +180,12 @@ function QuanLyKhuyenMai() {
     return (
         <div className="mx-auto max-w-7xl space-y-5">
             {/* 1. TIÊU ĐỀ */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Khuyến mãi</h1>
-                </div>
+            <BannerQuanTri tieuDe="Khuyến mãi">
                 <button type="button" onClick={() => setDangSua('moi')} className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgb(37_99_235/0.8)] transition hover:bg-blue-700 active:scale-95">
                     <Icon d="M12 5v14M5 12h14" />
                     Tạo mã giảm giá
                 </button>
-            </div>
+            </BannerQuanTri>
 
             {/* 2. SỐ LIỆU */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
@@ -247,7 +245,7 @@ function QuanLyKhuyenMai() {
                                 <article key={m.ma} className={`flex flex-col rounded-2xl border border-slate-200 p-4 transition hover:border-blue-200 hover:shadow-md ${conHieuLuc(m) ? 'bg-white' : 'bg-slate-50'}`}>
                                     <div className="flex items-start justify-between gap-3">
                                         <span className="min-w-0">
-                                            <span className="block rounded-lg border border-dashed border-blue-300 bg-blue-50 px-3 py-1.5 font-mono text-base font-extrabold tracking-wider text-blue-700">{m.ma}</span>
+                                            <span className="block rounded-lg border border-dashed border-[#93c5fd] px-3 py-1.5 font-mono text-base font-extrabold tracking-wider shadow-md shadow-blue-900/40" style={{ background: "#2563eb", color: "#fff" }}>{m.ma}</span>
                                         </span>
                                         <span className={`flex-none rounded-full px-2.5 py-1 text-xs font-bold ${tt[1]}`}>{tt[0]}</span>
                                     </div>

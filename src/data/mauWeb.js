@@ -673,7 +673,7 @@ export const mauGoc = [
     ten: 'Plates Meal – Burger đường phố',
     luotBanCoSan: 6, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'ban-hang',
-    nganh: 'khac',
+    nganh: 'am-thuc',
     mau: 'xanh-duong',
     gia: 300000,
     giaGoc: 400000, // Flash Sale -25%
@@ -1487,7 +1487,7 @@ export const mauGoc = [
     ten: 'Lẩu An Viên – Nhà hàng lẩu',
     luotBanCoSan: 4, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'gioi-thieu',
-    nganh: 'khac',
+    nganh: 'am-thuc',
     mau: 'do',
     gia: 450000,
     moTa: 'Website giới thiệu nhà hàng lẩu tông đỏ rượu sang trọng: câu chuyện thương hiệu, thực đơn lọc theo nhóm món, trang chi tiết món kèm thành phần, chương trình ưu đãi, không gian nhà hàng, đặt bàn trực tuyến và hệ thống chi nhánh.',
@@ -1988,11 +1988,11 @@ export const mauGoc = [
     id: 'GTLumiSpa',
     ten: 'LumiSpa – Website Beauty & Spa',
     luotBanCoSan: 2, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
-    loai: 'gioi-thieu',
+    loai: 'landing-page',
     nganh: 'lam-dep',
     mau: 'hong',
     gia: 450000,
-    moTa: 'Website giới thiệu spa làm đẹp tông hồng phấn nhẹ nhàng: banner ảnh thật kèm video giới thiệu, lý do chọn, dịch vụ nổi bật có xem chi tiết, bảng giá, quy trình chăm sóc 4 bước, cảm nhận khách hàng dạng trượt, ưu đãi hôm nay và đặt lịch online hoặc qua form.',
+    moTa: 'Landing page spa làm đẹp tông hồng phấn nhẹ nhàng: banner ảnh thật kèm video giới thiệu, lý do chọn, dịch vụ nổi bật có xem chi tiết, bảng giá, quy trình chăm sóc 4 bước, cảm nhận khách hàng dạng trượt, ưu đãi hôm nay và đặt lịch online hoặc qua form.',
     danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
@@ -2363,6 +2363,127 @@ export const mauGoc = [
     ],
     demo: '/mau-web/GTQuanLyHDCLB/ban-build/index.html',
     nguonZip: '/mau-web/GTQuanLyHDCLB/nguon.zip',
+  },
+  {
+    id: 'BHCowboySeafoods',
+    ten: 'Cowboy Seafoods – Đặt hải sản Cajun',
+    luotBanCoSan: 0, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'ban-hang',
+    nganh: 'am-thuc',
+    mau: 'cam',
+    gia: 550000,
+    moTa: 'Website đặt hải sản trực tuyến tông cam ấm: thực đơn theo loại, combo hải sản, chọn cấp độ sốt Cajun, ưu đãi, giỏ hàng, đặt hàng, theo dõi đơn và tài khoản khách hàng.',
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-17',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, banner ảnh món lớn, combo nổi bật, giỏ hàng và đặt hàng nhiều bước',
+    soTrang: '13 trang',
+    bienThe: 'Cam, kem',
+    anh: [layAnh('BHCowboySeafoods')],
+    anhToanTrang: { 'may-tinh': '/mau-web/BHCowboySeafoods/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Thực đơn', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/02-Thực đơn.webp' },
+      { ten: 'Chi tiết món', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/03-Chi tiết món.webp' },
+      { ten: 'Combo', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/04-Combo.webp' },
+      { ten: 'Ưu đãi', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/05-Ưu đãi.webp' },
+      { ten: 'Giỏ hàng', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/06-Giỏ hàng.webp' },
+      { ten: 'Theo dõi đơn', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/07-Theo dõi đơn.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/BHCowboySeafoods/anh-trang-tu-dong/08-Liên hệ.webp' },
+    ],
+    demo: '/mau-web/BHCowboySeafoods/ban-build/index.html',
+    nguonZip: '/mau-web/BHCowboySeafoods/nguon.zip',
+  },
+  {
+    id: 'GTHamsura',
+    ten: 'Hamsura – Nhà hàng Hàn Quốc',
+    luotBanCoSan: 0, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'gioi-thieu',
+    nganh: 'am-thuc',
+    mau: 'toi',
+    gia: 450000,
+    moTa: 'Website giới thiệu nhà hàng Hàn Quốc tông tối ấm cúng: banner mặt tiền quán, thực đơn theo nhóm món kèm tên tiếng Hàn, chi tiết món, không gian quán, tin tức và đặt bàn online.',
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-17',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, banner ảnh mặt tiền, chữ viết tay, mép giấy xé giữa các mục',
+    soTrang: '9 trang',
+    bienThe: 'Nâu tối, vàng cam',
+    anh: [layAnh('GTHamsura')],
+    anhToanTrang: { 'may-tinh': '/mau-web/GTHamsura/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Giới thiệu', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/02-Giới thiệu.webp' },
+      { ten: 'Thực đơn', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/03-Thực đơn.webp' },
+      { ten: 'Chi tiết món', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/04-Chi tiết món.webp' },
+      { ten: 'Không gian', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/05-Không gian.webp' },
+      { ten: 'Tin tức', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/06-Tin tức.webp' },
+      { ten: 'Đặt bàn', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/07-Đặt bàn.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/GTHamsura/anh-trang-tu-dong/08-Liên hệ.webp' },
+    ],
+    demo: '/mau-web/GTHamsura/ban-build/index.html',
+    nguonZip: '/mau-web/GTHamsura/nguon.zip',
+  },
+  {
+    id: 'BHShantiVeggie',
+    ten: 'Shanti Veggie – Nhà hàng chay',
+    luotBanCoSan: 0, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'ban-hang',
+    nganh: 'am-thuc',
+    mau: 'xanh-la',
+    gia: 500000,
+    moTa: 'Website đặt món chay tông xanh lá thanh lành: thực đơn có lọc và tìm kiếm, chi tiết món, giỏ hàng, mã giảm giá, đặt hàng, theo dõi đơn giao hàng và tài khoản khách hàng.',
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-17',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, banner ảnh mâm cơm, danh mục món dạng thẻ, giỏ hàng trượt bên phải',
+    soTrang: '8 trang',
+    bienThe: 'Xanh lá, kem',
+    anh: [layAnh('BHShantiVeggie')],
+    anhToanTrang: { 'may-tinh': '/mau-web/BHShantiVeggie/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Thực đơn', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/02-Thực đơn.webp' },
+      { ten: 'Chi tiết món', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/03-Chi tiết món.webp' },
+      { ten: 'Giới thiệu', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/04-Giới thiệu.webp' },
+      { ten: 'Theo dõi đơn', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/05-Theo dõi đơn.webp' },
+      { ten: 'Tài khoản', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/06-Tài khoản.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/BHShantiVeggie/anh-trang-tu-dong/07-Liên hệ.webp' },
+    ],
+    demo: '/mau-web/BHShantiVeggie/ban-build/index.html',
+    nguonZip: '/mau-web/BHShantiVeggie/nguon.zip',
+  },
+  {
+    id: 'GTThienAn',
+    ten: 'Phòng khám Thiên An – Phòng khám đa khoa',
+    luotBanCoSan: 0, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
+    loai: 'gioi-thieu',
+    nganh: 'y-te',
+    mau: 'xanh-duong',
+    gia: 450000,
+    moTa: 'Website giới thiệu phòng khám đa khoa tông xanh dương tin cậy: dịch vụ y tế, các chuyên khoa, đội ngũ và hồ sơ bác sĩ, tin tức sức khỏe và form đặt lịch khám online.',
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    ngayTao: '2026-11-17',
+    moi: true, // nhãn "Mới"
+    boCuc: 'Nhiều trang, banner xanh ảnh bác sĩ, thẻ lịch hẹn nổi, dịch vụ và chuyên khoa dạng thẻ',
+    soTrang: '11 trang',
+    bienThe: 'Xanh dương, trắng',
+    anh: [layAnh('GTThienAn')],
+    anhToanTrang: { 'may-tinh': '/mau-web/GTThienAn/toan-trang/may-tinh.webp' },
+    anhTrang: [
+      { ten: 'Trang chủ', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/01-Trang chủ.webp' },
+      { ten: 'Giới thiệu', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/02-Giới thiệu.webp' },
+      { ten: 'Dịch vụ', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/03-Dịch vụ.webp' },
+      { ten: 'Chi tiết dịch vụ', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/04-Chi tiết dịch vụ.webp' },
+      { ten: 'Chuyên khoa', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/05-Chuyên khoa.webp' },
+      { ten: 'Đội ngũ bác sĩ', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/06-Đội ngũ bác sĩ.webp' },
+      { ten: 'Hồ sơ bác sĩ', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/07-Hồ sơ bác sĩ.webp' },
+      { ten: 'Đặt lịch khám', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/08-Đặt lịch khám.webp' },
+      { ten: 'Tin tức', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/09-Tin tức.webp' },
+      { ten: 'Liên hệ', anh: '/mau-web/GTThienAn/anh-trang-tu-dong/10-Liên hệ.webp' },
+    ],
+    demo: '/mau-web/GTThienAn/ban-build/index.html',
+    nguonZip: '/mau-web/GTThienAn/nguon.zip',
   },
 ];
 

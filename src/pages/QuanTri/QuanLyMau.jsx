@@ -24,6 +24,7 @@ const NEN_LOAI = {
     'admin-dashboard': 'bg-[#1c1a78]/90',
 };
 import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
+import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 // Quản trị – Mẫu website (/admin/mau-website): lưới thẻ mẫu có ảnh bìa, lượt bán, đánh giá, giá; tìm tên, lọc theo loại, trạng thái, sắp xếp.
 // Thêm / sửa mẫu bằng form (HopSuaMau). Nút "Ẩn" chỉ ẩn khỏi cửa hàng (không xóa), bán lại được (xem data/quanLyMau.js).
@@ -107,19 +108,16 @@ function QuanLyMau() {
     return (
         <div className="mx-auto max-w-7xl space-y-5">
             {/* 1. TIÊU ĐỀ + NÚT THÊM: chữ "TEMPLATES" viền mờ cỡ lớn chìm phía sau như trang Tổng quan */}
-            <div className="relative isolate flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <h1 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">Mẫu website</h1>
-                </div>
-                <button
-                    type="button"
-                    onClick={() => setDangSua('moi')}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_0_20px_-4px_rgb(37_99_235/0.9)] transition hover:bg-blue-500 active:scale-95 sm:text-base"
-                >
-                    <Icon d="M12 5v14M5 12h14" />
-                    Thêm mẫu
-                </button>
-            </div>
+            <BannerQuanTri tieuDe="Mẫu website">
+                    <button
+                        type="button"
+                        onClick={() => setDangSua('moi')}
+                        className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_0_20px_-4px_rgb(37_99_235/0.9)] transition hover:bg-blue-500 active:scale-95 sm:text-base"
+                    >
+                        <Icon d="M12 5v14M5 12h14" />
+                        Thêm mẫu
+                    </button>
+            </BannerQuanTri>
 
             {/* 2. THANH LỌC: ô tìm tên mẫu + nút chọn loại website (cuộn ngang), dưới là trạng thái và sắp xếp */}
             <div className={`space-y-3 p-4 ${THE}`}>
@@ -158,16 +156,16 @@ function QuanLyMau() {
             {duLoc.length === 0 ? (
                 <p className={`py-14 text-center text-sm text-slate-400 ${THE}`}>Không có mẫu nào khớp bộ lọc.</p>
             ) : (
-                <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="luoi-mau grid gap-x-8 gap-y-14 pt-6 pb-8 sm:grid-cols-2 lg:grid-cols-3">
                     {duLoc.slice(0, soHien).map((m) => {
                         const { diem } = danhGia(m.mau);
                         const luotXem = tinhLuotXem(m.mau, xemThat);
-                        const nut = 'rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900';
+                        const nut = 'rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900';
                         return (
-                            <article key={m.mau.id} className={`group overflow-hidden ${THE} ${m.mau.daAn ? 'opacity-60' : ''}`}>
-                                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                            <article key={m.mau.id} className={`the-sang group relative hover:z-30 focus-within:z-30 ${THE} ${m.mau.daAn ? 'opacity-60' : ''}`}>
+                                <div className="relative aspect-[16/10] overflow-hidden rounded-[inherit] bg-slate-100">
                                     <img src={m.mau.anh?.[0]} alt={m.mau.ten} loading="lazy" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
-                                    <span className={`absolute left-3 top-3 rounded-lg px-2.5 py-1 text-xs font-bold text-white shadow-md backdrop-blur sm:text-sm ${NEN_LOAI[m.mau.loai] ?? 'bg-slate-900/80'}`}>
+                                    <span className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[11px] font-bold text-white shadow-md backdrop-blur ${NEN_LOAI[m.mau.loai] ?? 'bg-slate-900/80'}`}>
                                         {loaiList.find((l) => l.id === m.mau.loai)?.ten}
                                     </span>
                                     <span className="absolute right-3 top-3 flex gap-1.5">
@@ -175,27 +173,23 @@ function QuanLyMau() {
                                         {m.mau.daAn && <span className="rounded-md bg-red-500/90 px-2 py-1 text-xs font-bold text-white">Đang ẩn</span>}
                                     </span>
                                 </div>
-                                <div className="p-4 sm:p-5">
-                                    <p className="line-clamp-1 text-base font-bold text-slate-900 sm:text-lg" title={m.mau.ten}>{m.mau.ten}</p>
-                                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-500 sm:text-sm">
-                                        {nganhList.find((n) => n.id === m.mau.nganh)?.ten} · {m.luot} lượt bán · <span className="text-amber-400">★</span> {diem.toFixed(1)}
-                                    </p>
-                                    <div className="mt-3 flex items-end justify-between gap-2">
-                                        <span className="min-w-0">
-                                            <span className="so-tien block text-xl font-extrabold text-red-600 sm:text-2xl">{dinhDangGia(m.mau.gia)}</span>
-                                            {laKhuyenMai(m.mau) && (
-                                                <span className="block text-xs text-slate-400">
-                                                    <span className="line-through">{dinhDangGia(m.mau.giaGoc)}</span> <span className="font-semibold text-red-600">-{phanTramGiam(m.mau)}%</span>
-                                                </span>
-                                            )}
-                                        </span>
-                                        <span className="flex flex-none gap-1">
+                                {/* RÊ CHUỘT: chữ to bung ra NGOÀI thẻ (không nền) – số sao góc phải trên, giá ở dưới giữa;
+                                    nút xem / sửa / ẩn hiện ở góc phải dưới ảnh. Màu chữ ở index.css (.bung-*) */}
+                                <span className="bung bung-sao pointer-events-none absolute -right-4 -top-7 z-30 whitespace-nowrap text-3xl font-black uppercase italic">
+                                    {diem.toFixed(1)} sao
+                                </span>
+                                <span className="bung bung-gia pointer-events-none absolute -bottom-8 left-1/2 z-30 flex items-baseline gap-2 whitespace-nowrap">
+                                    <span className="so-tien text-3xl font-black italic">{dinhDangGia(m.mau.gia)}</span>
+                                    {laKhuyenMai(m.mau) && <span className="bung-giam text-sm font-black italic">-{phanTramGiam(m.mau)}%</span>}
+                                </span>
+                                <div className="nut-noi pointer-events-none absolute bottom-2 right-2 z-30 rounded-lg bg-[#0f172a]/85 shadow-lg opacity-0 backdrop-blur transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                                        <span className="flex flex-none gap-0">
                                             <Link
                                                 to={`/mau-website/${m.mau.id}`}
                                                 target="_blank"
                                                 title={`${luotXem.toLocaleString('vi-VN')} lượt xem · Xem trang mẫu`}
                                                 aria-label={`${luotXem} lượt xem, xem trang mẫu ${m.mau.ten}`}
-                                                className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
+                                                className="flex items-center gap-1 rounded-lg px-1.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
                                             >
                                                 {luotXem >= 1000 ? `${(luotXem / 1000).toFixed(1).replace('.', ',')}k` : luotXem}
                                                 <Icon d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
@@ -209,18 +203,17 @@ function QuanLyMau() {
                                                     onClick={() => { banLaiMau(m.mau.id); setThongBao(`Đã bán lại mẫu "${m.mau.ten}"`); }}
                                                     title="Bán lại"
                                                     aria-label={`Bán lại mẫu ${m.mau.ten}`}
-                                                    className="rounded-lg p-2 text-emerald-600 transition hover:bg-emerald-500/15 hover:text-emerald-700"
+                                                    className="rounded-lg p-1.5 text-emerald-600 transition hover:bg-emerald-500/15 hover:text-emerald-700"
                                                 >
                                                     <Icon d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
                                                 </button>
                                             ) : (
-                                                <button type="button" onClick={() => setCanAn(m.mau)} title="Ẩn mẫu" aria-label={`Ẩn mẫu ${m.mau.ten}`} className="rounded-lg p-2 text-slate-500 transition hover:bg-amber-500/15 hover:text-amber-700">
+                                                <button type="button" onClick={() => setCanAn(m.mau)} title="Ẩn mẫu" aria-label={`Ẩn mẫu ${m.mau.ten}`} className="rounded-lg p-1.5 text-slate-500 transition hover:bg-amber-500/15 hover:text-amber-700">
                                                     {/* Mắt gạch chéo: ẩn mẫu (không xóa) */}
                                                     <Icon d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2" />
                                                 </button>
                                             )}
                                         </span>
-                                    </div>
                                 </div>
                             </article>
                         );

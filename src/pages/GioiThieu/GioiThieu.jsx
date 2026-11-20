@@ -1,3 +1,4 @@
+import LoiChao from './LoiChao';
 import HinhThanh from './HinhThanh';
 import SoLieu from './SoLieu';
 import SuMenh from './SuMenh';
@@ -17,6 +18,8 @@ function GioiThieu() {
     useHienKhiCuon();
     return (
         <div>
+            {/* Đầu trang: khung poster lời chào */}
+            <LoiChao />
             <HinhThanh />
             <SoLieu />
             <SuMenh />

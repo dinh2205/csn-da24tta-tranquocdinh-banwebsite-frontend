@@ -37,7 +37,8 @@ function DangNhapQuanTri() {
     const gui = (e) => {
         e.preventDefault();
         const l = {};
-        if (!/^\S+@\S+\.\S+$/.test(email)) l.email = 'Email không hợp lệ';
+        // Nhập tên đăng nhập (vd adminws) hoặc email quản trị
+        if (!email.trim()) l.email = 'Vui lòng nhập tài khoản quản trị';
         if (!matKhau) l.matKhau = 'Vui lòng nhập mật khẩu';
         if (!nhapMa.trim()) l.ma = 'Vui lòng nhập mã xác thực';
         else if (nhapMa.trim().toUpperCase() !== ma) {
@@ -90,8 +91,8 @@ function DangNhapQuanTri() {
 
                     <div className="mt-6 space-y-4">
                         <div>
-                            <label htmlFor="qt-email" className="mb-1.5 block text-sm font-medium text-slate-300">Email quản trị</label>
-                            <input id="qt-email" type="email" value={email} autoComplete="username" placeholder="admin@..." onChange={(e) => { setEmail(e.target.value); setLoi({ ...loi, email: '', chung: '' }); }} className={`${O} ${oLoi(loi.email)}`} />
+                            <label htmlFor="qt-email" className="mb-1.5 block text-sm font-medium text-slate-300">Tài khoản quản trị</label>
+                            <input id="qt-email" type="text" value={email} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Tên đăng nhập hoặc email" onChange={(e) => { setEmail(e.target.value); setLoi({ ...loi, email: '', chung: '' }); }} className={`${O} ${oLoi(loi.email)}`} />
                             {loi.email && <p className="mt-1 text-xs text-red-300">{loi.email}</p>}
                         </div>
                         <div>

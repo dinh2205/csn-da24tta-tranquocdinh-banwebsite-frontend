@@ -6,6 +6,7 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { layKhachHang } from '../../data/thongKe';
 import { boDau, dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { O_NHAP, THE } from './mauQuanTri';
+import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 // Quản trị – Khách hàng (/admin/khach-hang), cùng bố cục với Đơn hàng / Yêu cầu dịch vụ:
 //  - 3 ô số liệu: tổng khách đã mua, khách mới tháng này (đơn đầu tiên trong tháng), chi tiêu trung bình mỗi khách
@@ -41,13 +42,13 @@ function QuanLyKhach() {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            <h1 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">Khách hàng</h1>
+            <BannerQuanTri tieuDe="Khách hàng" />
 
             {/* 1. 3 Ô SỐ LIỆU */}
             <div className="grid gap-4 sm:grid-cols-3">
-                <OThongKe ten="Tổng khách hàng" so={daMua.length} phu="Đã có ít nhất 1 đơn" mauVach="bg-blue-500" />
-                <OThongKe ten="Khách mới tháng này" so={khachMoi} phu="Mua lần đầu trong tháng" mauSo="text-emerald-600" mauVach="bg-emerald-500" />
-                <OThongKe ten="Chi tiêu trung bình" so={dinhDangGia(trungBinh)} phu="Mỗi khách hàng" mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
+                <OThongKe ten="Tổng khách hàng" so={daMua.length} mauVach="bg-blue-500" />
+                <OThongKe ten="Khách mới tháng này" so={khachMoi} mauSo="text-emerald-600" mauVach="bg-emerald-500" />
+                <OThongKe ten="Chi tiêu trung bình" so={dinhDangGia(trungBinh)} mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
             </div>
 
             {/* 2. BẢNG KHÁCH: ô tìm + tab sắp xếp */}
@@ -95,6 +96,7 @@ function QuanLyKhach() {
                             <thead>
                                 <tr className="text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
                                     <th className="whitespace-nowrap px-5 py-3 sm:pl-6">Khách hàng</th>
+                                    <th className="hidden whitespace-nowrap px-4 py-3 md:table-cell">Email</th>
                                     <th className="hidden whitespace-nowrap px-4 py-3 md:table-cell">Số điện thoại</th>
                                     <th className="hidden whitespace-nowrap px-4 py-3 lg:table-cell">Khách từ</th>
                                     <th className="whitespace-nowrap px-4 py-3 text-right">Số đơn</th>
@@ -112,10 +114,10 @@ function QuanLyKhach() {
                                                         <span className="truncate font-semibold text-slate-900">{k.hoTen}</span>
                                                         {k.tongChi >= NGUONG_VIP && <span className="flex-none rounded-md bg-amber-100 px-1.5 py-0.5 text-[11px] font-bold text-amber-700">VIP</span>}
                                                     </span>
-                                                    <span className="block truncate text-xs text-slate-500">{k.email}</span>
                                                 </span>
                                             </span>
                                         </td>
+                                        <td className="hidden whitespace-nowrap px-4 py-3.5 text-slate-600 md:table-cell">{k.email}</td>
                                         <td className="hidden whitespace-nowrap px-4 py-3.5 text-slate-600 md:table-cell">{k.sdt || '—'}</td>
                                         <td className="hidden whitespace-nowrap px-4 py-3.5 text-slate-600 lg:table-cell">{k.dauTien ? dinhDangNgay(k.dauTien) : '—'}</td>
                                         <td className="whitespace-nowrap px-4 py-3.5 text-right font-bold text-slate-900">{k.soDon}</td>

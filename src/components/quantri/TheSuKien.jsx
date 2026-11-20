@@ -18,7 +18,7 @@ const SO_HIEN = 4;
 const ngay = (ms) => new Date(ms).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
 const hai = (n) => String(n).padStart(2, '0');
 
-// Đếm ngược tới mốc den: "7 ngày 08:58:32"
+// Đếm ngược dạng 4 ô (Ngày : Giờ : Phút : Giây) giống khung "Hạn hết sự kiện" ở banner Trang chủ
 function DemNguoc({ den }) {
     const [bayGio, setBayGio] = useState(() => Date.now());
     useEffect(() => {
@@ -26,11 +26,25 @@ function DemNguoc({ den }) {
         return () => clearInterval(t);
     }, []);
     const con = Math.max(0, den - bayGio);
-    const d = Math.floor(con / 86400000);
+    const o = [
+        [Math.floor(con / 86400000), 'Ngày'],
+        [Math.floor(con / 3600000) % 24, 'Giờ'],
+        [Math.floor(con / 60000) % 60, 'Phút'],
+        [Math.floor(con / 1000) % 60, 'Giây'],
+    ];
     return (
-        <span className="tabular-nums">
-            {d > 0 && `${d} ngày `}
-            {hai(Math.floor(con / 3600000) % 24)}:{hai(Math.floor(con / 60000) % 60)}:{hai(Math.floor(con / 1000) % 60)}
+        <span role="timer" className="flex items-start gap-1">
+            {o.map(([so, nhan], i) => (
+                <span key={nhan} className="flex items-start gap-1">
+                    {i > 0 && <span className="pt-1 text-base font-black" style={{ color: '#fff' }}>:</span>}
+                    <span className="text-center">
+                        <span className="flex h-9 w-10 items-center justify-center rounded-lg text-base font-black tabular-nums shadow-md" style={{ background: '#fff', color: '#0b57c7' }}>
+                            {hai(so)}
+                        </span>
+                        <span className="mt-0.5 block text-[10px] font-semibold" style={{ color: '#fff' }}>{nhan}</span>
+                    </span>
+                </span>
+            ))}
         </span>
     );
 }
@@ -39,6 +53,7 @@ function DemNguoc({ den }) {
 // ct.coSan (Siêu sale, Black Friday, Flash sale): nút Sửa, đã sửa thì thêm nút Khôi phục (onKhoiPhuc)
 function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
     const [moHet, setMoHet] = useState(false);
+    const [moMau, setMoMau] = useState(false); // danh sách mẫu áp dụng: ẩn, bấm nút mới hiện
     const [ten, mau] = TT[ct.trangThai];
     const ds = [...ct.dsMau].sort((a, b) => phanTramGiam(b) - phanTramGiam(a));
     const hien = moHet ? ds : ds.slice(0, SO_HIEN);
@@ -57,8 +72,21 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                     {ct.tat && <span className="rounded-full bg-slate-800/80 px-2.5 py-0.5 text-xs font-bold text-white shadow">Đang ẩn</span>}
                 </span>
             </div>
+            {/* Khung thời gian ngay dưới banner (giống banner Khuyến mãi ở Trang chủ) */}
+            {ct.trangThai !== 'da-ket-thuc' && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3" style={{ background: '#41abff' }}>
+                    <span className="flex items-center gap-1.5 text-sm font-extrabold" style={{ color: '#fff' }}>
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                            <circle cx="12" cy="13" r="8" />
+                            <path d="M12 9v4l2.5 1.5M9.5 2.5h5" />
+                        </svg>
+                        {ct.trangThai === 'sap-dien-ra' ? 'Bắt đầu sau' : 'Hạn hết sự kiện'}
+                    </span>
+                    <DemNguoc den={ct.trangThai === 'sap-dien-ra' ? ct.batDau : ct.ketThuc} />
+                </div>
+            )}
 
-            <div className="flex flex-1 flex-col p-4">
+            <div className="than-su-kien flex flex-1 flex-col p-4">
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                         <h3 className="truncate text-base font-extrabold text-slate-900">{ct.ten}</h3>
@@ -69,42 +97,60 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                     </div>
                     <span className="flex-none rounded-lg bg-red-50 px-2 py-1 text-sm font-extrabold text-red-600">-{ct.giam}</span>
                 </div>
-                {ct.trangThai !== 'da-ket-thuc' && (
-                    <p className="mt-2 flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700">
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 flex-none" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M12 7v5l3 2" />
-                        </svg>
-                        {ct.trangThai === 'sap-dien-ra' ? 'Bắt đầu sau' : 'Còn lại'} <DemNguoc den={ct.trangThai === 'sap-dien-ra' ? ct.batDau : ct.ketThuc} />
-                    </p>
-                )}
 
-                {/* Mẫu trong sự kiện */}
-                <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">{ct.dsMau.length} mẫu áp dụng</p>
+                {/* Mẫu trong sự kiện: bấm nút mới hiện */}
+                <button
+                    type="button"
+                    onClick={() => setMoMau(!moMau)}
+                    aria-expanded={moMau}
+                    className="mt-4 flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600"
+                >
+                    <span className="flex items-center gap-2">
+                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-bold text-white">{ct.dsMau.length}</span>
+                        Mẫu áp dụng
+                    </span>
+                    <svg viewBox="0 0 24 24" className={`h-4 w-4 transition ${moMau ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+                {moMau && (
+                    <div className="mt-2">
+                                <p className="mb-2 mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] text-white">{ct.dsMau.length}</span>
+                    mẫu áp dụng
+                </p>
                 {ds.length === 0 ? (
                     <p className="rounded-lg bg-slate-50 px-3 py-4 text-center text-sm text-slate-400">Chưa có mẫu nào</p>
                 ) : (
-                    <ul className="space-y-1">
+                    /* Lưới thẻ nhỏ 2 cột: ảnh mẫu tràn thẻ + nhãn % giảm góc ảnh, dưới là tên (1 dòng) và giá */
+                    <ul className="grid grid-cols-2 gap-2">
                         {hien.map((m) => (
                             <li key={m.id}>
-                                <Link to={`/mau-website/${m.id}`} target="_blank" className="flex items-center gap-2.5 rounded-lg p-1.5 transition hover:bg-slate-50" title={m.ten}>
-                                    <img src={m.anh?.[0]} alt="" className="h-9 w-14 flex-none rounded-md object-cover object-top ring-1 ring-slate-200" loading="lazy" />
-                                    <span className="min-w-0 flex-1">
-                                        <span className="block truncate text-sm font-semibold text-slate-800">{m.ten}</span>
-                                        <span className="text-xs">
-                                            <b className="so-tien text-red-600">{dinhDangGia(m.gia)}</b> {m.giaGoc > m.gia && <span className="text-slate-400 line-through">{dinhDangGia(m.giaGoc)}</span>}
+                                <Link to={`/mau-website/${m.id}`} target="_blank" title={m.ten} className="group block overflow-hidden rounded-lg bg-slate-50 ring-1 ring-slate-200 transition hover:ring-blue-400">
+                                    <span className="relative block aspect-[16/9] overflow-hidden">
+                                        <img src={m.anh?.[0]} alt="" loading="lazy" className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
+                                        {phanTramGiam(m) > 0 && (
+                                            <span className="absolute right-1.5 top-1.5 rounded bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">-{phanTramGiam(m)}%</span>
+                                        )}
+                                    </span>
+                                    <span className="block px-2 py-1.5">
+                                        <span className="block truncate text-xs font-semibold text-slate-800">{m.ten}</span>
+                                        <span className="flex items-baseline gap-1.5 text-xs">
+                                            <b className="so-tien text-red-600">{dinhDangGia(m.gia)}</b>
+                                            {m.giaGoc > m.gia && <span className="truncate text-[10px] text-slate-400 line-through">{dinhDangGia(m.giaGoc)}</span>}
                                         </span>
                                     </span>
-                                    {phanTramGiam(m) > 0 && <span className="flex-none rounded-md bg-red-500 px-1.5 py-0.5 text-[11px] font-bold text-white">-{phanTramGiam(m)}%</span>}
                                 </Link>
                             </li>
                         ))}
                     </ul>
                 )}
                 {ds.length > SO_HIEN && (
-                    <button type="button" onClick={() => setMoHet(!moHet)} className="mt-2 rounded-lg py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-50">
+                    <button type="button" onClick={() => setMoHet(!moHet)} className="mt-2 w-full rounded-lg border border-dashed border-slate-300 py-2 text-xs font-semibold text-blue-600 transition hover:border-blue-400 hover:bg-blue-50">
                         {moHet ? 'Thu gọn' : `Xem thêm ${ds.length - SO_HIEN} mẫu`}
                     </button>
+                )}
+                    </div>
                 )}
                 {/* Sự kiện tự tạo: Sửa + Xóa. Sự kiện có sẵn: Sửa + Khôi phục (chỉ hiện khi đã sửa; không xóa được, muốn tắt thì Tạm ẩn) */}
                 {(ct.tuTao || ct.coSan) && (

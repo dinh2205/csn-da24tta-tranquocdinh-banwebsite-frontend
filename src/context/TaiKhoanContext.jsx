@@ -14,6 +14,8 @@ const TaiKhoanContext = createContext(null);
 
 // Tài khoản quản trị có sẵn (vaiTro = 'admin'): đăng nhập xong vào thẳng trang /admin
 const TAI_KHOAN_ADMIN = { hoTen: 'Admin', email: 'admin@websitedesign.vn', sdt: '', matKhau: 'admin123', vaiTro: 'admin', ngaySinh: '', gioiTinh: '', anh: '' };
+// Tên đăng nhập ngắn của admin (gõ ở ô tài khoản thay cho email), mật khẩu vẫn là matKhau ở trên
+const TEN_DANG_NHAP_ADMIN = 'adminws';
 // Luôn có tài khoản quản trị trong danh sách (trình duyệt mới chưa lưu gì cũng đăng nhập được)
 const coAdmin = (ds) => (ds.some((t) => t.email === TAI_KHOAN_ADMIN.email) ? ds : [TAI_KHOAN_ADMIN, ...ds]);
 
@@ -35,7 +37,8 @@ export function TaiKhoanProvider({ children }) {
 
     // Người đang đăng nhập (null = chưa đăng nhập). Bỏ mật khẩu ra, các trang không cần biết
     const tk = dsTaiKhoan.find((t) => t.email === emailDangNhap);
-    const user = tk ? { ...tk, matKhau: undefined } : null;
+    // coMatKhau: false = tài khoản tạo bằng Google, không có mật khẩu (trang Thông tin cá nhân khóa khung đổi mật khẩu)
+    const user = tk ? { ...tk, matKhau: undefined, coMatKhau: !!tk.matKhau } : null;
     const laAdmin = tk?.vaiTro === 'admin';
     // Danh sách tài khoản cho trang quản trị (bỏ mật khẩu)
     const taiKhoan = dsTaiKhoan.map((t) => ({ ...t, matKhau: undefined }));
@@ -49,7 +52,7 @@ export function TaiKhoanProvider({ children }) {
     };
 
     const dangNhap = (email, matKhau, ghiNho) => {
-        const e = chuanEmail(email);
+        const e = chuanEmail(email) === TEN_DANG_NHAP_ADMIN ? TAI_KHOAN_ADMIN.email : chuanEmail(email);
         const timThay = dsTaiKhoan.find((t) => t.email === e);
         if (!timThay) return { ok: false, loi: 'Email này chưa được đăng ký' };
         if (timThay.matKhau !== matKhau) return { ok: false, loi: 'Mật khẩu không đúng' };

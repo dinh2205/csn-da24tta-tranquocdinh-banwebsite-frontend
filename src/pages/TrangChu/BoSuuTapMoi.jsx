@@ -76,9 +76,9 @@ function BoSuuTapMoi() {
     return (
         // Nền cả khối: xanh xám có vệt ngang mờ, mép trên bắt đầu đúng màu đáy ảnh "Mẫu nổi bật" (#58707a) rồi sáng dần
         // sang #5b757f, nên 2 khối hòa liền không thấy đường cắt. Nền trầm nên tiêu đề chữ trắng, nút trắng
-        <section className="relative overflow-hidden bg-[#5b757f] bg-[repeating-linear-gradient(178deg,rgb(255_255_255/0.03)_0_3px,transparent_3px_11px,rgb(0_0_0/0.035)_11px_14px,transparent_14px_26px),linear-gradient(180deg,#58707a,#5b757f_35%,#58717b)]">
-            {/* Đệm trên nhỏ: nhãn tiêu đề + con cua nằm sát mép trên khối (con cua tràn lên phần đệm) */}
-            <div className="relative mx-auto max-w-trang px-trang pb-14 pt-0">
+        <section className="relative z-10 flow-root overflow-x-clip bg-[#5b757f] bg-[repeating-linear-gradient(178deg,rgb(255_255_255/0.03)_0_3px,transparent_3px_11px,rgb(0_0_0/0.035)_11px_14px,transparent_14px_26px),linear-gradient(180deg,#58707a,#5b757f_35%,#58717b)]">
+            {/* Nội dung kéo lên trên (-mt) nằm đè lên đáy khối "Mẫu nổi bật"; nền khối giữ nguyên (overflow-x-clip để phần nhô lên không bị cắt) */}
+            <div className="relative mx-auto -mt-14 max-w-trang px-trang pb-14 pt-0 sm:-mt-16">
                 {/* 1. Hàng tiêu đề: trái là tên khối, phải là "Xem tất cả →" + 2 nút lướt ‹ › (máy tính) */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     {/* Tiêu đề dạng nhãn: khung đỏ (thân cua) chữ trắng, con cua ngồi trên mép trên bên phải nhãn */}

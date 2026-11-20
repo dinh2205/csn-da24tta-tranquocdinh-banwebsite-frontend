@@ -14,17 +14,16 @@ function HinhThanh() {
     return (
         <section className="relative overflow-hidden bg-white">
             {/* Trang trí SVG (HoaVanNen.jsx): mảng giọt nước xanh góc phải trên */}
-            <MangXanh className="-right-40 -top-48 h-[40rem] w-[40rem]" />
+            <MangXanh className="-right-40 top-6 h-[40rem] w-[40rem]" />
             {/* Lưới chấm rất nhạt nửa trái, mờ dần sang phải để nền không bị trơn */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-[radial-gradient(#2563EB_1px,transparent_1px)] bg-[length:22px_22px] opacity-[0.09] [mask-image:linear-gradient(to_right,black,transparent)]" aria-hidden="true" />
 
             <div className="relative mx-auto grid max-w-trang items-center gap-12 px-trang py-14 sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
                 <div data-hien="trai">
-                    <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#2563EB]">Về Website Design</p>
-                    <h1 className="mt-3 text-3xl font-black uppercase leading-tight tracking-tight text-[#1E293B] sm:text-4xl xl:text-[2.75rem]">
-                        Hình thành và <span className="text-[#2563EB]">phát triển</span>
+                    <p className="text-center text-sm font-bold uppercase tracking-[0.2em] text-[#2563EB]">Về Website Design</p>
+                    <h1 className="text-center mt-3 text-3xl font-black uppercase leading-tight tracking-tight text-[#2563EB] sm:text-4xl xl:text-[2.75rem]">
+                        Hình thành và phát triển
                     </h1>
-                    <span className="mt-5 block h-1.5 w-24 rounded-full bg-linear-to-r from-[#2563EB] to-[#93C5FD]" aria-hidden="true" />
 
                     {/* Đoạn mở đầu: chữ lớn hơn, đọc lướt là hiểu */}
                     <p className="mt-7 text-lg leading-[1.75] text-[#1E293B]/85 sm:text-xl">
@@ -76,10 +75,11 @@ function HinhThanh() {
                             onClick={moChat}
                             className="inline-flex items-center gap-3 rounded-xl bg-[#2563EB] px-7 py-4 text-base font-bold text-white shadow-[0_14px_30px_-12px_rgb(37_99_235/0.8)] transition hover:-translate-y-0.5 hover:bg-[#1d4fd8] active:scale-95"
                         >
+                            {/* Icon bong bóng chat (nút mở khung tin nhắn hỗ trợ) */}
                             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-                                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" />
+                                <path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.6 1.3 4.9 3.4 6.5-.1 1.1-.6 2.3-1.6 3.3a.4.4 0 0 0 .3.7c2 0 3.7-.8 4.8-1.6 1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3Zm-4.5 10a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z" />
                             </svg>
-                            Liên hệ tư vấn
+                            Nhắn tin tư vấn
                         </button>
                         <Link
                             to="/mau-website"

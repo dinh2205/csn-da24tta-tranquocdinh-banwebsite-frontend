@@ -16,6 +16,7 @@ export const nganhList = [
   { id: 'lam-dep', ten: 'Làm đẹp' },
   { id: 'noi-that', ten: 'Nội thất' },
   { id: 'xay-dung', ten: 'Xây dựng' },
+  { id: 'am-thuc', ten: 'Ẩm thực' },
   { id: 'cong-nghe', ten: 'Công nghệ – Điện tử' },
   { id: 'du-lich', ten: 'Du lịch – Văn hóa' },
   // Mẫu không thuộc lĩnh vực nào ở trên (portfolio, báo điện tử...), luôn để cuối
@@ -23,8 +24,9 @@ export const nganhList = [
 ];
 
 // Mã lĩnh vực cũ (dữ liệu quản trị đã lưu trên trình duyệt) → mã mới.
-// Ẩm thực (nha-hang), Nước giải khát (do-uong), Ô tô – Xe (o-to), Cửa hàng – Bán lẻ (ban-le) đã bỏ: mẫu của các lĩnh vực này chuyển sang Khác
-export const DOI_NGANH_CU = { 'thuc-pham': 'khac', 'nha-hang': 'khac', 'do-uong': 'khac', 'o-to': 'khac', 'ban-le': 'khac', 'spa-my-pham': 'lam-dep', 'doanh-nghiep': 'khac', 'truyen-thong': 'khac', 'ca-nhan': 'khac' };
+// Nhà hàng (nha-hang), Thực phẩm (thuc-pham), Nước giải khát (do-uong) gộp vào Ẩm thực (am-thuc).
+// Ô tô – Xe (o-to), Cửa hàng – Bán lẻ (ban-le) đã bỏ: mẫu của các lĩnh vực này chuyển sang Khác
+export const DOI_NGANH_CU = { 'thuc-pham': 'am-thuc', 'nha-hang': 'am-thuc', 'do-uong': 'am-thuc', 'o-to': 'khac', 'ban-le': 'khac', 'spa-my-pham': 'lam-dep', 'doanh-nghiep': 'khac', 'truyen-thong': 'khac', 'ca-nhan': 'khac' };
 
 // Màu chủ đạo (trường mau)
 export const mauList = [

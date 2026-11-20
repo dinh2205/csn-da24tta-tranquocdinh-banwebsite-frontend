@@ -1,5 +1,6 @@
 import { dinhDangGia } from '../utils/chuyenDoi';
 import { doc, ghi } from '../utils/luuTru';
+import { GIA_TRI_VOUCHER, timVoucher } from '../utils/voucherDiem';
 
 // Mã giảm giá dùng ở trang Giỏ hàng. Chưa có backend nên mã chỉ kiểm tra ở trình duyệt.
 // Admin thêm / sửa / tắt mã ở trang /admin/khuyen-mai: danh sách lưu ở localStorage (KHOA_MA_GIAM), chưa sửa lần nào thì dùng danh sách mặc định dưới đây.
@@ -29,11 +30,17 @@ const tinhTienGiam = (m, tamTinh) => {
 
 // Kiểm tra mã với giỏ hàng hiện tại.
 // Trả về { ok: true, ma, moTa, giam } hoặc { ok: false, loi } (loi là câu báo cho người dùng)
-export const kiemTraMa = (nhap, { tamTinh, soMau }) => {
+export const kiemTraMa = (nhap, { tamTinh, soMau, email }) => {
     const ma = nhap.trim().toUpperCase();
     if (!ma) return { ok: false, loi: 'Vui lòng nhập mã giảm giá' };
     const m = docMaGiam().find((x) => x.ma === ma);
-    if (!m) return { ok: false, loi: `Mã "${ma}" không tồn tại` };
+    if (!m) {
+        // Không phải mã của admin: thử voucher đổi từ điểm thưởng của tài khoản đang đăng nhập
+        const v = timVoucher(email, ma);
+        if (!v) return { ok: false, loi: `Mã "${ma}" không tồn tại` };
+        if (v.daDung) return { ok: false, loi: `Mã ${ma} đã được dùng cho đơn #${v.daDung.maDon}` };
+        return { ok: true, ma, moTa: `Voucher điểm thưởng ${dinhDangGia(GIA_TRI_VOUCHER)}`, giam: Math.min(GIA_TRI_VOUCHER, tamTinh), voucherDiem: true };
+    }
     if (m.tat) return { ok: false, loi: `Mã ${ma} hiện không còn hiệu lực` };
     if (m.hetHan && new Date() > new Date(`${m.hetHan}T23:59:59`)) {
         return { ok: false, loi: `Mã ${ma} đã hết hạn ngày ${m.hetHan.split('-').reverse().join('/')}` };

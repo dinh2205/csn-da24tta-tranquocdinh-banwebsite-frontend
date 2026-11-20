@@ -7,7 +7,7 @@ function MoTaMau({ mau }) {
 
     return (
         <section className="mt-10">
-            <h2 className="text-xl font-bold text-slate-900">Mô tả tổng quan</h2>
+            <h2 className="text-xl font-extrabold text-[#1d4ed8]">Mô tả tổng quan</h2>
             <p className="mt-3 leading-relaxed text-slate-600">
                 {mau.moTa} Mẫu được xây dựng bằng React và Tailwind CSS với bố cục{' '}
                 <span className="font-medium text-slate-800">{mau.boCuc.toLowerCase()}</span>, phù hợp để triển khai

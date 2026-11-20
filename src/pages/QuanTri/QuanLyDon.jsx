@@ -8,6 +8,7 @@ import { boDau, dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import HopXacNhan from '../../components/chung/HopXacNhan';
 import { noiDungCK } from '../../data/thanhToan';
 import { O_NHAP, THE } from './mauQuanTri';
+import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 // Quản trị – Đơn hàng (/admin/don-hang): 4 ô số liệu, bảng mọi đơn (thật + mẫu) có tab trạng thái
 // (Chờ xác nhận / Đã thanh toán / Đã hủy), tìm theo mã đơn / khách / mẫu, lọc thời gian, xuất CSV.
@@ -229,6 +230,7 @@ const thoiGianDon = (d) => {
 };
 
 // Xuất danh sách đang lọc ra tệp CSV (mở bằng Excel, có BOM để giữ dấu tiếng Việt)
+// eslint-disable-next-line no-unused-vars -- nút Xuất CSV đã bỏ, giữ hàm để bật lại khi cần
 function xuatCSV(ds) {
     const o = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const dong = [
@@ -281,32 +283,15 @@ function QuanLyDon() {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            {/* 1. TIÊU ĐỀ + XUẤT CSV */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">Đơn hàng</h1>
-                <div className="flex flex-wrap items-center gap-2">
-                {/* Chưa nhập khóa quản trị: nút nhỏ mở khung kết nối máy chủ (xem đơn khách mua ở mọi máy) */}
-                {!khoaQT && (
-                    <button type="button" onClick={() => setMoKetNoi(!moKetNoi)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-blue-300 hover:text-blue-700">
-                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6H8v3H5v-3H3v-3h8.5A4 4 0 0 1 15 7ZM15 11h.01" /></svg>
-                        Kết nối máy chủ
-                    </button>
-                )}
-                <button type="button" onClick={() => xuatCSV(loc)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-blue-300 hover:text-blue-700">
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-                    </svg>
-                    Xuất CSV
-                </button>
-                </div>
-            </div>
+            {/* 1. TIÊU ĐỀ */}
+            <BannerQuanTri tieuDe="Đơn hàng" />
 
             {/* 2. 4 Ô SỐ LIỆU */}
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <OThongKe ten="Tổng đơn" so={tatCa.length} phu="Tất cả trạng thái" mauVach="bg-blue-500" />
-                <OThongKe ten="Chờ xác nhận" so={dem('cho-xac-nhan')} phu="Cần kiểm tra tiền về" mauSo="text-amber-500" mauVach="bg-amber-400" />
-                <OThongKe ten="Đã thanh toán" so={daTra.length} phu="Đơn thành công" mauSo="text-emerald-600" mauVach="bg-emerald-500" />
-                <OThongKe ten="Doanh thu" so={dinhDangGia(daTra.reduce((t, d) => t + d.tong, 0))} phu="Từ đơn đã thanh toán" mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
+                <OThongKe ten="Tổng đơn" so={tatCa.length} mauVach="bg-blue-500" />
+                <OThongKe ten="Chờ xác nhận" so={dem('cho-xac-nhan')} mauSo="text-amber-500" mauVach="bg-amber-400" />
+                <OThongKe ten="Đã thanh toán" so={daTra.length} mauSo="text-emerald-600" mauVach="bg-emerald-500" />
+                <OThongKe ten="Doanh thu" so={dinhDangGia(daTra.reduce((t, d) => t + d.tong, 0))} mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
             </div>
 
             <KetNoiMayChu mo={moKetNoi} setMo={setMoKetNoi} />

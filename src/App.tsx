@@ -1,72 +1,85 @@
+import { lazy, Suspense } from 'react'
+import type { ComponentType } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import MainLayout from './layout/MainLayout'
 import TrangChu from './pages/TrangChu/TrangChu'
-import GioiThieu from './pages/GioiThieu/GioiThieu'
-import HoTro from './pages/HoTro/HoTro'
-import MauWeb from './pages/MauWeb/MauWeb'
-import ChiTietMau from './pages/ChiTietMau/ChiTietMau'
-import DangNhap from './pages/DangNhap/DangNhap'
-import DangNhapQuanTri from './pages/DangNhap/DangNhapQuanTri'
-import DangKy from './pages/DangKy/DangKy'
-import XemDemo from './pages/XemDemo/XemDemo'
-import DonHang from './pages/DonHang/DonHang'
-import TaiKhoanLayout from './layout/TaiKhoanLayout'
-import TongQuan from './pages/TaiKhoan/TongQuan'
-import ThongTinCaNhan from './pages/TaiKhoan/ThongTinCaNhan'
-import YeuThich from './pages/TaiKhoan/YeuThich'
-import YeuCauDichVu from './pages/TaiKhoan/YeuCauDichVu'
-import GioHang from './pages/GioHang/GioHang'
+const GioiThieu = lazy(() => import('./pages/GioiThieu/GioiThieu'))
+const HoTro = lazy(() => import('./pages/HoTro/HoTro'))
+const MauWeb = lazy(() => import('./pages/MauWeb/MauWeb'))
+const ChiTietMau = lazy(() => import('./pages/ChiTietMau/ChiTietMau'))
+const DangNhap = lazy(() => import('./pages/DangNhap/DangNhap'))
+const DangNhapQuanTri = lazy(() => import('./pages/DangNhap/DangNhapQuanTri'))
+const DangKy = lazy(() => import('./pages/DangKy/DangKy'))
+const XemDemo = lazy(() => import('./pages/XemDemo/XemDemo'))
+const DonHang = lazy(() => import('./pages/DonHang/DonHang'))
+const TaiKhoanLayout = lazy(() => import('./layout/TaiKhoanLayout'))
+const TongQuan = lazy(() => import('./pages/TaiKhoan/TongQuan'))
+const ThongTinCaNhan = lazy(() => import('./pages/TaiKhoan/ThongTinCaNhan'))
+const YeuThich = lazy(() => import('./pages/TaiKhoan/YeuThich'))
+const YeuCauDichVu = lazy(() => import('./pages/TaiKhoan/YeuCauDichVu'))
+const GioHang = lazy(() => import('./pages/GioHang/GioHang'))
 import CanDangNhap from './components/chung/CanDangNhap'
 import DangXuat from './components/chung/DangXuat'
-import AdminLayout from './layout/AdminLayout'
-import TongQuanQuanTri from './pages/QuanTri/TongQuanQuanTri'
-import QuanLyMau from './pages/QuanTri/QuanLyMau'
-import QuanLyDon from './pages/QuanTri/QuanLyDon'
-import QuanLyKhach from './pages/QuanTri/QuanLyKhach'
-import QuanLyYeuCau from './pages/QuanTri/QuanLyYeuCau'
-import QuanLyPhieu from './pages/QuanTri/QuanLyPhieu'
-import QuanLyKhuyenMai from './pages/QuanTri/QuanLyKhuyenMai'
+const AdminLayout = lazy(() => import('./layout/AdminLayout'))
+const TongQuanQuanTri = lazy(() => import('./pages/QuanTri/TongQuanQuanTri'))
+const QuanLyMau = lazy(() => import('./pages/QuanTri/QuanLyMau'))
+const QuanLyDon = lazy(() => import('./pages/QuanTri/QuanLyDon'))
+const QuanLyKhach = lazy(() => import('./pages/QuanTri/QuanLyKhach'))
+const QuanLyYeuCau = lazy(() => import('./pages/QuanTri/QuanLyYeuCau'))
+const QuanLyPhieu = lazy(() => import('./pages/QuanTri/QuanLyPhieu'))
+const QuanLyKhuyenMai = lazy(() => import('./pages/QuanTri/QuanLyKhuyenMai'))
 
-
+// Tách code theo trang (lazy): Trang chủ tải ngay, các trang khác chỉ tải khi mở tới → file JS đầu nhẹ hơn, web mở nhanh hơn
+// Đang tải trang: vòng xoay nhỏ giữa màn hình (header / menu vẫn giữ nguyên)
+const DangTai = () => (
+  <div className="flex min-h-[50vh] items-center justify-center" role="status" aria-label="Đang tải">
+    <span className="h-9 w-9 animate-spin rounded-full border-4 border-sky-200 border-t-sky-500" />
+  </div>
+)
+const T = (C: ComponentType) => (
+  <Suspense fallback={<DangTai />}>
+    <C />
+  </Suspense>
+)
 
 function App() {
   return (
     <Routes>
       {/* Xem demo: toàn màn hình, không có header / footer */}
-      <Route path="mau-website/:id/demo" element={<XemDemo />} />
+      <Route path="mau-website/:id/demo" element={T(XemDemo)} />
       {/* Trang quản trị: khung riêng (AdminLayout), chỉ tài khoản admin vào được */}
       {/* Đăng nhập quản trị: trang riêng nền tối giống màn hình khởi động */}
-      <Route path="admin/dang-nhap" element={<DangNhapQuanTri />} />
-      <Route path="admin" element={<AdminLayout />}>
-        <Route index element={<TongQuanQuanTri />} />
-        <Route path="mau-website" element={<QuanLyMau />} />
-        <Route path="don-hang" element={<QuanLyDon />} />
-        <Route path="khach-hang" element={<QuanLyKhach />} />
-        <Route path="yeu-cau-dich-vu" element={<QuanLyYeuCau />} />
-        <Route path="phieu-ho-tro" element={<QuanLyPhieu />} />
-        <Route path="khuyen-mai" element={<QuanLyKhuyenMai />} />
+      <Route path="admin/dang-nhap" element={T(DangNhapQuanTri)} />
+      <Route path="admin" element={T(AdminLayout)}>
+        <Route index element={T(TongQuanQuanTri)} />
+        <Route path="mau-website" element={T(QuanLyMau)} />
+        <Route path="don-hang" element={T(QuanLyDon)} />
+        <Route path="khach-hang" element={T(QuanLyKhach)} />
+        <Route path="yeu-cau-dich-vu" element={T(QuanLyYeuCau)} />
+        <Route path="phieu-ho-tro" element={T(QuanLyPhieu)} />
+        <Route path="khuyen-mai" element={T(QuanLyKhuyenMai)} />
       </Route>
       <Route element={<MainLayout />}>
         <Route index element={<TrangChu />} />
-        <Route path="gioi-thieu" element={<GioiThieu />} />
-        <Route path="ho-tro" element={<HoTro />} />
-        <Route path="mau-website" element={<MauWeb />} />
-        <Route path="mau-website/:id" element={<ChiTietMau />} />
+        <Route path="gioi-thieu" element={T(GioiThieu)} />
+        <Route path="ho-tro" element={T(HoTro)} />
+        <Route path="mau-website" element={T(MauWeb)} />
+        <Route path="mau-website/:id" element={T(ChiTietMau)} />
         {/* Giỏ hàng + thanh toán chung 1 trang (3 bước). Chưa đăng nhập vẫn xem giỏ được, bấm thanh toán mới cần đăng nhập */}
-        <Route path="gio-hang" element={<GioHang />} />
+        <Route path="gio-hang" element={T(GioHang)} />
         <Route path="thanh-toan" element={<Navigate to="/gio-hang" replace />} />
         {/* Khu tài khoản: phải đăng nhập (CanDangNhap). Menu bên trái dùng chung (TaiKhoanLayout), 5 trang con bên phải */}
-        <Route path="tai-khoan" element={<CanDangNhap><TaiKhoanLayout /></CanDangNhap>}>
-          <Route index element={<TongQuan />} />
-          <Route path="thong-tin" element={<ThongTinCaNhan />} />
-          <Route path="don-hang" element={<DonHang />} />
-          <Route path="yeu-thich" element={<YeuThich />} />
-          <Route path="yeu-cau-dich-vu" element={<YeuCauDichVu />} />
+        <Route path="tai-khoan" element={<CanDangNhap>{T(TaiKhoanLayout)}</CanDangNhap>}>
+          <Route index element={T(TongQuan)} />
+          <Route path="thong-tin" element={T(ThongTinCaNhan)} />
+          <Route path="don-hang" element={T(DonHang)} />
+          <Route path="yeu-thich" element={T(YeuThich)} />
+          <Route path="yeu-cau-dich-vu" element={T(YeuCauDichVu)} />
         </Route>
         {/* Đường dẫn cũ của trang Đơn hàng: chuyển sang trang mới */}
         <Route path="khach-hang" element={<Navigate to="/tai-khoan/don-hang" replace />} />
-        <Route path="dang-nhap" element={<DangNhap />} />
-        <Route path="dang-ky" element={<DangKy />} />
+        <Route path="dang-nhap" element={T(DangNhap)} />
+        <Route path="dang-ky" element={T(DangKy)} />
         <Route path="dang-xuat" element={<DangXuat />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

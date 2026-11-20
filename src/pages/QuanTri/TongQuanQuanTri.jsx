@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
@@ -8,9 +8,11 @@ import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
 import { useDongBo } from '../../utils/useDongBo';
 import TheKhuyenMai from '../../components/quantri/TheKhuyenMai';
+import { layBannerDanhMuc } from '../MauWeb/bannerDanhMuc';
 import mauWeb from '../../data/mauWeb';
 import { chuongTrinhNoiBat } from '../../utils/chuongTrinhKM';
 import { THE } from './mauQuanTri';
+import HeroTongQuan from '../../components/quantri/HeroTongQuan';
 
 // Quản trị – Tổng quan (/admin): màn hình đầu tiên sau khi admin đăng nhập. Số liệu hôm nay / 7 ngày, lối tắt sang
 // các trang quản lý, danh mục bán chạy nhất, yêu cầu dịch vụ mới, bảng doanh thu theo tháng (hoặc theo ngày),
@@ -26,37 +28,16 @@ function Icon({ d, className = 'h-5 w-5' }) {
     );
 }
 
-// Ô số hạng: 1 vàng, 2 bạc, 3 đồng, còn lại xám nhạt
-const MAU_HANG = ['bg-amber-400/15 text-[#d97706] ring-amber-400/50', 'bg-slate-400/15 text-[#64748b] ring-slate-400/40', 'bg-orange-400/15 text-[#ea580c] ring-orange-400/50'];
-function OHang({ i }) {
-    return (
-        <span className={`flex h-7 w-7 flex-none items-center justify-center rounded-lg text-xs font-extrabold ring-1 ${MAU_HANG[i] ?? 'bg-white text-slate-400 ring-slate-200'}`}>
-            {i + 1}
-        </span>
-    );
-}
-
-// Thanh danh mục 7 sắc cầu vồng theo thứ hạng: đỏ, cam, vàng, lục, lam, chàm, tím (mỗi thanh chuyển màu nhẹ)
-const CAU_VONG = [
-    'from-[#ef4444] to-[#f87171]',
-    'from-[#f97316] to-[#fb923c]',
-    'from-[#eab308] to-[#facc15]',
-    'from-[#22c55e] to-[#4ade80]',
-    'from-[#3b82f6] to-[#60a5fa]',
-    'from-[#4f46e5] to-[#818cf8]',
-    'from-[#9333ea] to-[#c084fc]',
-];
-
 // Nhãn loại website ở "Mẫu bán chạy": mỗi loại 1 màu (nền trong mờ nên hợp cả giao diện sáng lẫn tối)
-// Cột biểu đồ doanh thu: 7 màu cầu vồng tươi (đỏ → tím), lặp lại khi xem theo tháng / năm
+// Cột biểu đồ doanh thu: 7 màu cầu vồng (màu đơn, không chuyển màu), lặp lại khi xem theo tháng / năm
 const COT_CAU_VONG = [
-    'linear-gradient(to top, #ef4444, #f87171)',
-    'linear-gradient(to top, #f97316, #fb923c)',
-    'linear-gradient(to top, #eab308, #facc15)',
-    'linear-gradient(to top, #22c55e, #4ade80)',
-    'linear-gradient(to top, #06b6d4, #22d3ee)',
-    'linear-gradient(to top, #3b82f6, #60a5fa)',
-    'linear-gradient(to top, #8b5cf6, #a78bfa)',
+    '#ef4444',
+    '#f97316',
+    '#eab308',
+    '#22c55e',
+    '#06b6d4',
+    '#3b82f6',
+    '#8b5cf6',
 ];
 
 const MAU_LOAI = {
@@ -68,10 +49,42 @@ const MAU_LOAI = {
     'admin-dashboard': 'bg-indigo-500/15 text-[#4f46e5]',
 };
 
+// Hiệu ứng vòng tròn vẽ dần: lúc đầu mọi phần dài 0, sau 1 nhịp thì giãn ra đúng độ dài.
+// Mỗi phần chạy nối tiếp phần trước (độ trễ = vị trí bắt đầu), tổng 1 giây → nhìn như 1 nét quét quanh vòng.
+// khoa đổi (vd chuyển Loại website / Lĩnh vực) thì vẽ lại từ đầu
+function useVeVong(khoa) {
+    const [ve, setVe] = useState(false);
+    useEffect(() => {
+        setVe(false);
+        const t = setTimeout(() => setVe(true), 60);
+        return () => clearTimeout(t);
+    }, [khoa]);
+    return ve;
+}
+const THOI_GIAN_VONG = 1; // giây
+const kieuVe = (ve, batDau, dai, chuVi) =>
+    ve ? { transition: `stroke-dasharray ${(dai / chuVi) * THOI_GIAN_VONG}s linear ${(batDau / chuVi) * THOI_GIAN_VONG}s` } : { transition: 'none' };
+
+// Vòng tròn biểu đồ danh mục
+const R_TRON = 40;
+const CHU_VI_TRON = 2 * Math.PI * R_TRON;
+
+// Màu từng loại website lấy theo màu chủ đạo của banner danh mục (assets/banner-danh-muc), chỉnh sáng hơn cho nổi trên nền tối
+const MAU_BANNER_LOAI = {
+    'gioi-thieu': '#2f7bff',
+    'landing-page': '#c98bd1',
+    'ban-hang': '#faa553',
+    'tin-tuc': '#ef4444',
+    portfolio: '#22c55e',
+    'admin-dashboard': '#a855f7',
+};
+
 // DANH MỤC BÁN CHẠY NHẤT: gộp lượt bán của mẫu theo loại website (Landing page, Bán hàng...) hoặc theo lĩnh vực.
 // Mỗi dòng: ô hạng, tên + số mẫu, lượt bán; thanh mảnh dài theo lượt bán + doanh thu
 function DanhMucBanChay({ thongKeMau }) {
     const [theo, setTheo] = useState('loai');
+    // Loại website: màu theo banner; lĩnh vực (không có banner): bộ màu cầu vồng như cũ
+    const mauDm = (d, i) => (theo === 'loai' && MAU_BANNER_LOAI[d?.id]) || COT_CAU_VONG[i % COT_CAU_VONG.length];
     const ds = (theo === 'loai' ? loaiList : nganhList)
         .map((dm) => {
             const cua = thongKeMau.filter((m) => m.mau[theo] === dm.id);
@@ -80,10 +93,40 @@ function DanhMucBanChay({ thongKeMau }) {
         .filter((dm) => dm.soMau > 0)
         .sort((a, b) => b.luot - a.luot || b.doanhSo - a.doanhSo)
         .slice(0, 6);
-    const caoNhat = Math.max(1, ...ds.map((d) => d.luot));
+    const tongLuot = ds.reduce((t, d) => t + d.luot, 0);
+    const tyLe = (d) => (tongLuot ? Math.round((d.luot / tongLuot) * 100) : 0);
+    // Bánh xe: mỗi danh mục 1 nan bằng nhau. buoc tăng dần mãi (quay luôn theo 1 chiều), nan đang chỉ = buoc % số danh mục
+    const n = Math.max(1, ds.length);
+    const buocGoc = 360 / n;
+    const [buoc, setBuoc] = useState(0);
+    const [dung, setDung] = useState(false);
+    useEffect(() => {
+        if (dung || ds.length < 2) return;
+        const t = setInterval(() => setBuoc((x) => x + 1), 3000);
+        return () => clearInterval(t);
+    }, [dung, ds.length]);
+    useEffect(() => setBuoc(0), [theo]);
+    const iChon = buoc % n;
+    const quayToi = (i) => setBuoc((x) => x + ((i - (x % n) + n) % n));
+    const dmChon = ds[iChon];
+    const banner = theo === 'loai' && dmChon ? layBannerDanhMuc(dmChon.id) : null;
 
     return (
-        <section className={`min-w-0 p-5 ${THE}`}>
+        <section className={`relative isolate min-w-0 overflow-hidden p-5 ${THE}`}>
+            {/* Nền phần trên khung đổi màu theo danh mục đang chỉ tới (đậm bên trái chỗ bánh xe, nhạt dần sang phải); khu chú thích giữ nền gốc */}
+            <span
+                className="pointer-events-none absolute inset-0 -z-10 transition-colors duration-700"
+                style={{
+                    backgroundColor: dmChon ? mauDm(dmChon, iChon) : 'transparent',
+                    opacity: 0.5,
+                    // Chỉ phủ phần trên (bánh xe + banner), mờ hết trước khu chú thích bên dưới; nhạt dần sang phải
+                    maskImage: 'linear-gradient(90deg, black, transparent 90%), linear-gradient(180deg, black 55%, transparent 70%)',
+                    WebkitMaskImage: 'linear-gradient(90deg, black, transparent 90%), linear-gradient(180deg, black 55%, transparent 70%)',
+                    maskComposite: 'intersect',
+                    WebkitMaskComposite: 'source-in',
+                }}
+                aria-hidden="true"
+            />
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-bold text-slate-900">Danh mục bán chạy nhất</h2>
                 <div className="flex rounded-lg bg-slate-100 p-1 text-xs font-semibold" role="group" aria-label="Xếp theo">
@@ -103,30 +146,99 @@ function DanhMucBanChay({ thongKeMau }) {
                     ))}
                 </div>
             </div>
-            <ol className="divide-y divide-slate-100">
-                {ds.map((dm, i) => (
-                    <li key={dm.id} className="flex items-center gap-3 py-3 first:pt-1 last:pb-0">
-                        <OHang i={i} />
-                        <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline justify-between gap-3">
-                                <span className="min-w-0 truncate text-sm font-semibold text-slate-800">
-                                    {dm.ten}
-                                    <span className="ml-1.5 text-xs font-normal text-slate-400">{dm.soMau} mẫu</span>
+            {/* BÁNH XE DANH MỤC (như bản vẽ): bánh xe nửa vòng nhô ra từ mép trái khung, mỗi danh mục 1 nan màu.
+                Bánh xe tự quay, nan nào quay tới mũi chỉ bên phải thì banner của danh mục đó hiện bên cạnh.
+                Rê chuột vào chú thích bên dưới thì quay tới danh mục đó; rê vào khung thì tạm dừng quay */}
+            <div className="relative flex min-h-64 items-center" onMouseEnter={() => setDung(true)} onMouseLeave={() => setDung(false)}>
+                <div
+                    className="pointer-events-none absolute top-1/2 h-64 w-64 -translate-y-1/2"
+                    style={{ left: 'calc(-8rem - 1.25rem)' }}
+                    aria-hidden="true"
+                >
+                    <svg
+                        viewBox="-100 -100 200 200"
+                        className="h-full w-full drop-shadow-[0_10px_20px_rgb(15_23_42/0.25)] transition-transform duration-700 ease-[cubic-bezier(0.3,1.4,0.5,1)]"
+                        style={{ transform: `rotate(${-(buoc * buocGoc + buocGoc / 2)}deg)` }}
+                    >
+                        {ds.map((d, i) => {
+                            const a1 = (i * buocGoc * Math.PI) / 180;
+                            const a2 = ((i + 1) * buocGoc * Math.PI) / 180;
+                            const lon = buocGoc > 180 ? 1 : 0;
+                            return (
+                                <path
+                                    key={d.id}
+                                    d={`M0 0L${96 * Math.cos(a1)} ${96 * Math.sin(a1)}A96 96 0 ${lon} 1 ${96 * Math.cos(a2)} ${96 * Math.sin(a2)}Z`}
+                                    fill={mauDm(d, i)}
+                                    stroke="rgb(0 0 0 / 0.25)"
+                                    strokeWidth="3"
+                                    opacity={i === iChon ? 1 : 0.55}
+                                />
+                            );
+                        })}
+                        <circle r="22" fill="#142033" />
+                        <circle r="10" fill="#22314f" />
+                    </svg>
+                </div>
+                {/* Mũi chỉ: tam giác cùng màu danh mục đang chọn, chĩa sang banner */}
+                <span
+                    className="pointer-events-none absolute top-1/2 h-0 w-0 -translate-y-1/2 border-y-[12px] border-l-[16px] border-y-transparent transition-colors duration-500"
+                    style={{ left: 'calc(8rem - 1.25rem + 6px)', borderLeftColor: dmChon ? mauDm(dmChon, iChon) : '#94a3b8' }}
+                    aria-hidden="true"
+                />
+
+                {/* Banner của danh mục đang chỉ tới (lĩnh vực không có banner: thẻ màu ghi tên) */}
+                <div className="min-w-0 flex-1" style={{ paddingLeft: 'calc(8rem - 1.25rem + 30px)' }}>
+                    {dmChon && (
+                        <div key={dmChon.id} className="hien-banner-dm">
+                            {/* Trên banner: số hạng + tên danh mục chữ to */}
+                            <div className="mb-3 flex items-center gap-3">
+                                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full text-lg font-black shadow-lg" style={{ background: mauDm(dmChon, iChon), color: '#fff' }}>
+                                    {iChon + 1}
                                 </span>
-                                <span className="flex-none whitespace-nowrap text-sm">
-                                    <b className="font-bold text-slate-900">{dm.luot}</b> <span className="text-xs text-slate-500">lượt</span>
+                                <span className="min-w-0 truncate text-2xl font-black uppercase italic tracking-tight sm:text-3xl" style={{ color: mauDm(dmChon, iChon) }}>
+                                    {dmChon.ten}
                                 </span>
                             </div>
-                            <div className="mt-1.5 flex items-center gap-3">
-                                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-                                    <div className={`h-full rounded-full bg-linear-to-r ${CAU_VONG[i % CAU_VONG.length]}`} style={{ width: `${Math.max(3, (dm.luot / caoNhat) * 100)}%` }} />
-                                </div>
-                                <span className="so-tien w-24 flex-none whitespace-nowrap text-right text-xs font-semibold text-red-600">{dinhDangGia(dm.doanhSo)}</span>
+                            <Link to={theo === 'loai' ? `/mau-website?loai=${dmChon.id}` : '/mau-website'} className="group relative block aspect-[3.6/1] overflow-hidden rounded-2xl" style={{ background: mauDm(dmChon, iChon) }}>
+                                {banner ? (
+                                    <img src={banner} alt={`Banner ${dmChon.ten}`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                                ) : (
+                                    <span className="flex h-full items-center justify-center text-2xl font-black uppercase italic" style={{ color: '#fff' }}>
+                                        {dmChon.ten}
+                                    </span>
+                                )}
+                            </Link>
+                            {/* Dưới banner: % to + lượt bán, số mẫu */}
+                            <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                                <span className="text-4xl font-black italic leading-none" style={{ color: mauDm(dmChon, iChon) }}>
+                                    {tyLe(dmChon)}%
+                                </span>
+                                <span className="text-lg font-bold text-slate-900">
+                                    {dmChon.luot} <span className="text-sm font-medium text-slate-500">lượt bán</span>
+                                </span>
+                                <span className="text-lg font-bold text-slate-900">
+                                    {dmChon.soMau} <span className="text-sm font-medium text-slate-500">mẫu</span>
+                                </span>
                             </div>
                         </div>
+                    )}
+                </div>
+            </div>
+
+            {/* Chú thích: rê chuột để quay bánh xe tới danh mục */}
+            <ul className="mt-4 grid grid-cols-2 gap-1.5">
+                {ds.map((dm, i) => (
+                    <li
+                        key={dm.id}
+                        onMouseEnter={() => quayToi(i)}
+                        className={`flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition ${i === iChon ? 'bg-slate-100' : 'hover:bg-slate-50'}`}
+                    >
+                        <span className="h-3 w-3 flex-none rounded-full" style={{ background: mauDm(dm, i) }} aria-hidden="true" />
+                        <span className="min-w-0 flex-1 truncate font-bold" style={{ color: mauDm(dm, i) }}>{dm.ten}</span>
+                        <b className="flex-none text-xs text-slate-900">{tyLe(dm)}%</b>
                     </li>
                 ))}
-            </ol>
+            </ul>
         </section>
     );
 }
@@ -138,35 +250,35 @@ function YeuCauMoi() {
     const moiNhat = [...ds].reverse().slice(0, 5);
     const tienDV = tinhDoanhThuDichVu(ds);
     return (
-        <section className={`min-w-0 p-5 ${THE}`}>
+        <section className={`flex min-w-0 flex-col p-5 ${THE}`}>
             <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-bold text-slate-900">Yêu cầu dịch vụ</h2>
                 <Link to="/admin/yeu-cau-dich-vu" className="text-sm font-medium text-blue-600 hover:text-blue-700">
                     Quản lý
                 </Link>
             </div>
-            {/* Đếm: chưa hoàn thành / đã hoàn thành */}
-            <div className="grid grid-cols-2 gap-2">
-                {[
-                    ['Chưa hoàn thành', ds.filter((y) => !daXong(y)).length, 'text-amber-700'],
-                    ['Đã hoàn thành', ds.filter(daXong).length, 'text-emerald-700'],
-                ].map(([ten, so, mau]) => (
-                    <div key={ten} className="rounded-xl bg-slate-50 px-3 py-3 text-center ring-1 ring-slate-200">
-                        <p className={`text-2xl font-extrabold ${mau}`}>{so}</p>
-                        <p className="mt-0.5 text-xs text-slate-500">{ten}</p>
-                    </div>
-                ))}
-            </div>
-            {/* Doanh thu dịch vụ (lấy từ giá thỏa thuận admin ghi trong từng yêu cầu) */}
-            <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-blue-500/[0.08] px-4 py-3 ring-1 ring-blue-400/20">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Doanh thu dịch vụ</span>
-                <span className="text-right">
-                    <span className="so-tien block text-lg font-extrabold text-red-600">{dinhDangGia(tienDV.daThu)}</span>
-                    {tienDV.choThu > 0 && <span className="block text-xs text-slate-500">Chờ thu {dinhDangGia(tienDV.choThu)}</span>}
-                </span>
+            {/* 1 dải 3 số: chưa xong | đã xong | doanh thu dịch vụ (giá thỏa thuận admin ghi trong từng yêu cầu) */}
+            <div className="grid grid-cols-3 divide-x divide-slate-200 rounded-xl bg-slate-50 py-3 text-center">
+                <div>
+                    <p className="text-xl font-extrabold text-amber-600">{ds.filter((y) => !daXong(y)).length}</p>
+                    <p className="text-xs text-slate-500">Đang xử lý</p>
+                </div>
+                <div>
+                    <p className="text-xl font-extrabold text-emerald-600">{ds.filter(daXong).length}</p>
+                    <p className="text-xs text-slate-500">Hoàn thành</p>
+                </div>
+                <div title={tienDV.choThu > 0 ? `Chờ thu ${dinhDangGia(tienDV.choThu)}` : undefined}>
+                    <p className="so-tien text-xl font-extrabold text-red-600">{dinhDangGia(tienDV.daThu)}</p>
+                    <p className="text-xs text-slate-500">Doanh thu</p>
+                </div>
             </div>
             {moiNhat.length === 0 ? (
-                <p className="mt-6 py-4 text-center text-sm text-slate-400">Chưa có yêu cầu nào. Khách đặt dịch vụ ở trang Hỗ trợ sẽ hiện ở đây.</p>
+                <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+                        <Icon d="M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M9 13l2 2 4-4" className="h-6 w-6" />
+                    </span>
+                    <p className="mt-3 text-sm font-semibold text-slate-700">Chưa có yêu cầu nào</p>
+                </div>
             ) : (
                 <ul className="mt-4 divide-y divide-slate-100">
                     {moiNhat.map((y) => (
@@ -205,7 +317,7 @@ function XuHuong({ nay, truoc, sau, sang }) {
     const chu = truoc === 0 ? (nay > 0 ? 'Mới' : '0%') : `${tang ? '+' : ''}${(((nay - truoc) / truoc) * 100).toFixed(1)}%`;
     return (
         <p className={`mt-3 flex flex-wrap items-center gap-2 text-sm ${sang ? 'text-blue-100' : 'text-slate-500'}`}>
-            <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold ${sang ? 'bg-white/20 text-white' : tang ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
+            <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold ${sang ? 'bg-white/20 text-white' : tang ? 'bg-[#10b981]/15 text-[#34d399]' : 'bg-[#f43f5e]/15 text-[#fb7185]'}`}>
                 <Icon d={tang ? 'M12 19V5M5 12l7-7 7 7' : 'M12 5v14M5 12l7 7 7-7'} className="h-3.5 w-3.5" />
                 {chu}
             </span>
@@ -247,48 +359,40 @@ function OSoLieu({ ten, icon, so, noiBat, tien, mau = 'cam', children }) {
     );
 }
 
-// TRẠNG THÁI ĐƠN HÀNG: vòng tròn chia phần (tông xanh) + chú thích số đơn, % từng trạng thái
-function TrangThaiDon({ ds }) {
-    const tong = ds.reduce((t, x) => t + x.so, 0);
-    const R = 42;
-    const CHU_VI = 2 * Math.PI * R;
-    let daVe = 0;
+// THẺ NHỎ HÀNG DƯỚI (kiểu thẻ "Chế độ card màn hình / Touchpad" của Legion Zone):
+// icon nét mảnh trên cùng, số to đậm, tên mục, cuối thẻ là dòng phụ + nút đi tới trang quản lý
+// Kiểu chữ đồng hồ đo Legion Zone: tên mục xanh dương đậm nghiêng in hoa, số to nghiêng màu bạc (trắng → xám), icon xanh
+function TheNho({ icon, so, ten, tien, to, children }) {
     return (
-        <section className={`min-w-0 p-5 sm:p-6 ${THE}`}>
-            <h2 className="text-lg font-bold text-slate-900">Trạng thái đơn hàng</h2>
-            <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row lg:flex-col 2xl:flex-row">
-                <div className="relative h-44 w-44 flex-none">
-                    <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-                        {tong === 0 && <circle cx="50" cy="50" r={R} fill="none" strokeWidth="14" className="stroke-slate-100" />}
-                        {tong > 0 &&
-                            ds.map((x) => {
-                                const dai = (x.so / tong) * CHU_VI;
-                                // Khe hở giữa các phần (như vòng chia màu), chỉ khi có từ 2 phần trở lên
-                                const khe = ds.filter((y) => y.so > 0).length > 1 ? 2.2 : 0;
-                                const vong = (
-                                    <circle key={x.ten} cx="50" cy="50" r={R} fill="none" stroke={x.mau} strokeWidth="14" strokeDasharray={`${Math.max(0, dai - khe)} ${CHU_VI}`} strokeDashoffset={-daVe} />
-                                );
-                                daVe += dai;
-                                return vong;
-                            })}
-                    </svg>
-                    <span className="absolute inset-0 flex flex-col items-center justify-center">
-                        <b className="text-3xl font-extrabold text-slate-900">{tong}</b>
-                        <span className="text-sm text-slate-500">đơn hàng</span>
-                    </span>
-                </div>
-                <ul className="w-full min-w-0 flex-1 space-y-3 text-sm">
-                    {ds.map((x) => (
-                        <li key={x.ten} className="flex items-center gap-3">
-                            <span className="h-3 w-3 flex-none rounded-full" style={{ background: x.mau }} aria-hidden="true" />
-                            <span className="min-w-0 flex-1 text-slate-700">{x.ten}</span>
-                            <b className="text-slate-900">{x.so}</b>
-                            <span className="w-14 text-right text-slate-400">({tong ? ((x.so / tong) * 100).toFixed(1) : 0}%)</span>
-                        </li>
-                    ))}
-                </ul>
+        <Link to={to} className={`group flex min-w-0 flex-col p-5 transition hover:-translate-y-0.5 ${THE}`}>
+            <Icon d={icon} className="h-7 w-7 text-[#2f80ff]" />
+            <span className="mt-3 line-clamp-2 min-h-[2.75em] text-sm font-black uppercase italic leading-snug tracking-wide text-[#2f80ff]">{ten}</span>
+            <p
+                className="so-bac mt-2 whitespace-nowrap bg-clip-text pr-1 text-[1.6rem] font-black italic leading-tight tracking-tight text-transparent"
+                style={{ backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #7cc4ff 100%)' }}
+            >
+                {so}
+            </p>
+            <div className="mt-auto flex min-h-8 items-center justify-between gap-2 pt-5">
+                <div className="min-w-0 [&_p]:mt-0">{children}</div>
+                <Icon d="M9 6l6 6-6 6" className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1" />
             </div>
-        </section>
+        </Link>
+    );
+}
+
+// THẺ ẢNH CỘT PHẢI (kiểu thẻ game Legion Zone): ảnh tràn thẻ, phủ tối dần xuống, chữ trắng ở đáy
+function TheAnh({ anh, to, tieuDe, phu, nhan }) {
+    return (
+        <Link to={to} className="group relative block min-h-0 flex-1 overflow-hidden rounded-xl bg-[#0c1528]">
+            {anh && <img src={anh} alt="" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />}
+            <span className="absolute inset-0 bg-linear-to-t from-[#050b18] via-[#050b18]/40 to-transparent" aria-hidden="true" />
+            {nhan && <span className="absolute left-3 top-3 rounded-md bg-[#22d3ee] px-2 py-0.5 text-[11px] font-extrabold uppercase text-[#04131f]">{nhan}</span>}
+            <span className="absolute inset-x-0 bottom-0 p-4">
+                <span className="block truncate text-lg font-extrabold" style={{ color: '#fff' }}>{tieuDe}</span>
+                <span className="mt-0.5 block truncate text-sm" style={{ color: '#cbd5e1' }}>{phu}</span>
+            </span>
+        </Link>
     );
 }
 
@@ -307,6 +411,7 @@ function BieuDoDoanhThu({ donDaTra }) {
     const [chiSo, setChiSo] = useState('tien'); // 'tien' | 'don'
     const [thangChon, setThangChon] = useState(khoaNgay(nay).slice(0, 7)); // 'YYYY-MM'
     const [namChon, setNamChon] = useState(nay.getFullYear());
+    const [diemChon, setDiemChon] = useState(null); // điểm đang rê chuột
     const cacNam = [...new Set([nay.getFullYear(), ...donDaTra.map((x) => Number(x.ngay.slice(0, 4)))])].sort((x, y) => y - x);
 
     const tinh = (loc) => {
@@ -347,6 +452,32 @@ function BieuDoDoanhThu({ donDaTra }) {
     const tenKy = theo === 'nam' ? `năm ${namChon}` : theo === 'thang' ? `tháng ${thangChon.split('-').reverse().join('/')}` : '7 ngày';
     const day = cot.length > 16;
     const n = cot.length;
+    const diem = cot.map((c, i) => [((i + 0.5) / n) * 100, 100 - (gt(c) / dinh) * 100]);
+    const duongCong = diem
+        .map((p, i) => {
+            if (i === 0) return `M${p[0]},${p[1]}`;
+            const p0 = diem[i - 2] ?? diem[i - 1];
+            const p1 = diem[i - 1];
+            const p3 = diem[i + 1] ?? p;
+            const c1 = [p1[0] + (p[0] - p0[0]) / 6, Math.min(100, p1[1] + (p[1] - p0[1]) / 6)];
+            const c2 = [p[0] - (p3[0] - p1[0]) / 6, Math.min(100, p[1] - (p3[1] - p1[1]) / 6)];
+            return `C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p[0]},${p[1]}`;
+        })
+        .join(' ');
+    const dangChon = diemChon ?? (theo === 'ngay' ? n - 1 : null);
+    // Kỳ trước (7 ngày trước đó / tháng trước / năm trước) để so sánh tổng doanh thu
+    const tongTruoc = (() => {
+        if (theo === 'nam') return tinh((x) => x.ngay.slice(0, 4) === String(namChon - 1)).tien;
+        if (theo === 'thang') {
+            const [y, m] = thangChon.split('-').map(Number);
+            const truoc = m === 1 ? `${y - 1}-12` : `${y}-${hai(m - 1)}`;
+            return tinh((x) => x.ngay.slice(0, 7) === truoc).tien;
+        }
+        const tu = khoaNgay(new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - 13));
+        const den = khoaNgay(new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - 7));
+        return tinh((x) => x.ngay.slice(0, 10) >= tu && x.ngay.slice(0, 10) <= den).tien;
+    })();
+    const tenTruoc = theo === 'nam' ? 'năm trước' : theo === 'thang' ? 'tháng trước' : '7 ngày trước';
     const o = 'h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-sm text-slate-800 outline-none focus:border-blue-500';
     const nutCap = (dang) => `whitespace-nowrap rounded-md px-3 py-1.5 transition ${dang ? 'bg-white text-slate-900 shadow' : 'text-slate-500 hover:text-slate-900'}`;
 
@@ -354,9 +485,17 @@ function BieuDoDoanhThu({ donDaTra }) {
         <section className={`min-w-0 p-5 sm:p-6 ${THE}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 className="text-lg font-bold text-slate-900">Doanh thu {tenKy}</h2>
+                    <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                        <Icon d="M3 17l6-6 4 4 8-8M15 7h6v6" className="h-6 w-6 text-[#3b82f6]" />
+                        Doanh thu {tenKy}
+                    </h2>
                     <p className="text-sm text-slate-500">
-                        Tổng <b className="so-tien text-red-600">{dinhDangGia(tong)}</b> · {soDon} đơn
+                        Tổng <b className="so-tien text-red-600">{dinhDangGia(tong)}</b> · {soDon} đơn ·{' '}
+                        <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-bold ${tong >= tongTruoc ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-100 text-rose-700'}`}>
+                            <Icon d={tong >= tongTruoc ? 'M12 19V5M5 12l7-7 7 7' : 'M12 5v14M5 12l7 7 7-7'} className="h-3 w-3" />
+                            {tongTruoc ? `${tong >= tongTruoc ? '+' : ''}${(((tong - tongTruoc) / tongTruoc) * 100).toFixed(1).replace('.', ',')}%` : tong ? 'Mới' : '0%'}
+                        </span>{' '}
+                        so với {tenTruoc}
                         {theo === 'nam' && <span className="text-slate-400"> · Bấm cột để xem từng ngày</span>}
                     </p>
                 </div>
@@ -387,7 +526,7 @@ function BieuDoDoanhThu({ donDaTra }) {
                 </div>
             </div>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-12 flex gap-3">
                 {/* Trục số bên trái */}
                 <div className="flex h-60 w-10 flex-none flex-col justify-between text-right text-[11px] text-slate-400">
                     {[4, 3, 2, 1, 0].map((k) => (
@@ -397,57 +536,65 @@ function BieuDoDoanhThu({ donDaTra }) {
                     ))}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <div key={`${theo}${thangChon}${namChon}${chiSo}`} className="relative h-60">
+                    <div key={`${theo}${thangChon}${namChon}${chiSo}`} className="relative h-60" onMouseLeave={() => setDiemChon(null)}>
                         {/* Vạch ngang */}
                         {[0, 1, 2, 3, 4].map((k) => (
-                            <span key={k} className="absolute inset-x-0 border-t border-dashed border-slate-200" style={{ top: `${k * 25}%` }} aria-hidden="true" />
+                            <span key={k} className="absolute inset-x-0 border-t border-slate-100" style={{ top: `${k * 25}%` }} aria-hidden="true" />
                         ))}
-                        {/* Cột */}
-                        <div className='absolute inset-0 flex items-end'>
+                        {/* ĐƯỜNG CONG + VÙNG TÔ: đường xanh dương mềm, phía dưới tô xanh nhạt mờ dần xuống trục */}
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="vung-duong pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="to-doanh-thu" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stopColor="#3b82f6" stopOpacity="0.55" />
+                                    <stop offset="1" stopColor="#3b82f6" stopOpacity="0.03" />
+                                </linearGradient>
+                            </defs>
+                            <path d={`${duongCong} L${diem[n - 1][0]},100 L${diem[0][0]},100 Z`} fill="url(#to-doanh-thu)" />
+                            <path d={duongCong} fill="none" stroke="#3b82f6" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+                            {dangChon !== null && <line x1={diem[dangChon][0]} x2={diem[dangChon][0]} y1={diem[dangChon][1]} y2="100" stroke="#3b82f6" strokeOpacity="0.25" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />}
+                        </svg>
+                        {/* Chấm tròn trên đường (điểm đang chọn to hơn, có viền sáng) */}
+                        {cot.map((c, i) =>
+                            day && i !== dangChon ? null : (
+                                <span
+                                    key={c.khoa}
+                                    className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#3b82f6] shadow transition-all ${i === dangChon ? 'h-4 w-4 ring-4 ring-[#3b82f6]/25' : 'h-2.5 w-2.5'}`}
+                                    style={{ left: `${diem[i][0]}%`, top: `${diem[i][1]}%` }}
+                                    aria-hidden="true"
+                                />
+                            )
+                        )}
+                        {/* Nhãn giá trị trên điểm đang chọn (mặc định: ngày cuối) */}
+                        {dangChon !== null && (
+                            <span
+                                className="pointer-events-none absolute z-10 -translate-y-full whitespace-nowrap rounded-lg bg-[#3b82f6] px-2.5 py-1 text-xs font-semibold text-[#fff] shadow-lg shadow-blue-600/30"
+                                style={{
+                                    left: `${diem[dangChon][0]}%`,
+                                    top: `calc(${diem[dangChon][1]}% - 14px)`,
+                                    transform: `translate(${diem[dangChon][0] > 80 ? '-100%' : diem[dangChon][0] < 20 ? '0' : '-50%'}, -100%)`,
+                                }}
+                            >
+                                {cot[dangChon].nhan}: {chiSo === 'tien' ? dinhDangGia(cot[dangChon].tien) : `${cot[dangChon].so} đơn`}
+                            </span>
+                        )}
+                        {/* Vùng rê chuột / bấm: mỗi cột 1 dải đứng trong suốt */}
+                        <div className="absolute inset-0 flex">
                             {cot.map((c, i) => (
                                 <button
                                     key={c.khoa}
                                     type="button"
+                                    onMouseEnter={() => setDiemChon(i)}
+                                    onFocus={() => setDiemChon(i)}
                                     onClick={() => {
                                         if (theo !== 'nam') return;
                                         setThangChon(c.khoa);
                                         setTheo('thang');
                                     }}
                                     aria-label={`${c.chiTiet}: ${dinhDangGia(c.tien)}, ${c.so} đơn`}
-                                    className={`group relative flex h-full min-w-0 flex-1 flex-col justify-end outline-none ${day ? 'px-px sm:px-0.5' : 'px-1.5 sm:px-4'} ${theo === 'nam' ? 'cursor-pointer' : 'cursor-default'}`}
-                                >
-                                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#1863ff] px-2.5 py-1.5 text-left text-xs text-white shadow-lg shadow-blue-600/30 group-hover:block group-focus-visible:block">
-                                        <b className="block">{c.chiTiet}</b>
-                                        <b className="so-tien mt-0.5 inline-block rounded bg-white px-1.5 text-red-600">{dinhDangGia(c.tien)}</b> · {c.so} đơn
-                                    </span>
-                                    <span
-                                        className="cot-moc mx-auto block w-full max-w-14 rounded-t-lg transition group-hover:brightness-110"
-                                        style={{ height: `${Math.max(gt(c) ? 2 : 0.5, (gt(c) / dinh) * 100)}%`, animationDelay: `${i * (day ? 12 : 40)}ms`, background: COT_CAU_VONG[i % COT_CAU_VONG.length] }}
-                                    />
-                                </button>
-                            ))}
-                        </div>
-                        {/* Đường nối đỉnh cột + chấm tròn */}
-                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-                            <polyline
-                                fill="none"
-                                stroke="#ec4899"
-                                className="duong-bd"
-                                strokeWidth="2"
-                                vectorEffect="non-scaling-stroke"
-                                strokeLinejoin="round"
-                                points={cot.map((c, i) => `${((i + 0.5) / n) * 100},${100 - (gt(c) / dinh) * 100}`).join(' ')}
-                            />
-                        </svg>
-                        {!day &&
-                            cot.map((c, i) => (
-                                <span
-                                    key={c.khoa}
-                                    className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 cham-bd rounded-full border-2 border-white bg-[#ec4899] shadow"
-                                    style={{ left: `${((i + 0.5) / n) * 100}%`, top: `${100 - (gt(c) / dinh) * 100}%` }}
-                                    aria-hidden="true"
+                                    className={`h-full min-w-0 flex-1 outline-none ${theo === 'nam' ? 'cursor-pointer' : 'cursor-default'}`}
                                 />
                             ))}
+                        </div>
                     </div>
                     <div className='mt-2 flex'>
                         {cot.map((c, i) => (
@@ -463,8 +610,8 @@ function BieuDoDoanhThu({ donDaTra }) {
 }
 
 function TongQuanQuanTri() {
-    const { user, taiKhoan } = useTaiKhoan();
-    const { donHang, donChoXacNhan, donDaHuy } = useDonHang();
+    const { taiKhoan } = useTaiKhoan();
+    const { donHang, donChoXacNhan } = useDonHang();
     const homNay = tinhThongKe(1, donHang);
     const haiNgay = tinhThongKe(2, donHang); // hôm nay + hôm qua → trừ ra số hôm qua để so sánh
     const homQua = { doanhThu: haiNgay.doanhThu - homNay.doanhThu, soDon: haiNgay.soDon - homNay.soDon };
@@ -479,86 +626,65 @@ function TongQuanQuanTri() {
         .slice(0, 6);
     const thongKeMau = layThongKeMau(donHang, taiKhoan);
     const soKhach = layKhachHang(donHang, taiKhoan).length;
-    const trangThaiDon = [
-        { ten: 'Đã thanh toán', so: donDaTra.length, mau: '#22a55a' },
-        { ten: 'Chờ xác nhận', so: donChoXacNhan.length, mau: '#f5a524' },
-        { ten: 'Đã hủy', so: donDaHuy.length, mau: '#a347f0' },
-    ];
+    // Ảnh mẫu xếp nghiêng 2 bên banner chào
+    const ctNoiBat = chuongTrinhNoiBat(mauWeb);
+    const conLai = (ct) => {
+        const ms = Math.max(0, (ct.trangThai === 'sap-dien-ra' ? ct.batDau : ct.ketThuc) - Date.now());
+        const ngay = Math.floor(ms / 86400000);
+        const gio = Math.floor(ms / 3600000) % 24;
+        return `${ct.trangThai === 'sap-dien-ra' ? 'bắt đầu sau' : 'còn'} ${ngay ? `${ngay} ngày ` : ''}${gio} giờ`;
+    };
     const banChay = [...thongKeMau].sort((a, b) => b.luot - a.luot || b.doanhSo - a.doanhSo).slice(0, 5);
 
     // Giờ lúc mở trang (lời chào, ngày hôm nay, năm mặc định của bảng doanh thu)
-    const [bayGio] = useState(() => new Date());
 
 
-    const gio = bayGio.getHours();
-    const loiChao = gio < 12 ? 'Chào buổi sáng' : gio < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            {/* 1. LỜI CHÀO: chữ "DASHBOARD" viền mờ cỡ lớn chìm phía sau (kiểu phần mềm gaming) */}
-            <div className="relative isolate">
-                <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                    {loiChao}, {user.hoTen}!
-                </h1>
-            </div>
+            {/* 1. BANNER "DASHBOARD": các dải sóng xanh dương / xanh ngọc uốn cong cắt ngang,
+                phải là nền navy đậm với chữ "Dashboard" xanh ngọc to + lời chào. Màu viết thẳng để giao diện tối không đổi */}
+            <h1 className="sr-only">Tổng quan</h1>
+            <HeroTongQuan soDonCho={donChoXacNhan.length} />
 
-            {/* 2. 4 Ô SỐ LIỆU: Doanh thu hôm nay (nổi bật), Đơn hàng mới, Sản phẩm, Khách hàng */}
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <OSoLieu noiBat tien ten="Doanh thu hôm nay" icon="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2" so={dinhDangGia(homNay.doanhThu)}>
-                    <XuHuong sang nay={homNay.doanhThu} truoc={homQua.doanhThu} sau="so với hôm qua" />
-                </OSoLieu>
-                <OSoLieu mau="cam" ten="Đơn hàng mới" icon="M3 4h2l2.4 11h11l2-8H6.2M9 20h.01M18 20h.01" so={homNay.soDon}>
-                    <XuHuong nay={homNay.soDon} truoc={homQua.soDon} sau="so với hôm qua" />
-                </OSoLieu>
-                <OSoLieu mau="tim" ten="Sản phẩm" icon="M4 4h16v16H4zM4 9h16M9 9v11" so={thongKeMau.length}>
-                    <p className="mt-3 text-sm text-slate-500">Mẫu website đang bán</p>
-                </OSoLieu>
-                <OSoLieu mau="xanhLa" ten="Khách hàng" icon="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0" so={soKhach}>
-                    <XuHuong nay={soKhach} truoc={soKhach - tuan.soKhachMoi} sau="so với 7 ngày trước" />
-                </OSoLieu>
-            </div>
-
-            {/* 3. BIỂU ĐỒ DOANH THU + TRẠNG THÁI ĐƠN HÀNG */}
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-                <BieuDoDoanhThu donDaTra={donDaTra} />
-                <TrangThaiDon ds={trangThaiDon} />
-            </div>
-
-            {/* 4. MẪU BÁN CHẠY + KHUYẾN MÃI ĐANG CHẠY (đếm ngược) */}
-            <div className="grid gap-5 lg:grid-cols-2">
-                <section className={`flex min-w-0 flex-col p-5 sm:p-6 ${THE}`}>
-                    <div className="mb-4 flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-slate-900">Mẫu bán chạy</h2>
-                        <Link to="/admin/mau-website" className="text-sm font-semibold text-blue-600 hover:text-blue-700">
-                            Tất cả
-                        </Link>
+            {/* 2. BỐ CỤC KIỂU LEGION ZONE: trái = khung biểu đồ doanh thu lớn + hàng 4 thẻ nhỏ; phải = cột 3 thẻ dọc
+                (khuyến mãi đang chạy + 2 mẫu bán chạy nhất dạng thẻ ảnh) */}
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
+                <div className="min-w-0 space-y-5">
+                    <BieuDoDoanhThu donDaTra={donDaTra} />
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        <TheNho to="/admin/don-hang" tien icon="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2" so={dinhDangGia(homNay.doanhThu)} ten="Doanh thu hôm nay">
+                            <XuHuong nay={homNay.doanhThu} truoc={homQua.doanhThu} sau="" />
+                        </TheNho>
+                        <TheNho to="/admin/don-hang" icon="M3 4h2l2.4 11h11l2-8H6.2M9 20h.01M18 20h.01" so={homNay.soDon} ten="Đơn hàng mới">
+                            <XuHuong nay={homNay.soDon} truoc={homQua.soDon} sau="" />
+                        </TheNho>
+                        <TheNho to="/admin/mau-website" icon="M4 4h16v16H4zM4 9h16M9 9v11" so={thongKeMau.length} ten="Mẫu website đang bán">
+                            <span className="text-xs font-semibold text-slate-500">Quản lý mẫu</span>
+                        </TheNho>
+                        <TheNho to="/admin/khach-hang" icon="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0" so={soKhach} ten="Khách hàng">
+                            <XuHuong nay={soKhach} truoc={soKhach - tuan.soKhachMoi} sau="" />
+                        </TheNho>
                     </div>
-                    <ul className="-mx-2 flex flex-1 flex-col divide-y divide-slate-100">
-                        {banChay.map((m) => (
-                            <li key={m.mau.id}>
-                                <Link to={`/mau-website/${m.mau.id}`} className="flex items-center gap-4 rounded-xl px-2 py-3 transition hover:bg-slate-50">
-                                    <img src={m.mau.anh?.[0]} alt="" className="h-14 w-24 flex-none rounded-lg object-cover object-top ring-1 ring-slate-200" />
-                                    <span className="min-w-0 flex-1">
-                                        <span className="ten-ban-chay block truncate text-sm font-bold text-[#0b1f4d]">{m.mau.ten}</span>
-                                        <span className={`mt-1 inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${MAU_LOAI[m.mau.loai] ?? 'bg-slate-400/15 text-[#64748b]'}`}>
-                                            {loaiList.find((l) => l.id === m.mau.loai)?.ten ?? 'Mẫu website'}
-                                        </span>
-                                    </span>
-                                    <span className="flex-none text-right">
-                                        <span className="so-tien block whitespace-nowrap text-sm font-extrabold text-red-600">{dinhDangGia(m.doanhSo)}</span>
-                                        <span className="mt-0.5 block whitespace-nowrap text-xs text-slate-500">
-                                            <b className="font-bold text-[#f97316]">{m.luot}</b> lượt bán
-                                        </span>
-                                    </span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-                <TheKhuyenMai ct={chuongTrinhNoiBat(mauWeb)} coTieuDe />
+                </div>
+                <div className="flex min-h-[36rem] flex-col gap-5 xl:min-h-0">
+                    {/* Thẻ khuyến mãi: nền tối, tên chương trình + thời gian còn lại */}
+                    <Link to="/admin/khuyen-mai" className={`group flex flex-1 flex-col items-center justify-center p-5 text-center ${THE}`}>
+                        <Icon d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01" className="h-9 w-9 text-slate-400" />
+                        <p className="mt-3 text-xl font-extrabold leading-snug text-slate-900">{ctNoiBat ? ctNoiBat.ten : 'Chưa có khuyến mãi'}</p>
+                        {ctNoiBat && <p className="mt-1 text-sm text-slate-500">Giảm đến {ctNoiBat.giam} · {conLai(ctNoiBat)}</p>}
+                        <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#22d3ee] transition group-hover:gap-2">
+                            Quản lý khuyến mãi
+                            <Icon d="M9 6l6 6-6 6" className="h-4 w-4" />
+                        </span>
+                    </Link>
+                    {banChay.slice(0, 2).map((m, i) => (
+                        <TheAnh key={m.mau.id} anh={m.mau.anh?.[0]} to={`/mau-website/${m.mau.id}`} nhan={`Top ${i + 1} bán chạy`} tieuDe={m.mau.ten} phu={`${m.luot} lượt bán · ${dinhDangGia(m.doanhSo)}`} />
+                    ))}
+                </div>
             </div>
 
-            {/* 5. DANH MỤC BÁN CHẠY NHẤT + YÊU CẦU DỊCH VỤ */}
+            {/* 4. DANH MỤC BÁN CHẠY NHẤT + YÊU CẦU DỊCH VỤ */}
             <div className="grid gap-5 lg:grid-cols-2">
                 <DanhMucBanChay thongKeMau={thongKeMau} />
                 <YeuCauMoi />

@@ -22,13 +22,13 @@ const cachSapXep = {
 // 9 mẫu / trang: 9 id đầu là trang 1, 9 id sau là trang 2. Muốn đổi mẫu ghim chỉ cần sửa danh sách id này
 const MAU_GHIM_DAU = [
     // Trang 1
-    'LDBacSi1', 'LDNoiThat', 'GTLauAnVien', 'PLBaoNgoc', 'PLHiros', 'PLPortaFolio', 'GTDaiKim', 'GTVietRoof', 'LDFashion',
+    'LDBacSi1', 'LDNoiThat', 'GTLauAnVien', 'GTHamsura', 'PLBaoNgoc', 'PLHiros', 'PLPortaFolio', 'GTDaiKim', 'GTVietRoof',
     // Trang 2
-    'PLQuocDinh', 'PLMinhChau', 'TTNhaTrang247', 'GTLumiSpa', 'LDTechZone', 'PLMinhKhoa', 'GTTrangAn', 'GTVietPipe', 'BHLocoFashion',
+    'LDFashion', 'PLQuocDinh', 'PLMinhChau', 'TTNhaTrang247', 'GTLumiSpa', 'LDTechZone', 'PLMinhKhoa', 'GTTrangAn', 'GTVietPipe',
     // Trang 3
-    'LDSonMinhPhat', 'BHLunaFashion', 'GTTvuClub', 'GTNovaMode', 'GTVerdon', 'GTElysian', 'BHGlowSkin', 'BHMocVan', 'DBclb',
+    'BHLocoFashion', 'LDSonMinhPhat', 'BHLunaFashion', 'GTTvuClub', 'GTNovaMode', 'GTVerdon', 'GTElysian', 'BHGlowSkin', 'BHMocVan',
     // Trang 4
-    'VanPhongPham', 'GTMekong', 'LDAnNhien',
+    'DBclb', 'VanPhongPham', 'GTMekong', 'LDAnNhien',
 ];
 const thuTuGhim = (m, ds = MAU_GHIM_DAU) => {
     const i = ds.indexOf(m.id);

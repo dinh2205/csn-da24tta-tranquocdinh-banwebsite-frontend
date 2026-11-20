@@ -52,8 +52,8 @@ function useHopXo() {
 }
 
 const HOP = 'tb-truot absolute right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl';
-const SO_DO = 'absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white ring-2 ring-[#0b163a]';
-const NUT_ICON = 'nut-tren relative rounded-full p-2.5 text-blue-100 transition hover:bg-white/10 hover:text-white';
+const SO_DO = 'absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white ring-2 ring-[#16181d]';
+const NUT_ICON = 'nut-tren relative rounded-md p-2.5 text-[#c9ccd3] transition hover:bg-white/10 hover:text-white';
 
 // 1. Ô TÌM KIẾM CHUNG
 function OTimAdmin() {
@@ -87,7 +87,7 @@ function OTimAdmin() {
     };
 
     return (
-        <div ref={vung} className="relative hidden w-full max-w-md md:block">
+        <div ref={vung} className="relative mr-auto hidden w-full max-w-md md:block">
             <form
                 role="search"
                 onSubmit={(e) => {
@@ -104,14 +104,14 @@ function OTimAdmin() {
                         onChange={(e) => { setTu(e.target.value); setMo(true); }}
                         onFocus={() => setMo(true)}
                         placeholder="Tìm sản phẩm, đơn hàng, khách hàng..."
-                        className="h-12 w-full rounded-full border-0 bg-white pl-6 pr-14 text-sm text-slate-800 outline-none ring-1 ring-white/30 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300 sm:text-base"
+                        className="h-12 w-full rounded-sm border border-[#3a3d46] bg-[#1c1e24] pl-5 pr-14 text-sm font-semibold text-white outline-none placeholder:text-[#c9ccd3] ring-0 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300 sm:text-base"
                     />
                 </label>
                 {/* Nút kính lúp tròn xanh ngọc bên phải */}
                 <button
                     type="submit"
                     aria-label="Tìm kiếm"
-                    className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cyan-400 text-blue-950 transition hover:scale-105 hover:bg-cyan-300 active:scale-95"
+                    className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-[#c9ccd3] transition hover:text-white"
                 >
                     <Icon d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" className="h-5 w-5" />
                 </button>
@@ -279,13 +279,13 @@ function MenuTaiKhoan({ user, onDangXuat }) {
     const { mo, setMo, vung } = useHopXo();
     return (
         <div ref={vung} className="relative">
-            <button type="button" onClick={() => setMo(!mo)} aria-expanded={mo} aria-label="Menu tài khoản" className="nut-tren flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition hover:bg-white/10">
-                <AnhDaiDien user={user} className="h-10 w-10 text-sm ring-2 ring-sky-300 sm:h-11 sm:w-11" />
+            <button type="button" onClick={() => setMo(!mo)} aria-expanded={mo} aria-label="Menu tài khoản" className="nut-tren flex items-center gap-3 rounded-md py-1 pl-1 pr-2 transition hover:bg-white/10">
+                <AnhDaiDien user={user} className="h-10 w-10 text-sm sm:h-11 sm:w-11" />
                 <span className="hidden text-left leading-tight sm:block">
                     <span className="block text-sm font-bold text-white sm:text-base">{user.hoTen}</span>
-                    <span className="block text-xs text-blue-200/80 sm:text-sm">Quản trị viên</span>
+                    <span className="block text-xs text-[#9ca0aa] sm:text-sm">Quản trị viên</span>
                 </span>
-                <Icon d="m6 9 6 6 6-6" className={`hidden h-4 w-4 text-blue-200/80 transition sm:block ${mo ? 'rotate-180' : ''}`} />
+                <Icon d="m6 9 6 6 6-6" className={`hidden h-4 w-4 text-[#9ca0aa] transition sm:block ${mo ? 'rotate-180' : ''}`} />
             </button>
             {mo && (
                 // Cùng kiểu menu tài khoản trang bán hàng (Header.jsx): nền navy, vạch xanh ngọc trên, mục rê chuột nền xanh dương
@@ -312,20 +312,31 @@ function MenuTaiKhoan({ user, onDangXuat }) {
     );
 }
 
-function ThanhTrenAdmin({ user, onDangXuat, toi, onDoiGiaoDien }) {
+function ThanhTrenAdmin({ user, onDangXuat, toi = true, onDoiGiaoDien }) {
     return (
         <div className="relative ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
             <OTimAdmin />
-            <button type="button" onClick={onDoiGiaoDien} aria-label={toi ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'} title={toi ? 'Giao diện sáng' : 'Giao diện tối'} className={NUT_ICON}>
-                {toi ? (
-                    <Icon d="M12 3v2M12 19v2M5 5l1.4 1.4M17.6 17.6 19 19M3 12h2M19 12h2M5 19l1.4-1.4M17.6 6.4 19 5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" className="h-6 w-6" />
-                ) : (
-                    <Icon d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" className="h-6 w-6" />
-                )}
+            {/* Công tắc giao diện tối / sáng: núm tròn trượt, tối = mặt trăng, sáng = mặt trời */}
+            <button
+                type="button"
+                role="switch"
+                aria-checked={toi}
+                onClick={onDoiGiaoDien}
+                aria-label={toi ? 'Đang giao diện tối, bấm để chuyển sang sáng' : 'Đang giao diện sáng, bấm để chuyển sang tối'}
+                title={toi ? 'Giao diện tối' : 'Giao diện sáng'}
+                className={`cong-tac relative flex h-8 w-16 flex-none items-center rounded-full p-1 transition-colors duration-300 ${toi ? 'bg-[#1e3a8a]' : 'bg-[#fcd34d]'}`}
+            >
+                <span className={`flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-md transition-transform duration-300 ${toi ? 'translate-x-8' : 'translate-x-0'}`}>
+                    {toi ? (
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#1e3a8a]" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>
+                    ) : (
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#f59e0b]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                    )}
+                </span>
             </button>
             <ChuongThongBao />
             <NutTinNhan />
-            <span className="mx-1 hidden h-8 w-px bg-white/15 sm:block" aria-hidden="true" />
+            <span className="mx-1 hidden h-6 w-px bg-[#3a3d46] sm:block" aria-hidden="true" />
             <MenuTaiKhoan user={user} onDangXuat={onDangXuat} />
         </div>
     );

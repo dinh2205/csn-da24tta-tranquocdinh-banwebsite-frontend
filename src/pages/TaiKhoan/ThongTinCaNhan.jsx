@@ -56,6 +56,8 @@ function ThongTinCaNhan() {
     const [matKhau, setMatKhau] = useState(matKhauBanDau);
     const [loiMatKhau, setLoiMatKhau] = useState({});
     const [baoMatKhau, setBaoMatKhau] = useState('');
+    // Tài khoản đăng nhập bằng Google (không có mật khẩu): khóa các ô đổi mật khẩu, không cho điền
+    const khoaMatKhau = !user.coMatKhau;
 
     // Sửa 1 ô: cập nhật giá trị, xóa lỗi của ô đó và ẩn dòng báo cũ
     const doiHoSo = (truong) => (e) => {
@@ -110,6 +112,7 @@ function ThongTinCaNhan() {
     const luuMatKhau = (e) => {
         e.preventDefault();
         const l = {};
+        if (khoaMatKhau) return;
         if (!matKhau.cu) l.cu = 'Vui lòng nhập mật khẩu hiện tại';
         if (matKhau.moi.length < 8) l.moi = 'Mật khẩu mới tối thiểu 8 ký tự';
         else if (matKhau.moi === matKhau.cu) l.moi = 'Mật khẩu mới phải khác mật khẩu hiện tại';
@@ -204,13 +207,19 @@ function ThongTinCaNhan() {
 
                     <div className="max-w-md space-y-4">
                         <BaoThanhCong chu={baoMatKhau} />
-                        <TruongMatKhau id="matKhauCu" nhan="Mật khẩu hiện tại" value={matKhau.cu} onChange={doiMatKhau('cu')} loi={loiMatKhau.cu} autoComplete="current-password" />
+                        {khoaMatKhau && (
+                            <p className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+                                <Icon d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" className="mt-0.5 h-4 w-4 flex-none" />
+                                Bạn đang đăng nhập bằng Google nên không đổi mật khẩu ở đây được.
+                            </p>
+                        )}
+                        <TruongMatKhau id="matKhauCu" nhan="Mật khẩu hiện tại" value={matKhau.cu} onChange={doiMatKhau('cu')} loi={loiMatKhau.cu} autoComplete="current-password" disabled={khoaMatKhau} />
                         <div>
-                            <TruongMatKhau id="matKhauMoi" nhan="Mật khẩu mới" value={matKhau.moi} onChange={doiMatKhau('moi')} loi={loiMatKhau.moi} autoComplete="new-password" />
+                            <TruongMatKhau id="matKhauMoi" nhan="Mật khẩu mới" value={matKhau.moi} onChange={doiMatKhau('moi')} loi={loiMatKhau.moi} autoComplete="new-password" disabled={khoaMatKhau} />
                             <DoManhMatKhau matKhau={matKhau.moi} />
                         </div>
-                        <TruongMatKhau id="xacNhan" nhan="Xác nhận mật khẩu mới" value={matKhau.xacNhan} onChange={doiMatKhau('xacNhan')} loi={loiMatKhau.xacNhan} autoComplete="new-password" />
-                        <button type="submit" className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-blue-700">
+                        <TruongMatKhau id="xacNhan" nhan="Xác nhận mật khẩu mới" value={matKhau.xacNhan} onChange={doiMatKhau('xacNhan')} loi={loiMatKhau.xacNhan} autoComplete="new-password" disabled={khoaMatKhau} />
+                        <button type="submit" disabled={khoaMatKhau} className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300">
                             Cập nhật mật khẩu
                         </button>
                     </div>

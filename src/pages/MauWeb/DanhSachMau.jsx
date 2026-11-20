@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { moChat } from '../../utils/phieuHoTro';
 import TheMau from '../../components/sanpham/TheMau';
 import { sapXepList } from '../../data/danhmuc';
 import { MAU_CHON, MAU_THANH, MAU_THANH_UU_DAI } from './bannerDanhMuc';
@@ -161,7 +160,7 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, se
 
                     {/* 5.3 Cuối danh sách: số mẫu đang hiện + thanh tiến độ, nút Xem thêm / Thu gọn;
                         banner "Chưa tìm được mẫu ưng ý?" ở BannerCuoi.jsx (rộng hết màn hình) */}
-                    <div className="mt-12">
+                    <div className="mt-12 mb-4">
                     <div className="flex flex-col items-center gap-3">
                         <p className="text-sm text-slate-500">
                             Đang hiện <strong className="text-slate-800">{mauHienThi.length}</strong> / {ketQua.length} mẫu
@@ -198,82 +197,6 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, se
                         )}
                     </div>
                     </div>
-                    {/* Banner cuối danh sách – cảm hứng poster "bầu trời – bãi cỏ": trời xanh có mây, máy bay giấy, khinh khí cầu,
-                        dải giấy xé chéo, bãi cỏ + hàng rào trắng ở đáy, tiêu đề dạng nhãn dán (đỏ / xanh) kiểu sticker.
-                        Nằm trong cột danh sách: mở bộ lọc thì nền dừng sát cột bộ lọc, đóng bộ lọc thì nền tràn sang trái tới mép màn hình; không bo góc, sát chân trang. Hình vẽ SVG tự làm */}
-                    <section className="relative isolate -mb-8 mt-10 px-6 pb-24 pt-14 text-center sm:pb-28">
-                        <div className={`pointer-events-none absolute inset-y-0 -left-4 -right-4 -z-10 overflow-hidden bg-linear-to-b from-[#3aa0f5] via-[#7cc4fa] to-[#d7efff] ${anLoc ? 'lg:-left-[100vw]' : 'lg:-left-8'} lg:-right-[100vw]`} aria-hidden="true">
-                            {/* Mây */}
-                            <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMin slice" className="absolute inset-x-0 top-0 h-full w-full">
-                                <g fill="#fff">
-                                    <g opacity="0.95"><ellipse cx="180" cy="70" rx="70" ry="26" /><ellipse cx="230" cy="55" rx="50" ry="30" /><ellipse cx="135" cy="62" rx="40" ry="22" /></g>
-                                    <g opacity="0.85"><ellipse cx="1000" cy="90" rx="80" ry="28" /><ellipse cx="1055" cy="72" rx="55" ry="34" /><ellipse cx="950" cy="82" rx="45" ry="24" /></g>
-                                    <g opacity="0.7"><ellipse cx="640" cy="40" rx="60" ry="18" /><ellipse cx="680" cy="30" rx="40" ry="22" /></g>
-                                </g>
-                            </svg>
-                            {/* Dải giấy xé chéo */}
-                            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute inset-x-0 top-[38%] h-16 w-full -rotate-2 opacity-90">
-                                <path d="M0 40 L40 30 L70 44 L110 28 L160 42 L210 26 L260 40 L320 30 L380 46 L440 28 L500 42 L560 30 L620 44 L690 28 L750 42 L820 30 L880 46 L950 28 L1010 42 L1080 30 L1140 44 L1200 32 L1200 86 L1150 96 L1100 82 L1040 98 L980 84 L920 96 L860 82 L800 98 L740 84 L680 96 L620 82 L560 98 L500 84 L440 96 L380 82 L320 98 L260 84 L200 96 L140 82 L80 98 L30 84 L0 94 Z" fill="#f3ead7" />
-                            </svg>
-                            {/* Bãi cỏ + hàng rào trắng ở đáy */}
-                            <svg viewBox="0 0 1200 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-24 w-full sm:h-28">
-                                <g fill="#fff" stroke="#dbe6ef" strokeWidth="2">
-                                    <rect x="0" y="58" width="1200" height="10" />
-                                    <rect x="0" y="92" width="1200" height="10" />
-                                </g>
-                                <g fill="#fff" stroke="#dbe6ef" strokeWidth="2">
-                                    {Array.from({ length: 40 }, (_, i) => (
-                                        <path key={i} d={`M${i * 31 + 6} 130 V48 l10 -12 l10 12 V130 Z`} />
-                                    ))}
-                                </g>
-                                <path d="M0 112 C150 98 300 118 450 108 S750 98 900 110 S1100 104 1200 108 V160 H0 Z" fill="#4cbf4a" />
-                                <path d="M0 128 C200 118 400 136 600 126 S1000 118 1200 128 V160 H0 Z" fill="#2fa13a" />
-                            </svg>
-                        </div>
-                        {/* Máy bay giấy + khinh khí cầu bay lơ lửng */}
-                        <svg viewBox="0 0 64 40" className="troi-noi pointer-events-none absolute left-[8%] top-8 hidden h-12 w-auto drop-shadow-md sm:block" aria-hidden="true">
-                            <path d="M2 20 62 2 40 38 30 24Z" fill="#ffd84a" />
-                            <path d="M30 24 62 2 22 26Z" fill="#f4b400" />
-                        </svg>
-                        <svg viewBox="0 0 120 50" className="troi-noi pointer-events-none absolute right-[7%] top-[46%] hidden h-14 w-auto drop-shadow-md sm:block" style={{ animationDelay: '-1.4s' }} aria-hidden="true">
-                            <ellipse cx="60" cy="22" rx="52" ry="18" fill="#ffd43b" />
-                            <path d="M10 22 2 10v24Z" fill="#f59f00" />
-                            <rect x="48" y="38" width="24" height="8" rx="3" fill="#f59f00" />
-                            <path d="M40 18h40" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
-                        </svg>
-                        {/* Bọ rùa nhỏ */}
-                        <svg viewBox="0 0 30 30" className="troi-noi pointer-events-none absolute left-[14%] top-[58%] hidden h-8 w-8 drop-shadow sm:block" style={{ animationDelay: '-0.7s' }} aria-hidden="true">
-                            <circle cx="15" cy="17" r="11" fill="#e03131" />
-                            <path d="M15 6v22" stroke="#1a1a1a" strokeWidth="2" />
-                            <circle cx="15" cy="7" r="5" fill="#1a1a1a" />
-                            <circle cx="10" cy="15" r="2.5" fill="#1a1a1a" /><circle cx="20" cy="15" r="2.5" fill="#1a1a1a" /><circle cx="11" cy="22" r="2" fill="#1a1a1a" /><circle cx="19" cy="22" r="2" fill="#1a1a1a" />
-                        </svg>
-
-                        <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-3">
-                            {/* Tiêu đề dạng 2 nhãn dán: đỏ chữ trắng + xanh chữ trắng, viền trắng, nghiêng nhẹ */}
-                            <span className="-rotate-2 rounded-2xl border-4 border-white bg-[#e8443a] px-6 py-2 text-3xl font-black shadow-lg shadow-black/20 sm:text-4xl" style={{ color: '#fff' }}>
-                                Chưa tìm được
-                            </span>
-                            <span className="-mt-2 rotate-1 rounded-full border-4 border-white bg-[#3b6fd8] px-6 py-1.5 text-2xl font-black shadow-lg shadow-black/20 sm:text-3xl" style={{ color: '#fff' }}>
-                                mẫu ưng ý?
-                            </span>
-                            <p className="mt-2 rounded-xl bg-white/85 px-4 py-2 text-sm font-medium text-[#0b3d6b] shadow-sm backdrop-blur">
-                                Nhắn đội ngũ để được tư vấn chọn mẫu, hoặc đặt thiết kế riêng theo đúng yêu cầu của bạn.
-                            </p>
-                            <span className="mt-1 flex flex-wrap justify-center gap-3">
-                                <button
-                                    type="button"
-                                    onClick={() => moChat('Mình cần tư vấn chọn mẫu website')}
-                                    className="rounded-xl bg-[#e8443a] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/25 transition hover:-translate-y-0.5 hover:bg-[#d63a30] active:scale-95"
-                                >
-                                    Nhắn tư vấn
-                                </button>
-                                <Link to="/ho-tro#dich-vu" className="rounded-xl border-2 border-white bg-white/90 px-6 py-3 text-sm font-bold text-[#3b6fd8] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-white active:scale-95">
-                                    Thiết kế riêng
-                                </Link>
-                            </span>
-                        </div>
-                    </section>
                 </>
             )}
         </div>

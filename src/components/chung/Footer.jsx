@@ -55,12 +55,12 @@ const Footer = () => {
     <footer className="relative overflow-hidden bg-white text-sm leading-relaxed">
       <div className="relative grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* Nửa trái: nền xanh dương đậm, cắt chéo ở mép phải (máy tính) */}
-        <div className="relative isolate">
-          <div className="absolute inset-0 -z-10 bg-[#0b3a91] lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
-          {/* 2 vạch nhấn chéo: xanh ngọc + vàng cam */}
-          <div className="absolute inset-y-0 right-0 -z-20 hidden w-full bg-[#f7b733] lg:block lg:[clip-path:polygon(0_0,calc(100%+0px)_0,calc(92%+0px)_100%,0_100%)] lg:translate-x-6" aria-hidden="true" />
-          <div className="absolute inset-y-0 right-0 -z-10 hidden w-full bg-[#22d3ee] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)] lg:translate-x-3" aria-hidden="true" />
-          <div className="relative bg-[#0b3a91] px-6 py-12 sm:px-10 lg:bg-transparent lg:py-14 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-24">
+        <div className="relative">
+          {/* 3 lớp cùng 1 đường cắt chéo, xếp chồng: vàng cam (dưới cùng, lệch phải nhiều) → xanh ngọc → xanh dương đậm (trên) */}
+          <div className="absolute inset-y-0 left-0 right-[-1.75rem] z-0 hidden bg-[#f7b733] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
+          <div className="absolute inset-y-0 left-0 right-[-0.875rem] z-[1] hidden bg-[#22d3ee] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
+          <div className="absolute inset-0 z-[2] bg-[#08245e] lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
+          <div className="relative z-[3] px-6 py-12 sm:px-10 lg:py-14 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-24">
             <Link to="/" className="inline-flex items-center gap-3">
               <img src={logo} alt="Website Design" width="480" height="199" loading="lazy" className="h-14 w-auto" />
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f7b733]">Mẫu website đẹp</span>
@@ -84,10 +84,10 @@ const Footer = () => {
         </div>
 
         {/* Nửa phải: nền trắng, 3 cột link */}
-        <div className="grid gap-10 px-6 py-12 sm:grid-cols-3 sm:px-10 lg:py-14 lg:pl-14 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
+        <div className="grid gap-10 px-6 py-12 sm:grid-cols-3 sm:px-10 lg:py-14 lg:pl-16 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
           {cot.map((c) => (
             <div key={c.tieuDe}>
-              <h4 className="relative border-b border-slate-200 pb-3 text-sm font-extrabold uppercase tracking-wide text-[#0b3a91]">
+              <h4 className="relative border-b border-slate-200 pb-3 text-sm font-extrabold uppercase tracking-wide text-[#08245e]">
                 {c.tieuDe}
                 <span className="absolute -bottom-px left-0 h-1 w-10 rounded-full bg-[#f7b733]" aria-hidden="true" />
               </h4>
@@ -106,7 +106,7 @@ const Footer = () => {
       </div>
 
       {/* Dải bản quyền */}
-      <div className="bg-[#062a6b] px-6 py-4 text-center text-blue-100">
+      <div className="bg-[#051a45] px-6 py-4 text-center text-blue-100">
         © 2026 <b className="font-extrabold text-[#f7b733]">Website Design</b> · Đồ án Thiết kế frontend cho hệ thống bán website
       </div>
     </footer>

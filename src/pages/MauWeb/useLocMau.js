@@ -43,8 +43,25 @@ const MAU_GHIM_LOAI = {
 const MAU_CUOI_LOAI = {
     'tin-tuc': ['TTSongXanh', 'TTTinTuc24h'],
 };
+// ?nganh= trên URL: chỉ nhận mã lĩnh vực có thật, sai thì bỏ qua ('')
+const nganhHopLe = (id) => (nganhList.some((n) => n.id === id) ? id : '');
+
 // Mẫu không nằm trong danh sách cuối = -1 (giữ chỗ), có thì xếp sau cùng theo đúng thứ tự
 const thuTuCuoi = (m, ds) => ds?.indexOf(m.id) ?? -1;
+
+// Mẫu ghim đầu từng lĩnh vực (tab lĩnh vực, sắp xếp Mới nhất, không từ khóa / danh mục), đúng thứ tự dưới đây
+const MAU_GHIM_NGANH = {
+    'giao-duc': ['GTTvuClub', 'BHElearn', 'LDHaneul', 'LDKohi', 'GTThanDong', 'KhoaHocIelt'],
+    'y-te': ['LDBacSi1'],
+    'cong-nghe': ['BHNextech', 'BHPhoneHub', 'BHNovaTech'],
+    'du-lich': ['GTVivago', 'LDVietJourney'],
+    'am-thuc': ['GTLauAnVien', 'GTHamsura'],
+};
+// Mẫu xếp cuối từng lĩnh vực (vẫn đứng trên mẫu Admin dashboard), đúng thứ tự dưới đây
+const MAU_CUOI_NGANH = {
+    'y-te': ['LDThienAn'],
+    'am-thuc': ['BHShantiVeggie'],
+};
 
 // Hook lọc trang Mẫu website; ?loai= và ?tim= nằm trên URL
 function useLocMau() {
@@ -70,7 +87,7 @@ function useLocMau() {
         // Bộ lọc đã lưu: ưu đãi hết hạn hoặc lĩnh vực không còn (đã gộp / đổi tên) thì bỏ chọn
         if (daLuu.boLoc) return { ...daLuu.boLoc, uuDai: kiemTraUuDai[daLuu.boLoc.uuDai] ? daLuu.boLoc.uuDai : '', nganh: nganhList.some((n) => n.id === daLuu.boLoc.nganh) ? daLuu.boLoc.nganh : '' };
         const uuDai = searchParams.get('uudai') ?? '';
-        return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : '' };
+        return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : '', nganh: nganhHopLe(searchParams.get('nganh')) };
     });
     // Đang ở trang này mà bấm link ?uudai= (vd "Săn sale ngay" trên dải chữ chạy): trang không mở lại nên phải tự chọn ưu đãi đó.
     // Theo key vì bấm lại đúng link cũ thì URL không đổi nhưng key đổi
@@ -80,9 +97,14 @@ function useLocMau() {
         setKhoaTrangCu(khoaTrang);
         const uuDaiMoi = searchParams.get('uudai');
         if (kiemTraUuDai[uuDaiMoi]) setBoLoc({ ...boLocBanDau, uuDai: uuDaiMoi });
+        // ?nganh= (vd bấm ô lĩnh vực ở Trang chủ): chọn sẵn tab lĩnh vực đó
+        const nganhMoi = nganhHopLe(searchParams.get('nganh'));
+        if (nganhMoi) setBoLoc({ ...boLocBanDau, nganh: nganhMoi });
     }
     // Có từ khóa thì xếp "Phù hợp nhất", không thì "Mới nhất"
-    const [sapXep, setSapXep] = useState(daLuu.sapXep ?? (tuKhoa ? 'phu-hop' : 'moi-nhat'));
+    // ?sapxep=ban-chay (vd link "Bán chạy" ở Danh mục chính, Trang chủ) thì chọn sẵn cách sắp xếp đó
+    const sapXepUrl = searchParams.get('sapxep');
+    const [sapXep, setSapXep] = useState(daLuu.sapXep ?? (cachSapXep[sapXepUrl] ? sapXepUrl : tuKhoa ? 'phu-hop' : 'moi-nhat'));
     // Đổi từ khóa thì đặt lại cách sắp xếp
     const [tuKhoaCu, setTuKhoaCu] = useState(tuKhoa);
     if (tuKhoa !== tuKhoaCu) {
@@ -105,6 +127,7 @@ function useLocMau() {
     const doiThamSo = (khoa, giaTri) => {
         const moi = new URLSearchParams(searchParams);
         moi.delete('uudai'); // ?uudai= chỉ dùng lúc bấm link, bỏ đi để đổi danh mục / từ khóa không chọn lại ưu đãi
+        moi.delete('nganh'); // ?nganh= cũng vậy
         if (giaTri) moi.set(khoa, giaTri);
         else moi.delete(khoa);
         setSearchParams(moi, { replace: true });
@@ -130,8 +153,13 @@ function useLocMau() {
         && boLoc.giaToiThieu === 0 && boLoc.giaToiDa === GIA_TOI_DA;
     // Đang chọn danh mục có mẫu ghim riêng (vd Tin tức), Mới nhất, không từ khóa: mẫu ghim của danh mục đứng đầu
     const ghimLoai = sapXep === 'moi-nhat' && !tuKhoa && MAU_GHIM_LOAI[loai];
+    // Đang chọn lĩnh vực có mẫu ghim riêng (vd Giáo dục), Mới nhất, không từ khóa / danh mục: mẫu ghim đứng đầu
+    const coGhimNganh = sapXep === 'moi-nhat' && !tuKhoa && !loai && (MAU_GHIM_NGANH[boLoc.nganh] || MAU_CUOI_NGANH[boLoc.nganh]);
+    const ghimNganh = coGhimNganh && (MAU_GHIM_NGANH[boLoc.nganh] ?? []);
     const daSapXep = laTatCaMacDinh
         ? [...timDuoc].sort((a, b) => thuTuGhim(a) - thuTuGhim(b) || cachSapXep['moi-nhat'](a, b))
+        : ghimNganh
+        ? [...timDuoc].sort((a, b) => thuTuCuoi(a, MAU_CUOI_NGANH[boLoc.nganh]) - thuTuCuoi(b, MAU_CUOI_NGANH[boLoc.nganh]) || thuTuGhim(a, ghimNganh) - thuTuGhim(b, ghimNganh) || cachSapXep['moi-nhat'](a, b))
         : ghimLoai
         ? [...timDuoc].sort((a, b) => thuTuCuoi(a, MAU_CUOI_LOAI[loai]) - thuTuCuoi(b, MAU_CUOI_LOAI[loai]) || thuTuGhim(a, ghimLoai) - thuTuGhim(b, ghimLoai) || cachSapXep['moi-nhat'](a, b))
         : cachSapXep[sapXep] ? [...timDuoc].sort(cachSapXep[sapXep]) : timDuoc;

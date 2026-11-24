@@ -3,9 +3,10 @@ import HinhThanh from './HinhThanh';
 import SoLieu from './SoLieu';
 import SuMenh from './SuMenh';
 import ChungToiLaAi from './ChungToiLaAi';
-import BanDo from './BanDo';
 import DoiTac from './DoiTac';
 import BatDau from './BatDau';
+import HuongDanMua from './HuongDanMua';
+import HoiDapNhanh from './HoiDapNhanh';
 import { useHienKhiCuon } from '../../utils/useHienKhiCuon';
 
 // Trang Giới thiệu: mỗi phần 1 file, dữ liệu ở data/gioiThieu.js
@@ -24,7 +25,10 @@ function GioiThieu() {
             <SoLieu />
             <SuMenh />
             <ChungToiLaAi />
-            <BanDo />
+            {/* Hướng dẫn mua 4 bước + Hỏi đáp nhanh (footer link tới #huong-dan-mua, #hoi-dap) */}
+            <HuongDanMua />
+            <HoiDapNhanh />
+            {/* Đã bỏ khối Văn phòng (BanDo.jsx), bản đồ chuyển sang trang Liên hệ */}
             <DoiTac />
             <BatDau />
         </div>

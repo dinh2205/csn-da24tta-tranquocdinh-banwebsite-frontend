@@ -8,8 +8,10 @@ const cot = [
     muc: [
       ['Giới thiệu', '/gioi-thieu'],
       ['Đội ngũ của chúng tôi', '/gioi-thieu#ve-chung-toi'],
-      ['Văn phòng', '/gioi-thieu#van-phong'],
-      ['Liên hệ', '/ho-tro#lien-he'],
+      ['Hướng dẫn mua mẫu', '/gioi-thieu#huong-dan-mua'],
+      ['Hỏi đáp nhanh', '/gioi-thieu#hoi-dap'],
+      ['Văn phòng', '/lien-he'],
+      ['Liên hệ', '/lien-he'],
     ],
   },
   {

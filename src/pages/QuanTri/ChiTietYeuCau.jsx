@@ -21,6 +21,9 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
     // Link Google Drive chứa dự án đã làm xong: lưu vào yêu cầu, khách thấy nút "Mở Drive dự án" ở Tài khoản → Yêu cầu dịch vụ
     const [linkDrive, setLinkDrive] = useState(y.linkDrive ?? '');
     const [loiDrive, setLoiDrive] = useState('');
+    // Link website đã đưa lên mạng (không bắt buộc): khách thấy nút "Xem website" ở Tài khoản → Yêu cầu dịch vụ
+    const [linkWeb, setLinkWeb] = useState(y.linkWeb ?? '');
+    const [loiWeb, setLoiWeb] = useState('');
     const linkHopLe = (s) => /^https?:\/\/\S+\.\S+/i.test(s.trim());
     const [dangChot, setDangChot] = useState(false); // đang mở ô ghi chú hoàn thành
     const [loi, setLoi] = useState('');
@@ -34,11 +37,13 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
         return () => document.removeEventListener('keydown', nhanPhim);
     }, [onDong]);
 
-    const thongTin = () => ({ hoTen: hoTen.trim(), sdt: sdt.trim(), email: email.trim(), giaThoaThuan: gia ? `${gia} đ` : '', ghiChu: ghiChu.trim(), linkDrive: linkDrive.trim() });
+    const thongTin = () => ({ hoTen: hoTen.trim(), sdt: sdt.trim(), email: email.trim(), giaThoaThuan: gia ? `${gia} đ` : '', ghiChu: ghiChu.trim(), linkDrive: linkDrive.trim(), linkWeb: linkWeb.trim() });
     const luu = () => {
         if (linkDrive.trim() && !linkHopLe(linkDrive)) return setLoiDrive('Link chưa đúng, dán đầy đủ dạng https://drive.google.com/...');
-        // Đổi link Drive thì báo khách có cập nhật mới (chấm đỏ ở tài khoản khách)
-        doiYeuCau(y.ma, { ...thongTin(), ...(linkDrive.trim() !== (y.linkDrive ?? '') && { moiChoKhach: true }) });
+        // Link website: không kiểm tra, nhập gì gửi nấy (kể cả localhost)
+        // Đổi link Drive / link website thì báo khách có cập nhật mới (chấm đỏ ở tài khoản khách)
+        const doiLink = linkDrive.trim() !== (y.linkDrive ?? '') || linkWeb.trim() !== (y.linkWeb ?? '');
+        doiYeuCau(y.ma, { ...thongTin(), ...(doiLink && { moiChoKhach: true }) });
         setDaLuu(true);
         setTimeout(() => setDaLuu(false), 1500);
     };
@@ -70,6 +75,7 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
                         </p>
                         <h2 id="ct-yc-tieu-de" className="mt-0.5 text-lg font-extrabold text-slate-900">
                             {y.dichVu}
+                            {y.tenMau && <span className="block text-sm font-semibold text-blue-500">Mẫu: {y.tenMau}</span>}
                         </h2>
                     </div>
                     <span className={`flex-none rounded-full px-3 py-1 text-xs font-bold ${xong ? 'bg-emerald-100 text-emerald-700' : chot ? 'bg-violet-100 text-violet-700' : 'bg-amber-100 text-amber-700'}`}>{chot ? layTrangThai(y).ten : 'Chờ chốt giá'}</span>
@@ -139,6 +145,34 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
                             )}
                             {linkHopLe(linkDrive) && (
                                 <a href={linkDrive.trim()} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-blue-600 hover:underline">
+                                    Mở thử link →
+                                </a>
+                            )}
+                        </label>
+                        {/* Link website đã chạy trên mạng (không bắt buộc) */}
+                        <label className="block sm:col-span-2">
+                            <span className={nhan}>Link website (gửi cho khách)</span>
+                            <span className="relative block">
+                                <span className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-blue-500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>
+                                <input
+                                    value={linkWeb}
+                                    onChange={(e) => {
+                                        setLinkWeb(e.target.value);
+                                        setLoiWeb('');
+                                    }}
+                                    type="url"
+                                    inputMode="url"
+                                    placeholder="https://tencuahang.vercel.app"
+                                    className={`w-full pl-10 ${O_NHAP}`}
+                                />
+                            </span>
+                            {loiWeb ? (
+                                <span className="mt-1 block text-xs text-red-600">{loiWeb}</span>
+                            ) : (
+                                <span className="mt-1 block text-xs text-slate-400">Không bắt buộc. Có link thì khách bấm "Xem website" để mở ngay.</span>
+                            )}
+                            {linkWeb.trim() && (
+                                <a href={linkWeb.trim()} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-blue-600 hover:underline">
                                     Mở thử link →
                                 </a>
                             )}

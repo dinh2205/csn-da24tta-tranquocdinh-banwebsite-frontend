@@ -4,18 +4,22 @@ import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
 import banner2 from '../../assets/banner-mau-website1.webp';
 import banner3 from '../../assets/banner-mau-website2.webp';
 import bannerQR from '../../assets/banner-thanh-toan-qr.webp';
+// Ảnh chụp khối Góc mẹo làm web (trang Hỗ trợ, scratchpad tools/chupbannermeo.mjs), đổi video thì chụp lại
+import bannerMeo from '../../assets/banner-meo-lam-web.webp';
 
 const bannerList = [
     { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
+    // Nút "Xem mẹo ngay" đặt trên bãi cỏ góc phải dưới, tránh đè các chấm chuyển banner ở giữa đáy
+    { src: bannerMeo, alt: 'Góc mẹo làm web: video miễn phí về màu sắc, hình ảnh, chữ và tốc độ', nut: { chu: 'Xem mẹo ngay', den: '/ho-tro#meo-hay', viTri: 'right-[3%] bottom-[8%]', mau: 'bg-[#16a34a] text-white ring-4 ring-white/70 hover:bg-[#15803d]' } },
     { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
     { src: bannerQR, alt: 'Quét mã QR thanh toán nhanh, nhận mẫu website ngay' },
 ];
 // Màu nút mặc định; nut.mau để đổi màu riêng cho banner nền sáng
-const MAU_NUT = 'bg-cyan-400 text-blue-950 shadow-cyan-500/30 hover:bg-cyan-300';
+const MAU_NUT = 'bg-cyan-400 text-blue-950 hover:bg-cyan-300';
 
 // Nút trên banner: link sang trang nut.den (vd Liên hệ ngay, Săn sale ngay)
 function NutTrenAnh({ nut, hien }) {
-    const kieu = `absolute ${nut.viTri} inline-flex items-center gap-[0.6em] whitespace-nowrap rounded-full px-[1.7em] py-[0.7em] text-[clamp(0.75rem,1.7vw,1.5rem)] font-bold leading-none lg:text-[clamp(0.875rem,1.2vw,1.375rem)] shadow-lg transition active:scale-95 ${nut.mau ?? MAU_NUT}`;
+    const kieu = `absolute ${nut.viTri} inline-flex items-center gap-[0.6em] whitespace-nowrap rounded-full px-[1.7em] py-[0.7em] text-[clamp(0.75rem,1.7vw,1.5rem)] font-bold leading-none lg:text-[clamp(0.875rem,1.2vw,1.375rem)] transition active:scale-95 ${nut.mau ?? MAU_NUT}`;
     const noiDung = (
         <>
             {nut.chu}

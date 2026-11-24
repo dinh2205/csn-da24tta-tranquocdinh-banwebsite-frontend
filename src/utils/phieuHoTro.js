@@ -26,6 +26,16 @@ const chuan = (p) => ({ ...p, trangThai: p.trangThai ?? 'cho-ho-tro', traoDoi: p
 // Khóa nhận diện 1 khách (mỗi khách chỉ có 1 mã trò chuyện)
 export const khoaKhach = (p) => p.maKhach || p.emailTaiKhoan || p.email || p.ma;
 
+// Cuộc trò chuyện của 1 yêu cầu dịch vụ: đúng cuộc đã "Chốt dịch vụ" ra yêu cầu (tuTinNhan / maYeuCau);
+// yêu cầu khách tự gửi (không từ chat) thì lấy cuộc gần nhất của cùng khách (email tài khoản, email hoặc số điện thoại)
+export const timPhieuCuaYeuCau = (y, ds) => {
+    const dung = ds.find((p) => (y.tuTinNhan && p.ma === y.tuTinNhan) || p.maYeuCau === y.ma);
+    if (dung) return dung;
+    const cung = (a, b) => !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+    return [...ds].reverse().find((p) =>
+        cung(p.emailTaiKhoan, y.emailTaiKhoan) || cung(p.email, y.email) || cung(p.emailTaiKhoan, y.email) || cung(p.email, y.emailTaiKhoan) || cung(p.sdt, y.sdt));
+};
+
 // Dữ liệu cũ có thể có nhiều mã cho cùng 1 khách: gộp vào mã cũ nhất (tin xếp theo thời gian) rồi lưu lại
 const gopTheoKhach = (ds) => {
     const theoKhach = new Map();

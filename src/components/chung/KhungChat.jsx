@@ -31,21 +31,45 @@ function Icon({ d, className = 'h-5 w-5' }) {
 }
 const ICON_CHAT = 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z';
 
+// Phong cách trời xanh + đồi cỏ (cùng dải tư vấn / Góc mẹo làm web): nền trời, mép đồi cỏ xanh lá ở đáy
+const NEN_TROI = 'linear-gradient(180deg,#1d9bf0 0%,#5cb8f5 60%,#9fd9fb 100%)';
+function DoiCo({ className = '' }) {
+    return (
+        <svg viewBox="0 0 100 20" preserveAspectRatio="none" className={`pointer-events-none absolute inset-x-0 bottom-0 w-full ${className}`} aria-hidden="true">
+            <path d="M0 10C25 2 50 6 70 10s22 2 30-2V20H0Z" fill="#86efac" />
+            <path d="M0 15C30 9 60 16 100 11V20H0Z" fill="#22c55e" />
+        </svg>
+    );
+}
+// Biểu tượng chat: bong bóng trắng có 2 chồi lá xanh mọc trên đỉnh
+export function IconChatLa({ className = 'h-7 w-7' }) {
+    return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+            <path d="M16 5.5c1-3 3.6-4.3 6.5-4-.2 3-2.4 5-6.5 5.2Z" fill="#4ade80" />
+            <path d="M16 6.7c-1.1-2.6-3.4-3.6-5.8-3.2.3 2.6 2.4 4 5.8 3.8Z" fill="#22c55e" />
+            <path d="M16 7.5c6.9 0 12 4.6 12 10.3S22.9 28 16 28c-1.6 0-3.1-.2-4.5-.7L5.5 29l1.7-4.6C5.2 22.6 4 20.3 4 17.8 4 12.1 9.1 7.5 16 7.5Z" fill="#fff" />
+            <circle cx="11.2" cy="18" r="1.7" fill="#16a34a" />
+            <circle cx="16" cy="18" r="1.7" fill="#16a34a" />
+            <circle cx="20.8" cy="18" r="1.7" fill="#16a34a" />
+        </svg>
+    );
+}
+
 // Chưa đăng nhập: mời đăng nhập / đăng ký để bắt đầu chat (xong quay lại đúng trang, khung chat tự mở)
 function MoiDangNhap({ quayLai }) {
     const state = { from: quayLai, thongBao: 'Đăng nhập để trò chuyện với đội ngũ hỗ trợ' };
     return (
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dcfce7] text-[#16a34a]">
                 <Icon d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0" className="h-7 w-7" />
             </span>
             <p className="mt-4 font-bold text-slate-900">Đăng nhập để bắt đầu trò chuyện</p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-500">Đội ngũ sẽ trả lời ngay trong khung chat và bạn xem lại được lịch sử trò chuyện bất cứ lúc nào.</p>
             <div className="mt-5 grid w-full gap-2">
-                <Link to="/dang-nhap" state={state} className="rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white transition hover:bg-blue-700">
+                <Link to="/dang-nhap" state={state} className="rounded-xl bg-[#16a34a] py-2.5 text-sm font-bold text-white transition hover:bg-[#15803d]">
                     Đăng nhập
                 </Link>
-                <Link to="/dang-ky" state={state} className="rounded-xl border border-slate-300 py-2.5 text-sm font-bold text-slate-700 transition hover:border-blue-400 hover:text-blue-700">
+                <Link to="/dang-ky" state={state} className="rounded-xl border border-slate-300 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#22c55e] hover:text-[#15803d]">
                     Tạo tài khoản mới
                 </Link>
             </div>
@@ -141,11 +165,11 @@ function KhungChat() {
                 onClick={() => setMo(!mo)}
                 aria-label={mo ? 'Đóng khung chat hỗ trợ' : 'Mở chat hỗ trợ'}
                 aria-expanded={mo}
-                className={`nut-chat ${mo ? '' : 'chat-song'} fixed bottom-5 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-linear-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-blue-900/40 ring-4 ring-white/20 transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6`}
+                className={`nut-chat ${mo ? '' : 'chat-song'} fixed bottom-5 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-[1.1rem] rounded-br-[0.35rem] bg-linear-to-br from-[#22c55e] to-[#15803d] text-white transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6`}
             >
                 {/* Khi đóng: sóng sáng lan ra quanh nút + biểu tượng lắc nhẹ định kỳ cho sinh động (index.css: .chat-song, .chat-lac) */}
                 <span className={`relative ${mo ? '' : 'chat-lac'}`}>
-                    <Icon d={mo ? 'M6 6l12 12M18 6 6 18' : ICON_CHAT} className="h-6 w-6" />
+                    {mo ? <Icon d="M6 6l12 12M18 6 6 18" className="relative h-6 w-6" /> : <IconChatLa className="relative -mt-1 h-8 w-8 drop-shadow-sm" />}
                 </span>
                 {!mo && soMoi > 0 && (
                     <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white ring-2 ring-white" aria-label={`${soMoi} tin nhắn mới`}>
@@ -159,24 +183,26 @@ function KhungChat() {
                 <div
                     role="dialog"
                     aria-label="Chat với đội ngũ hỗ trợ"
-                    className="tb-truot fixed bottom-24 right-4 z-[60] flex h-[min(36rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-blue-950/40 ring-1 ring-slate-900/10 sm:right-6"
+                    className="tb-truot fixed bottom-24 right-4 z-[60] flex h-[min(36rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-sky-900/30 ring-1 ring-sky-200 sm:right-6"
                 >
                     {/* Đầu khung */}
-                    <div className="flex items-center gap-3 bg-blue-600 px-4 py-3 text-white">
-                        <span className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white/15">
-                            <Icon d={ICON_CHAT} />
-                            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-blue-600" aria-hidden="true" />
+                    <div className="relative flex items-center gap-3 overflow-hidden px-4 pb-5 pt-3 text-white" style={{ background: NEN_TROI }}>
+                        <DoiCo className="h-4" />
+                        <span aria-hidden="true" className="pointer-events-none absolute -top-6 right-16 h-16 w-16 rounded-full bg-white/40 blur-xl" />
+                        <span className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white/25 ring-2 ring-white/60">
+                            <IconChatLa className="h-7 w-7" />
+                            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[#22c55e] ring-2 ring-white" aria-hidden="true" />
                         </span>
                         <div className="min-w-0 flex-1">
-                            <p className="truncate font-bold leading-tight">Hỗ trợ trực tuyến</p>
-                            <p className="truncate text-xs text-blue-100/80">Trả lời trong vài phút · 8h – 22h</p>
+                            <p className="truncate font-sticker text-lg font-extrabold leading-tight [text-shadow:0_1px_0_#15803d]">Hỗ trợ trực tuyến</p>
+                            <p className="truncate text-xs text-white/90">Trả lời trong vài phút · 8h – 22h</p>
                         </div>
                         {kenhNhanh.slice(0, 2).map((k) => (
-                            <a key={k.ten} href={k.href} target={k.ngoai ? '_blank' : undefined} rel={k.ngoai ? 'noreferrer' : undefined} title={k.ten} className="rounded-full p-1.5 transition hover:bg-white/15">
+                            <a key={k.ten} href={k.href} target={k.ngoai ? '_blank' : undefined} rel={k.ngoai ? 'noreferrer' : undefined} title={k.ten} className="relative rounded-full p-1.5 transition hover:bg-white/25">
                                 <img src={k.logo} alt={k.ten} className="h-6 w-6 rounded-md object-contain" />
                             </a>
                         ))}
-                        <button type="button" onClick={() => setMo(false)} aria-label="Đóng" className="rounded-full p-1.5 transition hover:bg-white/15">
+                        <button type="button" onClick={() => setMo(false)} aria-label="Đóng" className="relative rounded-full p-1.5 transition hover:bg-white/25">
                             <Icon d="M6 6l12 12M18 6 6 18" />
                         </button>
                     </div>
@@ -185,7 +211,7 @@ function KhungChat() {
                         <MoiDangNhap quayLai={`${pathname}${search}#lien-he`} />
                     ) : (
                         <>
-                            <div className="flex-1 overflow-y-auto bg-slate-50 p-4">
+                            <div className="flex-1 overflow-y-auto bg-[#eef8ff] p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                                 {cuoc ? (
                                     <KhungTraoDoi traoDoi={cuoc.traoDoi} toi="khach" tenKhach="Bạn" sang tuCuon onThuHoi={(i) => thuHoiTin(cuoc.ma, i)} />
                                 ) : (
@@ -195,7 +221,7 @@ function KhungChat() {
                                         </p>
                                         <div className="flex flex-wrap gap-2">
                                             {GOI_Y.map((g) => (
-                                                <button key={g} type="button" onClick={() => gui(g)} className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">
+                                                <button key={g} type="button" onClick={() => gui(g)} className="rounded-full border border-[#bbf7d0] bg-white px-3 py-1.5 text-xs font-semibold text-[#15803d] transition hover:bg-[#dcfce7]">
                                                     {g}
                                                 </button>
                                             ))}
@@ -224,9 +250,9 @@ function KhungChat() {
                                     maxLength={1000}
                                     placeholder="Nhập tin nhắn..."
                                     aria-label="Tin nhắn"
-                                    className="max-h-32 min-h-10 flex-1 resize-none overflow-y-auto rounded-xl leading-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                                    className="max-h-32 min-h-10 flex-1 resize-none overflow-y-auto rounded-xl leading-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]"
                                 />
-                                <button type="submit" disabled={!noiDung.trim()} aria-label="Gửi" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-blue-600 text-white transition hover:bg-blue-700 disabled:opacity-40">
+                                <button type="submit" disabled={!noiDung.trim()} aria-label="Gửi" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#16a34a] text-white transition hover:bg-[#15803d] disabled:opacity-40">
                                     <Icon d="M4 12 20 4l-6 16-3-7-7-1Z" />
                                 </button>
                             </form>

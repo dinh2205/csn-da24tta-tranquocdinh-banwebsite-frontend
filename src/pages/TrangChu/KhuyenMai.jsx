@@ -24,8 +24,8 @@ const laySuKienCoSan = () => [
         mau: {
             khung: 'bg-[#41abff]',
             tabChon: 'bg-white text-[#0b57c7]',
-            oSo: 'bg-white text-[#0b57c7] shadow-blue-950/30',
-            nut: 'from-[#0f7ae5] to-[#0b57c7] text-white shadow-blue-950/30 hover:from-[#1a86ee] hover:to-[#0f63d6] hover:shadow-[0_8px_24px_rgba(11,87,199,0.55)]',
+            oSo: 'bg-white text-[#0b57c7]',
+            nut: 'from-[#0f7ae5] to-[#0b57c7] text-white hover:from-[#1a86ee] hover:to-[#0f63d6]',
         },
     },
     {
@@ -44,8 +44,8 @@ const laySuKienCoSan = () => [
         mau: {
             khung: 'bg-gradient-to-b from-[#03185a] via-[#06308f] to-[#03185a]',
             tabChon: 'bg-[#22e3ff] text-[#03185a]',
-            oSo: 'bg-[#22e3ff] text-[#03185a] shadow-cyan-400/30',
-            nut: 'from-[#22e3ff] to-[#0aa6ff] text-[#03185a] shadow-cyan-400/30 hover:from-[#5aecff] hover:to-[#22b4ff] hover:shadow-[0_8px_24px_rgba(34,227,255,0.45)]',
+            oSo: 'bg-[#22e3ff] text-[#03185a]',
+            nut: 'from-[#22e3ff] to-[#0aa6ff] text-[#03185a] hover:from-[#5aecff] hover:to-[#22b4ff]',
         },
     },
 ]
@@ -111,7 +111,7 @@ function DemNguocSale({ suKien }) {
                     <Fragment key={nhan}>
                         {i > 0 && <span className="pt-1.5 text-xl font-black text-white" aria-hidden="true">:</span>}
                         <div className="text-center">
-                            <span className={`flex h-11 w-12 items-center justify-center rounded-lg text-xl font-black tabular-nums shadow-md ${suKien.mau.oSo}`} style={suKien.kieu?.chon}>
+                            <span className={`flex h-11 w-12 items-center justify-center rounded-lg text-xl font-black tabular-nums ${suKien.mau.oSo}`} style={suKien.kieu?.chon}>
                                 {String(so).padStart(2, '0')}
                             </span>
                             <span className="mt-0.5 block text-xs font-semibold text-white">{nhan}</span>
@@ -140,11 +140,11 @@ function KhuyenMai({ chon, onChon }) {
     const mauHien = moRong ? tatCaMau : tatCaMau.slice(0, 4);
 
     return (
-        <section id="khuyen-mai" className="scroll-mt-menu ">
+        <section id="khuyen-mai" className="scroll-mt-menu">
             {/* Nền tràn sát hai mép màn hình, màu đổi theo sự kiện; nội dung bên trong thẳng hàng với cụm banner phía trên (max-w-trang + px-trang) */}
             <div className={`overflow-hidden pb-10 transition-colors duration-300 ${suKien.mau.khung}`} style={suKien.kieu?.khung}>
                 {/* Dải tiêu đề: bóng ở đáy để tách khỏi banner. Tab sự kiện bên trái, đếm ngược bên phải (điện thoại thì xếp chồng) */}
-                <div className="relative z-10 shadow-[0_8px_16px_rgba(11,31,77,0.45)]">
+                <div className="relative z-10">
                     <div className="mx-auto max-w-trang px-trang">
                     <div className="flex flex-col items-center gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:justify-between">
                         <h2 className="sr-only">Sự kiện khuyến mãi</h2>
@@ -160,7 +160,7 @@ function KhuyenMai({ chon, onChon }) {
                                     aria-pressed={s.id === suKien.id}
                                     style={s.id === suKien.id ? s.kieu?.chon : undefined}
                                     className={`whitespace-nowrap rounded-full px-4 py-1.5 text-base font-extrabold uppercase tracking-wide transition sm:px-6 sm:py-2 sm:text-xl ${
-                                        s.id === suKien.id ? `${s.mau.tabChon} shadow-md` : 'text-white hover:bg-white/15'
+                                        s.id === suKien.id ? `${s.mau.tabChon}` : 'text-white hover:bg-white/15'
                                     }`}
                                 >
                                     {s.ten}
@@ -199,7 +199,7 @@ function KhuyenMai({ chon, onChon }) {
                             type="button"
                             onClick={() => setMoRong(!moRong)}
                             style={suKien.kieu?.nut}
-                            className={`inline-flex items-center gap-2 rounded-xl px-10 py-3 font-bold shadow-md transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${suKien.tuTao ? 'hover:brightness-110' : `bg-gradient-to-r ${suKien.mau.nut}`}`}
+                            className={`inline-flex items-center gap-2 rounded-xl px-10 py-3 font-bold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${suKien.tuTao ? 'hover:brightness-110' : `bg-gradient-to-r ${suKien.mau.nut}`}`}
                         >
                             {moRong ? 'Thu gọn' : `Xem tất cả ${tatCaMau.length} mẫu`}
                         </button>

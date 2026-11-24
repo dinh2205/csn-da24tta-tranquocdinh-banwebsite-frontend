@@ -204,7 +204,7 @@ function ChuongThongBao() {
         <div ref={vung} className="relative">
             <button type="button" onClick={() => setMo(!mo)} aria-label={`Thông báo (${ds.length} mới)`} aria-expanded={mo} className={NUT_ICON}>
                 <Icon d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" className="h-6 w-6" />
-                {ds.length > 0 && <span className={SO_DO}>{ds.length > 9 ? '9+' : ds.length}</span>}
+                {ds.length > 0 && <span className={SO_DO} style={{ color: '#fff' }}>{ds.length > 9 ? '9+' : ds.length}</span>}
             </button>
             {mo && (
                 <div className={`${HOP} w-[22rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:mt-0 max-sm:w-auto`}>
@@ -239,7 +239,7 @@ function NutTinNhan() {
         <div ref={vung} className="relative">
             <button type="button" onClick={() => setMo(!mo)} aria-label={`Tin nhắn (${soMoi} chưa đọc)`} aria-expanded={mo} className={NUT_ICON}>
                 <Icon d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z" className="h-6 w-6" />
-                {soMoi > 0 && <span className={SO_DO}>{soMoi > 9 ? '9+' : soMoi}</span>}
+                {soMoi > 0 && <span className={SO_DO} style={{ color: '#fff' }}>{soMoi > 9 ? '9+' : soMoi}</span>}
             </button>
             {mo && (
                 <div className={`${HOP} w-[22rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:mt-0 max-sm:w-auto`}>

@@ -5,6 +5,7 @@ import MainLayout from './layout/MainLayout'
 import TrangChu from './pages/TrangChu/TrangChu'
 const GioiThieu = lazy(() => import('./pages/GioiThieu/GioiThieu'))
 const HoTro = lazy(() => import('./pages/HoTro/HoTro'))
+const LienHe = lazy(() => import('./pages/LienHe/LienHe'))
 const MauWeb = lazy(() => import('./pages/MauWeb/MauWeb'))
 const ChiTietMau = lazy(() => import('./pages/ChiTietMau/ChiTietMau'))
 const DangNhap = lazy(() => import('./pages/DangNhap/DangNhap'))
@@ -63,6 +64,7 @@ function App() {
         <Route index element={<TrangChu />} />
         <Route path="gioi-thieu" element={T(GioiThieu)} />
         <Route path="ho-tro" element={T(HoTro)} />
+        <Route path="lien-he" element={T(LienHe)} />
         <Route path="mau-website" element={T(MauWeb)} />
         <Route path="mau-website/:id" element={T(ChiTietMau)} />
         {/* Giỏ hàng + thanh toán chung 1 trang (3 bước). Chưa đăng nhập vẫn xem giỏ được, bấm thanh toán mới cần đăng nhập */}

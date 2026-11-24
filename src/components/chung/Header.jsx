@@ -8,13 +8,14 @@ import AnhDaiDien from './AnhDaiDien';
 import { useSoMoi } from '../../utils/yeuCauDichVu';
 import NutDanhMuc from './NutDanhMuc';
 
-// Thứ tự menu: Trang chủ → Giới thiệu → Sản phẩm (Mẫu website) → Hỗ trợ → Đơn hàng của người dùng
+// Thứ tự menu: Trang chủ → Giới thiệu → Sản phẩm (Mẫu website) → Đơn hàng của người dùng → Hỗ trợ → Liên hệ (cuối)
 const MENU = [
   { to: '/', ten: 'Trang chủ', end: true },
   { to: '/gioi-thieu', ten: 'Giới thiệu' },
   { to: '/mau-website', ten: 'Mẫu website' },
-  { to: '/ho-tro', ten: 'Hỗ trợ' },
   { to: '/tai-khoan/don-hang', ten: 'Đơn hàng' },
+  { to: '/ho-tro', ten: 'Hỗ trợ' },
+  { to: '/lien-he', ten: 'Liên hệ' },
 ];
 
 const IconKinhLup = () => (

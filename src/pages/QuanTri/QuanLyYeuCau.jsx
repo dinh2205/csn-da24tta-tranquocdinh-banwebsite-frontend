@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu, timPhieuCuaYeuCau } from '../../utils/phieuHoTro';
 import ChamDo from '../../components/quantri/ChamDo';
 import { OThongKe, PhanTrangGon, TabLoc } from '../../components/quantri/BoKhungDanhSach';
 import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
@@ -27,6 +29,9 @@ function QuanLyYeuCau() {
     const [tab, setTab] = useState('');
     const [tim, setTim] = useState('');
     const [trang, setTrang] = useState(1);
+    // Tin nhắn hỗ trợ: tìm cuộc trò chuyện của từng yêu cầu (nút "Xem tin nhắn")
+    const [dsPhieu, setDsPhieu] = useState(docPhieu);
+    useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setDsPhieu(docPhieu()));
     // Khách đặt ở tab khác thì danh sách tự cập nhật
     useDongBo(KHOA_YEU_CAU, SU_KIEN_DOI, () => setDs(docYeuCau()));
     // Giữ chấm đỏ của các yêu cầu mới lúc mở trang, rồi tắt số đỏ trên menu
@@ -45,7 +50,7 @@ function QuanLyYeuCau() {
     const loc = [...ds]
         .reverse()
         .filter((y) => !tab || giaiDoan(y) === tab)
-        .filter((y) => !tu || boDau(`${y.ma} ${y.hoTen} ${y.sdt} ${y.dichVu}`).includes(tu));
+        .filter((y) => !tu || boDau(`${y.ma} ${y.hoTen} ${y.sdt} ${y.dichVu} ${y.tenMau ?? ""}`).includes(tu));
     const soTrang = Math.max(1, Math.ceil(loc.length / SO_DONG));
     const trangHien = Math.min(trang, soTrang);
     const hien = loc.slice((trangHien - 1) * SO_DONG, trangHien * SO_DONG);
@@ -120,6 +125,7 @@ function QuanLyYeuCau() {
                                 {hien.map((y) => {
                                     const nhan = NHAN[giaiDoan(y)];
                                     const moi = moiLucMo.includes(y.ma);
+                                    const phieuCuaYC = timPhieuCuaYeuCau(y, dsPhieu);
                                     return (
                                         <tr key={y.ma} onClick={() => setDangMo(y.ma)} className={`cursor-pointer transition hover:bg-slate-50 ${moi ? 'bg-red-500/[0.06]' : ''}`}>
                                             <td className="whitespace-nowrap px-5 py-4 font-mono text-[13px] font-bold text-slate-900 sm:pl-6">
@@ -130,6 +136,7 @@ function QuanLyYeuCau() {
                                             </td>
                                             <td className="px-4 py-4">
                                                 <span className="block font-semibold text-slate-900">{y.dichVu}</span>
+                                                {y.tenMau && <span className="block max-w-md truncate text-xs font-semibold text-blue-600">Mẫu: {y.tenMau}</span>}
                                                 <span className="block max-w-md truncate text-xs text-slate-500">{y.ghiChu || (y.giaTu ? `Giá từ ${y.giaTu}` : '')}</span>
                                                 <span className="block text-xs text-slate-500 md:hidden">{y.hoTen}</span>
                                             </td>
@@ -140,6 +147,20 @@ function QuanLyYeuCau() {
                                             <td className="hidden whitespace-nowrap px-4 py-4 text-slate-500 lg:table-cell">{ngayVN(y.ngay)}</td>
                                             <td className="px-4 py-4">
                                                 <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${nhan.mau}`}>{nhan.ten}</span>
+                                                {/* Mở đúng cuộc trò chuyện của yêu cầu này (không mở khung chi tiết) */}
+                                                {phieuCuaYC && (
+                                                    <Link
+                                                        to={`/admin/phieu-ho-tro?ma=${phieuCuaYC.ma}`}
+                                                        onClick={(e) => e.stopPropagation()}
+                                                        title="Mở cuộc trò chuyện với khách về yêu cầu này"
+                                                        className="mt-2 flex w-max items-center gap-1.5 rounded-full bg-[#2563eb]/15 px-2.5 py-1 text-xs font-bold text-[#60a5fa] ring-1 ring-[#2563eb]/30 transition hover:bg-[#2563eb] hover:text-white"
+                                                    >
+                                                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                                            <path d="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" />
+                                                        </svg>
+                                                        Xem tin nhắn
+                                                    </Link>
+                                                )}
                                             </td>
                                             <td className="so-tien hidden whitespace-nowrap px-5 py-4 text-right font-bold text-red-600 sm:table-cell sm:pr-6">
                                                 {tienYeuCau(y) ? dinhDangGia(tienYeuCau(y)) : <span className="font-normal text-slate-400">Chưa ghi</span>}

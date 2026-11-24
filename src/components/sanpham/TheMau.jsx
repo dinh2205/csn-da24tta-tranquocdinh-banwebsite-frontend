@@ -12,7 +12,7 @@ import { laDacBiet, laFlashSale, laKhuyenMai, laMoi, phanTramGiam } from '../../
 // Nhãn sự kiện góc phải ảnh: dáng mảng cọ hơi xéo, chữ kiểu banner, cùng 1 cỡ ở mọi thẻ; mau: màu nền + bóng chữ của từng sự kiện
 function NhanSuKien({ mau, children }) {
   return (
-    <span className={`pointer-events-none absolute -rotate-3 drop-shadow-md right-2 top-2`}>
+    <span className={`pointer-events-none absolute -rotate-3 right-2 top-2`}>
       <span
         className={`block font-su-kien tracking-wider text-white [clip-path:polygon(3%_12%,30%_0,62%_6%,100%_0,97%_34%,100%_62%,96%_100%,64%_93%,33%_100%,0_90%,4%_55%,0_30%)] px-3.5 py-1 text-lg ${mau}`}
       >
@@ -86,9 +86,9 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 hover:shadow-lg ${
-        dacBiet ? 'shadow-md shadow-sky-400/30' : blackFriday ? 'shadow-md shadow-cyan-400/25' : flash ? 'shadow-md shadow-blue-950/30' : 'shadow-sm'
-      }`}
+      className={`group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
+ dacBiet ? ' ' : blackFriday ? ' ' : flash ? ' ' : ''
+ }`}
     >
       <div
         className="@container relative overflow-hidden"
@@ -111,12 +111,12 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           {(khuyenMai || laMoi(mau)) && (
             <div className={`absolute left-2.5 top-2.5 flex gap-1.5 ${dacBiet || blackFriday || flash || coNhanSK ? '@max-[15.5rem]:top-12' : ''}`}>
               {khuyenMai && (
-                <span className={`rounded-md bg-red-500 px-2 py-0.5 text-sm font-bold text-white shadow`}>
+                <span className={`rounded-md bg-red-500 px-2 py-0.5 text-sm font-bold text-white`}>
                   -{phanTramGiam(mau)}%
                 </span>
               )}
               {laMoi(mau) && (
-                <span className={`rounded-md bg-emerald-500 px-2 py-0.5 text-sm font-bold uppercase text-white shadow`}>Mới</span>
+                <span className={`rounded-md bg-emerald-500 px-2 py-0.5 text-sm font-bold uppercase text-white`}>Mới</span>
               )}
             </div>
           )}
@@ -132,9 +132,9 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           {/* Sự kiện tự tạo: logo nhãn admin tải lên, chưa có logo thì ghi tên sự kiện trên nền màu nhấn */}
           {sk &&
             (sk.anhNhan ? (
-              <img src={sk.anhNhan} alt={sk.ten} className="pointer-events-none absolute right-2 top-2 h-10 w-auto max-w-[45%] object-contain drop-shadow-md @max-[15.5rem]:h-8" />
+              <img src={sk.anhNhan} alt={sk.ten} className="pointer-events-none absolute right-2 top-2 h-10 w-auto max-w-[45%] object-contain @max-[15.5rem]:h-8" />
             ) : (
-              <span className="absolute right-0 top-3 rounded-l-md px-3 py-1 text-sm font-black uppercase italic tracking-tight shadow-md" style={{ background: sk.mauNhan, color: chuTren(sk.mauNhan) }}>
+              <span className="absolute right-0 top-3 rounded-l-md px-3 py-1 text-sm font-black uppercase italic tracking-tight" style={{ background: sk.mauNhan, color: chuTren(sk.mauNhan) }}>
                 {sk.ten}
               </span>
             ))}
@@ -158,14 +158,14 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           {coDemo && (
             <Link
               to={`/mau-website/${mau.id}/demo`}
-              className={`translate-y-3 rounded-full bg-blue-600 font-semibold text-white shadow-[0_8px_24px_rgb(15_23_42/0.35)] ring-1 ring-white/40 transition duration-300 hover:bg-blue-500 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
+              className={`translate-y-3 rounded-full bg-blue-600 font-semibold text-white ring-1 ring-white/40 transition duration-300 hover:bg-blue-500 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
             >
               Xem demo
             </Link>
           )}
           <Link
             to={`/mau-website/${mau.id}`}
-            className={`translate-y-3 rounded-full border border-white bg-white font-semibold text-slate-900 shadow-[0_8px_24px_rgb(15_23_42/0.3)] transition delay-75 duration-300 hover:bg-slate-100 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
+            className={`translate-y-3 rounded-full border border-white bg-white font-semibold text-slate-900 transition delay-75 duration-300 hover:bg-slate-100 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
           >
             Chi tiết
           </Link>
@@ -186,8 +186,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
             aria-label={yeuThich ? `Bỏ yêu thích ${mau.ten}` : `Yêu thích ${mau.ten}`}
             aria-pressed={yeuThich}
             className={`-mr-1 -mt-0.5 flex-none rounded-full p-1 transition active:scale-90 ${
-              yeuThich ? 'text-red-500' : sangMau ? 'text-[#0b1f4d]/60 hover:text-red-500' : nenToi ? 'text-white/70 hover:text-red-400' : 'text-slate-400 hover:text-red-500'
-            }`}
+ yeuThich ? 'text-red-500' : sangMau ? 'text-[#0b1f4d]/60 hover:text-red-500' : nenToi ? 'text-white/70 hover:text-red-400' : 'text-slate-400 hover:text-red-500'
+ }`}
           >
             <svg viewBox="0 0 24 24" fill={yeuThich ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className={nho ? 'h-5 w-5' : 'h-6 w-6'} aria-hidden="true">
               <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z" />
@@ -199,7 +199,7 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
         <div className={`mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ${nho ? 'pt-2' : 'pt-3'}`}>
           <p className={`flex flex-wrap items-center ${nho ? 'gap-x-1.5' : 'gap-x-2'}`}>
             <span
-              className={`whitespace-nowrap font-bold text-red-600 ${nho ? 'text-base' : 'text-lg'} ${sangMau || nenToi ? `rounded-lg bg-white py-0.5 font-extrabold shadow-sm shadow-cyan-700/30 ${nho ? 'px-1.5' : 'px-2.5'}` : ''}`}
+              className={`whitespace-nowrap font-bold text-red-600 ${nho ? 'text-base' : 'text-lg'} ${sangMau || nenToi ? `rounded-lg bg-white py-0.5 font-extrabold ${nho ? 'px-1.5' : 'px-2.5'}` : ''}`}
             >
               {dinhDangGia(mau.gia)}
             </span>

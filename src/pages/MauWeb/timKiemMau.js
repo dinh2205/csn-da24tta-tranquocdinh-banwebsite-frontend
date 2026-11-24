@@ -81,8 +81,28 @@ const CHU_DE = chuDeLienQuan.map((c) => ({ nganh: c.nganh, cum: c.tu.map((x) => 
 const giongTu = (go, tu) => (coDau(go) ? go === tu : go === boDau(tu));
 const coCum = (cacTu, cum, so) => cacTu.some((_, i) => cum.every((c, j) => cacTu[i + j] !== undefined && so(cacTu[i + j], c)));
 
-// Chủ đề mà câu gõ nhắc tới (có ít nhất 1 cụm của chủ đề nằm trong câu)
-const timChuDe = (cacTuTim) => CHU_DE.filter((c) => c.cum.some((cum) => coCum(cacTuTim, cum, giongTu)));
+// Từ lẻ nằm trong cụm nhiều chữ của chủ đề (vd "quần" trong "quần áo"), chỉ nhận từ thuộc đúng 1 chủ đề (tránh từ chung như "cửa", "trung")
+const CHU_DE_CUA_TU = new Map();
+for (const c of CHU_DE) {
+    for (const cum of c.cum) {
+        if (cum.length < 2) continue;
+        for (const w of cum) {
+            if (w.length < 2 || laTuBoQua(w)) continue;
+            const ds = CHU_DE_CUA_TU.get(w) ?? new Set();
+            ds.add(c.nganh);
+            CHU_DE_CUA_TU.set(w, ds);
+        }
+    }
+}
+const TU_LE = [...CHU_DE_CUA_TU].filter(([, ds]) => ds.size === 1).map(([w, ds]) => [w, [...ds][0]]);
+
+// Chủ đề mà câu gõ nhắc tới: có ít nhất 1 cụm của chủ đề nằm trong câu, HOẶC gõ 1 từ lẻ của cụm (vd "quần" → Thời trang)
+const timChuDe = (cacTuTim) =>
+    CHU_DE.filter(
+        (c) =>
+            c.cum.some((cum) => coCum(cacTuTim, cum, giongTu)) ||
+            TU_LE.some(([w, nganh]) => nganh === c.nganh && cacTuTim.some((t) => giongTu(t, w))),
+    );
 const bang = (a, b) => a === b;
 
 // Điểm liên quan: đúng lĩnh vực +4; mỗi cụm cùng chủ đề có trong tên (×1) / mô tả (×0.5); tối đa 8

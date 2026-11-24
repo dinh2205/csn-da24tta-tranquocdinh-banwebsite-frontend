@@ -4,6 +4,7 @@ import BoSuuTapMoi from './BoSuuTapMoi';
 import DaiTuVan from './DaiTuVan';
 import DanhMucChinh from './DanhMucChinh';
 import FlashSale from './FlashSale';
+import KhamPhaLinhVuc from './KhamPhaLinhVuc';
 import KhoiBanChay from './KhoiBanChay';
 import KhuyenMai from './KhuyenMai';
 import MauNoiBat from './MauNoiBat';
@@ -27,6 +28,7 @@ function TrangChu() {
             </div>
             <KhuyenMai chon={suKien} onChon={setSuKien} />
             <DanhMucChinh />
+            <KhamPhaLinhVuc />
             <FlashSale />
             <KhoiBanChay />
             <MauNoiBat />

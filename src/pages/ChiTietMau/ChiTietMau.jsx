@@ -9,6 +9,8 @@ import CacTrangMau from './CacTrangMau';
 import MoTaMau from './MoTaMau';
 import DanhGiaKhachHang from './DanhGiaKhachHang';
 import ThongTinMua from './ThongTinMua';
+import CacTrangDungSan from './CacTrangDungSan';
+import KhoMauCuoi from './KhoMauCuoi';
 import ThanhMuaDienThoai from './ThanhMuaDienThoai';
 import MauLienQuan from './MauLienQuan';
 import { docDanhSach } from '../MauWeb/nhoDanhSach';
@@ -59,7 +61,8 @@ function ChiTietMau() {
 
     return (
         // pb-28: chừa chỗ thanh mua ở đáy (điện thoại)
-        <div className="mx-auto max-w-trang px-4 pb-28 pt-8 sm:px-6 lg:pb-8">
+        <>
+        <div className="mx-auto max-w-trang px-4 pb-16 pt-8 sm:px-6">
             <NutQuayLai />
 
             {/* Máy tính 2 cột, điện thoại xếp dọc */}
@@ -75,8 +78,11 @@ function ChiTietMau() {
                     <DanhGiaKhachHang mau={mau} />
                 </div>
 
-                {/* 5. THÔNG TIN MUA */}
-                <ThongTinMua mau={mau} />
+                {/* 5. THÔNG TIN MUA + TRANG DỰNG SẴN (khung đứng yên khi cuộn, nằm cạnh phần đánh giá) */}
+                <div className="flex flex-col gap-6">
+                    <ThongTinMua mau={mau} />
+                    <CacTrangDungSan mau={mau} />
+                </div>
             </div>
 
             {/* 6. THANH MUA Ở ĐÁY MÀN HÌNH (chỉ điện thoại, máy tính bảng) */}
@@ -84,7 +90,12 @@ function ChiTietMau() {
 
             {/* 7. MẪU LIÊN QUAN */}
             <MauLienQuan mau={mau} />
+
         </div>
+
+        {/* 8. KHO MẪU: khối nền xanh tràn 2 mép màn hình, sát footer (pb-28: chừa chỗ thanh mua ở đáy trên điện thoại) */}
+        <KhoMauCuoi boQua={mau.id} />
+        </>
     );
 }
 

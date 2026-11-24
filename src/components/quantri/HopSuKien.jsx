@@ -3,7 +3,7 @@ import bannerSieuSale from '../../assets/banner-sieu-sale-trang-chu.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
 import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import mauWeb from '../../data/mauWeb';
-import { chuTren, docSuKien, luuSuaGoc, luuSuKien, nenAnh, nenKhoi } from '../../data/suKienKM';
+import { chuTren, chuaKetThuc, docSuKien, luuSuaGoc, luuSuKien, nenAnh, nenKhoi } from '../../data/suKienKM';
 
 // Sự kiện CÓ SẴN (suKien.coSan): banner gốc khi chưa đổi, và phần nào sửa được
 //   thoiGian: chọn ngày giờ · mau: chọn mẫu + % giảm. Màu chủ đề / logo nhãn không áp cho sự kiện có sẵn (đã có giao diện riêng)
@@ -49,6 +49,14 @@ function HopSuKien({ suKien, onDong }) {
     const [mauThe, setMauThe] = useState(suKien?.mauThe ?? BO_MAU[0][3]);
     const [anhNhan, setAnhNhan] = useState(suKien?.anhNhan ?? '');
     const [dsMau, setDsMau] = useState(suKien?.dsMau ?? []);
+    // Mẫu đã thuộc sự kiện tự tạo khác (chưa kết thúc): không chọn được, mỗi mẫu chỉ ở 1 sự kiện
+    const [mauSuKienKhac] = useState(() => {
+        const bang = {};
+        docSuKien()
+            .filter((s) => s.id !== suKien?.id && chuaKetThuc(s))
+            .forEach((s) => (s.dsMau ?? []).forEach((id) => (bang[id] ??= s.ten)));
+        return bang;
+    });
     const [tat, setTat] = useState(!!suKien?.tat);
     const [tim, setTim] = useState('');
     const [loi, setLoi] = useState('');
@@ -267,18 +275,26 @@ function HopSuKien({ suKien, onDong }) {
                         <span className={nhan}>Mẫu áp dụng ({dsMau.length} đã chọn)</span>
                         <input type="search" value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm mẫu..." className={o} />
                         <ul className="mt-2 max-h-[26rem] flex-1 space-y-1 overflow-y-auto rounded-xl border border-slate-200 p-1.5 xl:max-h-[34rem]">
-                            {mauLoc.map((m) => (
+                            {mauLoc.map((m) => {
+                                const oSkKhac = mauSuKienKhac[m.id];
+                                const khoa = !!oSkKhac && !dsMau.includes(m.id); // đã chọn từ trước thì vẫn cho bỏ chọn
+                                return (
                                 <li key={m.id}>
-                                    <label className={`flex cursor-pointer items-center gap-3 rounded-lg p-1.5 transition ${dsMau.includes(m.id) ? 'bg-blue-50' : 'hover:bg-slate-50'}`}>
-                                        <input type="checkbox" checked={dsMau.includes(m.id)} onChange={() => doiMau(m.id)} className="h-4 w-4 flex-none rounded border-slate-300" />
+                                    <label className={`flex items-center gap-3 rounded-lg p-1.5 transition ${khoa ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} ${dsMau.includes(m.id) ? 'bg-blue-50' : khoa ? '' : 'hover:bg-slate-50'}`}>
+                                        <input type="checkbox" checked={dsMau.includes(m.id)} disabled={khoa} onChange={() => doiMau(m.id)} className="h-4 w-4 flex-none rounded border-slate-300" />
                                         <img src={m.anh?.[0]} alt="" className="h-9 w-14 flex-none rounded-md object-cover object-top ring-1 ring-slate-200" loading="lazy" />
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate text-sm font-semibold text-slate-800">{m.ten}</span>
-                                            <span className="so-tien text-xs font-semibold text-red-600">{dinhDangGia(m.gia)}</span>
+                                            {oSkKhac ? (
+                                                <span className="block truncate text-xs font-semibold text-amber-600">Đang ở sự kiện "{oSkKhac}"</span>
+                                            ) : (
+                                                <span className="so-tien text-xs font-semibold text-red-600">{dinhDangGia(m.gia)}</span>
+                                            )}
                                         </span>
                                     </label>
                                 </li>
-                            ))}
+                                );
+                            })}
                         </ul>
                     </div>
                     )}

@@ -6,7 +6,7 @@ import { useDonHang } from '../../context/DonHangContext';
 import { laBlackFriday, laDacBiet, laFlashSale } from '../../utils/nhanMau';
 import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
 import { tongHopDanhGia } from '../../data/chiTietMau';
-import nenMauNoiBat from '../../assets/nen-mau-noi-bat.webp';
+import { May } from './GocMeoVideo';
 
 // Con bạch tuộc nhỏ (SVG) trên nhãn "Mẫu nổi bật": tông xanh ngọc như tiêu đề, đầu tròn, 2 mắt to, má hồng, 6 xúc tu cong
 function ConBachTuoc({ className = '' }) {
@@ -77,81 +77,74 @@ function MauNoiBat() {
     const noiBat = [...xepHang.filter((m) => !dangKhuyenMai(m)), ...xepHang.filter(dangKhuyenMai)].slice(0, 4);
 
     return (
-        // Đệm dưới lớn: chừa khoảng trống dưới các thẻ để lộ đáy biển (đá, rong, sao biển) của ảnh nền
-        <section className="relative overflow-hidden bg-slate-900 pb-24 pt-6 sm:pb-28 lg:pb-32">
-            {/* Ảnh nền đáy biển: kéo dài xuống dưới khung 1.5rem (bị cắt) để bỏ dải cát trống ở đáy ảnh, đá + rong nằm sát mép dưới khối */}
-            <div
-                className="pointer-events-none absolute inset-x-0 -bottom-6 top-0 bg-cover bg-bottom"
-                style={{ backgroundImage: `url(${nenMauNoiBat})` }}
-                aria-hidden="true"
-            />
-            {/* Lớp nước xanh */}
-            <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0a2a6b]/30 via-[#0b4f8a]/25 to-[#0e6b9a]/15"
-                aria-hidden="true"
-            />
-            {/* Đáy khối mờ dần sang đúng màu nền khối "Bộ sưu tập mới nhất" (#58707a) bên dưới, 2 khối hòa liền không thấy đường cắt */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-transparent to-[#58707a]/80" aria-hidden="true" />
-            {/* Phủ tối phần tiêu đề */}
-            <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#001233]/70 to-transparent"
-                aria-hidden="true"
-            />
+        // Nền trời xanh + mây trắng (cùng tông dải tư vấn / Góc mẹo làm web); đáy khối là màu cỏ nhạt để nối liền với khối Bộ sưu tập bên dưới
+        <section className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff] pb-14 pt-6 sm:pb-16">
+            <May className="left-[3%] top-6 w-32 opacity-90 sm:w-44" />
+            <May className="right-[4%] top-10 w-36 opacity-90 sm:w-48" />
+            <May className="right-[28%] top-[42%] hidden w-24 opacity-70 lg:block" />
+            <May className="left-[22%] top-[55%] hidden w-28 opacity-60 lg:block" />
+            {/* Mép đồi cỏ ở đáy, nối sang khối dưới */}
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full sm:h-14" aria-hidden="true">
+                <path d="M0 50C260 10 520 30 760 45s440 5 680-25V80H0Z" fill="#bbf7d0" />
+                <path d="M0 68C300 45 640 75 960 62s320-12 480-6V80H0Z" fill="#86efac" />
+            </svg>
 
             <div className="relative mx-auto max-w-trang px-trang">
                 {/* Tiêu đề dạng nhãn xanh ngọc (cùng tông tiêu đề cũ), con bạch tuộc ngồi trên mép phải nhãn, xúc tu thả xuống cạnh nhãn
                     (cùng kiểu nhãn + con cua ở "Bộ sưu tập mới nhất") */}
-                <div className="flex justify-center pt-8 sm:pt-10">
+                <div className="flex justify-center pt-4 sm:pt-6">
                     <div className="relative">
-                        <ConBachTuoc className="cua-ngo absolute -right-6 -top-12 h-16 w-auto drop-shadow-md sm:-right-8 sm:-top-14 sm:h-20" />
-                        <h2 className="rounded-2xl bg-[#2cc3ee] px-6 py-2.5 text-2xl font-extrabold tracking-tight text-white sm:px-8 sm:py-3 sm:text-3xl">
-                            Mẫu nổi bật
-                        </h2>
+                        {/* Đã bỏ con bạch tuộc (hàm ConBachTuoc vẫn giữ ở trên nếu muốn gắn lại) */}
+                        {/* Tiêu đề kiểu chữ thư pháp, tông xanh ngọc của khối */}
+                        <h2 className="rounded-2xl bg-[#2cc3ee] px-6 py-2.5 text-2xl font-extrabold tracking-tight text-white sm:px-8 sm:py-3 sm:text-3xl">Mẫu nổi bật</h2>
                     </div>
                 </div>
 
-                {/* Hàng danh mục: thanh chọn danh mục ở giữa, nút "Xem thêm" ở góc phải cùng hàng (máy tính).
-                    Màn hẹp: thanh danh mục kéo ngang, nút xuống dưới canh phải */}
-                <div className="mt-8 flex flex-col items-end gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-                <span className="hidden lg:block" aria-hidden="true" />
-                <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-black/30 p-1.5 ring-1 ring-white/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {loaiList.map((l) => (
-                        <button
-                            key={l.id}
-                            type="button"
-                            onClick={() => setTabChon(l.id)}
-                            aria-pressed={tabChon === l.id}
-                            className={`flex-none whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold transition ${tabChon === l.id
-                                ? 'bg-[#2cc3ee] font-bold text-white shadow-md'
-                                : 'text-white/80 hover:bg-white/10 hover:text-white'
-                                }`}
+                {/* Khung xanh nhạt theo tông nhãn tiêu đề "Mẫu nổi bật" (xanh ngọc): trong khung có hàng danh mục + lưới mẫu */}
+                <div className="mt-8 rounded-3xl bg-[#e3f7fd] p-4 ring-4 ring-[#b8ecfb] sm:p-6 lg:p-7">
+                    {/* Hàng danh mục: thanh chọn danh mục ở giữa, nút "Xem thêm" ở góc phải cùng hàng (máy tính).
+                        Màn hẹp: thanh danh mục kéo ngang, nút xuống dưới canh phải */}
+                    <div className="flex flex-col items-end gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+                        <span className="hidden lg:block" aria-hidden="true" />
+                        <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 ring-1 ring-[#b8ecfb] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                            {loaiList.map((l) => (
+                                <button
+                                    key={l.id}
+                                    type="button"
+                                    onClick={() => setTabChon(l.id)}
+                                    aria-pressed={tabChon === l.id}
+                                    className={`flex-none whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold transition ${tabChon === l.id
+ ? 'bg-[#2cc3ee] font-bold text-white '
+ : 'text-[#0f1b45]/75 hover:bg-[#e3f7fd] hover:text-[#0f1b45]'
+ }`}
+                                >
+                                    {l.ten}
+                                </button>
+                            ))}
+                        </div>
+                        <Link
+                            to={`/mau-website?loai=${tabChon}#khu-loc`}
+                            className="inline-flex items-center gap-1.5 justify-self-end rounded-xl bg-[#2cc3ee] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#14a9d6] active:scale-95"
                         >
-                            {l.ten}
-                        </button>
-                    ))}
-                </div>
-                <Link
-                    to={`/mau-website?loai=${tabChon}#khu-loc`}
-                    className="inline-flex items-center gap-1.5 justify-self-end rounded-xl bg-[#2cc3ee] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#14a9d6] active:scale-95"
-                >
-                    Xem thêm
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                </Link>
-                </div>
-
-                {noiBat.length === 0 ? (
-                    <p className="mt-12 text-center text-slate-200">Chưa có mẫu nào ở danh mục này.</p>
-                ) : (
-                    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                        {noiBat.map((m) => (
-                            <div key={m.id} className="rounded-2xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.55)]">
-                                <TheMau mau={m} />
-                            </div>
-                        ))}
+                            Xem thêm
+                            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </Link>
                     </div>
-                )}
+
+                    {noiBat.length === 0 ? (
+                        <p className="py-12 text-center text-slate-500">Chưa có mẫu nào ở danh mục này.</p>
+                    ) : (
+                        <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+                            {noiBat.map((m) => (
+                                <div key={m.id} className="rounded-2xl">
+                                    <TheMau mau={m} />
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </div>
         </section>
     );

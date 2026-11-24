@@ -18,7 +18,7 @@ function HeroTongQuan({ soDonCho = 0 }) {
     // Ảnh chụp trang chủ cửa hàng Website Design (đặt nghiêng bên phải)
     const anh = anhTrangChu;
     return (
-        <section className="hero-tq relative isolate -ml-4 -mt-4 overflow-hidden rounded-br-xl bg-[#0b1426] pb-10 pl-10 pr-6 pt-14 sm:-ml-6 sm:-mt-6 sm:pl-16 sm:pr-10 lg:pb-14 lg:pt-20">
+        <section className="hero-tq relative isolate -ml-4 -mt-4 overflow-hidden rounded-br-xl bg-[#0f1b45] pb-10 pl-10 pr-6 pt-14 sm:-ml-6 sm:-mt-6 sm:pl-16 sm:pr-10 lg:pb-14 lg:pt-20">
             {/* Hình khung cửa vát góc mờ phía sau (như logo chìm của Legion Zone): 2 trụ nối nhau bằng thanh ngang phía trên, giữa là tam giác */}
             <svg viewBox="60 20 480 420" preserveAspectRatio="xMinYMin meet" className="pointer-events-none absolute left-0 top-0 -z-10 h-[92%] w-auto opacity-[0.07]" fill="none" aria-hidden="true">
                 <path fillRule="evenodd" d="M120 20h360l60 120v300H420V150l-30-50H210l-30 50v290H60V140Z" fill="#94a3b8" />

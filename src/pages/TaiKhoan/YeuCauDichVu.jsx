@@ -93,6 +93,7 @@ function YeuCauDichVu() {
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate font-bold text-slate-900">
                                             {y.dichVu}
+                                            {y.tenMau && <span className="font-semibold text-blue-600"> · {y.tenMau}</span>}
                                             {moiLucMo.includes(y.ma) && <span className="ml-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" aria-label="Có cập nhật mới" />}
                                             <span className="ml-2 text-xs font-semibold text-slate-400">
                                                 {y.ma} · {dinhDangNgay(y.ngay)}
@@ -121,6 +122,19 @@ function YeuCauDichVu() {
                                         >
                                             <IconDrive className="h-4 w-4" />
                                             Tải dự án
+                                        </a>
+                                    )}
+                                    {/* Đội ngũ đã gửi link website đang chạy: nút mở website (tab mới) */}
+                                    {y.linkWeb && (
+                                        <a
+                                            href={y.linkWeb}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            title="Mở website của bạn"
+                                            className="flex flex-none items-center gap-1.5 rounded-lg bg-[#2563eb] py-1.5 pl-2 pr-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
+                                        >
+                                            <span className="h-4 w-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>
+                                            Xem website
                                         </a>
                                     )}
                                     {!daXong(y) && (

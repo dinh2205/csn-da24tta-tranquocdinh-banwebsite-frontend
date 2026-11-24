@@ -1,79 +1,82 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useDonHang } from '../../context/DonHangContext';
 import { loaiList } from '../../data/danhmuc';
 import { moTaDanhMuc } from '../../data/trangChu';
 
-
-// Màu dải chú thích theo tông banner từng danh mục: nền dải | chữ nút Xem mẫu
-const MAU_DAI = {
-    'landing-page': ['bg-[#4a1590]/92', 'text-[#4a1590]'],
-    'gioi-thieu': ['bg-[#0b4fc4]/92', 'text-[#0b4fc4]'],
-    'ban-hang': ['bg-[#c2410c]/92', 'text-[#c2410c]'],
-    'tin-tuc': ['bg-[#b3121d]/92', 'text-[#b3121d]'],
-    portfolio: ['bg-[#0f6b2c]/92', 'text-[#0f6b2c]'],
-    'admin-dashboard': ['bg-[#1c1a78]/92', 'text-[#1c1a78]'],
+// Mỗi danh mục: mô tả ngắn 1 dòng, màu nền vòng tròn biểu tượng, biểu tượng nét (path SVG 24x24)
+const THE_DM = {
+    'landing-page': { ngan: 'Một trang, chốt khách nhanh', nen: '#ede9fe', mau: '#7c3aed', icon: 'M4 4h16v16H4zM4 9h16M8 13h8M8 16h5' },
+    'gioi-thieu': { ngan: 'Giới thiệu công ty, cửa hàng', nen: '#dbeafe', mau: '#2563eb', icon: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01' },
+    'ban-hang': { ngan: 'Giỏ hàng, thanh toán đầy đủ', nen: '#ffedd5', mau: '#ea580c', icon: 'M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2M9.5 19.5h.01M17 19.5h.01' },
+    'tin-tuc': { ngan: 'Báo, blog, trang tin tức', nen: '#fee2e2', mau: '#dc2626', icon: 'M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2M7 9h6M7 12h6M7 15h4' },
+    portfolio: { ngan: 'Trưng bày dự án cá nhân', nen: '#dcfce7', mau: '#16a34a', icon: 'M4 7h16v12H4zM9 7V5h6v2M4 12h16' },
+    'admin-dashboard': { ngan: 'Quản trị, biểu đồ, bảng dữ liệu', nen: '#e0e7ff', mau: '#4f46e5', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
 };
 
-// 3. DANH MỤC WEBSITE
+// 3. DANH MỤC WEBSITE: lưới 3 x 2 thẻ (máy tính bảng 2 cột, điện thoại 1 cột).
+// Mỗi thẻ: tên danh mục đậm ở giữa, mô tả ngắn + số mẫu, 2 link "Mới nhất" · "Bán chạy" (trang Mẫu website lọc sẵn loại + cách sắp xếp),
+// dưới cùng là ảnh danh mục bị cắt ở mép thẻ, vòng tròn biểu tượng đè lên mép trên ảnh. Rê chuột: thẻ trắng, ảnh nhích lên
 function DanhMucChinh() {
-    // Máy cảm ứng không rê chuột được: bấm nút chấm than để mở dải mô tả của 1 danh mục
-    const [dangMo, setDangMo] = useState(null);
+    const { mauCoLuotBan } = useDonHang();
+    const soMau = (id) => mauCoLuotBan.filter((m) => m.loai === id && !m.daAn).length;
 
     return (
-        <section className="relative overflow-hidden bg-[#0f1b45] py-16 sm:py-24">
-            <div className="relative mx-auto max-w-trang px-trang">
-                <h2 className="pb-1 text-center text-3xl font-extrabold tracking-tight text-[#4fd8ff] drop-shadow-sm sm:text-4xl">
-                    Danh mục chính
-                </h2>
+        // Đệm dưới nhỏ vì ngay sau là mục Khám phá theo lĩnh vực (cùng nền trắng)
+        <section className="bg-white pb-10 pt-16 sm:pb-14 sm:pt-20">
+            <div className="mx-auto max-w-trang px-trang">
+                <div className="text-center">
+                    {/* Tiêu đề chữ đậm xanh dương (cùng phông các tiêu đề khác) */}
+                    <h2 className="text-3xl font-extrabold tracking-tight text-[#1863ff] sm:text-4xl">Danh mục chính</h2>
+                </div>
 
-                {/* 6 danh mục rộng hết nội dung trang, khoảng cách ngang và dọc bằng nhau */}
-                <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10 xl:gap-12">
-                    {loaiList.map((l) => (
-                        <div key={l.id} className="relative">
-                        {/* Link đứng yên để nhận chuột, chỉ khung ảnh bên trong nhích lên nên không bị giật ở sát mép */}
-                        <Link to={`/mau-website?loai=${l.id}`} className="group block">
-                            <div className="relative overflow-hidden rounded-lg shadow-md shadow-black/30 transition duration-300 ease-out group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:shadow-black/40">
-                                {/* Ảnh đã có sẵn tên danh mục (khung 16:9); rê chuột thì phóng nhẹ */}
-                                <img
-                                    src={moTaDanhMuc[l.id]?.anh}
-                                    alt={l.ten}
-                                    loading="lazy"
-                                    className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105"
-                                />
-                                {/* Rê chuột (máy cảm ứng: bấm nút chấm than): dải màu trượt lên từ đáy ảnh, gồm mô tả và nút Xem mẫu */}
-                                <div className={`absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-4 py-3 transition duration-300 ease-out group-hover:translate-y-0 ${dangMo === l.id ? 'translate-y-0' : 'translate-y-full'} ${MAU_DAI[l.id]?.[0] ?? 'bg-[#0f1b45]/92'}`}>
-                                    <p className="min-w-0 text-sm font-normal italic leading-snug text-white">{moTaDanhMuc[l.id]?.moTa}</p>
-                                    {/* Thẻ hẹp thì ẩn nút để nhường chỗ cho chữ, bấm vào ảnh vẫn sang trang mẫu */}
-                                    <span className={`hidden flex-none items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold xl:flex ${MAU_DAI[l.id]?.[1] ?? 'text-[#0f1b45]'}`}>
-                                        Xem mẫu
-                                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                            <path d="M5 12h14M13 6l6 6-6 6" />
+                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                    {loaiList.map((l) => {
+                        const t = THE_DM[l.id] ?? { ngan: '', nen: '#e2e8f0', mau: '#475569', icon: 'M4 4h16v16H4z' };
+                        return (
+                            <article key={l.id} className="group relative flex h-[26rem] flex-col overflow-hidden rounded-xl bg-[#f3f4f8] px-6 pt-10 text-center transition duration-300 ring-1 ring-transparent hover:bg-white hover:ring-slate-200 sm:h-[28rem]">
+                                <h3 className="text-2xl font-extrabold tracking-tight text-[#1f2937] sm:text-3xl">{l.ten}</h3>
+                                <p className="mt-2 text-base text-slate-600">
+                                    {t.ngan} · {soMau(l.id)} mẫu
+                                </p>
+                                <p className="mt-2 flex justify-center gap-6 text-base font-semibold">
+                                    <Link to={`/mau-website?loai=${l.id}#khu-loc`} className="text-[#0e7490] hover:underline">
+                                        Mới nhất
+                                    </Link>
+                                    <Link to={`/mau-website?loai=${l.id}&sapxep=ban-chay#khu-loc`} className="text-[#0e7490] hover:underline">
+                                        Bán chạy
+                                    </Link>
+                                </p>
+
+                                {/* Ảnh danh mục bị cắt ở đáy thẻ + vòng tròn biểu tượng đè lên mép trên ảnh */}
+                                <Link to={`/mau-website?loai=${l.id}#khu-loc`} aria-label={`Xem mẫu ${l.ten}`} className="relative mx-auto mt-auto block w-[88%] translate-y-6 transition duration-500 group-hover:translate-y-2">
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute left-1/2 top-0 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-4 ring-white transition duration-300 group-hover:scale-105"
+                                        style={{ background: t.nen, color: t.mau }}
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-10 w-10">
+                                            <path d={t.icon} />
                                         </svg>
                                     </span>
-                                </div>
-                            </div>
-                        </Link>
-                        {/* Nút chấm than: chỉ hiện trên máy cảm ứng (điện thoại, iPad); đặt ngoài Link để bấm không chuyển trang */}
-                        <button
-                            type="button"
-                            onClick={() => setDangMo(dangMo === l.id ? null : l.id)}
-                            aria-label={`${dangMo === l.id ? 'Đóng' : 'Xem'} mô tả ${l.ten}`}
-                            aria-expanded={dangMo === l.id}
-                            className={`absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl font-black leading-none shadow-md shadow-black/40 active:scale-90 [@media(hover:hover)]:hidden ${MAU_DAI[l.id]?.[1] ?? 'text-[#0f1b45]'}`}
-                        >
-                            <span aria-hidden="true">{dangMo === l.id ? '✕' : '!'}</span>
-                        </button>
-                        </div>
-                    ))}
+                                    <img
+                                        src={moTaDanhMuc[l.id]?.anh}
+                                        alt={l.ten}
+                                        loading="lazy"
+                                        className="aspect-video w-full rounded-t-lg object-cover object-top ring-1 ring-slate-200"
+                                    />
+                                </Link>
+                            </article>
+                        );
+                    })}
                 </div>
 
                 <div className="mt-10 text-center">
                     {/* #khu-loc: cuộn thẳng tới khung lọc + danh sách mẫu */}
                     <Link
                         to="/mau-website#khu-loc"
-                        className="inline-block rounded-xl bg-[#4fd8ff] px-6 py-3 text-sm font-bold text-[#0f1b45] shadow-md shadow-cyan-500/30 transition hover:bg-[#8ae6ff] active:scale-95"
+                        className="inline-block rounded-md bg-[#1863ff] px-7 py-3 text-base font-semibold text-white transition hover:bg-[#0f57f0] active:scale-95"
                     >
-                        Xem tất cả
+                        Xem tất cả danh mục
                     </Link>
                 </div>
             </div>

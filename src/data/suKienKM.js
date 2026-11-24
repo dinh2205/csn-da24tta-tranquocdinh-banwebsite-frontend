@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { doc, ghi } from '../utils/luuTru';
 import { useDongBo } from '../utils/useDongBo';
+import { SU_KIEN_CO_SAN } from './suKienCoSan';
 
 // Sự kiện khuyến mãi admin TỰ TẠO theo chủ đề (vd 20/11, Tết, Noel) ở trang /admin/khuyen-mai.
 // Hiện thành 1 tab trong khối Khuyến mãi ở Trang chủ (banner, màu nền, màu nhấn, đếm ngược, các mẫu áp dụng)
@@ -15,9 +16,20 @@ import { useDongBo } from '../utils/useDongBo';
 export const KHOA_SU_KIEN = 'wd_su_kien_km';
 export const SU_KIEN_DOI_SK = 'wd-su-kien-km-doi';
 
-export const docSuKien = () => {
-    const ds = doc(KHOA_SU_KIEN, []);
+// SỰ KIỆN CÓ SẴN (data/suKienCoSan.js): khai báo trong mã nguồn nên trình duyệt nào / xóa localStorage vẫn có.
+// docSuKien gộp: sự kiện đã lưu trên trình duyệt (admin sửa thì bản lưu cùng id ghi đè bản có sẵn) + sự kiện có sẵn chưa lưu, chưa bị xóa.
+// Admin xóa sự kiện có sẵn thì ghi id vào wd_su_kien_da_xoa để không tự hiện lại
+const KHOA_DA_XOA = 'wd_su_kien_da_xoa';
+const docDaXoa = () => {
+    const ds = doc(KHOA_DA_XOA, []);
     return Array.isArray(ds) ? ds : [];
+};
+export const docSuKien = () => {
+    const daLuu = doc(KHOA_SU_KIEN, []);
+    const ds = Array.isArray(daLuu) ? daLuu : [];
+    const daXoa = docDaXoa();
+    const coSan = SU_KIEN_CO_SAN.filter((s) => !daXoa.includes(s.id) && !ds.some((x) => x.id === s.id));
+    return [...coSan, ...ds];
 };
 // Trả về false khi không lưu được (thường do ảnh banner quá nặng, hết dung lượng trình duyệt)
 export const luuSuKien = (ds) => {
@@ -25,7 +37,11 @@ export const luuSuKien = (ds) => {
     if (ok) window.dispatchEvent(new Event(SU_KIEN_DOI_SK));
     return ok;
 };
-export const xoaSuKien = (id) => luuSuKien(docSuKien().filter((s) => s.id !== id));
+export const xoaSuKien = (id) => {
+    if (SU_KIEN_CO_SAN.some((s) => s.id === id)) ghi(KHOA_DA_XOA, [...new Set([...docDaXoa(), id])]);
+    const daLuu = doc(KHOA_SU_KIEN, []);
+    return luuSuKien((Array.isArray(daLuu) ? daLuu : []).filter((s) => s.id !== id));
+};
 
 // SỬA SỰ KIỆN CÓ SẴN (Siêu sale, Black Friday, Flash sale – khai báo trong utils/nhanMau.js): admin sửa trong cùng hộp
 // "Sửa sự kiện" như sự kiện tự tạo, phần sửa ghi đè lên bản gốc:
@@ -105,19 +121,29 @@ export const dangDienRa = (s, bayGio = Date.now()) => {
     return !s.tat && bayGio >= batDau && bayGio <= ketThuc;
 };
 
-// ÁP GIÁ SỰ KIỆN cho danh sách mẫu (gọi ở data/mauWeb.js mỗi lần làm mới mẫu):
-// mẫu thuộc sự kiện đang diễn ra → giaGoc = giá gốc, gia = giảm đúng giam % (làm tròn nghìn), gắn suKienTuTao để thẻ đổi màu + nhãn.
-// 1 mẫu nằm ở nhiều sự kiện thì lấy sự kiện giảm nhiều nhất.
+// Sự kiện chưa kết thúc (đang diễn ra hoặc sắp diễn ra) và không tạm ẩn
+export const chuaKetThuc = (s, bayGio = Date.now()) => !s.tat && bayGio <= moc(s).ketThuc;
+
+// ÁP GIÁ SỰ KIỆN cho danh sách mẫu (gọi ở data/mauWeb.js mỗi lần làm mới mẫu).
+// Mẫu đã chọn vào 1 sự kiện tự tạo CHƯA KẾT THÚC thì thuộc RIÊNG sự kiện đó: gắn suKienTuTao (thẻ đổi màu + nhãn sự kiện)
+// nên không hiện ở Siêu sale / Flash Sale / Black Friday (xem utils/nhanMau.js) hay sự kiện khác.
+//  - Đang diễn ra: giaGoc = giá gốc, gia = giảm đúng giam % (làm tròn nghìn)
+//  - Sắp diễn ra: giữ giá gốc (bỏ giảm giá của sự kiện khác), chờ tới giờ mới giảm
+// 1 mẫu nằm ở nhiều sự kiện thì ưu tiên sự kiện đang diễn ra giảm nhiều nhất, rồi sự kiện sắp diễn ra gần nhất.
 export const apGiaSuKien = (ds, bayGio = Date.now()) => {
-    const dangChay = docSuKien().filter((s) => dangDienRa(s, bayGio));
-    if (dangChay.length === 0) return ds;
+    const conHan = docSuKien().filter((s) => chuaKetThuc(s, bayGio));
+    if (conHan.length === 0) return ds;
     return ds.map((m) => {
-        const sk = dangChay.filter((s) => (s.dsMau ?? []).includes(m.id)).sort((a, b) => (b.giam ?? 0) - (a.giam ?? 0))[0];
+        const sk = conHan
+            .filter((s) => (s.dsMau ?? []).includes(m.id))
+            .sort((a, b) => Number(dangDienRa(b, bayGio)) - Number(dangDienRa(a, bayGio)) || (b.giam ?? 0) - (a.giam ?? 0) || moc(a).batDau - moc(b).batDau)[0];
         if (!sk) return m;
         const goc = m.giaGoc || m.gia;
+        const nhan = { id: sk.id, ten: sk.ten, anhNhan: sk.anhNhan, mauThe: sk.mauThe, mauNhan: sk.mauNhan, sapDienRa: !dangDienRa(sk, bayGio) };
+        const giaDaNghi = m.giaDaNghi ?? { gia: m.gia, giaGoc: m.giaGoc };
+        if (nhan.sapDienRa) return { ...m, gia: goc, giaGoc: null, suKienTuTao: nhan, giaDaNghi };
         const giam = Math.min(100, Math.max(0, Number(sk.giam) || 0));
-        const nhan = { id: sk.id, ten: sk.ten, anhNhan: sk.anhNhan, mauThe: sk.mauThe, mauNhan: sk.mauNhan };
-        if (!giam) return { ...m, suKienTuTao: nhan };
+        if (!giam) return { ...m, gia: goc, giaGoc: null, suKienTuTao: nhan, giaDaNghi };
         // giaDaNghi: giá đã khai báo, để form sửa mẫu ở trang quản trị không lưu nhầm giá sự kiện
         return { ...m, giaGoc: goc, gia: Math.round((goc * (100 - giam)) / 100 / 1000) * 1000, suKienTuTao: nhan, giaDaNghi: m.giaDaNghi ?? { gia: m.gia, giaGoc: m.giaGoc } };
     });

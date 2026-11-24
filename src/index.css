@@ -10,6 +10,8 @@
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   /* Chữ kiểu banner Black Friday (font-su-kien), không có dấu tiếng Việt nên chỉ dùng cho chữ tiếng Anh */
   --font-su-kien: "Bangers", "Be Vietnam Pro", sans-serif;
+  --font-sticker: "Baloo 2", "Be Vietnam Pro", sans-serif;
+  --font-co-chu: "Lobster", "Be Vietnam Pro", cursive;
 }
 
 /* Lề trái phải chung của các khối trang chủ (class px-trang): muốn rộng hẹp thì chỉ đổi 3 số này */
@@ -162,6 +164,130 @@
 .chu-chay {
   animation: chu-chay 110s linear infinite;
 }
+/* Thẻ "Mẫu hot nhất" (Tổng quan quản trị): viền xanh blue phát sáng, có vệt sáng bạc chạy vòng quanh viền */
+@property --goc-hot {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes vien-hot {
+  to { --goc-hot: 360deg; }
+}
+.the-hot {
+  box-shadow: 0 0 0 1px rgb(56 182 255 / 0.55), 0 0 18px 2px rgb(37 99 235 / 0.55), 0 0 42px 4px rgb(56 182 255 / 0.18);
+}
+.the-hot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--goc-hot), #2563eb, #38b6ff, #e2e8f0, #38b6ff, #2563eb 40%, #1d4ed8 70%, #2563eb);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: vien-hot 4s linear infinite;
+  pointer-events: none;
+}
+.the-hot:hover {
+  box-shadow: 0 0 0 1px rgb(125 211 252 / 0.8), 0 0 26px 4px rgb(37 99 235 / 0.7), 0 0 60px 8px rgb(56 182 255 / 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .the-hot::after { animation: none; }
+}
+
+/* 4 thẻ số liệu Tổng quan: rê chuột thì 1 vệt sáng xanh chạy vòng theo viền thẻ */
+.vien-chay {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--goc-hot), transparent 0deg, transparent 160deg, #1d4ed8 230deg, #38b6ff 310deg, #ffffff 352deg, transparent 360deg);
+  filter: drop-shadow(0 0 4px #38b6ff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 2;
+}
+.group:hover > .vien-chay,
+.group:focus-visible > .vien-chay {
+  opacity: 1;
+  animation: vien-hot 1.8s linear infinite;
+}
+.group:has(> .vien-chay):hover {
+  box-shadow: 0 0 22px -4px rgb(56 182 255 / 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover > .vien-chay { animation: none; }
+}
+
+/* Dải nơ giữa mục Khám phá theo lĩnh vực (Trang chủ): vệt sáng xanh chạy vòng viền thân nơ, giống viền chạy ở dashboard */
+.vet-no {
+  filter: drop-shadow(0 0 5px #38b6ff);
+  animation: vet-no 2.6s linear infinite;
+}
+@keyframes vet-no {
+  to { stroke-dashoffset: -100; }
+}
+/* Bộ sưu tập mới nhất (Trang chủ): đổi trang thì lưới mẫu hiện dần */
+.hien-trang-bst { animation: hien-trang-bst 0.35s ease-out; }
+@keyframes hien-trang-bst { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .hien-trang-bst { animation: none; } }
+
+/* Danh mục chính (Trang chủ): rê chuột vào thẻ thì 1 vệt sáng lướt chéo qua ảnh 1 lần */
+.the-dm .vet-luot { opacity: 0; }
+.the-dm:hover .vet-luot { animation: vet-luot 0.9s ease-out; }
+@keyframes vet-luot {
+  0% { left: -50%; opacity: 0; }
+  20% { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .the-dm:hover .vet-luot { animation: none; } }
+
+/* Bọt nước nổi lên ở nền Danh mục chính (Trang chủ) */
+.bot-nuoc { animation: bot-nuoc 9s linear infinite; }
+@keyframes bot-nuoc {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(10px, -45vh); }
+  90% { opacity: 0.8; }
+  100% { transform: translate(-6px, -90vh); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bot-nuoc { animation: none; opacity: 0; } }
+
+/* Khung giáp bao lưới "Khám phá theo lĩnh vực" (Trang chủ): vỏ bạc vát 4 góc + viền xanh than, lòng thép tối */
+.khung-giap {
+  /* Xám trắng nhạt, khe giữa các ô cùng màu */
+  background: #e9edf3;
+  /* Khung tràn sát 2 mép màn hình, không vát góc */
+}
+.khung-giap-long {
+  background: linear-gradient(180deg, #1e293b, #0b1530);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  box-shadow: inset 0 0 0 2px #1e3a8a;
+}
+
+/* Sao lấp lánh quanh tiêu đề sticker (Trang chủ) */
+.sao-lap-lanh { animation: sao-lap-lanh 2.2s ease-in-out infinite; }
+@keyframes sao-lap-lanh { 50% { transform: scale(0.55) rotate(20deg); opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .sao-lap-lanh { animation: none; } }
+
+/* Gờ đèn trên đầu thẻ robot: nhấp nháy sáng nhẹ */
+.den-robot {
+  filter: drop-shadow(0 0 6px #22d3ee);
+  animation: den-robot 1.6s ease-in-out infinite;
+}
+@keyframes den-robot {
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vet-no, .den-robot { animation: none; }
+}
+
 /* Loa thông báo góc trái dải: rung nhẹ từng nhịp */
 @keyframes loa-rung {
   0%, 70%, 100% { transform: rotate(0); }
@@ -271,8 +397,8 @@
 
 /* Trang quản trị – chế độ TỐI (.admin-toi, bật bằng nút mặt trăng ở thanh trên).
    Không sửa từng trang: đổi các màu sáng dùng chung sang tông tối ngay tại đây */
-.khu-admin.admin-toi  { color-scheme: dark; background-color: #0a1224; color: #cbd5e1; }
-.admin-toi main.vung-noi-dung  { background-color: #0a1224; }
+.khu-admin.admin-toi  { color-scheme: dark; background-color: #0f1b45; color: #cbd5e1; }
+.admin-toi main.vung-noi-dung  { background-color: #0f1b45; }
 .admin-toi .bg-white:not(.khu-sang *),
 .admin-toi .focus\:bg-white:focus:not(.khu-sang *) { background-color: #142033; }
 /* Thẻ nội dung tối: viền xanh mảnh, bo góc vừa (12px) như thẻ Legion Zone */
@@ -320,7 +446,7 @@
 .khu-admin.admin-toi main h3:not(.khu-sang *) { color: #f1f5f9; }
 
 /* Chế độ tối: thanh trên + thanh menu cùng tông than đen (thay navy), vùng logo có quầng xanh phía dưới */
-.admin-toi header.thanh-tren  { background-color: #0a1224; box-shadow: none; }
+.admin-toi header.thanh-tren  { background-color: #0f1b45; box-shadow: none; }
 .admin-toi header.thanh-tren, .admin-toi aside a.vung-logo  { border-color: rgb(255 255 255 / 0.06); }
 .admin-toi aside.thanh-ben  { background-color: #0c1528; }
 /* Nền navy (chế độ sáng): bỏ viền/vòng xám mảnh quanh các thẻ trắng (trên nền tối nó thành viền trắng nhỏ) */
@@ -376,10 +502,10 @@
   .kd-vung { animation: none; }
 }
 
-/* Nút chat nổi: sóng sáng cyan lan ra quanh nút + biểu tượng lắc nhẹ mỗi ~4 giây */
+/* Nút chat nổi: sóng sáng xanh lá lan ra quanh nút + biểu tượng lắc nhẹ mỗi ~4 giây */
 @keyframes chat-song {
-  0% { box-shadow: 0 0 0 4px rgb(255 255 255 / 0.2), 0 0 0 4px rgb(34 211 238 / 0.6), 0 10px 15px -3px rgb(23 37 84 / 0.4); }
-  70%, 100% { box-shadow: 0 0 0 4px rgb(255 255 255 / 0.2), 0 0 0 22px rgb(34 211 238 / 0), 0 10px 15px -3px rgb(23 37 84 / 0.4); }
+  0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.55), 0 8px 16px -4px rgb(21 128 61 / 0.45); }
+  70%, 100% { box-shadow: 0 0 0 18px rgb(34 197 94 / 0), 0 8px 16px -4px rgb(21 128 61 / 0.45); }
 }
 .chat-song { animation: chat-song 2.2s ease-out infinite; }
 @keyframes chat-lac {
@@ -444,7 +570,7 @@
 
 /* Tổng quan – tối: biểu đồ xanh dịu lại cho dễ nhìn trên nền tối */
 .admin-toi .duong-bd:not(.khu-sang *) { stroke: #f472b6; }
-.admin-toi .cham-bd:not(.khu-sang *) { background-color: #f472b6; border-color: #0a1224; }
+.admin-toi .cham-bd:not(.khu-sang *) { background-color: #f472b6; border-color: #0f1b45; }
 
 /* Thanh toán thành công (GioHang/ThanhCong.jsx): khung trồi lên, biểu tượng bật nảy, pháo giấy bung ra */
 @keyframes tc-hien { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
@@ -515,11 +641,11 @@
 .khu-admin:not(.admin-toi) header.thanh-tren .text-\[\#9ca0aa\] { color: #64748b; }
 .khu-admin:not(.admin-toi) .so-bac { background-image: linear-gradient(180deg, #0f172a 0%, #1d4ed8 100%) !important; }
 /* Thân thẻ sự kiện (Khuyến mãi): tối = xanh navy, sáng = trắng (theo thẻ) */
-.admin-toi .than-su-kien { background: linear-gradient(180deg, #0f2350 0%, #0a1838 100%); }
+.admin-toi .than-su-kien { background: linear-gradient(180deg, #181c23 0%, #0e1015 100%); }
 /* Giao diện sáng: các nền tối viết thẳng trong trang Tin nhắn hỗ trợ chuyển sang sáng */
 .khu-admin:not(.admin-toi) main [class*="from-[#181c23]"] { background: #fff; }
 .khu-admin:not(.admin-toi) main [class*="bg-[#181c23]"] { background: #fff; }
-.khu-admin:not(.admin-toi) main [class*="bg-[#0e1015]"] { background: #eef0f1; }
+.khu-admin:not(.admin-toi) main [class*="bg-[#0e1015]"] { background: #f8fafc; }
 
 /* Khối giới thiệu Tổng quan – giao diện sáng: nền trắng, chữ tối, icon xám đậm */
 .khu-admin:not(.admin-toi) .hero-tq { background: #fff; box-shadow: 0 1px 0 #e2e8f0; }
@@ -590,3 +716,41 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !i
 .admin-toi :is(.bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-100\/60, .bg-slate-100\/80):not(.khu-sang *) { background-color: rgb(255 255 255 / 0.04); }
 /* Thanh cuộn tối trong khu quản trị */
 .admin-toi { scrollbar-color: #334155 transparent; }
+
+/* MENU QUẢN TRỊ kiểu menu Tài khoản (cả sáng lẫn tối): nền navy, mục bo góc; đang chọn nền trắng mờ + chữ / icon xanh ngọc
+   + vạch xanh ngọc bên trái; mục thường chữ xanh nhạt. Phần sọc + khung trắng đáy menu (.day-menu) giữ nguyên */
+.khu-admin aside.thanh-ben.thanh-ben,
+.khu-admin aside.thanh-ben a.vung-logo { background: #0b163a; box-shadow: none; border-color: rgb(255 255 255 / 0.08); }
+.khu-admin.khu-admin aside.thanh-ben :is(.muc-dang-chon, .muc-menu):not(.x) {
+  height: 3.25rem; margin: 0.25rem 0.75rem; padding-left: 1rem; padding-right: 1rem; border-radius: 0.85rem;
+  font-size: 15px; transition: background-color 0.2s, color 0.2s;
+}
+.khu-admin.khu-admin aside.thanh-ben .muc-menu:not(.x) { background: transparent; color: rgb(219 234 254 / 0.75); }
+.khu-admin.khu-admin aside.thanh-ben .muc-menu:not(.x):hover { background: rgb(255 255 255 / 0.05); color: #fff; padding-left: 1rem; }
+.khu-admin.khu-admin aside.thanh-ben .muc-dang-chon:not(.x) { background: rgb(255 255 255 / 0.1); color: #67e8f9; box-shadow: none; }
+.khu-admin.khu-admin aside.thanh-ben .muc-dang-chon:not(.x) svg { color: #67e8f9; }
+.khu-admin.khu-admin aside.thanh-ben .muc-dang-chon:not(.x)::before {
+  content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 4px; border-radius: 9999px;
+  background: #22d3ee; box-shadow: none;
+}
+/* Menu thu gọn (chỉ icon): mục vuông giữa cột */
+@media (min-width: 1024px) {
+  .khu-admin.khu-admin aside.thanh-ben.lg\:w-\[4\.75rem\] :is(.muc-dang-chon, .muc-menu):not(.x) { margin: 0.25rem 0.5rem; padding-left: 0; padding-right: 0; }
+}
+/* Chế độ SÁNG: menu nền trắng, viền phải xám mảnh; mục thường chữ xanh đậm, đang chọn nền xanh nhạt + chữ / icon / vạch xanh dương */
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben.thanh-ben,
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben a.vung-logo { background: #fff; border-color: #e2e8f0; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben.thanh-ben { box-shadow: 1px 0 0 #e2e8f0; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben .muc-menu:not(.x) { color: #334155; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben .muc-menu:not(.x) svg { color: #64748b; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben .muc-menu:not(.x):hover { background: #f1f5f9; color: #0f1b45; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben .muc-dang-chon:not(.x) { background: #eff6ff; color: #1d4ed8; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben .muc-dang-chon:not(.x) svg { color: #2563eb; }
+.khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben .muc-dang-chon:not(.x)::before { background: #2563eb; }
+
+/* Dải tư vấn (Trang chủ): 2 nhân viên nhấp nhô nhẹ, bong bóng chat lơ lửng lệch nhịp */
+.nv-nhun { animation: nv-nhun 4s ease-in-out infinite; }
+@keyframes nv-nhun { 50% { transform: translateY(-6px); } }
+.bong-noi { animation: bong-noi 3.2s ease-in-out infinite; }
+@keyframes bong-noi { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+@media (prefers-reduced-motion: reduce) { .nv-nhun, .bong-noi { animation: none; } }

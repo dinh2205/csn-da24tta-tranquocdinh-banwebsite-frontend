@@ -18,7 +18,7 @@ export const daXong = (y) => y.trangThai === 'hoan-thanh';
 export const layTrangThai = (y) => TRANG_THAI[daXong(y) ? 1 : 0];
 
 // Câu nhắn Zalo gợi ý cho khách (Zalo không cho điền sẵn tin nhắn qua link nên khách bấm "Chép" rồi dán)
-export const tinNhanZalo = (y) => `Chào Website Design, mình muốn đặt dịch vụ "${y.dichVu}" (mã ${y.ma}). Mình là ${y.hoTen}, SĐT ${y.sdt}.`;
+export const tinNhanZalo = (y) => `Chào Website Design, mình muốn đặt dịch vụ "${y.dichVu}"${y.tenMau ? ` cho mẫu "${y.tenMau}"` : ''} (mã ${y.ma}). Mình là ${y.hoTen}, SĐT ${y.sdt}.`;
 
 export const SU_KIEN_DOI = 'wd-yeu-cau-doi';
 

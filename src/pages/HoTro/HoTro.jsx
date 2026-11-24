@@ -1,7 +1,7 @@
 import banner from '../../assets/ho-tro/banner.webp';
 import CauHoiThuongGap from './CauHoiThuongGap';
 import DichVuHoTro from './DichVuHoTro';
-import MeoHay from './MeoHay';
+import GocMeoVideo from '../TrangChu/GocMeoVideo';
 import DaiKhuyenMai from './DaiKhuyenMai';
 import DoiTac from '../GioiThieu/DoiTac';
 import { useHienKhiCuon } from '../../utils/useHienKhiCuon';
@@ -27,9 +27,12 @@ function HoTro() {
                 {/* Dải khuyến mãi tông xanh, tràn sát 2 mép màn hình */}
                 <DaiKhuyenMai />
 
-                {/* GÓC MẸO HAY: video mẹo thiết kế, thêm video ở meoHay (data/hoTro.js) */}
-                <MeoHay />
+            </div>
 
+            {/* GÓC MẸO LÀM WEB: poster video mẹo tràn 2 mép màn hình, thêm video ở meoHay (data/hoTro.js) */}
+            <GocMeoVideo id="meo-hay" nutXemTatCa={false} chonChuDe />
+
+            <div className="mx-auto max-w-trang px-4 pb-16 sm:px-6 sm:pb-20">
                 {/* 3. CÂU HỎI THƯỜNG GẶP */}
                 <CauHoiThuongGap />
             </div>

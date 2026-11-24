@@ -3,11 +3,11 @@ import Icon from '../../components/chung/Icon';
 import { chuDeMeo, meoHay } from '../../data/hoTro';
 import TieuDeHoTro from './TieuDeHoTro';
 
-const NUT_PLAY = 'M7 4.5v15l12-7.5-12-7.5Z';
+export const NUT_PLAY = 'M7 4.5v15l12-7.5-12-7.5Z';
 const NGAY_MOI = 14; // đăng trong 14 ngày gần nhất thì gắn nhãn "Mới"
 
 // Màu nút "Xem ngay" + logo nhỏ theo nguồn video: YouTube đỏ, TikTok đen (thêm nguon: 'tiktok' vào dòng video trong data/hoTro.js)
-const NGUON = {
+export const NGUON = {
     youtube: {
         mau: 'text-[#ff0033]',
         logo: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z',
@@ -18,12 +18,12 @@ const NGUON = {
     },
 };
 
-const chuDeTheoId =Object.fromEntries(chuDeMeo.map((c) => [c.id, c]));
-const dinhDangNgay = (s) => s.split('-').reverse().join('/');
+export const chuDeTheoId = Object.fromEntries(chuDeMeo.map((c) => [c.id, c]));
+export const dinhDangNgay = (s) => s.split('-').reverse().join('/');
 const laMoi = (s) => (Date.now() - new Date(s).getTime()) / 86400000 <= NGAY_MOI;
 
 // Ảnh bìa: có mã YouTube thì lấy ảnh của YouTube, chưa có thì nền màu theo chủ đề + icon to
-function AnhBia({ v, cd }) {
+export function AnhBia({ v, cd }) {
     return (
         <div className="relative aspect-video overflow-hidden">
             {v.youtube ? (
@@ -49,7 +49,7 @@ function AnhBia({ v, cd }) {
 }
 
 // Hộp phát video (bấm nền tối hoặc Esc để đóng)
-function HopXemVideo({ v, onDong }) {
+export function HopXemVideo({ v, onDong }) {
     useEffect(() => {
         const dong = (e) => e.key === 'Escape' && onDong();
         window.addEventListener('keydown', dong);

@@ -7,6 +7,9 @@ import { layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
 import { useDongBo } from '../../utils/useDongBo';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu } from '../../utils/phieuHoTro';
+import { anhKhachMau } from '../../data/khachMau';
+import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
 import TheKhuyenMai from '../../components/quantri/TheKhuyenMai';
 import { layBannerDanhMuc } from '../MauWeb/bannerDanhMuc';
 import mauWeb from '../../data/mauWeb';
@@ -364,7 +367,9 @@ function OSoLieu({ ten, icon, so, noiBat, tien, mau = 'cam', children }) {
 // Kiểu chữ đồng hồ đo Legion Zone: tên mục xanh dương đậm nghiêng in hoa, số to nghiêng màu bạc (trắng → xám), icon xanh
 function TheNho({ icon, so, ten, tien, to, children }) {
     return (
-        <Link to={to} className={`group flex min-w-0 flex-col p-5 transition hover:-translate-y-0.5 ${THE}`}>
+        <Link to={to} className={`group relative flex min-w-0 flex-col p-5 transition hover:-translate-y-0.5 ${THE}`}>
+            {/* Vệt sáng xanh chạy vòng theo viền khi rê chuột (CSS .vien-chay) */}
+            <span className="vien-chay" aria-hidden="true" />
             <Icon d={icon} className="h-7 w-7 text-[#2f80ff]" />
             <span className="mt-3 line-clamp-2 min-h-[2.75em] text-sm font-black uppercase italic leading-snug tracking-wide text-[#2f80ff]">{ten}</span>
             <p
@@ -381,18 +386,104 @@ function TheNho({ icon, so, ten, tien, to, children }) {
     );
 }
 
-// THẺ ẢNH CỘT PHẢI (kiểu thẻ game Legion Zone): ảnh tràn thẻ, phủ tối dần xuống, chữ trắng ở đáy
-function TheAnh({ anh, to, tieuDe, phu, nhan }) {
+// 2 THẺ VIỆC CẦN LÀM Ở CỘT PHẢI (dưới thẻ khuyến mãi): Đơn chờ xác nhận + Tin nhắn hỗ trợ.
+// Đầu thẻ: icon + tên + số lớn (có việc thì màu nhấn, hết việc thì xám); thân: 2 dòng gần nhất; cuối: link sang trang xử lý
+const gioNgan = (iso) => {
+    const d = new Date(iso);
+    const ph = Math.floor((Date.now() - d) / 60000);
+    if (ph < 1) return 'vừa xong';
+    if (ph < 60) return `${ph} phút`;
+    if (ph < 1440) return `${Math.floor(ph / 60)} giờ`;
+    return `${d.getDate()}/${d.getMonth() + 1}`;
+};
+function ChuCai({ ten, anh, mau }) {
+    if (anh) return <img src={anh} alt="" className="h-8 w-8 flex-none rounded-full object-cover ring-1 ring-white/15" />;
     return (
-        <Link to={to} className="group relative block min-h-0 flex-1 overflow-hidden rounded-xl bg-[#0c1528]">
-            {anh && <img src={anh} alt="" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />}
-            <span className="absolute inset-0 bg-linear-to-t from-[#050b18] via-[#050b18]/40 to-transparent" aria-hidden="true" />
-            {nhan && <span className="absolute left-3 top-3 rounded-md bg-[#22d3ee] px-2 py-0.5 text-[11px] font-extrabold uppercase text-[#04131f]">{nhan}</span>}
+        <span className="grid h-8 w-8 flex-none place-items-center rounded-full text-xs font-black" style={{ background: mau, color: '#fff' }}>
+            {(ten || '?').trim().split(/\s+/).at(-1)[0]?.toUpperCase()}
+        </span>
+    );
+}
+function TheViec({ icon, ten, so, mau, to, chuXem, trong, rong, children }) {
+    return (
+        <div className={`flex min-h-[14rem] flex-1 flex-col p-4 ${THE}`}>
+            <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-lg" style={{ background: `${mau}22`, color: mau }}>
+                    <Icon d={icon} className="h-5 w-5" />
+                </span>
+                <p className="min-w-0 flex-1 text-sm font-bold text-slate-900">{ten}</p>
+                <span className="text-3xl font-black italic leading-none" style={{ color: so ? mau : '#64748b' }}>{so}</span>
+            </div>
+            <div className="mt-3 min-h-0 flex-1 space-y-0.5 overflow-hidden">
+                {rong ? <p className="py-4 text-center text-sm text-slate-400">{trong}</p> : children}
+            </div>
+            <Link to={to} className="mt-2 inline-flex items-center gap-1 self-start text-sm font-semibold transition hover:gap-2" style={{ color: mau }}>
+                {chuXem}
+                <Icon d="M9 6l6 6-6 6" className="h-4 w-4" />
+            </Link>
+        </div>
+    );
+}
+// THẺ MẪU HOT NHẤT: ảnh mẫu nhiều lượt bán nhất (bằng nhau thì mẫu nhiều lượt xem hơn), tràn thẻ, phủ tối dần xuống;
+// nhãn lửa góc trái, đáy là tên + 3 chip: lượt bán, lượt xem, doanh số. Bấm vào mở trang mẫu
+function TheMauHot({ thongKeMau }) {
+    const xemThat = docLuotXem();
+    const hot = thongKeMau
+        .map((m) => ({ ...m, xem: tinhLuotXem(m.mau, xemThat) }))
+        .sort((x, y) => y.luot - x.luot || y.xem - x.xem)[0];
+    if (!hot) return null;
+    const xemGon = hot.xem >= 1000 ? `${(hot.xem / 1000).toFixed(1).replace('.', ',')}k` : hot.xem;
+    return (
+        <Link to={`/mau-website/${hot.mau.id}`} className="group relative block min-h-[14rem] flex-1 the-hot overflow-hidden rounded-xl bg-[#0c1528] transition hover:-translate-y-0.5">
+            {hot.mau.anh?.[0] && <img src={hot.mau.anh[0]} alt="" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />}
+            <span className="absolute inset-0 bg-linear-to-t from-[#050b18] via-[#050b18]/70 via-45% to-[#050b18]/5" aria-hidden="true" />
+            <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-linear-to-b from-[#f8fafc] via-[#cbd5e1] to-[#94a3b8] py-1 pl-1.5 pr-3 text-[11px] font-black uppercase tracking-wider shadow-[0_0_14px_rgba(56,182,255,0.55)] ring-1 ring-white/70" style={{ color: '#0b3a8c' }}>
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2c1 3.5-1.5 5-1.5 8 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2 2.3 1.6 4 4.3 4 7.2A7 7 0 0 1 12 23a7 7 0 0 1-7-6.5c0-4.6 4.4-6.9 5.5-10C11 5 11.5 3.5 12 2Z" />
+                </svg>
+                Mẫu hot nhất
+            </span>
             <span className="absolute inset-x-0 bottom-0 p-4">
-                <span className="block truncate text-lg font-extrabold" style={{ color: '#fff' }}>{tieuDe}</span>
-                <span className="mt-0.5 block truncate text-sm" style={{ color: '#cbd5e1' }}>{phu}</span>
+                <span className="block truncate text-lg font-extrabold leading-tight" style={{ color: '#fff' }}>{hot.mau.ten}</span>
+                <span className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs font-bold">
+                    <span className="rounded-md bg-white/10 px-2 py-1 ring-1 ring-white/15 backdrop-blur-sm" style={{ color: '#e2e8f0' }}>{hot.luot} lượt bán</span>
+                    <span className="rounded-md bg-white/10 px-2 py-1 ring-1 ring-white/15 backdrop-blur-sm" style={{ color: '#e2e8f0' }}>{xemGon} lượt xem</span>
+                    <span className="rounded-md bg-[#38b6ff]/15 px-2 py-1 ring-1 ring-[#38b6ff]/40" style={{ color: '#7dd3fc' }}>{dinhDangGia(hot.doanhSo)}</span>
+                </span>
             </span>
         </Link>
+    );
+}
+function TheTinNhan() {
+    const [phieu, setPhieu] = useState(docPhieu);
+    useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setPhieu(docPhieu()));
+    const chuaDoc = phieu.filter((p) => p.moiChoAdmin);
+    // Ưu tiên tin chưa đọc, rồi tin gần nhất
+    const ds = [...phieu]
+        .sort((x, y) => (y.moiChoAdmin ? 1 : 0) - (x.moiChoAdmin ? 1 : 0) || String(y.traoDoi.at(-1)?.luc ?? '').localeCompare(String(x.traoDoi.at(-1)?.luc ?? '')))
+        .slice(0, 2);
+    return (
+        <TheViec icon="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" ten="Tin nhắn hỗ trợ" so={chuaDoc.length} rong={ds.length === 0} mau="#38b6ff" to="/admin/phieu-ho-tro" chuXem="Trả lời khách" trong="Chưa có tin nhắn nào">
+            {ds.map((p) => {
+                const cuoi = p.traoDoi.at(-1);
+                return (
+                    <Link key={p.ma} to={`/admin/phieu-ho-tro?ma=${p.ma}`} className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-white/5">
+                        <ChuCai ten={p.hoTen} anh={anhKhachMau(p.email)} mau="#2563eb" />
+                        <span className="min-w-0 flex-1">
+                            <span className="flex items-baseline justify-between gap-2">
+                                <span className={`truncate text-sm text-slate-800 ${p.moiChoAdmin ? 'font-bold' : 'font-semibold'}`}>{p.hoTen}</span>
+                                <span className="flex-none text-[11px] text-slate-400">{cuoi && gioNgan(cuoi.luc)}</span>
+                            </span>
+                            <span className="block truncate text-xs text-slate-500">
+                                {cuoi?.ai === 'admin' && !cuoi.heThong ? 'Bạn: ' : ''}
+                                {cuoi?.thuHoi ? 'Tin nhắn đã được thu hồi' : cuoi?.noiDung}
+                            </span>
+                        </span>
+                        {p.moiChoAdmin && <span className="h-2 w-2 flex-none rounded-full bg-red-500" />}
+                    </Link>
+                );
+            })}
+        </TheViec>
     );
 }
 
@@ -634,7 +725,6 @@ function TongQuanQuanTri() {
         const gio = Math.floor(ms / 3600000) % 24;
         return `${ct.trangThai === 'sap-dien-ra' ? 'bắt đầu sau' : 'còn'} ${ngay ? `${ngay} ngày ` : ''}${gio} giờ`;
     };
-    const banChay = [...thongKeMau].sort((a, b) => b.luot - a.luot || b.doanhSo - a.doanhSo).slice(0, 5);
 
     // Giờ lúc mở trang (lời chào, ngày hôm nay, năm mặc định của bảng doanh thu)
 
@@ -678,9 +768,8 @@ function TongQuanQuanTri() {
                             <Icon d="M9 6l6 6-6 6" className="h-4 w-4" />
                         </span>
                     </Link>
-                    {banChay.slice(0, 2).map((m, i) => (
-                        <TheAnh key={m.mau.id} anh={m.mau.anh?.[0]} to={`/mau-website/${m.mau.id}`} nhan={`Top ${i + 1} bán chạy`} tieuDe={m.mau.ten} phu={`${m.luot} lượt bán · ${dinhDangGia(m.doanhSo)}`} />
-                    ))}
+                    <TheMauHot thongKeMau={thongKeMau} />
+                    <TheTinNhan />
                 </div>
             </div>
 

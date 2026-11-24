@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { phatAmThanhThanhCong } from '../../utils/amThanh';
 import ThanhBuoc from './ThanhBuoc';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
 import anhThanhCong from '../../assets/gio-hang/thanh-toan-thanh-cong.svg';
@@ -16,19 +15,11 @@ const PHAO = [
     [-120, -70, '#f43f5e'], [-90, -120, '#fbbf24'], [-40, -140, '#22c55e'], [40, -140, '#3b82f6'], [90, -120, '#a855f7'], [120, -70, '#06b6d4'],
     [-140, 10, '#fbbf24'], [140, 10, '#f43f5e'], [-100, 70, '#3b82f6'], [100, 70, '#22c55e'],
 ];
-// Mỗi mã đơn chỉ phát âm thanh 1 lần (StrictMode chạy effect 2 lần ở chế độ dev)
-const daPhat = new Set();
-
 function ThanhCong({ don }) {
     // Thanh toán xong (đang ở giữa / cuối trang giỏ hàng) thì cuộn lên đầu để thấy ngay thanh 3 bước + khung "Thanh toán thành công"
+    // (Đã bỏ âm thanh báo thanh toán thành công)
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, [don.ma]);
-
-    useEffect(() => {
-        if (daPhat.has(don.ma)) return;
-        daPhat.add(don.ma);
-        phatAmThanhThanhCong();
     }, [don.ma]);
 
     return (

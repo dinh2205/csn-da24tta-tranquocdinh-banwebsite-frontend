@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
+import { useDonHang } from '../../context/DonHangContext';
+import ChonMau from '../../components/bieumau/ChonMau';
+import mauWeb from '../../data/mauWeb';
 import { ZALO, cuaKhach, daXong, docYeuCau, themYeuCau, tinNhanZalo } from '../../utils/yeuCauDichVu';
 import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
 import { moChat } from '../../utils/phieuHoTro';
@@ -9,11 +12,16 @@ import { moChat } from '../../utils/phieuHoTro';
 // HỘP ĐẶT DỊCH VỤ (mở khi bấm "Đặt dịch vụ" ở trang Hỗ trợ). Gọn: web chỉ ghi nhận yêu cầu (họ tên, SĐT, dịch vụ)
 // cho admin theo dõi, mọi trao đổi chi tiết (nội dung, ảnh, báo giá, thanh toán) làm qua Zalo.
 // Chưa đăng nhập: mời đăng nhập. Đã đăng nhập: bấm "Đặt dịch vụ" → ghi yêu cầu, hiện mã + câu nhắn;
-// bấm "Mở Zalo" thì tự chép câu nhắn rồi mới mở Zalo để khách dán vào
+// bấm "Mở Zalo" thì tự chép câu nhắn rồi mới mở Zalo để khách dán vào.
+// Mỗi yêu cầu gắn với 1 mẫu (không bắt buộc): cùng dịch vụ nhưng mẫu khác thì tạo yêu cầu mới, đang có yêu cầu thì bấm "Đặt thêm cho mẫu khác"
+const SO_YC_TOI_DA = 5; // tối đa số yêu cầu chưa hoàn thành cùng lúc
 function HopDatDichVu({ dichVu, onDong }) {
     const { user } = useTaiKhoan();
     const { pathname } = useLocation();
     const [sdt, setSdt] = useState(user?.sdt ?? '');
+    const [maMau, setMaMau] = useState(''); // mẫu cần làm ('' = website khác / chưa chọn)
+    const { donCuaToi } = useDonHang();
+    const mauDaMua = [...new Set((donCuaToi ?? []).flatMap((d) => d.items.map((it) => it.id)))];
     const [loi, setLoi] = useState('');
     // Dịch vụ này đang có yêu cầu chưa xong (bấm "Xem yêu cầu" trên thẻ): mở thẳng màn hình mã + câu nhắn của yêu cầu đó
     const [coSan] = useState(() => (user ? docYeuCau().find((x) => cuaKhach(x, user.email) && !daXong(x) && x.dichVu === dichVu.ten) ?? null : null));
@@ -35,15 +43,16 @@ function HopDatDichVu({ dichVu, onDong }) {
 
     const dat = () => {
         if (!/^0\d{9}$/.test(sdt.trim())) return setLoi('Số điện thoại gồm 10 số, bắt đầu bằng 0');
-        // Chống đặt trùng: dịch vụ này đang có yêu cầu chưa xong thì dùng lại mã cũ; tối đa 3 yêu cầu đang xử lý cùng lúc
+        // Chống đặt trùng: cùng dịch vụ + cùng mẫu đang có yêu cầu chưa xong thì dùng lại mã cũ; tối đa SO_YC_TOI_DA yêu cầu đang xử lý
         const dangLam = docYeuCau().filter((x) => cuaKhach(x, user.email) && !daXong(x));
-        const trung = dangLam.find((x) => x.dichVu === dichVu.ten);
+        const trung = dangLam.find((x) => x.dichVu === dichVu.ten && (x.maMau ?? '') === maMau);
         if (trung) {
             setDaTrung(true);
             return setDaDat(trung);
         }
-        if (dangLam.length >= 3) return setLoi('Bạn đang có 3 yêu cầu chưa hoàn thành. Nhắn Zalo để đội ngũ xử lý xong rồi đặt thêm nhé.');
-        const y = themYeuCau({ dichVu: dichVu.ten, giaTu: dichVu.gia, hoTen: user.hoTen, sdt: sdt.trim(), email: user.email, emailTaiKhoan: user.email });
+        if (dangLam.length >= SO_YC_TOI_DA) return setLoi(`Bạn đang có ${SO_YC_TOI_DA} yêu cầu chưa hoàn thành. Nhắn Zalo để đội ngũ xử lý xong rồi đặt thêm nhé.`);
+        const tenMau = mauWeb.find((m) => m.id === maMau)?.ten ?? '';
+        const y = themYeuCau({ dichVu: dichVu.ten, giaTu: dichVu.gia, hoTen: user.hoTen, sdt: sdt.trim(), email: user.email, emailTaiKhoan: user.email, ...(maMau && { maMau, tenMau }) });
         if (!y) return setLoi('Chưa ghi nhận được do trình duyệt đang chặn lưu dữ liệu. Bạn nhắn Zalo trực tiếp giúp mình nhé.');
         setDaDat(y);
     };
@@ -101,7 +110,8 @@ function HopDatDichVu({ dichVu, onDong }) {
                                 <Icon d="m5 13 4 4L19 7" className="h-6 w-6" strokeWidth={2.6} />
                             </span>
                             <p className="mt-3 text-lg font-extrabold text-slate-900">{daTrung ? `Yêu cầu ${daDat.ma} đang được xử lý` : `Đã ghi nhận yêu cầu ${daDat.ma}`}</p>
-                            {daTrung && <p className="mt-1 text-sm font-medium text-amber-700">Bạn đã đặt dịch vụ này nên không tạo thêm. Nhắn Zalo để trao đổi tiếp nhé.</p>}
+                            {daDat.tenMau && <p className="mt-1 text-sm font-semibold text-[#1863ff]">Mẫu: {daDat.tenMau}</p>}
+                            {daTrung && <p className="mt-1 text-sm font-medium text-amber-700">Yêu cầu này đang được làm. Muốn làm thêm cho mẫu khác thì bấm "Đặt thêm cho mẫu khác" bên dưới.</p>}
                             <p className="mt-1 text-sm text-slate-600">Bấm "Nhắn ngay trên web": khung chat mở ra với câu nhắn dưới đây điền sẵn, bạn chỉ cần bấm Gửi.</p>
                             <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-left text-sm text-slate-700 ring-1 ring-slate-200">{tinNhanZalo(daDat)}</p>
                             {/* Chính: đóng hộp, mở khung chat của web với câu nhắn có mã yêu cầu điền sẵn */}
@@ -126,7 +136,21 @@ function HopDatDichVu({ dichVu, onDong }) {
                                     Mở Zalo
                                 </a>
                             </div>
-                            <Link to="/tai-khoan/yeu-cau-dich-vu" onClick={onDong} className="mt-4 inline-block text-sm font-semibold text-[#1863ff] hover:underline">
+                            {/* Làm tiếp mẫu khác: quay lại bước chọn mẫu, tạo yêu cầu mới */}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDaDat(null);
+                                    setDaTrung(false);
+                                    setMaMau('');
+                                    setLoi('');
+                                }}
+                                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#1863ff]/40 py-2.5 text-sm font-bold text-[#1863ff] transition hover:border-[#1863ff] hover:bg-blue-50"
+                            >
+                                <Icon d="M12 5v14M5 12h14" className="h-4 w-4" strokeWidth={2.4} />
+                                Đặt thêm cho mẫu khác
+                            </button>
+                            <Link to="/tai-khoan/yeu-cau-dich-vu" onClick={onDong} className="mt-3 inline-block text-sm font-semibold text-[#1863ff] hover:underline">
                                 Xem yêu cầu trong tài khoản
                             </Link>
                         </div>
@@ -141,7 +165,11 @@ function HopDatDichVu({ dichVu, onDong }) {
                                     </li>
                                 ))}
                             </ol>
-                            <label htmlFor="dat-dv-sdt" className="mt-5 block text-sm font-medium text-slate-700">
+                            {/* Mẫu cần làm (không bắt buộc): gợi ý sẵn mẫu đã mua */}
+                            <div className="mt-5">
+                                <ChonMau id="dat-dv-mau" nhan="Mẫu cần làm (không bắt buộc)" value={maMau} onChange={(id) => { setMaMau(id); setLoi(''); }} uuTien={mauDaMua} />
+                            </div>
+                            <label htmlFor="dat-dv-sdt" className="mt-4 block text-sm font-medium text-slate-700">
                                 Số điện thoại (Zalo) của bạn *
                             </label>
                             <input

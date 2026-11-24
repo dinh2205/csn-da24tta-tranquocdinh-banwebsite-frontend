@@ -31,26 +31,26 @@ function Icon({ d, className = 'h-5 w-5' }) {
 }
 const ICON_CHAT = 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z';
 
-// Phong cách trời xanh + đồi cỏ (cùng dải tư vấn / Góc mẹo làm web): nền trời, mép đồi cỏ xanh lá ở đáy
+// Phong cách trời xanh: nền trời, mép sóng xanh dương ở đáy
 const NEN_TROI = 'linear-gradient(180deg,#1d9bf0 0%,#5cb8f5 60%,#9fd9fb 100%)';
 function DoiCo({ className = '' }) {
     return (
         <svg viewBox="0 0 100 20" preserveAspectRatio="none" className={`pointer-events-none absolute inset-x-0 bottom-0 w-full ${className}`} aria-hidden="true">
-            <path d="M0 10C25 2 50 6 70 10s22 2 30-2V20H0Z" fill="#86efac" />
-            <path d="M0 15C30 9 60 16 100 11V20H0Z" fill="#22c55e" />
+            <path d="M0 10C25 2 50 6 70 10s22 2 30-2V20H0Z" fill="#bfdbfe" />
+            <path d="M0 15C30 9 60 16 100 11V20H0Z" fill="#3b82f6" />
         </svg>
     );
 }
-// Biểu tượng chat: bong bóng trắng có 2 chồi lá xanh mọc trên đỉnh
+// Biểu tượng chat: bong bóng trắng có 2 chồi lá xanh dương trên đỉnh
 export function IconChatLa({ className = 'h-7 w-7' }) {
     return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-            <path d="M16 5.5c1-3 3.6-4.3 6.5-4-.2 3-2.4 5-6.5 5.2Z" fill="#4ade80" />
-            <path d="M16 6.7c-1.1-2.6-3.4-3.6-5.8-3.2.3 2.6 2.4 4 5.8 3.8Z" fill="#22c55e" />
+            <path d="M16 5.5c1-3 3.6-4.3 6.5-4-.2 3-2.4 5-6.5 5.2Z" fill="#7dd3fc" />
+            <path d="M16 6.7c-1.1-2.6-3.4-3.6-5.8-3.2.3 2.6 2.4 4 5.8 3.8Z" fill="#3b82f6" />
             <path d="M16 7.5c6.9 0 12 4.6 12 10.3S22.9 28 16 28c-1.6 0-3.1-.2-4.5-.7L5.5 29l1.7-4.6C5.2 22.6 4 20.3 4 17.8 4 12.1 9.1 7.5 16 7.5Z" fill="#fff" />
-            <circle cx="11.2" cy="18" r="1.7" fill="#16a34a" />
-            <circle cx="16" cy="18" r="1.7" fill="#16a34a" />
-            <circle cx="20.8" cy="18" r="1.7" fill="#16a34a" />
+            <circle cx="11.2" cy="18" r="1.7" fill="#2563eb" />
+            <circle cx="16" cy="18" r="1.7" fill="#2563eb" />
+            <circle cx="20.8" cy="18" r="1.7" fill="#2563eb" />
         </svg>
     );
 }
@@ -60,16 +60,16 @@ function MoiDangNhap({ quayLai }) {
     const state = { from: quayLai, thongBao: 'Đăng nhập để trò chuyện với đội ngũ hỗ trợ' };
     return (
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dcfce7] text-[#16a34a]">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dbeafe] text-[#2563eb]">
                 <Icon d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0" className="h-7 w-7" />
             </span>
             <p className="mt-4 font-bold text-slate-900">Đăng nhập để bắt đầu trò chuyện</p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-500">Đội ngũ sẽ trả lời ngay trong khung chat và bạn xem lại được lịch sử trò chuyện bất cứ lúc nào.</p>
             <div className="mt-5 grid w-full gap-2">
-                <Link to="/dang-nhap" state={state} className="rounded-xl bg-[#16a34a] py-2.5 text-sm font-bold text-white transition hover:bg-[#15803d]">
+                <Link to="/dang-nhap" state={state} className="rounded-xl bg-[#2563eb] py-2.5 text-sm font-bold text-white transition hover:bg-[#1d4ed8]">
                     Đăng nhập
                 </Link>
-                <Link to="/dang-ky" state={state} className="rounded-xl border border-slate-300 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#22c55e] hover:text-[#15803d]">
+                <Link to="/dang-ky" state={state} className="rounded-xl border border-slate-300 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#3b82f6] hover:text-[#1d4ed8]">
                     Tạo tài khoản mới
                 </Link>
             </div>
@@ -165,7 +165,7 @@ function KhungChat() {
                 onClick={() => setMo(!mo)}
                 aria-label={mo ? 'Đóng khung chat hỗ trợ' : 'Mở chat hỗ trợ'}
                 aria-expanded={mo}
-                className={`nut-chat ${mo ? '' : 'chat-song'} fixed bottom-5 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-[1.1rem] rounded-br-[0.35rem] bg-linear-to-br from-[#22c55e] to-[#15803d] text-white transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6`}
+                className={`nut-chat ${mo ? '' : 'chat-song'} fixed bottom-5 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-[1.1rem] rounded-br-[0.35rem] bg-linear-to-br from-[#3b82f6] to-[#1d4ed8] text-white transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6`}
             >
                 {/* Khi đóng: sóng sáng lan ra quanh nút + biểu tượng lắc nhẹ định kỳ cho sinh động (index.css: .chat-song, .chat-lac) */}
                 <span className={`relative ${mo ? '' : 'chat-lac'}`}>
@@ -194,7 +194,7 @@ function KhungChat() {
                             <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[#22c55e] ring-2 ring-white" aria-hidden="true" />
                         </span>
                         <div className="min-w-0 flex-1">
-                            <p className="truncate font-sticker text-lg font-extrabold leading-tight [text-shadow:0_1px_0_#15803d]">Hỗ trợ trực tuyến</p>
+                            <p className="truncate font-sticker text-lg font-extrabold leading-tight [text-shadow:0_1px_0_#1d4ed8]">Hỗ trợ trực tuyến</p>
                             <p className="truncate text-xs text-white/90">Trả lời trong vài phút · 8h – 22h</p>
                         </div>
                         {kenhNhanh.slice(0, 2).map((k) => (
@@ -221,7 +221,7 @@ function KhungChat() {
                                         </p>
                                         <div className="flex flex-wrap gap-2">
                                             {GOI_Y.map((g) => (
-                                                <button key={g} type="button" onClick={() => gui(g)} className="rounded-full border border-[#bbf7d0] bg-white px-3 py-1.5 text-xs font-semibold text-[#15803d] transition hover:bg-[#dcfce7]">
+                                                <button key={g} type="button" onClick={() => gui(g)} className="rounded-full border border-[#bfdbfe] bg-white px-3 py-1.5 text-xs font-semibold text-[#1d4ed8] transition hover:bg-[#dbeafe]">
                                                     {g}
                                                 </button>
                                             ))}
@@ -250,9 +250,9 @@ function KhungChat() {
                                     maxLength={1000}
                                     placeholder="Nhập tin nhắn..."
                                     aria-label="Tin nhắn"
-                                    className="max-h-32 min-h-10 flex-1 resize-none overflow-y-auto rounded-xl leading-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]"
+                                    className="max-h-32 min-h-10 flex-1 resize-none overflow-y-auto rounded-xl leading-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe]"
                                 />
-                                <button type="submit" disabled={!noiDung.trim()} aria-label="Gửi" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#16a34a] text-white transition hover:bg-[#15803d] disabled:opacity-40">
+                                <button type="submit" disabled={!noiDung.trim()} aria-label="Gửi" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#2563eb] text-white transition hover:bg-[#1d4ed8] disabled:opacity-40">
                                     <Icon d="M4 12 20 4l-6 16-3-7-7-1Z" />
                                 </button>
                             </form>

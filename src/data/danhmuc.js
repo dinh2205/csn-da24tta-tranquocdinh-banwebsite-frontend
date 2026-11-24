@@ -34,6 +34,7 @@ export const mauList = [
   { id: 'xanh-dam', ten: 'Xanh đậm', swatch: 'bg-blue-900' },
   { id: 'do', ten: 'Đỏ', swatch: 'bg-red-600' },
   { id: 'cam', ten: 'Cam', swatch: 'bg-orange-500' },
+  { id: 'nau', ten: 'Nâu', swatch: 'bg-amber-800' },
   { id: 'vang', ten: 'Vàng', swatch: 'bg-yellow-400' },
   { id: 'xanh-la', ten: 'Xanh lá', swatch: 'bg-emerald-600' },
   { id: 'xanh-ngoc', ten: 'Xanh ngọc', swatch: 'bg-teal-600' },

@@ -14,6 +14,7 @@ const SUA_DUOC = {
     'flash-sale': { thoiGian: false, mau: false, ghiChu: 'Flash sale tự chạy mỗi ngày và tự đổi 5 mẫu giảm giá (mẫu giảm từ 29% trở xuống), nên không chọn thời gian hay mẫu.' },
 };
 import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
+import ONgayGio from '../bieumau/ONgayGio';
 
 // Hộp TẠO / SỬA SỰ KIỆN KHUYẾN MÃI theo chủ đề (trang /admin/khuyen-mai).
 // Admin đặt tên, tải banner + logo nhãn, chọn ngày, % giảm (áp thẳng vào giá mẫu trong thời gian sự kiện),
@@ -161,15 +162,15 @@ function HopSuKien({ suKien, onDong }) {
                             <div>
                                 <span className={nhan}>Bắt đầu</span>
                                 <div className="flex gap-2">
-                                    <input type="date" aria-label="Ngày bắt đầu" value={batDau} onChange={(e) => setBatDau(e.target.value)} className={`${o} min-w-0 flex-[3]`} />
-                                    <input type="time" aria-label="Giờ bắt đầu" value={gioBatDau} onChange={(e) => setGioBatDau(e.target.value)} className={`${o} min-w-0 flex-[2]`} />
+                                    <ONgayGio kieu="date" aria-label="Ngày bắt đầu" value={batDau} onChange={(e) => setBatDau(e.target.value)} className={`${o} min-w-0 flex-[3]`} />
+                                    <ONgayGio kieu="time" aria-label="Giờ bắt đầu" value={gioBatDau} onChange={(e) => setGioBatDau(e.target.value)} className={`${o} min-w-0 flex-[2]`} />
                                 </div>
                             </div>
                             <div>
                                 <span className={nhan}>Kết thúc</span>
                                 <div className="flex gap-2">
-                                    <input type="date" aria-label="Ngày kết thúc" value={ketThuc} min={batDau} onChange={(e) => setKetThuc(e.target.value)} className={`${o} min-w-0 flex-[3]`} />
-                                    <input type="time" aria-label="Giờ kết thúc" value={gioKetThuc} onChange={(e) => setGioKetThuc(e.target.value)} className={`${o} min-w-0 flex-[2]`} />
+                                    <ONgayGio kieu="date" aria-label="Ngày kết thúc" value={ketThuc} min={batDau} onChange={(e) => setKetThuc(e.target.value)} className={`${o} min-w-0 flex-[3]`} />
+                                    <ONgayGio kieu="time" aria-label="Giờ kết thúc" value={gioKetThuc} onChange={(e) => setGioKetThuc(e.target.value)} className={`${o} min-w-0 flex-[2]`} />
                                 </div>
                             </div>
                         </div>

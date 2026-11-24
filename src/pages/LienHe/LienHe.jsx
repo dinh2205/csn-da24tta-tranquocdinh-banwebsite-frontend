@@ -1,14 +1,13 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { kenhNhanh } from '../../data/hoTro';
-import { themPhieu } from '../../utils/phieuHoTro';
+import { moChat } from '../../utils/phieuHoTro';
 import { Choi, Hoa, May } from '../TrangChu/GocMeoVideo';
 
-// TRANG LIÊN HỆ (/lien-he): thông tin liên hệ + form gửi lời nhắn (không cần đăng nhập) + bản đồ văn phòng.
-// Lời nhắn lưu thành 1 phiếu hỗ trợ (loai "Liên hệ") → hiện ở Quản trị → Tin nhắn hỗ trợ để đội ngũ gọi / email lại
+// TRANG LIÊN HỆ (/lien-he): thông tin liên hệ + các phương thức liên hệ (gọi, Zalo, email, chat trên web, chỉ đường) + bản đồ văn phòng.
+// Không có form nhập: bấm ô nào là mở thẳng cách liên hệ đó
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
 const MA_VI_TRI = encodeURIComponent(DIA_CHI);
+const LINK_CHI_DUONG = `https://www.google.com/maps/dir/?api=1&destination=${MA_VI_TRI}`;
 
 const Icon = ({ d, className = 'h-5 w-5' }) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -16,47 +15,25 @@ const Icon = ({ d, className = 'h-5 w-5' }) => (
     </svg>
 );
 
+const ICON_GHIM = 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z';
+
 const THONG_TIN = [
-    { tieuDe: 'Địa chỉ', noiDung: DIA_CHI, href: `https://www.google.com/maps/dir/?api=1&destination=${MA_VI_TRI}`, ngoai: true, icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z' },
+    { tieuDe: 'Địa chỉ', noiDung: DIA_CHI, href: LINK_CHI_DUONG, ngoai: true, icon: ICON_GHIM },
     { tieuDe: 'Hotline / Zalo', noiDung: '0989 264 583', href: 'tel:0989264583', icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z' },
     { tieuDe: 'Email', noiDung: 'quocdinhvta@gmail.com', href: 'mailto:quocdinhvta@gmail.com', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { tieuDe: 'Giờ làm việc', noiDung: '8:00 – 22:00, tất cả các ngày', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2' },
 ];
 
-const CHU_DE = ['Tư vấn chọn mẫu', 'Hỏi về thanh toán, đơn hàng', 'Đặt dịch vụ chỉnh sửa', 'Hợp tác', 'Khác'];
+// Mỗi phương thức: tên, mô tả, chữ nút, nơi mở (href hoặc onClick), logo / icon, màu nền ô logo + màu nút
+const PHUONG_THUC = [
+    { ten: 'Gọi hotline', moTa: '0989 264 583 · 8:00 – 22:00', nut: 'Gọi ngay', href: 'tel:0989264583', logo: kenhNhanh[0]?.logo, nen: '#dcfce7', mau: '#16a34a' },
+    { ten: 'Nhắn Zalo', moTa: 'Phản hồi trong vài phút', nut: 'Mở Zalo', href: 'https://zalo.me/0989264583', ngoai: true, logo: kenhNhanh[1]?.logo, nen: '#e0f2fe', mau: '#0068ff' },
+    { ten: 'Gửi email', moTa: 'quocdinhvta@gmail.com', nut: 'Viết thư', href: 'mailto:quocdinhvta@gmail.com', logo: kenhNhanh[2]?.logo, nen: '#fee2e2', mau: '#dc2626' },
+    { ten: 'Chat trên web', moTa: 'Trò chuyện ngay trong trang', nut: 'Chat ngay', onClick: () => moChat(), icon: 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z', nen: '#dcfce7', mau: '#15803d' },
+    { ten: 'Ghé văn phòng', moTa: DIA_CHI, nut: 'Chỉ đường', href: LINK_CHI_DUONG, ngoai: true, icon: ICON_GHIM, nen: '#fef3c7', mau: '#d97706', rong: true },
+];
 
 function LienHe() {
-    const { user } = useTaiKhoan();
-    const [hoTen, setHoTen] = useState(user?.hoTen ?? '');
-    const [lienLac, setLienLac] = useState(user?.email ?? '');
-    const [chuDe, setChuDe] = useState(CHU_DE[0]);
-    const [noiDung, setNoiDung] = useState('');
-    const [loi, setLoi] = useState('');
-    const [daGui, setDaGui] = useState(null);
-
-    const gui = (e) => {
-        e.preventDefault();
-        const lh = lienLac.trim();
-        const laEmail = /^\S+@\S+\.\S+$/.test(lh);
-        const laSdt = /^0\d{9}$/.test(lh.replace(/[\s.]/g, ''));
-        if (!hoTen.trim()) return setLoi('Vui lòng nhập họ tên');
-        if (!laEmail && !laSdt) return setLoi('Nhập email hoặc số điện thoại (10 số) để đội ngũ liên hệ lại');
-        if (noiDung.trim().length < 5) return setLoi('Nội dung quá ngắn, bạn mô tả thêm giúp nhé');
-        const ma = themPhieu({
-            loai: 'Liên hệ',
-            hoTen: hoTen.trim(),
-            ...(laEmail ? { email: lh } : { sdt: lh.replace(/[\s.]/g, '') }),
-            ...(user && { emailTaiKhoan: user.email, maKhach: user.email }),
-            moTa: `[${chuDe}] ${noiDung.trim()}`,
-        });
-        if (!ma) return setLoi('Chưa gửi được, bạn thử lại hoặc gọi hotline nhé');
-        setLoi('');
-        setDaGui(ma);
-        setNoiDung('');
-    };
-
-    const o = 'mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]';
-
     return (
         <div className="bg-white">
             {/* Đầu trang tông trời xanh + đồi cỏ xanh lá (cùng dải tư vấn / Góc mẹo làm web): mây trắng, hoa, chồi lá,
@@ -85,118 +62,107 @@ function LienHe() {
                         Liên hệ với chúng tôi
                     </h1>
                     <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-white/80 px-4 py-2.5 font-medium text-[#14532d] ring-1 ring-white backdrop-blur-sm">
-                        Cần tư vấn chọn mẫu hay hỗ trợ đơn hàng? Để lại lời nhắn, chúng tôi phản hồi trong ngày.
+                        Cần tư vấn chọn mẫu hay hỗ trợ đơn hàng? Chọn cách liên hệ bạn thấy tiện nhất, chúng tôi phản hồi trong ngày.
                     </p>
                 </div>
             </section>
 
-            {/* Nền xanh lá rất nhạt (nối từ đồi cỏ) cho form trắng nổi lên */}
+            {/* Nền xanh lá rất nhạt (nối từ đồi cỏ) */}
             <div className="bg-[#f0fdf4]">
-            <div className="mx-auto grid max-w-trang gap-6 px-trang pb-16 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-                {/* Thông tin liên hệ: khối xanh lá đậm dần, chồi lá góc dưới */}
-                <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#22c55e] to-[#15803d] p-6 text-white sm:p-8">
-                    <Choi className="-bottom-1 -right-2 h-24 w-24 opacity-60" />
-                    <h2 className="relative text-xl font-extrabold">Thông tin liên hệ</h2>
-                    <p className="relative mt-1 text-sm text-green-50/90">Gọi, nhắn Zalo hoặc ghé văn phòng, chúng tôi luôn sẵn sàng.</p>
-                    <ul className="relative mt-6 space-y-5">
-                        {THONG_TIN.map((t) => {
-                            const ben = (
-                                <>
-                                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white text-[#16a34a]">
-                                        <Icon d={t.icon} />
-                                    </span>
-                                    <span className="min-w-0">
-                                        <span className="block text-xs font-semibold uppercase tracking-wide text-blue-200/70">{t.tieuDe}</span>
-                                        <span className="block font-semibold text-white">{t.noiDung}</span>
-                                    </span>
-                                </>
-                            );
-                            return (
-                                <li key={t.tieuDe}>
-                                    {t.href ? (
-                                        <a href={t.href} target={t.ngoai ? '_blank' : undefined} rel={t.ngoai ? 'noreferrer' : undefined} className="flex items-center gap-4 transition hover:opacity-85">
-                                            {ben}
-                                        </a>
-                                    ) : (
-                                        <div className="flex items-center gap-4">{ben}</div>
-                                    )}
-                                </li>
-                            );
-                        })}
-                    </ul>
-                    {/* Kênh nhanh: gọi, Zalo, email */}
-                    <div className="relative mt-7 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                        {kenhNhanh.map((k) => (
-                            <a key={k.ten} href={k.href} target={k.ngoai ? '_blank' : undefined} rel={k.ngoai ? 'noreferrer' : undefined} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/20">
-                                <img src={k.logo} alt="" className="h-5 w-5 rounded object-contain" />
-                                {k.ten.split(' ')[0]}
-                            </a>
-                        ))}
+                <div className="mx-auto grid max-w-trang gap-6 px-trang pb-16 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+                    {/* Thông tin liên hệ: thẻ trắng cùng kiểu thẻ "Chọn cách liên hệ", dải xanh lá mảnh ở mép trên, các dòng ngăn bằng gạch mảnh */}
+                    <div className="relative overflow-hidden rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-8">
+                        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-[#22c55e] to-[#15803d]" />
+                        <Choi className="-bottom-1 -right-2 h-20 w-20 opacity-40" />
+                        <h2 className="relative text-xl font-extrabold text-[#0f1b45]">Thông tin liên hệ</h2>
+                        <p className="relative mt-1 text-sm text-slate-500">Gọi, nhắn Zalo hoặc ghé văn phòng, chúng tôi luôn sẵn sàng.</p>
+                        <ul className="relative mt-5 divide-y divide-slate-100">
+                            {THONG_TIN.map((t) => {
+                                const ben = (
+                                    <>
+                                        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#dcfce7] text-[#16a34a]">
+                                            <Icon d={t.icon} />
+                                        </span>
+                                        <span className="min-w-0">
+                                            <span className="block text-xs font-semibold uppercase tracking-wide text-slate-400">{t.tieuDe}</span>
+                                            <span className="block font-semibold text-[#0f1b45]">{t.noiDung}</span>
+                                        </span>
+                                    </>
+                                );
+                                return (
+                                    <li key={t.tieuDe} className="py-3.5 first:pt-0 last:pb-0">
+                                        {t.href ? (
+                                            <a href={t.href} target={t.ngoai ? '_blank' : undefined} rel={t.ngoai ? 'noreferrer' : undefined} className="flex items-center gap-4 transition hover:text-[#15803d]">
+                                                {ben}
+                                            </a>
+                                        ) : (
+                                            <div className="flex items-center gap-4">{ben}</div>
+                                        )}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+
+                    {/* Phương thức liên hệ: mỗi ô 1 cách, bấm là mở ngay */}
+                    <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-8">
+                        <h2 className="text-xl font-extrabold text-[#0f1b45]">Chọn cách liên hệ</h2>
+                        <p className="mt-1 text-sm text-slate-500">Bấm vào cách bạn thấy tiện nhất, đội ngũ phản hồi trong giờ làm việc.</p>
+                        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                            {PHUONG_THUC.map((p) => {
+                                const ben = (
+                                    <>
+                                        <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl" style={{ background: p.nen, color: p.mau }}>
+                                            {p.logo ? <img src={p.logo} alt="" className="h-7 w-7 object-contain" /> : <Icon d={p.icon} className="h-6 w-6" />}
+                                        </span>
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block font-bold text-[#0f1b45]">{p.ten}</span>
+                                            <span className="block truncate text-sm text-slate-500">{p.moTa}</span>
+                                        </span>
+                                        <span className="flex-none rounded-full px-3 py-1.5 text-xs font-bold text-white transition group-hover:brightness-110" style={{ background: p.mau }}>
+                                            {p.nut}
+                                        </span>
+                                    </>
+                                );
+                                const kieu = 'group flex w-full items-center gap-3 rounded-2xl border border-slate-200 p-4 text-left transition hover:-translate-y-0.5 hover:border-transparent hover:ring-2';
+                                const vien = { '--tw-ring-color': p.mau };
+                                return (
+                                    <li key={p.ten} className={p.rong ? 'sm:col-span-2' : ''}>
+                                        {p.onClick ? (
+                                            <button type="button" onClick={p.onClick} className={kieu} style={vien}>
+                                                {ben}
+                                            </button>
+                                        ) : (
+                                            <a href={p.href} target={p.ngoai ? '_blank' : undefined} rel={p.ngoai ? 'noreferrer' : undefined} className={kieu} style={vien}>
+                                                {ben}
+                                            </a>
+                                        )}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                        <p className="mt-5 text-xs text-slate-500">
+                            Câu hỏi thường gặp (thanh toán, tải mã nguồn, chỉnh sửa mẫu) xem nhanh ở{' '}
+                            <Link to="/ho-tro#cau-hoi" className="font-semibold text-[#15803d] hover:underline">
+                                trang Hỗ trợ
+                            </Link>
+                            .
+                        </p>
                     </div>
                 </div>
 
-                {/* Form gửi lời nhắn */}
-                <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-8">
-                    <h2 className="text-xl font-extrabold text-[#0f1b45]">Gửi lời nhắn cho chúng tôi</h2>
-                    {daGui ? (
-                        <div className="mt-5 rounded-2xl bg-emerald-50 p-5 text-emerald-800 ring-1 ring-emerald-200">
-                            <p className="font-bold">Đã gửi lời nhắn (mã {daGui})</p>
-                            <p className="mt-1 text-sm">Đội ngũ sẽ liên hệ lại qua thông tin bạn để lại trong giờ làm việc. Cần gấp, bạn gọi hotline 0989 264 583 nhé.</p>
-                            <button type="button" onClick={() => setDaGui(null)} className="mt-3 text-sm font-semibold text-[#15803d] hover:underline">
-                                Gửi lời nhắn khác
-                            </button>
-                        </div>
-                    ) : (
-                        <form onSubmit={gui} className="mt-5 grid gap-4 sm:grid-cols-2" noValidate>
-                            <label className="block text-sm font-medium text-slate-700">
-                                Họ tên
-                                <input value={hoTen} onChange={(e) => setHoTen(e.target.value)} maxLength={80} className={o} placeholder="Nguyễn Văn A" />
-                            </label>
-                            <label className="block text-sm font-medium text-slate-700">
-                                Email hoặc số điện thoại
-                                <input value={lienLac} onChange={(e) => setLienLac(e.target.value)} maxLength={120} className={o} placeholder="email@gmail.com / 09..." />
-                            </label>
-                            <label className="block text-sm font-medium text-slate-700 sm:col-span-2">
-                                Bạn cần hỗ trợ về
-                                <select value={chuDe} onChange={(e) => setChuDe(e.target.value)} className={o}>
-                                    {CHU_DE.map((c) => (
-                                        <option key={c}>{c}</option>
-                                    ))}
-                                </select>
-                            </label>
-                            <label className="block text-sm font-medium text-slate-700 sm:col-span-2">
-                                Nội dung
-                                <textarea value={noiDung} onChange={(e) => setNoiDung(e.target.value)} rows={5} maxLength={1000} className={`${o} resize-none`} placeholder="Mô tả ngắn nhu cầu của bạn: lĩnh vực, ngân sách, mẫu đang quan tâm..." />
-                            </label>
-                            {loi && <p className="text-sm font-medium text-red-600 sm:col-span-2">{loi}</p>}
-                            <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
-                                <p className="text-xs text-slate-500">
-                                    Hoặc trò chuyện trực tiếp ở nút chat góc dưới, xem thêm <Link to="/ho-tro#cau-hoi" className="font-semibold text-[#15803d] hover:underline">câu hỏi thường gặp</Link>.
-                                </p>
-                                <button type="submit" className="rounded-xl bg-[#16a34a] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#15803d] active:scale-95">
-                                    Gửi lời nhắn
-                                </button>
-                            </div>
-                        </form>
-                    )}
+                {/* Bản đồ văn phòng */}
+                <div className="mx-auto max-w-trang px-trang pb-16">
+                    <div className="overflow-hidden rounded-3xl ring-1 ring-slate-200">
+                        <iframe
+                            title="Bản đồ văn phòng Website Design"
+                            src={`https://maps.google.com/maps?q=${MA_VI_TRI}&t=m&z=17&output=embed`}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            className="block h-80 w-full border-0"
+                        />
+                    </div>
                 </div>
-            </div>
-
-            </div>
-
-            {/* Bản đồ văn phòng */}
-            <div className="bg-[#f0fdf4]">
-            <div className="mx-auto max-w-trang px-trang pb-16">
-                <div className="overflow-hidden rounded-3xl ring-1 ring-slate-200">
-                    <iframe
-                        title="Bản đồ văn phòng Website Design"
-                        src={`https://maps.google.com/maps?q=${MA_VI_TRI}&t=m&z=17&output=embed`}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        className="block h-80 w-full border-0"
-                    />
-                </div>
-            </div>
             </div>
         </div>
     );

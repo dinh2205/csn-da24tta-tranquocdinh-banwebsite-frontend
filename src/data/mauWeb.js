@@ -1368,7 +1368,7 @@ export const mauGoc = [
     luotBanCoSan: 4, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'gioi-thieu',
     nganh: 'noi-that',
-    mau: 'cam',
+    mau: 'nau',
     gia: 350000,
     giaGoc: 450000, // Flash Sale -22%
     moTa: 'Website giới thiệu studio nội thất phong cách Warm Minimalism tông kem ấm, chữ lớn thoáng đãng: bộ sưu tập dự án có lọc theo loại và tìm kiếm, chi tiết dự án, dịch vụ thiết kế và thi công, đội ngũ kiến trúc sư, câu chuyện thương hiệu và form đặt lịch tư vấn, khảo sát.',
@@ -1428,7 +1428,7 @@ export const mauGoc = [
     luotBanCoSan: 5, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'ban-hang',
     nganh: 'noi-that',
-    mau: 'cam',
+    mau: 'nau',
     gia: 550000,
     moTa: 'Website bán bàn nội thất cao cấp tông nâu gỗ ấm: bộ lọc theo danh mục, chất liệu, khoảng giá, chi tiết sản phẩm chọn màu, bộ sưu tập theo không gian, trang khuyến mãi có mã giảm giá, yêu thích, giỏ hàng, thanh toán, theo dõi đơn hàng, tài khoản và blog kinh nghiệm.',
     danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
@@ -2016,7 +2016,7 @@ export const mauGoc = [
     luotBanCoSan: 2, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'admin-dashboard',
     nganh: 'noi-that',
-    mau: 'cam',
+    mau: 'nau',
     gia: 450000,
     moTa: 'Trang quản trị cửa hàng nội thất tông kem nâu gỗ ấm áp: tổng quan doanh thu kèm biểu đồ 7 ngày và trạng thái đơn, quản lý sản phẩm, danh mục, đơn hàng có trang chi tiết, khách hàng, kho hàng theo SKU có nhập kho và cảnh báo sắp hết, khuyến mãi, phản hồi đánh giá, báo cáo kinh doanh xuất CSV và cài đặt.',
     danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá

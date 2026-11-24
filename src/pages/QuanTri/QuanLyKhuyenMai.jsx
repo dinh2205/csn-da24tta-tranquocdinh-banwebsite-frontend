@@ -14,6 +14,7 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 import { useDongBo } from '../../utils/useDongBo';
 import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
+import ONgayGio from '../../components/bieumau/ONgayGio';
 
 // Quản trị – Khuyến mãi (/admin/khuyen-mai):
 //  1. Số liệu: chương trình đang chạy, mã đang bật, lượt dùng mã, tiền đã giảm cho khách
@@ -129,7 +130,7 @@ function HopMa({ ma, onDong, onXong }) {
                         </label>
                         <label className="block text-sm font-semibold text-slate-700">
                             Hết hạn
-                            <input type="date" value={f.hetHan} onChange={(e) => doi('hetHan', e.target.value)} className={o} />
+                            <ONgayGio kieu="date" value={f.hetHan} onChange={(e) => doi('hetHan', e.target.value)} className={o} />
                         </label>
                     </div>
                     <label className="block text-sm font-semibold text-slate-700">

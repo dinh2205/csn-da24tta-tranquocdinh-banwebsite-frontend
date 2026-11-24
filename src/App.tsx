@@ -65,6 +65,8 @@ function App() {
         <Route path="gioi-thieu" element={T(GioiThieu)} />
         <Route path="ho-tro" element={T(HoTro)} />
         <Route path="lien-he" element={T(LienHe)} />
+        {/* /don-hang (link cũ): chuyển vào trang đơn hàng trong tài khoản (chưa đăng nhập thì sang trang Đăng nhập) */}
+        <Route path="don-hang" element={<Navigate to="/tai-khoan/don-hang" replace />} />
         <Route path="mau-website" element={T(MauWeb)} />
         <Route path="mau-website/:id" element={T(ChiTietMau)} />
         {/* Giỏ hàng + thanh toán chung 1 trang (3 bước). Chưa đăng nhập vẫn xem giỏ được, bấm thanh toán mới cần đăng nhập */}

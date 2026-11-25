@@ -66,7 +66,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
     return (
         <div className="flex min-h-0 min-w-0 flex-col">
             {/* Đầu khung: nền xanh dương đặc */}
-            <div className="flex items-center gap-3 border-b border-slate-200 bg-[#181c23] px-4 py-3.5 sm:px-5">
+            <div className="flex items-center gap-3 border-b border-slate-200 bg-[#1b2a5c] px-4 py-3.5 sm:px-5">
                 <button type="button" onClick={onDong} aria-label="Quay lại danh sách" className={`${nutDau} lg:hidden`}>
                     <Icon d="M19 12H5M12 19l-7-7 7-7" />
                 </button>
@@ -154,7 +154,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
             )}
 
             {/* Trao đổi: nền tối như các khung khác */}
-            <div className="min-h-0 flex-1 overflow-y-auto bg-[#0e1015] p-4 [scrollbar-width:none] sm:p-5 [&::-webkit-scrollbar]:hidden">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-[#16214a] p-4 [scrollbar-width:none] sm:p-5 [&::-webkit-scrollbar]:hidden">
                 <KhungTraoDoi traoDoi={p.traoDoi} toi="admin" tenKhach={p.hoTen} sang tuCuon onThuHoi={(i) => thuHoiTin(p.ma, i)} />
             </div>
 
@@ -240,7 +240,7 @@ function QuanLyPhieu() {
 
             {/* 2. HAI KHUNG: danh sách cuộc trò chuyện bên trái, khung chat bên phải
                 (điện thoại: chưa chọn thì hiện danh sách, chọn rồi thì hiện khung chat) */}
-            <div className={`grid h-[calc(100dvh-5rem)] min-h-[32rem] lg:h-dvh grid-cols-1 overflow-hidden bg-linear-to-b from-[#181c23] to-[#0e1015] transition-[grid-template-columns] duration-300 ${thuGon ? 'lg:grid-cols-[4.5rem_1fr]' : 'lg:grid-cols-[22rem_1fr]'} bg-white`}>
+            <div className={`grid h-[calc(100dvh-5rem)] min-h-[32rem] lg:h-dvh grid-cols-1 overflow-hidden bg-linear-to-b from-[#1e2d63] to-[#152049] transition-[grid-template-columns] duration-300 ${thuGon ? 'lg:grid-cols-[4.5rem_1fr]' : 'lg:grid-cols-[22rem_1fr]'} bg-white`}>
                 <div className={`min-h-0 min-w-0 flex-col border-slate-200 lg:flex lg:border-r ${dangMo ? 'hidden' : 'flex'}`}>
                     {/* Tìm + lọc trạng thái */}
                     {/* Nút mở lại khung (chỉ hiện khi đã thu gọn trên máy tính) */}

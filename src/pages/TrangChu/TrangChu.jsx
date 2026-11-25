@@ -21,7 +21,7 @@ function TrangChu() {
             {/* Slider bên trái (giữ nguyên tỉ lệ ảnh) + 3 dải ưu đãi bên phải. Tỉ lệ 2.41 : 1 để cột phải cao bằng slider mà 3 ảnh gần như không bị cắt */}
             {/* Khung cha: sát thanh menu và sát hai mép màn hình, nền xanh navy */}
             <div className="bg-[#0f1b45]">
-                <div className="mx-auto grid max-w-trang gap-3 px-trang py-3 sm:py-4 lg:grid-cols-[minmax(0,2.41fr)_minmax(0,1fr)]">
+                <div className="mx-auto grid max-w-trang gap-4 px-trang py-5 sm:py-7 lg:gap-5 lg:grid-cols-[minmax(0,2.41fr)_minmax(0,1fr)]">
                     <BannerTrangChu />
                     <UuDaiNhanh onChonSuKien={setSuKien} />
                 </div>

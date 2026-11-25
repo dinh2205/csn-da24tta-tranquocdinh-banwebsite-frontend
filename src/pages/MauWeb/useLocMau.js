@@ -6,6 +6,7 @@ import { GIA_TOI_DA } from '../../data/danhmuc';
 import { locTheoTuKhoa } from './timKiemMau';
 import { daHetBlackFriday, laBlackFriday, laDacBiet, laFlashSale } from '../../utils/nhanMau';
 import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
+import { docSuKien } from '../../data/suKienKM';
 
 // uuDai: ưu đãi đang chọn, rỗng = Tất cả
 const boLocBanDau = { nganh: '', mau: '', giaToiThieu: 0, giaToiDa: GIA_TOI_DA, uuDai: '' };
@@ -76,7 +77,10 @@ function useLocMau() {
     const soDaMua = mauCoLuotBan.length - dsMau.length;
 
     // Điều kiện từng loại ưu đãi; Black Friday hết hạn thì không còn lọc được (Bộ lọc hiện dòng xám "Đã kết thúc")
-    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale, ...(daHetBlackFriday() ? {} : { blackFriday: laBlackFriday }) };
+    // giangSinh: mẫu thuộc sự kiện Giáng Sinh (data/suKienCoSan.js), chọn ô này thì cả trang chuyển chế độ Giáng Sinh (KhuLocMau.jsx)
+    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale, ...(daHetBlackFriday() ? {} : { blackFriday: laBlackFriday }), giangSinh: (m) => m.suKienTuTao?.id === 'sk-giang-sinh',
+        // Sự kiện có sẵn / admin tạo (vd sk-20-11): ?uudai=<id sự kiện> từ nút "Xem tất cả" ở khu Khuyến mãi trang chủ
+        ...Object.fromEntries(docSuKien().filter((k) => k.id !== 'sk-giang-sinh').map((k) => [k.id, (m) => m.suKienTuTao?.id === k.id])) };
 
     // Quay lại từ trang chi tiết thì lấy lại bộ lọc, sắp xếp đã chọn
     const laQuayLai = useLaQuayLai();

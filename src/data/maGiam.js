@@ -1,6 +1,7 @@
 import { dinhDangGia } from '../utils/chuyenDoi';
 import { doc, ghi } from '../utils/luuTru';
 import { GIA_TRI_VOUCHER, timVoucher } from '../utils/voucherDiem';
+import { kiemTraMaSinhNhat } from './quaTang';
 
 // Mã giảm giá dùng ở trang Giỏ hàng. Chưa có backend nên mã chỉ kiểm tra ở trình duyệt.
 // Admin thêm / sửa / tắt mã ở trang /admin/khuyen-mai: danh sách lưu ở localStorage (KHOA_MA_GIAM), chưa sửa lần nào thì dùng danh sách mặc định dưới đây.
@@ -30,12 +31,14 @@ const tinhTienGiam = (m, tamTinh) => {
 
 // Kiểm tra mã với giỏ hàng hiện tại.
 // Trả về { ok: true, ma, moTa, giam } hoặc { ok: false, loi } (loi là câu báo cho người dùng)
-export const kiemTraMa = (nhap, { tamTinh, soMau, email }) => {
+export const kiemTraMa = (nhap, { tamTinh, soMau, email, giaMax }) => {
     const ma = nhap.trim().toUpperCase();
     if (!ma) return { ok: false, loi: 'Vui lòng nhập mã giảm giá' };
     const m = docMaGiam().find((x) => x.ma === ma);
     if (!m) {
-        // Không phải mã của admin: thử voucher đổi từ điểm thưởng của tài khoản đang đăng nhập
+        // Không phải mã của admin: thử voucher sinh nhật (giảm 75% mẫu đắt nhất trong giỏ), rồi voucher đổi từ điểm thưởng
+        const sn = kiemTraMaSinhNhat(email, ma, giaMax);
+        if (sn) return sn;
         const v = timVoucher(email, ma);
         if (!v) return { ok: false, loi: `Mã "${ma}" không tồn tại` };
         if (v.daDung) return { ok: false, loi: `Mã ${ma} đã được dùng cho đơn #${v.daDung.maDon}` };

@@ -11,6 +11,7 @@ const uuDaiList = [
     { id: 'dacBiet', nhan: `-${GIAM_DAC_BIET}%`, mau: 'bg-cyan-400 text-[#0b1f4d]', ten: 'Siêu sale' },
     { id: 'flashSale', nhan: <svg viewBox="0 0 24 24" className="ml-2.5 h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8L13.5 2Z" /></svg>, mau: 'bg-[linear-gradient(100deg,#2440aa_0_68%,#fbd43b_68%_100%)] text-[#fbd43b]', ten: 'Flash sale' }, // xanh + vàng như banner; tia sét đặt lệch trái để nằm trên phần xanh
     { id: 'blackFriday', nhan: 'BF', mau: 'bg-gradient-to-r from-[#03185a] to-[#0b47c4] text-[#22e3ff]', ten: 'Black Friday' }, // navy + xanh ngọc như banner
+    { id: 'giangSinh', nhan: '🎄', mau: 'bg-[linear-gradient(100deg,#b91c1c_0_60%,#15803d_60%_100%)] text-white', ten: 'Giáng Sinh' }, // đỏ nhung + xanh thông
 ];
 
 // 4. BỘ LỌC: bấm là lọc ngay. Điện thoại chỉ hiện khi bấm nút "Bộ lọc"

@@ -8,6 +8,7 @@ import { tongHopDanhGia } from '../../data/chiTietMau';
 import { chuTren } from '../../data/suKienKM';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laDacBiet, laFlashSale, laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
+import TrangTriTheGiangSinh from '../giangsinh/TrangTriTheGiangSinh';
 
 // Nhãn sự kiện góc phải ảnh: dáng mảng cọ hơi xéo, chữ kiểu banner, cùng 1 cỡ ở mọi thẻ; mau: màu nền + bóng chữ của từng sự kiện
 function NhanSuKien({ mau, children }) {
@@ -62,6 +63,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
   const nenToi = blackFriday || flash || skToi;
   const sangMau = dacBiet || (coMauSK && !skToi);
   const coNhanSK = !!sk;
+  // Mẫu sự kiện Giáng Sinh: thân thẻ đỏ nhung + góc thông xanh viền vàng + kẹo gậy (TrangTriTheGiangSinh, index.css .than-giang-sinh)
+  const giangSinh = sk?.id === 'sk-giang-sinh';
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const { user } = useTaiKhoan();
@@ -86,7 +89,7 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
+      className={`the-mau group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
  dacBiet ? ' ' : blackFriday ? ' ' : flash ? ' ' : ''
  }`}
     >
@@ -172,7 +175,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
         </div>
       </div>
       {/* Mẫu Siêu sale: thân thẻ nền xanh ngọc */}
-      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'bg-gradient-to-br from-cyan-300 to-cyan-400' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
+      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${giangSinh ? 'than-giang-sinh' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'bg-gradient-to-br from-cyan-300 to-cyan-400' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
+        {giangSinh && <TrangTriTheGiangSinh />}
         {/* Tên mẫu + nút trái tim (yêu thích) */}
         <div className="flex items-start justify-between gap-2">
           <h3 className={`line-clamp-2 font-bold ${nho ? 'text-sm leading-snug' : 'min-h-[2lh]'} ${sangMau ? 'text-[#0b1f4d]' : nenToi ? 'text-white' : 'text-slate-900'}`}>

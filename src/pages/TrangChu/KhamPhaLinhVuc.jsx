@@ -136,11 +136,11 @@ function KhamPhaLinhVuc() {
     if (o.length === 0) return null;
 
     return (
-        <section className="bg-white pb-10 sm:pb-16 lg:pb-6 lg:pt-0">
+        <section className="bg-white pb-14 pt-4 sm:pb-20">
             {/* Dùng chung nền trắng với Danh mục chính; lưới rộng gần hết màn hình, chừa lề nhỏ, khe giữa các ô là nền navy — bố cục như mẫu Vivago */}
             <div className="mx-auto max-w-[1920px] px-0">
                 {/* Tiêu đề của mục: chữ đậm xanh dương (cùng phông các tiêu đề khác) + nút xem tất cả */}
-                <div className="relative z-20 mb-6 flex flex-col items-center px-3 pt-4 text-center sm:mb-8">
+                <div className="relative z-20 mb-8 flex flex-col items-center px-3 pt-4 text-center sm:mb-10">
                     <h2 className="text-3xl font-extrabold tracking-tight text-[#1863ff] sm:text-4xl">Mẫu web cho mọi ngành nghề</h2>
                     <div className="mt-3">
                             {/* Nút tròn xanh: số mẫu trong nhãn trắng, mũi tên trong vòng tròn trắng trượt sang khi rê chuột */}
@@ -158,8 +158,8 @@ function KhamPhaLinhVuc() {
                 </div>
 
                 {/* Khung xanh bao lưới (tràn sát 2 mép màn hình), khe giữa các ô là màu khung */}
-                <div className="khung-giap relative p-2 sm:p-3 lg:p-3.5" style={{ '--cao-hang': CAO_HANG }}>
-                    <div className="relative grid grid-cols-1 gap-2.5 pt-10 sm:grid-cols-2 sm:gap-3 sm:pt-14 lg:grid-cols-4 lg:grid-rows-3 lg:gap-3 lg:pt-0">
+                <div className="khung-giap relative p-2 sm:p-3 lg:p-4" style={{ '--cao-hang': CAO_HANG }}>
+                    <div className="relative grid grid-cols-1 gap-2.5 pt-10 sm:grid-cols-2 sm:gap-3 sm:pt-14 lg:grid-cols-4 lg:grid-rows-3 lg:gap-4 lg:pt-0">
                         {o.map((n, i) => {
                             const bc = (duBoCuc && BO_CUC[i]) || {};
                             return (

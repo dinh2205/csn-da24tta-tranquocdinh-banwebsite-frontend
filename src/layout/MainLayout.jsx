@@ -6,6 +6,7 @@ import CuonTrang from '../components/chung/CuonTrang'
 import ThongBaoGioHang from '../components/chung/ThongBaoGioHang'
 import NutLenDau from '../components/chung/NutLenDau'
 import KhungChat from '../components/chung/KhungChat'
+import ThiepQua from '../components/chung/ThiepQua'
 
 function MainLayout() {
   return (
@@ -29,6 +30,8 @@ function MainLayout() {
       <NutLenDau />
       {/* Chat với đội ngũ hỗ trợ (góc dưới phải), admin trả lời ở Quản trị → Tin nhắn hỗ trợ */}
       <KhungChat />
+      {/* Thiệp sinh nhật (voucher 50%) / quà tri ân khách thân thiết: tự mở 1 lần khi có quà mới */}
+      <ThiepQua />
     </div>
   )
 }

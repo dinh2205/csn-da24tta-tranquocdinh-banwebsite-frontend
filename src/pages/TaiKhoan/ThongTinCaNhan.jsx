@@ -5,6 +5,7 @@ import TruongMatKhau from '../../components/bieumau/TruongMatKhau';
 import DoManhMatKhau from '../../components/bieumau/DoManhMatKhau';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import TieuDeTrang from './TieuDeTrang';
+import XacMinhNgaySinh from './XacMinhNgaySinh';
 
 const ICON_NGUOI = 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0';
 const ICON_MAY_ANH = 'M4 8h3l2-3h6l2 3h3v11H4V8ZM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z';
@@ -157,7 +158,15 @@ function ThongTinCaNhan() {
                         {/* Email là tên đăng nhập nên không cho sửa */}
                         <TruongNhap id="email" nhan="Email (tên đăng nhập)" type="email" value={user.email} disabled />
                         <TruongNhap id="sdt" nhan="Số điện thoại" type="tel" value={hoSo.sdt} onChange={doiHoSo('sdt')} loi={loiHoSo.sdt} placeholder="09xx xxx xxx" autoComplete="tel" />
-                        <TruongNhap id="ngaySinh" nhan="Ngày sinh" type="date" value={hoSo.ngaySinh} onChange={doiHoSo('ngaySinh')} />
+                        {/* Ngày sinh chỉ đặt 1 lần: đã có thì khóa (chống đổi ngày sinh để lấy voucher sinh nhật) */}
+                        <div>
+                            {user.ngaySinh && user.xacMinhNgaySinh !== 'tu-choi' ? (
+                                <TruongNhap id="ngaySinh" nhan="Ngày sinh" value={user.ngaySinh.split('-').reverse().join('/')} disabled />
+                            ) : (
+                                <TruongNhap id="ngaySinh" nhan="Ngày sinh" type="date" value={hoSo.ngaySinh} onChange={doiHoSo('ngaySinh')} loi={loiHoSo.ngaySinh} />
+                            )}
+                            <p className="mt-1 text-xs text-slate-500">{user.ngaySinh && user.xacMinhNgaySinh !== 'tu-choi' ? 'Ngày sinh đã đặt, cần sửa vui lòng liên hệ hỗ trợ.' : 'Chỉ đặt được 1 lần, hãy nhập đúng như trên giấy tờ.'}</p>
+                        </div>
                         <div>
                             <label htmlFor="gioiTinh" className="mb-1.5 block text-sm font-medium text-slate-700">
                                 Giới tính
@@ -175,6 +184,7 @@ function ThongTinCaNhan() {
                             </select>
                         </div>
                     </div>
+                    <XacMinhNgaySinh />
                     <div className="flex justify-end">
                         <button type="submit" className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
                             Lưu thay đổi

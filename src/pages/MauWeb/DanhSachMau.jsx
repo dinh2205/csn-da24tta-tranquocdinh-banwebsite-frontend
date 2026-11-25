@@ -1,11 +1,15 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import DayThong from '../../components/giangsinh/DayThong';
+import { docSuKien } from '../../data/suKienKM';
 import TheMau from '../../components/sanpham/TheMau';
 import { sapXepList } from '../../data/danhmuc';
 import { MAU_CHON, MAU_THANH, MAU_THANH_UU_DAI } from './bannerDanhMuc';
 
 // Tên ưu đãi hiện trên nhãn ở thanh kết quả (bấm ✕ để bỏ lọc ưu đãi)
-const TEN_UU_DAI = { dacBiet: 'Siêu sale -50%', flashSale: 'Flash sale', blackFriday: 'Black Friday' };
+const TEN_CO_DINH = { dacBiet: 'Siêu sale -50%', flashSale: 'Flash sale', blackFriday: 'Black Friday', giangSinh: 'Giáng Sinh' };
+// Sự kiện tự tạo (id sk-...): lấy tên sự kiện
+const tenUuDai = (id) => TEN_CO_DINH[id] ?? docSuKien().find((k) => k.id === id)?.ten;
 
 // Lần đầu hiện 9 mẫu (3 hàng x 3); ẩn bộ lọc thì 12 mẫu (3 hàng x 4).
 // Mỗi lần bấm "Xem thêm" hiện thêm 24 mẫu (chia hết cho 3 và 4 nên luôn tròn hàng)
@@ -23,6 +27,8 @@ const thanhTran = (anLoc) => `relative isolate rounded-none lg:border-transparen
 // uuDai: ưu đãi đang lọc ('' = không), onBoUuDai: bỏ lọc ưu đãi
 function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, setSapXep, soLocDangBat, onBatTatBoLoc, onXoaTatCa, dsMau, soDaMua, trang, setTrang, anLoc, onHienLoc }) {
     const dauDanhSach = useRef(null);
+    const [thamSo] = useSearchParams();
+    const giangSinh = thamSo.get('giang-sinh') === '1' || uuDai === 'giangSinh';
     const moiLan = anLoc ? SO_MAU_MOI_LAN_RONG : SO_MAU_MOI_LAN;
     // Ẩn bộ lọc: máy tính lớn 4 mẫu / hàng
     const luoi = `grid gap-x-8 gap-y-10 sm:grid-cols-2 ${anLoc ? 'lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6' : 'xl:grid-cols-3'}`;
@@ -38,7 +44,8 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, se
     return (
         <div ref={dauDanhSach} className="min-w-0 scroll-mt-24 pb-8">
             {/* 5.1 Thanh trên: khung ngang mỏng viền xanh, số kết quả bên trái, sắp xếp bên phải */}
-            <div className={`mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${thanhTran(anLoc)}`}>
+            <div className={`thanh-ket-qua mb-4 flex ${giangSinh ? 'mt-8 sm:mt-10' : ''} flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${thanhTran(anLoc)}`}>
+                {giangSinh && <DayThong />}
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                     {/* Bộ lọc đang ẩn (máy tính): nút hiện lại, nằm bên trái đúng chỗ bộ lọc cũ */}
                     {anLoc && (
@@ -58,13 +65,13 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, se
                         Tìm thấy <strong className="font-extrabold">{ketQua.length}</strong> mẫu website
                     </span>
                     {/* Nhãn ưu đãi đang lọc, bấm để bỏ */}
-                    {TEN_UU_DAI[uuDai] && (
+                    {tenUuDai(uuDai) && (
                         <button
                             type="button"
                             onClick={onBoUuDai}
                             className={`rounded-full border px-3 py-1 text-xs font-medium transition ${uuDai === 'flashSale' ? 'border-[#fbd43b] bg-[#fbd43b] font-bold text-[#1f277d] hover:border-amber-300 hover:bg-amber-300' : uuDai === 'blackFriday' ? 'border-[#22e3ff] bg-[#22e3ff] font-bold text-[#03185a] hover:border-[#5aecff] hover:bg-[#5aecff]' : 'border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:text-red-600'}`}
                         >
-                            Ưu đãi: {TEN_UU_DAI[uuDai]} ✕
+                            Ưu đãi: {tenUuDai(uuDai)} ✕
                         </button>
                     )}
                     {/* Nhãn từ khóa, bấm để bỏ */}

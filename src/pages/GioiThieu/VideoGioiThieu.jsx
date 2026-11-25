@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { mauGoc } from '../../data/mauWeb';
 
 // Khung VIDEO GIỚI THIỆU nằm trong nền xanh đậm của phần "Chúng tôi là ai?" (ChungToiLaAi.jsx).
@@ -107,7 +108,17 @@ function VideoGioiThieu() {
     const dangKeo = (e) => {
         if (keo.current) dai.current.scrollLeft = keo.current.s - (e.clientX - keo.current.x);
     };
-    const thaKeo = () => { keo.current = null; };
+    // Bấm (không kéo, lệch dưới 6px) vào ảnh mẫu → mở trang chi tiết mẫu đó. Chuột đang bị giữ (pointer capture) nên tìm ảnh dưới con trỏ
+    const diToi = useNavigate();
+    const moMau = (x, y) => {
+        const id = document.elementFromPoint(x, y)?.closest('[data-mau]')?.dataset.mau;
+        if (id) diToi(`/mau-website/${id}`);
+    };
+    const thaKeo = (e) => {
+        const k = keo.current;
+        keo.current = null;
+        if (k && e?.type === 'pointerup' && Math.abs(e.clientX - k.x) < 6) moMau(e.clientX, e.clientY);
+    };
 
     return (
         <div ref={khung} data-hien className="relative z-30 mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
@@ -221,12 +232,18 @@ function VideoGioiThieu() {
                                 {cot.map((m, h) => (
                                     <img
                                         key={`${m.id}-${c}`}
+                                        data-mau={m.id}
+                                        role="link"
+                                        tabIndex={0}
+                                        title={`Xem mẫu ${m.ten}`}
+                                        onClick={(e) => e.nativeEvent.pointerType !== 'mouse' && diToi(`/mau-website/${m.id}`)}
+                                        onKeyDown={(e) => e.key === 'Enter' && diToi(`/mau-website/${m.id}`)}
                                         style={hienDai && !xongHien ? { transitionDelay: Math.min(c, 8) * 80 + h * 120 + 'ms' } : undefined}
                                         src={m.anh[0]}
                                         alt={m.ten}
                                         loading="lazy"
                                         draggable={false}
-                                        className={'aspect-[16/10] w-full rounded-lg object-cover object-top shadow-xl shadow-black/50 transition duration-700 ease-out hover:scale-105 hover:duration-300 sm:rounded-xl ' + (hienDai ? 'translate-y-0 opacity-100' : '-translate-y-16 opacity-0')}
+                                        className={'aspect-[16/10] w-full cursor-pointer rounded-lg object-cover object-top shadow-xl shadow-black/50 transition duration-700 ease-out hover:scale-105 hover:duration-300 sm:rounded-xl ' + (hienDai ? 'translate-y-0 opacity-100' : '-translate-y-16 opacity-0')}
                                     />
                                 ))}
                             </div>

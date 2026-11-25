@@ -18,6 +18,14 @@ function MauWeb() {
         window.scrollTo(0, khung.current.getBoundingClientRect().top + window.scrollY - caoMenu);
     };
 
+    // Cuộn tới thanh kết quả tìm kiếm (đợi danh sách vẽ xong)
+    const cuonToiKetQua = () => setTimeout(() => {
+        const thanh = document.querySelector('.thanh-ket-qua');
+        if (!thanh) return;
+        const caoMenu = document.getElementById('thanh-menu')?.offsetHeight || document.querySelector('header')?.offsetHeight || 0;
+        window.scrollTo({ top: thanh.getBoundingClientRect().top + window.scrollY - caoMenu - 44, behavior: 'smooth' });
+    }, 80);
+
     // Nhớ ?tim=, ?loai= đang có (cho nút "Quay lại danh sách")
     useEffect(() => {
         luuDanhSach({ search });
@@ -46,7 +54,9 @@ function MauWeb() {
         }
         luuDanhSach({ viTri: null }); // vào mới thì quên vị trí cũ
         if (!searchParams.get('tim') && !searchParams.get('loai') && !searchParams.get('uudai') && hash !== '#khu-loc') return;
-        cuonToi(khuLoc);
+        // Mở bằng từ khóa tìm kiếm (?tim=, không kèm ưu đãi / danh mục): cuộn thẳng tới thanh kết quả "Tìm thấy N mẫu"; còn lại cuộn tới khu lọc (thấy banner)
+        if (searchParams.get('tim') && !searchParams.get('uudai') && !searchParams.get('loai')) cuonToiKetQua();
+        else cuonToi(khuLoc);
         // Chỉ chạy lúc mở trang
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
@@ -56,7 +66,8 @@ function MauWeb() {
     useEffect(() => {
         if (key === khoaCu.current) return;
         khoaCu.current = key;
-        if (searchParams.get('uudai')) cuonToi(khuLoc);
+        // Có từ khóa tìm (bấm Tìm trên đầu trang) thì để ô tìm kiếm cuộn tới kết quả, không kéo ngược lên banner
+        if (searchParams.get('uudai') && !searchParams.get('tim')) cuonToi(khuLoc);
         // Chỉ chạy khi có lần chuyển trang mới
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [key]);

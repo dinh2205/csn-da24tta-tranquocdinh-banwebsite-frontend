@@ -8,6 +8,7 @@ import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
 import { useDongBo } from '../../utils/useDongBo';
 import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu } from '../../utils/phieuHoTro';
+import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, doiTrangThaiLienHe, xoaLienHe, xoaNhieuLienHe } from '../../utils/lienHe';
 import { anhKhachMau } from '../../data/khachMau';
 import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
 import TheKhuyenMai from '../../components/quantri/TheKhuyenMai';
@@ -823,7 +824,131 @@ function TongQuanQuanTri() {
                     </table>
                 </div>
             </section>
+
+            {/* 7. YÊU CẦU LIÊN HỆ: khách gửi từ khung "Để lại lời nhắn" ở trang Liên hệ (lưu riêng, không vào Tin nhắn hỗ trợ) */}
+            <YeuCauLienHe />
         </div>
+    );
+}
+
+// Bảng yêu cầu liên hệ: mới nhất trước; mỗi dòng: mã, khách (tên + SĐT bấm gọi + email), dịch vụ, mẫu muốn hỏi, ghi chú, thời gian,
+// trạng thái (Mới / Đã liên hệ – bấm để đổi), nút xóa. Tab lọc: Tất cả / Chưa liên hệ
+function YeuCauLienHe() {
+    const [ds, setDs] = useState(docLienHe);
+    useDongBo(KHOA_LIEN_HE, SU_KIEN_LIEN_HE, () => setDs(docLienHe()));
+    const [loc, setLoc] = useState('moi');
+    const soMoi = ds.filter((x) => x.trangThai !== 'da-lien-he').length;
+    const hien = [...ds].reverse().filter((x) => loc === 'tat' || x.trangThai !== 'da-lien-he');
+    // Chọn nhiều dòng để xóa 1 lần (dọn spam); số lần cùng 1 SĐT gửi → nhãn "gửi N lần"
+    const [chon, setChon] = useState([]);
+    const chonHien = chon.filter((ma) => hien.some((x) => x.ma === ma));
+    const chonHet = hien.length > 0 && chonHien.length === hien.length;
+    const doiChon = (ma) => setChon(chon.includes(ma) ? chon.filter((m) => m !== ma) : [...chon, ma]);
+    const soLanGui = ds.reduce((m, x) => ({ ...m, [x.sdt]: (m[x.sdt] ?? 0) + 1 }), {});
+    const xoaDaChon = () => {
+        if (!window.confirm(`Xóa ${chonHien.length} yêu cầu đã chọn?`)) return;
+        xoaNhieuLienHe(chonHien);
+        setChon([]);
+    };
+    return (
+        <section className={`min-w-0 p-5 sm:p-6 ${THE}`}>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                    Yêu cầu liên hệ
+                    {soMoi > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">{soMoi} mới</span>}
+                </h2>
+                <div className="flex flex-wrap items-center gap-2">
+                {chonHien.length > 0 && (
+                    <button type="button" onClick={xoaDaChon} className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3 py-2 text-sm font-bold text-white transition hover:bg-red-500">
+                        <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" className="h-4 w-4" />
+                        Xóa {chonHien.length} đã chọn
+                    </button>
+                )}
+                <div className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm font-semibold">
+                    {[['moi', 'Chưa liên hệ'], ['tat', 'Tất cả']].map(([id, ten]) => (
+                        <button key={id} type="button" onClick={() => setLoc(id)} aria-pressed={loc === id} className={`rounded-lg px-3 py-1.5 transition ${loc === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>
+                            {ten}
+                        </button>
+                    ))}
+                </div>
+                </div>
+            </div>
+            {hien.length === 0 ? (
+                <p className="py-10 text-center text-sm text-slate-400">{ds.length === 0 ? 'Chưa có yêu cầu liên hệ nào' : 'Đã liên hệ hết các yêu cầu 🎉'}</p>
+            ) : (
+                <div className="-mx-5 overflow-x-auto px-5 sm:-mx-6 sm:px-6">
+                    <table className="w-full min-w-[900px] text-left text-sm">
+                        <thead className="text-xs uppercase tracking-wider text-slate-400">
+                            <tr>
+                                <th className="w-8 pb-3">
+                                    <input type="checkbox" checked={chonHet} onChange={() => setChon(chonHet ? [] : hien.map((x) => x.ma))} aria-label="Chọn tất cả" className="h-4 w-4 cursor-pointer accent-red-600" />
+                                </th>
+                                <th className="pb-3 font-semibold">Mã</th>
+                                <th className="pb-3 font-semibold">Khách</th>
+                                <th className="pb-3 font-semibold">Dịch vụ / Mẫu</th>
+                                <th className="pb-3 font-semibold">Ghi chú</th>
+                                <th className="pb-3 font-semibold">Thời gian</th>
+                                <th className="pb-3 text-right font-semibold">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                            {hien.map((x) => {
+                                const xong = x.trangThai === 'da-lien-he';
+                                return (
+                                    <tr key={x.ma} className={`align-top transition hover:bg-slate-50 ${xong ? 'opacity-60' : ''} ${chon.includes(x.ma) ? 'bg-red-500/5' : ''}`}>
+                                        <td className="py-3.5 pr-2">
+                                            <input type="checkbox" checked={chon.includes(x.ma)} onChange={() => doiChon(x.ma)} aria-label={`Chọn ${x.ma}`} className="h-4 w-4 cursor-pointer accent-red-600" />
+                                        </td>
+                                        <td className="py-3.5 pr-3 font-mono font-bold text-slate-900">
+                                            {x.ma}
+                                            {x.duLieuMau && <span title="Dữ liệu mẫu để chạy thử" className="mt-1 block w-fit rounded bg-slate-100 px-1.5 font-sans text-[10px] font-semibold text-slate-400">mẫu</span>}
+                                        </td>
+                                        <td className="py-3.5 pr-3">
+                                            <span className="flex items-start gap-2.5">
+                                                <Avt ten={x.hoTen} />
+                                                <span className="min-w-0">
+                                                    <span className="block font-semibold text-slate-800">{x.hoTen}</span>
+                                                    <a href={`tel:${x.sdt}`} className="block text-xs font-semibold text-blue-600 hover:underline">{x.sdt}</a>
+                                                    {soLanGui[x.sdt] > 1 && <span title="Cùng số điện thoại đã gửi nhiều yêu cầu" className="mt-0.5 inline-block rounded bg-amber-100 px-1.5 text-[10px] font-bold text-amber-700">gửi {soLanGui[x.sdt]} lần</span>}
+                                                    {x.email && <a href={`mailto:${x.email}`} className="block truncate text-xs text-slate-500 hover:underline">{x.email}</a>}
+                                                </span>
+                                            </span>
+                                        </td>
+                                        <td className="py-3.5 pr-3">
+                                            <span className="block font-semibold text-slate-800">{x.dichVu}</span>
+                                            {x.mau && (
+                                                <Link to={`/mau-website/${x.mau.id}`} target="_blank" className="mt-0.5 block max-w-[14rem] truncate text-xs font-semibold text-emerald-600 hover:underline">
+                                                    Mẫu: {mauWeb.find((m) => m.id === x.mau.id)?.ten ?? x.mau.ten}
+                                                </Link>
+                                            )}
+                                        </td>
+                                        <td className="max-w-[18rem] py-3.5 pr-3 text-slate-600">
+                                            <span className="line-clamp-2" title={x.ghiChu}>{x.ghiChu || <span className="text-slate-400">—</span>}</span>
+                                        </td>
+                                        <td className="whitespace-nowrap py-3.5 pr-3 text-slate-500">{new Date(x.luc).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })}</td>
+                                        <td className="py-3.5 text-right">
+                                            <span className="inline-flex items-center gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => doiTrangThaiLienHe(x.ma, xong ? 'moi' : 'da-lien-he')}
+                                                    title={xong ? 'Bấm để đánh dấu lại là chưa liên hệ' : 'Bấm khi đã gọi / email cho khách'}
+                                                    className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold transition ${xong ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'}`}
+                                                >
+                                                    {xong ? '✓ Đã liên hệ' : 'Mới · Đánh dấu đã liên hệ'}
+                                                </button>
+                                                <button type="button" onClick={() => xoaLienHe(x.ma)} aria-label={`Xóa yêu cầu ${x.ma}`} title="Xóa yêu cầu" className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-500">
+                                                    <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" className="h-4 w-4" />
+                                                </button>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+        </section>
     );
 }
 

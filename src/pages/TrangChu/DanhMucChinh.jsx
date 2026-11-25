@@ -22,7 +22,7 @@ function DanhMucChinh() {
 
     return (
         // Đệm dưới nhỏ vì ngay sau là mục Khám phá theo lĩnh vực (cùng nền trắng)
-        <section className="bg-white pb-10 pt-16 sm:pb-14 sm:pt-20">
+        <section className="bg-white pb-14 pt-16 sm:pb-20 sm:pt-20">
             <div className="mx-auto max-w-trang px-trang">
                 <div className="text-center">
                     {/* Tiêu đề chữ đậm xanh dương (cùng phông các tiêu đề khác) */}
@@ -70,7 +70,7 @@ function DanhMucChinh() {
                     })}
                 </div>
 
-                <div className="mt-10 text-center">
+                <div className="mt-12 text-center">
                     {/* #khu-loc: cuộn thẳng tới khung lọc + danh sách mẫu */}
                     <Link
                         to="/mau-website#khu-loc"

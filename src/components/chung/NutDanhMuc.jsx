@@ -56,11 +56,12 @@ function NutDanhMuc() {
 
       {mo && (
         // mt-2.5 bằng phần đệm của thanh menu: khung xổ bám sát mép dưới thanh, cùng kiểu menu tài khoản
-        <div role="menu" className="tb-truot absolute left-0 top-full mt-2.5 w-64 border-t-2 border-cyan-400 bg-[#0b1f4d] py-1.5 shadow-xl shadow-black/30">
+        <div role="menu" className="menu-danh-muc tb-truot absolute left-0 top-full mt-2.5 w-64 border-t-2 border-cyan-400 bg-[#0b1f4d] py-1.5 shadow-xl shadow-black/30">
           {loaiList.map((l) => (
             <Link
               key={l.id}
-              to={`/mau-website?loai=${l.id}`}
+              // Đang chế độ Giáng Sinh: giữ nguyên chế độ (kèm ?uudai=giangSinh), chỉ lọc thêm loại mẫu
+              to={`/mau-website?loai=${l.id}${typeof document !== 'undefined' && document.body.classList.contains('dau-giang-sinh') ? '&uudai=giangSinh' : ''}`}
               role="menuitem"
               onClick={() => {
                 setMo(false);

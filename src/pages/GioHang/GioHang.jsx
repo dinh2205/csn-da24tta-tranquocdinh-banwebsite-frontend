@@ -13,6 +13,7 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laKhuyenMai } from '../../utils/nhanMau';
 import { doc, ghi } from '../../utils/luuTru';
 import { danhDauDaDung } from '../../utils/voucherDiem';
+import { dungMaSinhNhat } from '../../data/quaTang';
 import ThanhBuoc from './ThanhBuoc';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
 import anhGioTrong from '../../assets/gio-hang-trong.svg';
@@ -70,8 +71,10 @@ function GioHang() {
     const [maDung, setMaDung] = useState(null);
     const [baoMa, setBaoMa] = useState(null);
 
+    // Giá mẫu đắt nhất đang chọn (voucher sinh nhật giảm 75% cho 1 mẫu này)
+    const giaMax = Math.max(0, ...daChon.map((m) => m.gia));
     // Kiểm tra lại mã mỗi lần đổi mẫu được chọn (vd đang dùng COMBO20 mà bỏ chọn còn 1 mẫu): hết hợp lệ thì tự gỡ và báo lý do
-    const kqMa = maDung ? kiemTraMa(maDung, { tamTinh, soMau: daChon.length, email: user?.email }) : null;
+    const kqMa = maDung ? kiemTraMa(maDung, { tamTinh, soMau: daChon.length, email: user?.email, giaMax }) : null;
     if (maDung && !kqMa.ok) {
         setMaDung(null);
         setBaoMa({ loi: true, chu: `Đã gỡ mã ${maDung}: ${kqMa.loi.replace(`Mã ${maDung} `, '')}` });
@@ -81,7 +84,7 @@ function GioHang() {
 
     // Trả về true nếu áp dụng được (để ô nhập tự xóa chữ)
     const apDungMa = (chu) => {
-        const kq = kiemTraMa(chu, { tamTinh, soMau: daChon.length, email: user?.email });
+        const kq = kiemTraMa(chu, { tamTinh, soMau: daChon.length, email: user?.email, giaMax });
         if (!kq.ok) {
             setBaoMa({ loi: true, chu: kq.loi });
             return false;
@@ -125,6 +128,7 @@ function GioHang() {
         luuNguoiMua(user?.email, khach.hoTen.trim(), khach.sdt);
         // Voucher đổi từ điểm thưởng chỉ dùng 1 lần: ghi lại đơn đã dùng (hiện ở Lịch sử đổi quà)
         if (giamGia > 0 && kqMa?.voucherDiem) danhDauDaDung(user.email, maDung, ma);
+        if (giamGia > 0 && kqMa?.voucherSinhNhat) dungMaSinhNhat(user.email, maDung, ma);
         xoaNhieu(daChon.map((m) => m.id));
         setCanXacNhan(null);
         setDonDaTao({ ma, tong: tongCong, maGiam: giamGia > 0 ? maDung : null, giamGia, choXacNhan: !daTra });

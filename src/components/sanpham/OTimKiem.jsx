@@ -5,6 +5,26 @@ import { loaiList } from '../../data/danhmuc';
 import { tuKhoaTimNhieu } from '../../data/timKiem';
 import { MUC_LIEN_QUAN, locTheoTuKhoa } from '../../pages/MauWeb/timKiemMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
+import { useGiongNoi } from '../../utils/useGiongNoi';
+
+// Nút micro tìm bằng giọng nói: đang nghe thì đỏ + sóng lan (index.css .mic-nghe), bấm lần nữa để dừng
+function NutMic({ dangNghe, onBam, className = '' }) {
+  return (
+    <button
+      type="button"
+      onClick={onBam}
+      aria-label={dangNghe ? 'Dừng nghe' : 'Tìm bằng giọng nói'}
+      aria-pressed={dangNghe}
+      title={dangNghe ? 'Đang nghe... bấm để dừng' : 'Tìm bằng giọng nói'}
+      className={`flex items-center justify-center rounded-full transition ${dangNghe ? 'mic-nghe bg-red-500 text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-blue-700'} ${className}`}
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="11" rx="3" fill={dangNghe ? 'currentColor' : 'none'} />
+        <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7" />
+      </svg>
+    </button>
+  );
+}
 
 // Chờ ngừng gõ (ms) rồi mới lọc
 const CHO_GO = 300;
@@ -96,10 +116,40 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     e.preventDefault();
     dongGoiY();
     const chu = dangGo.trim();
-    if (oTrangMau) return ghiTuKhoa(chu);
+    if (oTrangMau) {
+      ghiTuKhoa(chu);
+      return cuonKetQua();
+    }
     if (!chu) return;
     navigate(`/mau-website?tim=${encodeURIComponent(chu)}`);
   };
+
+  // TÌM BẰNG GIỌNG NÓI: chữ đang nghe hiện ngay vào ô; nói xong thì tìm luôn (trang Mẫu website lọc tại chỗ, trang khác chuyển sang)
+  const timNgay = (chu) => {
+    dongGoiY();
+    if (oTrangMau) {
+      ghiTuKhoa(chu);
+      return cuonKetQua();
+    }
+    if (chu) navigate(`/mau-website?tim=${encodeURIComponent(chu)}`);
+  };
+  const giongNoi = useGiongNoi({
+    onTamThoi: (chu) => setDangGo(chu),
+    onXong: (chu) => {
+      setDangGo(chu);
+      if (chu) timNgay(chu);
+    },
+  });
+  const bamMic = () => (giongNoi.dangNghe ? giongNoi.dung() : giongNoi.batDau());
+
+  // Đang ở trang Mẫu website mà bấm tìm (Enter / nút / giọng nói): cuộn xuống thanh kết quả "Tìm thấy N mẫu"
+  const cuonKetQua = () =>
+    setTimeout(() => {
+      const thanh = document.querySelector('.thanh-ket-qua');
+      if (!thanh) return;
+      const caoMenu = document.getElementById('thanh-menu')?.offsetHeight || 0;
+      window.scrollTo({ top: thanh.getBoundingClientRect().top + window.scrollY - caoMenu - 44, behavior: 'smooth' });
+    }, 120);
 
   // Thuộc tính chung của ô nhập (2 kiểu chỉ khác lớp CSS)
   const oNhap = {
@@ -116,7 +166,7 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     'aria-expanded': hienGoiY || hienTimNhieu,
     'aria-autocomplete': 'list',
     'aria-label': 'Tìm mẫu website',
-    placeholder,
+    placeholder: giongNoi.dangNghe ? 'Đang nghe... bạn nói tên mẫu hoặc lĩnh vực' : placeholder,
   };
 
   return (
@@ -131,7 +181,7 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
         <>
           <input
             {...oNhap}
-            className="w-full rounded-full border-0 bg-white py-3 pl-6 pr-24 text-base text-slate-800 outline-none ring-1 ring-white/30 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300"
+            className="w-full rounded-full border-0 bg-white py-3 pl-6 pr-32 text-base text-slate-800 outline-none ring-1 ring-white/30 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300"
           />
           {/* Nút ✕ xóa chữ */}
           {dangGo && (
@@ -139,11 +189,12 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
               type="button"
               onClick={() => setDangGo('')}
               aria-label="Xóa từ khóa"
-              className="absolute right-12 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-xs text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-xs text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 ${giongNoi.coDuoc ? 'right-[5.25rem]' : 'right-12'}`}
             >
               ✕
             </button>
           )}
+          {giongNoi.coDuoc && <NutMic dangNghe={giongNoi.dangNghe} onBam={bamMic} className="absolute right-12 top-1/2 h-9 w-9 -translate-y-1/2" />}
           {/* Kiểu gọn: nút tròn kính lúp nằm trong ô */}
           <button
             type="submit"
@@ -160,7 +211,7 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
         <>
           <input
             {...oNhap}
-            className="w-full rounded-2xl border-0 bg-white py-[1.1rem] pl-14 pr-40 text-base text-slate-800 shadow-xl shadow-blue-950/30 outline-none ring-1 ring-white/60 transition placeholder:text-slate-400 hover:ring-2 hover:ring-cyan-300 focus:ring-4 focus:ring-cyan-300/60"
+            className="w-full rounded-2xl border-0 bg-white py-[1.1rem] pl-14 pr-52 text-base text-slate-800 shadow-xl shadow-blue-950/30 outline-none ring-1 ring-white/60 transition placeholder:text-slate-400 hover:ring-2 hover:ring-cyan-300 focus:ring-4 focus:ring-cyan-300/60"
           />
           {/* Nút ✕ xóa chữ */}
           {dangGo && (
@@ -168,11 +219,12 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
               type="button"
               onClick={() => setDangGo('')}
               aria-label="Xóa từ khóa"
-              className="absolute right-32 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 ${giongNoi.coDuoc ? 'right-[10.5rem]' : 'right-32'}`}
             >
               ✕
             </button>
           )}
+          {giongNoi.coDuoc && <NutMic dangNghe={giongNoi.dangNghe} onBam={bamMic} className="absolute right-[7.5rem] top-1/2 h-10 w-10 -translate-y-1/2" />}
           <button
             type="submit"
             className="absolute right-2 top-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-blue-950 shadow-md transition hover:bg-cyan-300 active:scale-95"
@@ -182,9 +234,16 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
         </>
       )}
 
+      {/* Lỗi giọng nói (chưa cho phép micro, không nghe thấy...): bấm để tắt */}
+      {giongNoi.loi && (
+        <button type="button" onClick={giongNoi.xoaLoi} className="absolute inset-x-0 top-full z-40 mt-2 rounded-xl bg-amber-50 px-4 py-2.5 text-left text-sm font-medium text-amber-800 shadow-lg ring-1 ring-amber-200">
+          🎙️ {giongNoi.loi} <span className="text-amber-500">✕</span>
+        </button>
+      )}
+
       {/* Ô trống: từ khóa tìm nhiều (bấm là tìm luôn) */}
       {hienTimNhieu && (
-        <div className={`absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border-2 bg-white px-4 py-3 text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
+        <div className={`khung-goi-y absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border-2 bg-white px-4 py-3 text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Tìm nhiều</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {tuKhoaTimNhieu.map((t) => (
@@ -206,7 +265,7 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
 
       {/* Khung gợi ý xổ xuống dưới ô, viền cùng màu nút Tìm kiếm */}
       {hienGoiY && (
-        <div className={`absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border-2 bg-white text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
+        <div className={`khung-goi-y absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border-2 bg-white text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
           {goiY.length === 0 ? (
             <p className="px-5 py-4 text-sm text-slate-500">
               Không có mẫu phù hợp với "<span className="font-semibold text-slate-700">{chuGo}</span>"

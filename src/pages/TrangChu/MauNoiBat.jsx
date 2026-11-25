@@ -78,9 +78,14 @@ function MauNoiBat() {
 
     return (
         // Nền trời xanh + mây trắng (cùng tông dải tư vấn / Góc mẹo làm web); đáy khối là màu cỏ nhạt để nối liền với khối Bộ sưu tập bên dưới
-        <section className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff] pb-14 pt-6 sm:pb-16">
-            <May className="left-[3%] top-6 w-32 opacity-90 sm:w-44" />
-            <May className="right-[4%] top-10 w-36 opacity-90 sm:w-48" />
+        <section className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff] pb-14 pt-14 sm:pb-16 sm:pt-16">
+            {/* Mép trên lượn sóng màu xanh đêm (đáy khối Bán chạy phía trên) thò xuống nền trời: 2 phần nối mềm, không cắt thẳng ngang */}
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 -top-px h-8 w-full sm:h-12" aria-hidden="true">
+                <path d="M0 0H1440V30C1320 54 1200 22 1080 38C960 54 840 26 720 42C600 58 480 24 360 40C240 56 120 28 0 44Z" fill="#0a1d47" />
+                <path d="M0 0H1440V18C1300 42 1180 10 1040 26C900 42 780 12 640 28C500 44 380 14 240 30C140 40 60 22 0 30Z" fill="#02123a" />
+            </svg>
+            <May className="left-[3%] top-14 w-32 opacity-90 sm:w-44" />
+            <May className="right-[4%] top-16 w-36 opacity-90 sm:w-48" />
             <May className="right-[28%] top-[42%] hidden w-24 opacity-70 lg:block" />
             <May className="left-[22%] top-[55%] hidden w-28 opacity-60 lg:block" />
             {/* Mép đồi cỏ ở đáy, nối sang khối dưới */}

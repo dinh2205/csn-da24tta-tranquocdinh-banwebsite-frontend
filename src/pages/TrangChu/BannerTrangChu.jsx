@@ -6,8 +6,12 @@ import banner3 from '../../assets/banner-mau-website2.webp';
 import bannerQR from '../../assets/banner-thanh-toan-qr.webp';
 // Ảnh chụp khối Góc mẹo làm web (trang Hỗ trợ, scratchpad tools/chupbannermeo.mjs), đổi video thì chụp lại
 import bannerMeo from '../../assets/banner-meo-lam-web.webp';
+import BannerGiangSinhChinh from '../../components/giangsinh/BannerGiangSinhChinh';
+import { chaoGiangSinh } from '../../utils/amThanhGiangSinh';
 
 const bannerList = [
+    // Banner Giáng Sinh tự vẽ (không phải ảnh): bấm nút → trang Mẫu website chế độ Giáng Sinh + âm thanh ông già Noel
+    { giangSinh: true, src: 'giang-sinh', alt: 'Merry Christmas – mẫu web mùa Giáng Sinh' },
     { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
     // Nút "Xem mẹo ngay" đặt trên bãi cỏ góc phải dưới, tránh đè các chấm chuyển banner ở giữa đáy
     { src: bannerMeo, alt: 'Góc mẹo làm web: video miễn phí về màu sắc, hình ảnh, chữ và tốc độ', nut: { chu: 'Xem mẹo ngay', den: '/ho-tro#meo-hay', viTri: 'right-[3%] bottom-[8%]', mau: 'bg-[#16a34a] text-white ring-4 ring-white/70 hover:bg-[#15803d]' } },
@@ -54,7 +58,7 @@ function BannerTrangChu() {
     return (
         // Chỉ tính chuột, không tính chạm trên điện thoại
         <section
-            className="relative overflow-hidden rounded-md"
+            className="relative overflow-hidden rounded-xl"
             onPointerEnter={(e) => e.pointerType === 'mouse' && setDungLai(true)}
             onPointerLeave={() => setDungLai(false)}
         >
@@ -62,6 +66,18 @@ function BannerTrangChu() {
             <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${hienTai * 100}%)` }}>
                 {bannerList.map((b, i) => (
                     <div key={b.src} className="relative w-full flex-none" aria-hidden={i !== hienTai}>
+                        {b.giangSinh ? (
+                            <BannerGiangSinhChinh>
+                                <Link
+                                    to="/mau-website?giang-sinh=1"
+                                    onClick={() => chaoGiangSinh()}
+                                    tabIndex={i === hienTai ? 0 : -1}
+                                    className="mt-[4%] inline-flex items-center gap-2 rounded-full bg-[#dc2626] px-[1.4em] py-[0.6em] font-bold text-white ring-4 ring-[#fde68a]/60 transition hover:bg-[#b91c1c] active:scale-95 text-[clamp(0.7rem,1.4vw,1.25rem)]"
+                                >
+                                    🎄 Vào mùa Giáng Sinh
+                                </Link>
+                            </BannerGiangSinhChinh>
+                        ) : (
                         <img
                             src={b.src}
                             alt={b.alt}
@@ -70,6 +86,7 @@ function BannerTrangChu() {
                             fetchPriority={i === 0 ? 'high' : 'auto'} // ảnh đầu tải trước
                             className="block aspect-255/100 h-auto w-full object-cover"
                         />
+                        )}
                         {/* Nút trên ảnh: vị trí theo % ảnh (viTri), cỡ theo chiều rộng ảnh (vw) */}
                         {b.nut && <NutTrenAnh nut={b.nut} hien={i === hienTai} />}
                     </div>

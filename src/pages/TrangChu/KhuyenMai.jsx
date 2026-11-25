@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import bannerKhuyenMai from '../../assets/banner-khuyen-mai.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
 import TheMau from '../../components/sanpham/TheMau';
+import { chaoGiangSinh } from '../../utils/amThanhGiangSinh';
 import { useDonHang } from '../../context/DonHangContext';
 import { chuTren, docSuaGoc, moc, nenKhoi, useSuKienKM } from '../../data/suKienKM';
 import { laBlackFriday, laDacBiet, soSanhBanChay, thoiGianBlackFriday, thoiGianSieuSale } from '../../utils/nhanMau';
@@ -72,6 +73,8 @@ const tuSuKienTuTao = (k) => {
         batDau,
         het: ketThuc,
         locMau: (m) => (k.dsMau ?? []).includes(m.id),
+        // "Xem tất cả" → trang Mẫu website lọc sẵn sự kiện này (Giáng Sinh bật luôn chế độ Giáng Sinh)
+        link: k.id === 'sk-giang-sinh' ? '/mau-website?uudai=giangSinh' : `/mau-website?uudai=${k.id}`,
         tuTao: true,
         mau: { khung: '', tabChon: '', oSo: '', nut: '' },
         kieu: { khung: { background: nenKhoi(k.mauNen) }, chon, nut: chon },
@@ -130,14 +133,13 @@ function KhuyenMai({ chon, onChon }) {
     const { mauCoLuotBan } = useDonHang();
     const [luc] = useState(() => Date.now());
     const suKienTuTao = useSuKienKM();
-    const [moRong, setMoRong] = useState(false); // bấm "Xem tất cả" thì hiện hết mẫu ngay tại đây (bấm banner mới sang trang Mẫu website)
 
     const dsConHan = [...laySuKienCoSan(), ...suKienTuTao.filter((k) => !k.tat).map(tuSuKienTuTao)].filter((s) => luc <= s.het);
     if (dsConHan.length === 0) return null;
     const suKien = dsConHan.find((s) => s.id === chon) ?? dsConHan[0];
 
     const tatCaMau = mauCoLuotBan.filter(suKien.locMau).sort(soSanhBanChay);
-    const mauHien = moRong ? tatCaMau : tatCaMau.slice(0, 4);
+    const mauHien = tatCaMau.slice(0, 4);
 
     return (
         <section id="khuyen-mai" className="scroll-mt-menu">
@@ -146,7 +148,7 @@ function KhuyenMai({ chon, onChon }) {
                 {/* Dải tiêu đề: bóng ở đáy để tách khỏi banner. Tab sự kiện bên trái, đếm ngược bên phải (điện thoại thì xếp chồng) */}
                 <div className="relative z-10">
                     <div className="mx-auto max-w-trang px-trang">
-                    <div className="flex flex-col items-center gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:justify-between">
+                    <div className="flex flex-col items-center gap-3 px-4 py-6 sm:px-6 lg:flex-row lg:justify-between">
                         <h2 className="sr-only">Sự kiện khuyến mãi</h2>
                         <div role="group" aria-label="Chọn sự kiện" className="flex rounded-full bg-black/25 p-1">
                             {dsConHan.map((s) => (
@@ -155,7 +157,6 @@ function KhuyenMai({ chon, onChon }) {
                                     type="button"
                                     onClick={() => {
                                         onChon(s.id);
-                                        setMoRong(false);
                                     }}
                                     aria-pressed={s.id === suKien.id}
                                     style={s.id === suKien.id ? s.kieu?.chon : undefined}
@@ -192,17 +193,17 @@ function KhuyenMai({ chon, onChon }) {
                     </div>
                 </div>
 
-                {/* Mọi sự kiện: bấm thì hiện hết mẫu ngay trong khung này, bấm lại để thu gọn */}
+                {/* Mọi sự kiện: "Xem tất cả" sang trang Mẫu website, lọc sẵn đúng sự kiện (khung này chỉ hiện 4 mẫu) */}
                 {tatCaMau.length > 4 && (
                     <div className="mt-8 text-center">
-                        <button
-                            type="button"
-                            onClick={() => setMoRong(!moRong)}
+                        <Link
+                            to={suKien.link ?? '/mau-website'}
+                            onClick={() => suKien.id === 'sk-giang-sinh' && chaoGiangSinh()}
                             style={suKien.kieu?.nut}
                             className={`inline-flex items-center gap-2 rounded-xl px-10 py-3 font-bold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${suKien.tuTao ? 'hover:brightness-110' : `bg-gradient-to-r ${suKien.mau.nut}`}`}
                         >
-                            {moRong ? 'Thu gọn' : `Xem tất cả ${tatCaMau.length} mẫu`}
-                        </button>
+                            Xem tất cả {tatCaMau.length} mẫu →
+                        </Link>
                     </div>
                 )}
             </div>

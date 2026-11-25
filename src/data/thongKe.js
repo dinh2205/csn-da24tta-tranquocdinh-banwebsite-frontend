@@ -111,8 +111,9 @@ export const tinhThongKe = (soNgay, donThat) => {
 export const layKhachHang = (donThat, taiKhoan) => {
     const theoEmail = new Map();
     [...layDonHang(donThat, taiKhoan)].reverse().forEach((d) => {
-        const k = theoEmail.get(d.email) ?? { email: d.email, hoTen: d.tenKhach, soDon: 0, tongChi: 0, ganNhat: null, coTaiKhoan: false };
+        const k = theoEmail.get(d.email) ?? { email: d.email, hoTen: d.tenKhach, soDon: 0, soMau: 0, tongChi: 0, ganNhat: null, coTaiKhoan: false };
         k.soDon += 1;
+        if (!d.quaTang) k.soMau += d.items.length; // số mẫu đã mua (không tính mẫu được tặng) → khách thân thiết
         k.tongChi += d.tong;
         k.ganNhat = d.ngay;
         k.dauTien ??= d.ngay; // đơn đầu tiên = "khách từ" (duyệt từ đơn cũ nhất)
@@ -121,8 +122,8 @@ export const layKhachHang = (donThat, taiKhoan) => {
     taiKhoan
         .filter((t) => t.vaiTro !== 'admin')
         .forEach((t) => {
-            const k = theoEmail.get(t.email) ?? { email: t.email, soDon: 0, tongChi: 0, ganNhat: null };
-            theoEmail.set(t.email, { ...k, hoTen: t.hoTen, sdt: t.sdt, anh: t.anh, coTaiKhoan: true });
+            const k = theoEmail.get(t.email) ?? { email: t.email, soDon: 0, soMau: 0, tongChi: 0, ganNhat: null };
+            theoEmail.set(t.email, { ...k, hoTen: t.hoTen, sdt: t.sdt, anh: t.anh, ngaySinh: t.ngaySinh, xacMinhNgaySinh: t.xacMinhNgaySinh, minhChung: t.minhChung, ngayTao: t.ngayTao, testSinhNhat: t.testSinhNhat, coTaiKhoan: true });
         });
     return [...theoEmail.values()].sort((a, b) => (b.ganNhat ?? '').localeCompare(a.ganNhat ?? ''));
 };

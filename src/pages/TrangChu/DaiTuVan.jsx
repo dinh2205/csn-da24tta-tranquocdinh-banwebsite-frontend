@@ -17,10 +17,10 @@ function DaiTuVan() {
                 src={nhanVien}
                 alt="Nhân viên tư vấn Website Design"
                 loading="lazy"
-                className="nv-nhun pointer-events-none absolute bottom-4 right-[6%] hidden h-[92%] max-h-[30rem] w-auto object-contain object-bottom md:block lg:right-[9%]"
+                className="nv-nhun pointer-events-none absolute bottom-4 right-[6%] hidden h-[80%] max-h-[30rem] w-auto object-contain object-bottom md:block lg:right-[9%]"
             />
             {/* Bong bóng chat cạnh 2 nhân viên: lời chào + nút "Chat ngay" mở khung chat (moChat). Lơ lửng nhẹ, lệch nhịp với ảnh */}
-            <div className="bong-noi absolute right-[calc(6%+22rem)] top-[16%] z-10 hidden xl:block">
+            <div className="bong-noi absolute right-[calc(6%+22rem)] top-[26%] z-10 hidden xl:block">
                 <div className="relative rounded-2xl rounded-br-sm bg-white px-4 py-3 ring-2 ring-[#bbf7d0]">
                     <p className="whitespace-nowrap text-sm font-bold text-[#14532d]">Hỏi tụi mình nhé! 👋</p>
                     <p className="whitespace-nowrap text-xs text-slate-500">Trả lời trong vài phút · 8h – 22h</p>
@@ -49,7 +49,7 @@ function DaiTuVan() {
             <Hoa className="bottom-4 right-[12%] h-5 w-5" />
             <Choi className="bottom-0 right-[2%] h-16 w-16 sm:h-20 sm:w-20" />
 
-            <div className="relative mx-auto max-w-trang px-trang pb-20 pt-10 sm:pb-24 lg:pt-12">
+            <div className="relative mx-auto max-w-trang px-trang pb-20 pt-16 sm:pb-24 sm:pt-20">
                 <div className="max-w-3xl xl:max-w-[42%]">
                     <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#15803d] ring-2 ring-[#bbf7d0]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden="true" />

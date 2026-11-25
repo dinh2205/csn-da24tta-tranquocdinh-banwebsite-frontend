@@ -142,7 +142,8 @@ export const apGiaSuKien = (ds, bayGio = Date.now()) => {
         const nhan = { id: sk.id, ten: sk.ten, anhNhan: sk.anhNhan, mauThe: sk.mauThe, mauNhan: sk.mauNhan, sapDienRa: !dangDienRa(sk, bayGio) };
         const giaDaNghi = m.giaDaNghi ?? { gia: m.gia, giaGoc: m.giaGoc };
         if (nhan.sapDienRa) return { ...m, gia: goc, giaGoc: null, suKienTuTao: nhan, giaDaNghi };
-        const giam = Math.min(100, Math.max(0, Number(sk.giam) || 0));
+        // giamTheoMau: (tùy chọn) mức giảm riêng từng mẫu, vd Giáng Sinh giảm 20–50%; không có thì dùng giam chung
+        const giam = Math.min(100, Math.max(0, Number(sk.giamTheoMau?.[m.id] ?? sk.giam) || 0));
         if (!giam) return { ...m, gia: goc, giaGoc: null, suKienTuTao: nhan, giaDaNghi };
         // giaDaNghi: giá đã khai báo, để form sửa mẫu ở trang quản trị không lưu nhầm giá sự kiện
         return { ...m, giaGoc: goc, gia: Math.round((goc * (100 - giam)) / 100 / 1000) * 1000, suKienTuTao: nhan, giaDaNghi: m.giaDaNghi ?? { gia: m.gia, giaGoc: m.giaGoc } };

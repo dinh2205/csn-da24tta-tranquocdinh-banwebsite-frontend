@@ -24,7 +24,7 @@ function DaiAnh({ cuonToi, suKien, src, alt, width, height, onChonSuKien, classN
   return (
     // Link đứng yên để nhận chuột, chỉ khung ảnh bên trong nhích lên: chuột ở sát mép không bị rơi ra ngoài nên không giật
     <a href={`#${cuonToi}`} onClick={cuon} className={`group relative block ${className}`}>
-      <span className="relative block overflow-hidden rounded-md transition-[translate] duration-300 ease-out will-change-[translate] group-hover:-translate-y-1 lg:absolute lg:inset-0">
+      <span className="relative block overflow-hidden rounded-xl transition-[translate] duration-300 ease-out will-change-[translate] group-hover:-translate-y-1 lg:absolute lg:inset-0">
         <img src={src} alt={alt} width={width} height={height} loading="lazy" className="block h-auto w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
       </span>
     </a>
@@ -33,7 +33,7 @@ function DaiAnh({ cuonToi, suKien, src, alt, width, height, onChonSuKien, classN
 
 // Khung hình CSS cho băng cuộn: banner thứ i đứng yên DUNG giây ở vị trí -i, rồi trượt TRUOT giây lên vị trí -(i+1).
 // Hết vòng ở vị trí -n (đang hiện 3 bản sao đầu, giống hệt vị trí 0) nên lặp lại liền mạch
-const viTri = (k) => `transform:translateY(calc(-${k} * (var(--o) + 0.75rem)))`;
+const viTri = (k) => `transform:translateY(calc(-${k} * (var(--o) + 1rem)))`;
 const taoKhungHinh = (n) => {
   const vong = n * (DUNG + TRUOT);
   const cacMoc = Array.from({ length: n }, (_, i) => {
@@ -65,7 +65,7 @@ function UuDaiNhanh({ onChonSuKien }) {
     <>
       {/* Máy tính bảng / điện thoại (và máy tính khi chỉ có 3 banner): lưới 3 ô theo tỉ lệ ảnh như cũ */}
       <div
-        className={`grid gap-3 sm:grid-cols-[4.19fr_3.24fr_3.19fr] lg:grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.293fr)_minmax(0,1.313fr)] ${cuon ? 'lg:hidden' : ''}`}
+        className={`grid gap-4 sm:grid-cols-[4.19fr_3.24fr_3.19fr] lg:grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.293fr)_minmax(0,1.313fr)] ${cuon ? 'lg:hidden' : ''}`}
       >
         {coSan.map((b, i) => (
           <DaiAnh key={i} {...b} onChonSuKien={onChonSuKien} />
@@ -74,9 +74,9 @@ function UuDaiNhanh({ onChonSuKien }) {
 
       {/* Máy tính, hơn 3 banner: băng dọc tự cuộn lên, mỗi ô cao 1/3 cột (trừ khe) */}
       {cuon && (
-        <div className="khung-uu-dai relative hidden overflow-hidden lg:block" style={{ '--o': 'calc((100% - 1.5rem) / 3)' }}>
+        <div className="khung-uu-dai relative hidden overflow-hidden lg:block" style={{ '--o': 'calc((100% - 2rem) / 3)' }}>
           <style>{`@keyframes bang-uu-dai{${css}} .bang-uu-dai{animation:bang-uu-dai ${vong}s ease-in-out infinite} @media (prefers-reduced-motion:reduce){.bang-uu-dai{animation:none}}`}</style>
-          <div className="bang-uu-dai absolute inset-x-0 top-0 flex h-full flex-col gap-3">
+          <div className="bang-uu-dai absolute inset-x-0 top-0 flex h-full flex-col gap-4">
             {/* Thêm 3 bản sao ở cuối để vòng lặp liền mạch */}
             {[...tatCa, ...tatCa.slice(0, 3)].map((b, i) => (
               <DaiAnh key={i} {...b} onChonSuKien={onChonSuKien} className="h-(--o) flex-none" />

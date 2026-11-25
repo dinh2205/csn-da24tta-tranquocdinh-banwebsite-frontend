@@ -136,6 +136,11 @@ function BoSuuTapMoi() {
                 </ul>
                 </div>
             </div>
+            {/* Mép đồi cỏ lượn sóng thò xuống nền trời của dải tư vấn bên dưới: 2 lớp (xanh đậm phía sau, cùng màu đáy phía trước) để 2 phần nối mềm, không bị cắt ngang */}
+            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] h-8 w-full sm:h-12" aria-hidden="true">
+                <path d="M0 0H1440V30C1320 54 1200 22 1080 38C960 54 840 26 720 42C600 58 480 24 360 40C240 56 120 28 0 44Z" fill="#16a34a" />
+                <path d="M0 0H1440V18C1300 42 1180 10 1040 26C900 42 780 12 640 28C500 44 380 14 240 30C140 40 60 22 0 30Z" fill="#22c55e" />
+            </svg>
         </section>
     );
 }

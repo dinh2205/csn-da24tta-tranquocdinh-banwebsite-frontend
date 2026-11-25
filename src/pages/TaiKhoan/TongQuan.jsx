@@ -10,6 +10,8 @@ import { tinhTienDon } from '../../data/donHang';
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import MauDaMua from './MauDaMua';
 import TheDiemThuong from './TheDiemThuong';
+import { SU_KIEN_MO_CHON_QUA, SU_KIEN_MO_THIEP } from '../../components/chung/ThiepQua';
+import { GIA_MAU_QUA, GIAM_SINH_NHAT, MOC_CHI_TIEU, nhanVoucherSinhNhat, quaConNo } from '../../data/quaTang';
 import PosterLienHe from './PosterLienHe';
 import bannerUuDaiNgang from '../../assets/banner-mau-website.webp';
 import anhDonHang from '../../assets/tai-khoan/don-hang.svg';
@@ -34,12 +36,47 @@ const MAU_TRANG_TRI = ['WSVanHoa', 'KhoaHocIelt', 'LDNuocNgot', 'LDBacSi', 'GTca
 // mã đơn | ngày | sản phẩm (co giãn) | tổng tiền | trạng thái
 const COT_BANG = 'sm:grid-cols-[8.5rem_5.5rem_minmax(0,1fr)_6.5rem_7.5rem]';
 
+// Dải nhắc quà (giống thanh THÔNG BÁO đầu web): nhãn navy + mũi nhọn vàng / xanh, nền gradient theo loại quà,
+// tiêu đề chữ in nghiêng đậm, mô tả nghiêng nhạt, nút chữ vàng có gạch chân + mũi tên
+function DaiNhacQua({ nhan, icon, nen, tieuDe, noiDung, nut, onBam }) {
+    return (
+        <div className={`relative flex items-stretch overflow-hidden rounded-xl bg-linear-to-r text-white shadow-md ${nen}`}>
+            <span className="pointer-events-none absolute -top-4 bottom-[-1rem] left-[45%] w-[3px] rotate-[24deg] bg-white/40 shadow-[0_0_10px_2px_rgba(255,255,255,0.35)]" aria-hidden="true" />
+            <span className="pointer-events-none absolute -top-4 bottom-[-1rem] left-[47%] w-20 rotate-[24deg] bg-linear-to-r from-white/10 to-transparent" aria-hidden="true" />
+            {/* Nhãn trái */}
+            <span className="flex flex-none items-center gap-2 bg-[#08245e] pl-4 pr-3">
+                <span className="text-lg" aria-hidden="true">{icon}</span>
+                <span className="hidden whitespace-nowrap text-sm font-black uppercase tracking-wider sm:inline">{nhan}</span>
+            </span>
+            <span className="relative -ml-px w-9 flex-none" aria-hidden="true">
+                <span className="absolute inset-y-0 left-0 w-5 bg-[#08245e] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%)]" />
+                <span className="absolute inset-y-0 left-2 w-5 bg-[#f7b733] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%,60%_50%)]" />
+                <span className="absolute inset-y-0 left-[1.1rem] w-5 bg-[#38b6ff] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%,60%_50%)]" />
+            </span>
+            {/* Nội dung + nút */}
+            <div className="relative flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-1 py-3 pr-5">
+                <p className="text-sm font-black uppercase italic tracking-wide drop-shadow-[0_1px_6px_rgba(8,47,120,0.5)] sm:text-base">{tieuDe}</p>
+                <p className="text-sm italic text-white/90">{noiDung}</p>
+                <button type="button" onClick={onBam} className="group ml-auto inline-flex flex-none items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-300 px-4 py-1.5 text-sm font-extrabold text-[#08245e] shadow-[0_4px_0_#b45309] transition hover:bg-amber-200 active:translate-y-0.5 active:shadow-none">
+                    {nut}
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    );
+}
+
 // Tài khoản → Tổng quan (/tai-khoan). Máy tính lớn (xl): 2 cột, nội dung chính bên trái, hồ sơ + ưu đãi bên phải
 function TongQuan() {
     const { user } = useTaiKhoan();
     const { donCuaToi } = useDonHang();
     const { dsYeuThich } = useYeuThich();
     const { khuRong } = useOutletContext();
+    // Voucher sinh nhật năm nay còn hạn, chưa dùng: hiện dải hồng nhắc mã + nút mở lại thiệp
+    const vCo = nhanVoucherSinhNhat(user); // chỉ trả voucher hợp lệ (ngày sinh đặt đủ lâu)
+    const vSN = vCo && !vCo.daDung && new Date() <= new Date(`${vCo.hetHan}T23:59:59`) ? vCo : null;
 
     // Số liệu tính từ đơn hàng + yêu thích của tài khoản
     const soMauDaMua = donCuaToi.reduce((tong, d) => tong + d.items.length, 0);
@@ -72,6 +109,29 @@ function TongQuan() {
         // Màn nhỏ: xếp 1 cột, thẻ hồ sơ lên đầu (order-first), banner xuống cuối
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_17rem] xl:grid-rows-[auto_1fr_auto]">
             <div className="min-w-0 space-y-6 xl:row-span-3 xl:flex xl:flex-col xl:gap-6 xl:space-y-0">
+                {/* Dải nhắc quà kiểu thanh THÔNG BÁO đầu web: nhãn tối có mũi nhọn 3 màu bên trái, nền gradient, chữ nghiêng đậm, nút chữ vàng gạch chân */}
+                {quaConNo(donCuaToi, user.email) > 0 && (
+                    <DaiNhacQua
+                        nhan="Quà tặng"
+                        icon="🎁"
+                        nen="from-[#16a34a] via-[#15803d] to-[#166534]"
+                        tieuDe="Quà tri ân chưa nhận"
+                        noiDung={`Chọn 1 mẫu giá tới ${dinhDangGia(GIA_MAU_QUA)} miễn phí`}
+                        nut="Chọn quà ngay"
+                        onBam={() => window.dispatchEvent(new Event(SU_KIEN_MO_CHON_QUA))}
+                    />
+                )}
+                {vSN && (
+                    <DaiNhacQua
+                        nhan="Sinh nhật"
+                        icon="🎂"
+                        nen="from-[#db2777] via-[#c026d3] to-[#7c3aed]"
+                        tieuDe={`Mã ${vSN.ma} · Giảm ${GIAM_SINH_NHAT}%`}
+                        noiDung={`Cho 1 mẫu website · Dùng đến ${dinhDangNgay(vSN.hetHan)}`}
+                        nut="Xem thiệp"
+                        onBam={() => window.dispatchEvent(new Event(SU_KIEN_MO_THIEP))}
+                    />
+                )}
                 {/* 1. LỜI CHÀO: nền vẽ bằng CSS (không dùng ảnh): navy → xanh dương, quầng sáng xanh ngọc, lưới chấm,
                     bên phải là 6 cửa sổ trình duyệt hiển thị mẫu website xếp nghiêng (ẩn trên điện thoại) */}
                 <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b1f4d] via-[#123a9c] to-[#1d6fe0] p-6 shadow-lg shadow-blue-900/20 sm:p-10">
@@ -242,7 +302,15 @@ function TongQuan() {
                     <AnhDaiDien user={user} className="h-14 w-14 text-xl" />
                     <div className="min-w-0 flex-1">
                         <p className="font-bold text-white">{user.hoTen}</p>
-                        <span className="mt-1 inline-block rounded-full bg-cyan-400/15 px-2.5 py-0.5 text-xs font-semibold text-cyan-300">Thành viên</span>
+                        {/* Hạng: tổng chi tiêu từ MOC_CHI_TIEU (3,5 triệu) là VIP (nhãn vàng); chưa đủ thì Thành viên + còn bao nhiêu để lên VIP */}
+                        {tongChi >= MOC_CHI_TIEU ? (
+                            <span className="mt-1 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-linear-to-r from-amber-300 to-yellow-400 px-2.5 py-0.5 text-xs font-extrabold text-amber-950 shadow-[0_0_12px_rgb(251_191_36/0.5)]">VIP</span>
+                        ) : (
+                            <>
+                                <span className="mt-1 inline-block rounded-full bg-cyan-400/15 px-2.5 py-0.5 text-xs font-semibold text-cyan-300">Thành viên</span>
+                                <span className="mt-1 block text-[11px] text-blue-200/80">Còn {dinhDangGia(MOC_CHI_TIEU - tongChi)} để lên VIP</span>
+                            </>
+                        )}
                     </div>
                     <Link to="/tai-khoan/thong-tin" aria-label="Sửa hồ sơ" className="rounded-lg p-1.5 text-cyan-300 transition hover:bg-white/10">
                         <Icon d={ICON.but} />

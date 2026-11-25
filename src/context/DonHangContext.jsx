@@ -5,6 +5,7 @@ import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, kiemTraThanhToan, lay
 import { doc, ghi } from '../utils/luuTru';
 import { useDongBo } from '../utils/useDongBo';
 import { useTaiKhoan } from './TaiKhoanContext';
+import { DON_CO_SAN, taoDonQua } from '../data/quaTang';
 
 // Đơn hàng đã thanh toán của mọi tài khoản, lưu chung 1 khóa; mỗi đơn ghi email người mua.
 //   wd_don_hang: [{ ma, email, ngay, items: [{ id, gia }], maGiam, giamGia, nguoiMua: { hoTen, sdt, ghiChu }, trangThai, ngayXacNhan }]
@@ -27,7 +28,9 @@ const homNay = () => {
 
 export function DonHangProvider({ children }) {
     const { user, laAdmin } = useTaiKhoan();
-    const [tatCaDon, setTatCa] = useState(() => doc(KHOA_DON, []));
+    const [donLuu, setTatCa] = useState(() => doc(KHOA_DON, []));
+    // Gộp thêm đơn có sẵn của khách mẫu (data/quaTang.js: DON_CO_SAN) – chỉ đọc, không ghi vào localStorage
+    const tatCaDon = [...DON_CO_SAN, ...donLuu];
     // Admin xác nhận ở tab khác thì đơn của khách tự cập nhật
     useDongBo(KHOA_DON, SU_KIEN_DON, () => setTatCa(doc(KHOA_DON, [])));
     const tatCa = tatCaDon.filter(daThanhToan);
@@ -173,7 +176,14 @@ export function DonHangProvider({ children }) {
         ghi(KHOA_DANH_GIA, moi);
     };
 
-    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia }}>{children}</DonHangContext.Provider>;
+    // Khách thân thiết nhận 1 mẫu quà (đơn 0 đ, xem data/quaTang.js). Trả về mã đơn quà
+    const tangMau = (email, hoTen, mau) => {
+        const don = taoDonQua(email, hoTen, mau);
+        luuDon([...doc(KHOA_DON, []), don]);
+        return don.ma;
+    };
+
+    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia, tangMau }}>{children}</DonHangContext.Provider>;
 }
 
 export const useDonHang = () => useContext(DonHangContext);

@@ -16,6 +16,7 @@ import { layBannerDanhMuc } from '../MauWeb/bannerDanhMuc';
 import mauWeb from '../../data/mauWeb';
 import { chuongTrinhNoiBat } from '../../utils/chuongTrinhKM';
 import { THE } from './mauQuanTri';
+import HopXacNhan from '../../components/chung/HopXacNhan';
 import HeroTongQuan from '../../components/quantri/HeroTongQuan';
 import BangXepHang3D from '../../components/quantri/BangXepHang3D';
 
@@ -858,10 +859,14 @@ function YeuCauLienHe() {
     const chonHet = hien.length > 0 && chonHien.length === hien.length;
     const doiChon = (ma) => setChon(chon.includes(ma) ? chon.filter((m) => m !== ma) : [...chon, ma]);
     const soLanGui = ds.reduce((m, x) => ({ ...m, [x.sdt]: (m[x.sdt] ?? 0) + 1 }), {});
-    const xoaDaChon = () => {
-        if (!window.confirm(`Xóa ${chonHien.length} yêu cầu đã chọn?`)) return;
-        xoaNhieuLienHe(chonHien);
-        setChon([]);
+    // Mọi thao tác xóa đều hỏi lại bằng hộp xác nhận: canXoa = danh sách mã cần xóa
+    const [canXoa, setCanXoa] = useState(null);
+    const xoaDaChon = () => setCanXoa(chonHien);
+    const xacNhanXoa = () => {
+        if (canXoa.length === 1) xoaLienHe(canXoa[0]);
+        else xoaNhieuLienHe(canXoa);
+        setChon(chon.filter((m) => !canXoa.includes(m)));
+        setCanXoa(null);
     };
     return (
         <section className={`min-w-0 p-5 sm:p-6 ${THE}`}>
@@ -965,7 +970,7 @@ function YeuCauLienHe() {
                                                 >
                                                     {xong ? '✓ Đã liên hệ' : 'Mới · Đánh dấu đã liên hệ'}
                                                 </button>
-                                                <button type="button" onClick={() => xoaLienHe(x.ma)} aria-label={`Xóa yêu cầu ${x.ma}`} title="Xóa yêu cầu" className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-500">
+                                                <button type="button" onClick={() => setCanXoa([x.ma])} aria-label={`Xóa yêu cầu ${x.ma}`} title="Xóa yêu cầu" className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-500">
                                                     <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" className="h-4 w-4" />
                                                 </button>
                                             </span>
@@ -1001,6 +1006,17 @@ function YeuCauLienHe() {
                         </div>
                     )}
                 </div>
+            )}
+
+            {canXoa && (
+                <HopXacNhan
+                    nguyHiem
+                    tieuDe={canXoa.length > 1 ? `Xóa ${canXoa.length} yêu cầu?` : `Xóa yêu cầu ${canXoa[0]}?`}
+                    noiDung={canXoa.length > 1 ? 'Các yêu cầu đã chọn sẽ bị xóa khỏi danh sách và không khôi phục được.' : 'Yêu cầu liên hệ này sẽ bị xóa khỏi danh sách và không khôi phục được.'}
+                    nutXacNhan="Xóa"
+                    onXacNhan={xacNhanXoa}
+                    onHuy={() => setCanXoa(null)}
+                />
             )}
 
             {/* KHUNG CHI TIẾT: bấm 1 dòng → hiện đầy đủ thông tin (ghi chú dài không bị cắt) + gọi / email / đánh dấu / xóa */}
@@ -1045,7 +1061,7 @@ function YeuCauLienHe() {
                             >
                                 {dangXem.trangThai === 'da-lien-he' ? '✓ Đã liên hệ' : 'Đánh dấu đã liên hệ'}
                             </button>
-                            <button type="button" onClick={() => { xoaLienHe(dangXem.ma); setXem(null); }} className="ml-auto rounded-xl px-3 py-2 text-sm font-bold" style={{ color: '#dc2626' }}>Xóa</button>
+                            <button type="button" onClick={() => { setCanXoa([dangXem.ma]); setXem(null); }} className="ml-auto rounded-xl px-3 py-2 text-sm font-bold" style={{ color: '#dc2626' }}>Xóa</button>
                         </div>
                     </div>
                 </div>

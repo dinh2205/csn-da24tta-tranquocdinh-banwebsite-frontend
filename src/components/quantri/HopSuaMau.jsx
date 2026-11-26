@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import HopXacNhan from '../chung/HopXacNhan';
 import { loaiList, mauList, nganhList } from '../../data/danhmuc';
 import { suaMau, themMau } from '../../data/quanLyMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
@@ -185,6 +186,8 @@ function HopSuaMau({ mau, onDong, onXong }) {
   const doiTrang = (khoa, thayDoi) => setCacTrang((ds) => ds.map((t) => (t.khoa === khoa ? { ...t, ...thayDoi } : t)));
   const themTrang = () => setCacTrang((ds) => [...ds, { khoa: Date.now(), ten: '', anh: '' }]);
   const boTrang = (khoa) => setCacTrang((ds) => ds.filter((t) => t.khoa !== khoa));
+  // Hỏi lại trước khi xóa 1 trang trong danh sách trang của mẫu
+  const [canBoTrang, setCanBoTrang] = useState(null);
   const doiCho = (i, huong) =>
     setCacTrang((ds) => {
       const moi = [...ds];
@@ -249,6 +252,16 @@ function HopSuaMau({ mau, onDong, onXong }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onDong()}>
+      {canBoTrang && (
+        <HopXacNhan
+          nguyHiem
+          tieuDe="Xóa trang này?"
+          noiDung={`Trang "${canBoTrang.ten || 'chưa đặt tên'}" và ảnh của trang sẽ bị bỏ khỏi mẫu khi bạn lưu.`}
+          nutXacNhan="Xóa trang"
+          onXacNhan={() => { boTrang(canBoTrang.khoa); setCanBoTrang(null); }}
+          onHuy={() => setCanBoTrang(null)}
+        />
+      )}
       <form role="dialog" aria-modal="true" aria-labelledby="tieu-de-sua-mau" onSubmit={luu} noValidate className="tb-truot flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-slate-50 shadow-2xl">
         {/* ĐẦU HỘP */}
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
@@ -382,7 +395,7 @@ function HopSuaMau({ mau, onDong, onXong }) {
                       <button type="button" disabled={i === cacTrang.length - 1} onClick={() => doiCho(i, 1)} aria-label="Đưa ra sau" className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-slate-700 disabled:opacity-30">
                         <Icon d="M9 18l6-6-6-6" className="h-4 w-4" />
                       </button>
-                      <button type="button" onClick={() => boTrang(t.khoa)} aria-label={`Xóa trang ${t.ten || i + 1}`} className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-red-600">
+                      <button type="button" onClick={() => setCanBoTrang(t)} aria-label={`Xóa trang ${t.ten || i + 1}`} className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-red-600">
                         <Icon d={IC.xoa} className="h-4 w-4" />
                       </button>
                     </div>

@@ -7,12 +7,17 @@ import ThongBaoGioHang from '../components/chung/ThongBaoGioHang'
 import NutLenDau from '../components/chung/NutLenDau'
 import KhungChat from '../components/chung/KhungChat'
 import ThiepQua from '../components/chung/ThiepQua'
+import TuyetRoi from '../components/giangsinh/TuyetRoi'
+import { useCheDoNoel } from '../utils/cheDoNoel'
 
 function MainLayout() {
+  // Bật chế độ Noel (công tắc cạnh logo): tuyết rơi ở mọi trang
+  const noel = useCheDoNoel()
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
       {/* Đặt trước nội dung trang để chạy trước */}
       <CuonTrang />
+      {noel && <TuyetRoi chung />}
       {/* Dải thông báo sự kiện, nằm trên thanh menu (cuộn trang thì trôi đi, menu vẫn dính trên cùng) */}
       <DaiThongBao />
       <Header />

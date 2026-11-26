@@ -837,7 +837,9 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !i
 
 /* ===== CHẾ ĐỘ GIÁNG SINH (trang Mẫu website ?giang-sinh=1 – KhuLocMau.jsx) ===== */
 /* Tuyết rơi: rơi thẳng + lắc ngang (--lac) */
-.tuyet-roi { animation-name: tuyet-roi; animation-timing-function: linear; animation-iteration-count: infinite; text-shadow: 0 0 3px rgb(148 163 184 / 0.9); }
+.tuyet-roi { animation-name: tuyet-roi; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; text-shadow: 0 0 3px rgb(148 163 184 / 0.9); }
+/* Điện thoại: chỉ hiện nửa số bông tuyết cho nhẹ máy */
+@media (max-width: 767px) { .tuyet-roi:nth-child(2n) { display: none; } }
 @keyframes tuyet-roi {
   0% { transform: translate(0, -2rem) rotate(0); }
   50% { transform: translate(var(--lac), 50vh) rotate(180deg); }

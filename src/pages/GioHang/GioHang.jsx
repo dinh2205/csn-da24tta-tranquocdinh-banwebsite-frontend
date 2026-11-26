@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TruongNhap from '../../components/bieumau/TruongNhap';
 import HopXacNhan from '../../components/chung/HopXacNhan';
@@ -15,8 +15,10 @@ import { doc, ghi } from '../../utils/luuTru';
 import { danhDauDaDung } from '../../utils/voucherDiem';
 import { dungMaSinhNhat } from '../../data/quaTang';
 import ThanhBuoc from './ThanhBuoc';
+import TuyetRoi from '../../components/giangsinh/TuyetRoi';
+import { useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
+import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
-import anhGioTrong from '../../assets/gio-hang-trong.svg';
 import TomTatDon from './TomTatDon';
 import ThanhCong from './ThanhCong';
 import MoiDangNhap from './MoiDangNhap';
@@ -71,7 +73,7 @@ function GioHang() {
     const [maDung, setMaDung] = useState(null);
     const [baoMa, setBaoMa] = useState(null);
 
-    // Giá mẫu đắt nhất đang chọn (voucher sinh nhật giảm 75% cho 1 mẫu này)
+    // Giá mẫu đắt nhất đang chọn (dùng cho mã giảm giá cần giá mẫu đắt nhất)
     const giaMax = Math.max(0, ...daChon.map((m) => m.gia));
     // Kiểm tra lại mã mỗi lần đổi mẫu được chọn (vd đang dùng COMBO20 mà bỏ chọn còn 1 mẫu): hết hợp lệ thì tự gỡ và báo lý do
     const kqMa = maDung ? kiemTraMa(maDung, { tamTinh, soMau: daChon.length, email: user?.email, giaMax }) : null;
@@ -131,9 +133,15 @@ function GioHang() {
         if (giamGia > 0 && kqMa?.voucherSinhNhat) dungMaSinhNhat(user.email, maDung, ma);
         xoaNhieu(daChon.map((m) => m.id));
         setCanXacNhan(null);
-        setDonDaTao({ ma, tong: tongCong, maGiam: giamGia > 0 ? maDung : null, giamGia, choXacNhan: !daTra });
+        setDonDaTao({ ma, tong: tongCong, maGiam: giamGia > 0 ? maDung : null, giamGia, choXacNhan: !daTra, giangSinh });
         setMaDung(null);
     };
+
+    // Giỏ có mẫu đang giảm giá Giáng Sinh: cả trang thanh toán đổi tông Giáng Sinh (tuyết rơi, nền đỏ – xanh thông, nhạc Jingle Bells + nút loa)
+    // hoặc đang bật chế độ Noel chung (công tắc cạnh logo)
+    const noel = useCheDoNoel();
+    const giangSinh = noel || items.some((m) => m.suKienTuTao?.id === 'sk-giang-sinh' && !m.suKienTuTao.sapDienRa);
+    useDauGiangSinh(giangSinh);
 
     if (donDaTao) return <ThanhCong don={donDaTao} />;
 
@@ -142,10 +150,8 @@ function GioHang() {
         return (
             <div className="flex min-h-[65vh] items-center justify-center bg-[#1c7fe8] bg-cover bg-center px-4 py-16 sm:px-6" style={{ backgroundImage: `url(${nenGioHang})` }}>
                 <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">
-                    {/* Hình giỏ hàng trống kiểu 3D (assets/gio-hang-trong.svg) thay icon nét mảnh */}
-                    <img src={anhGioTrong} alt="" width="200" height="170" className="mx-auto h-auto w-40 drop-shadow-md sm:w-44" />
 
-                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Giỏ hàng trống</h1>
+                    <h1 className="text-2xl font-extrabold text-slate-900">Giỏ hàng trống</h1>
                     <p className="mt-2 text-slate-500">Bạn chưa chọn mẫu website nào.</p>
                     <Link
                         to="/mau-website"
@@ -160,8 +166,10 @@ function GioHang() {
 
     return (
         // Nền ảnh xanh (16:9) tràn hết bề ngang, phủ kín cả trang
-        <div className="bg-[#1c7fe8] bg-cover bg-center" style={{ backgroundImage: `url(${nenGioHang})` }}>
-            <div className="mx-auto max-w-trang px-4 py-8 sm:px-6">
+        <div className={`bg-[#1c7fe8] bg-cover bg-center ${giangSinh ? 'gio-giang-sinh' : ''}`} style={giangSinh ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
+            {giangSinh && <TuyetRoi />}
+            {giangSinh && <NutNhacGiangSinh />}
+            <div className="relative mx-auto max-w-trang px-4 py-8 sm:px-6">
                 {/* 1. THANH BƯỚC */}
                 <ThanhBuoc buoc={buoc} nenToi />
 

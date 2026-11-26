@@ -7,6 +7,7 @@ import { loaiList } from '../../data/danhmuc';
 import { taoThongSo } from '../../data/chiTietMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laKhuyenMai, phanTramGiam } from '../../utils/nhanMau';
+import TrangTriTheGiangSinh from '../../components/giangsinh/TrangTriTheGiangSinh';
 
 function TraiTim({ dac }) {
     return (
@@ -35,21 +36,32 @@ function ThongTinMua({ mau }) {
 
     const tenLoai = loaiList.find((l) => l.id === mau.loai)?.ten;
     const coDemo = mau.demo && mau.demo !== '#';
+    const giangSinh = mau.suKienTuTao?.id === 'sk-giang-sinh' && !mau.suKienTuTao.sapDienRa;
 
     return (
         <aside className="lg:self-start">
-            {/* Tên + giá */}
-            <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">{tenLoai}</span>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">{mau.ten}</h1>
-            <p className="mt-2 text-slate-500">{mau.moTa}</p>
-            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <p className="text-3xl font-bold text-red-600">{dinhDangGia(mau.gia)}</p>
-                {laKhuyenMai(mau) && (
-                    <>
-                        <p className="text-lg text-slate-400 line-through">{dinhDangGia(mau.giaGoc)}</p>
-                        <span className="rounded-md bg-red-500 px-2 py-0.5 text-sm font-bold text-white">-{phanTramGiam(mau)}%</span>
-                    </>
+            {/* Tên + giá. Mẫu sự kiện Giáng Sinh: cả khối thành thẻ đỏ nhung có góc thông + kẹo gậy (cùng kiểu thẻ ở trang Mẫu website) */}
+            <div className={giangSinh ? 'than-giang-sinh ct-giang-sinh rounded-2xl p-5 shadow-[0_0_0_2px_#dc2626,0_14px_30px_-12px_rgb(127_29_29/0.55)]' : ''}>
+                {giangSinh && <TrangTriTheGiangSinh />}
+                {giangSinh && (
+                    <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#15803d] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white ring-2 ring-white/60">
+                        🎄 Ưu đãi Giáng Sinh · đến 26/12
+                    </p>
                 )}
+                <div>
+                    <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">{tenLoai}</span>
+                </div>
+                <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">{mau.ten}</h1>
+                <p className="mt-2 text-slate-500">{mau.moTa}</p>
+                <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <p className="text-3xl font-bold text-red-600">{dinhDangGia(mau.gia)}</p>
+                    {laKhuyenMai(mau) && (
+                        <>
+                            <p className="text-lg text-slate-400 line-through">{dinhDangGia(mau.giaGoc)}</p>
+                            <span className="rounded-md bg-red-500 px-2 py-0.5 text-sm font-bold text-white">-{phanTramGiam(mau)}%</span>
+                        </>
+                    )}
+                </div>
             </div>
 
             {/* Nút mua (đã mua / đã trong giỏ / thêm vào giỏ), xem NutThemGio.jsx */}

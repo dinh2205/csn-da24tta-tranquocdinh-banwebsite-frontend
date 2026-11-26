@@ -848,12 +848,12 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !i
 /* Nền trang: kem tuyết, hoa văn chấm đỏ – xanh thông mờ */
 .giang-sinh { background: radial-gradient(circle at 12px 12px, rgb(220 38 38 / 0.09) 2px, transparent 3px) 0 0 / 46px 46px, radial-gradient(circle at 35px 35px, rgb(21 128 61 / 0.09) 2px, transparent 3px) 0 0 / 46px 46px, linear-gradient(180deg, #fff7f5, #f0fdf4) !important; }
 /* Thẻ mẫu: viền đỏ, dải kẹo gậy sọc đỏ trắng trên đầu, thân trắng ngả hồng, bóng đỏ; rê chuột viền xanh thông */
-.giang-sinh .the-mau { position: relative; background: linear-gradient(180deg, #fff, #fff5f5) !important; box-shadow: 0 0 0 2px #dc2626, 0 10px 24px -12px rgb(127 29 29 / 0.55); border-radius: 0.75rem; }
-.giang-sinh .the-mau::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 7px; z-index: 5; background: repeating-linear-gradient(135deg, #dc2626 0 10px, #fff 10px 20px); }
-.giang-sinh .the-mau:hover { box-shadow: 0 0 0 2px #15803d, 0 14px 30px -12px rgb(21 128 61 / 0.6); }
+.the-mau.the-gs { position: relative; background: linear-gradient(180deg, #fff, #fff5f5) !important; box-shadow: 0 0 0 2px #dc2626, 0 10px 24px -12px rgb(127 29 29 / 0.55); border-radius: 0.75rem; }
+.the-mau.the-gs::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 7px; z-index: 5; background: repeating-linear-gradient(135deg, #dc2626 0 10px, #fff 10px 20px); }
+.the-mau.the-gs:hover { box-shadow: 0 0 0 2px #15803d, 0 14px 30px -12px rgb(21 128 61 / 0.6); }
 /* Giá tiền đỏ đậm hơn, tên mẫu xanh thông đậm */
-.giang-sinh .the-mau h3 a { color: #14532d; }
-.giang-sinh .the-mau h3 a:hover { color: #b91c1c; }
+.the-mau.the-gs h3 a { color: #14532d; }
+.the-mau.the-gs h3 a:hover { color: #b91c1c; }
 /* Tab lĩnh vực / nút chọn đang bật: đỏ Giáng Sinh thay xanh dương */
 .giang-sinh :is(.bg-blue-600, .bg-\[\#1863ff\]) { background-color: #b91c1c !important; }
 .giang-sinh :is(.text-blue-600, .text-\[\#1863ff\]) { color: #b91c1c !important; }
@@ -913,3 +913,123 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !i
 /* Menu Danh mục xổ xuống ở chế độ Giáng Sinh: nền xanh thông, viền trên đỏ */
 .dau-giang-sinh .menu-danh-muc { background: #14532d !important; border-top-color: #dc2626 !important; }
 .dau-giang-sinh .menu-danh-muc a:hover { background: rgb(255 255 255 / 0.1) !important; color: #fde68a !important; }
+
+/* ===== Trang chi tiết mẫu sự kiện Giáng Sinh (ChiTietMau.jsx, ThongTinMua.jsx) ===== */
+.ct-giang-sinh :is(h1, p:not([class*="bg-"])) { color: #fff !important; }
+.ct-giang-sinh p.text-red-600 { color: #b4122f !important; background: #fff7ed; border-radius: 0.6rem; padding: 0.1rem 0.6rem; }
+.ct-giang-sinh .line-through { color: rgb(255 255 255 / 0.85) !important; }
+.ct-giang-sinh span.bg-blue-50 { background: #fff !important; color: #b91c1c !important; }
+.ct-giang-sinh span.bg-red-500 { background: #facc15 !important; color: #7f1d1d !important; }
+/* Nút trong trang: xanh dương → đỏ / xanh thông */
+.ct-trang-giang-sinh aside :is(.bg-blue-600, [class*="from-blue"]) { background: linear-gradient(90deg, #dc2626, #b91c1c) !important; }
+.ct-trang-giang-sinh aside :is(.border-blue-600) { border-color: #15803d !important; color: #15803d !important; }
+.ct-trang-giang-sinh aside .border-blue-600:hover { background: #dcfce7 !important; }
+.ct-trang-giang-sinh h2 { color: #14532d; }
+/* Nút Thêm vào giỏ (xanh ngọc) + nút Quay lại danh sách: đỏ Giáng Sinh */
+.ct-trang-giang-sinh :is(aside, .mx-auto > a, .mx-auto > button) :is(.bg-cyan-400, [class*="bg-cyan-4"]), .ct-trang-giang-sinh .mx-auto > :is(a, button).bg-cyan-400, .ct-trang-giang-sinh aside button.bg-cyan-400 { background: linear-gradient(90deg, #dc2626, #b91c1c) !important; color: #fff !important; }
+.ct-trang-giang-sinh .bg-cyan-400 { background: linear-gradient(90deg, #dc2626, #b91c1c) !important; color: #fff !important; }
+.ct-trang-giang-sinh .bg-cyan-400:hover { filter: brightness(1.08); }
+/* Nút chuông nhạc Giáng Sinh (trang chi tiết): lắc khi đang phát */
+.chuong-lac { animation: chuong-lac 0.5s ease-in-out infinite alternate; }
+@keyframes chuong-lac { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) { .chuong-lac { animation: none; } }
+
+/* Trang chi tiết mẫu Giáng Sinh: KHUNG XEM TRƯỚC + thẻ "Các trang của mẫu" thành khung Giáng Sinh */
+/* Khung xem trước: nền đỏ nhung + bông tuyết, viền sọc kẹo gậy, cửa sổ trình duyệt viền vàng; góc trên trái có chùm thông + nơ, góc phải dưới quả châu */
+.ct-trang-giang-sinh .khung-xem-truoc { border: 6px solid transparent; background: radial-gradient(circle at 18% 30%, rgb(255 255 255 / 0.16) 1.5px, transparent 2.5px) 0 0 / 34px 34px padding-box, linear-gradient(135deg, #b91c1c, #7f1d1d) padding-box, repeating-linear-gradient(135deg, #dc2626 0 12px, #fff 12px 24px) border-box !important; box-shadow: 0 18px 40px -16px rgb(127 29 29 / 0.6); }
+.ct-trang-giang-sinh .khung-xem-truoc > div { border-color: #facc15 !important; box-shadow: 0 0 0 3px #facc15, 0 20px 40px -18px rgb(0 0 0 / 0.6) !important; }
+.ct-trang-giang-sinh .khung-xem-truoc > div > div:first-child { background: linear-gradient(90deg, #14532d, #166534) !important; border-color: #14532d !important; }
+.ct-trang-giang-sinh .khung-xem-truoc::before { content: '🎄🎀'; position: absolute; left: -0.9rem; top: -1.4rem; z-index: 5; font-size: 2.1rem; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.3)); pointer-events: none; }
+.ct-trang-giang-sinh .khung-xem-truoc::after { content: '🔔⛄'; position: absolute; right: -0.6rem; bottom: -1.2rem; z-index: 5; font-size: 1.9rem; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.3)); pointer-events: none; }
+/* Thẻ "Các trang của mẫu": viền đỏ, dải kẹo gậy trên đầu, chữ tên trang đỏ đậm trên nền kem */
+.ct-trang-giang-sinh .the-trang-mau { position: relative; border: 2px solid #dc2626 !important; background: #fffdf7 !important; }
+.ct-trang-giang-sinh .the-trang-mau::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 6px; z-index: 2; background: repeating-linear-gradient(135deg, #dc2626 0 8px, #fff 8px 16px); }
+.ct-trang-giang-sinh .the-trang-mau :is(p, span) { color: #991b1b !important; }
+.ct-trang-giang-sinh section h2.text-\[\#1d4ed8\] { color: #b91c1c !important; }
+/* Nút "Xem demo" + "Yêu thích" ở trang chi tiết mẫu Giáng Sinh: nền đặc, không trong suốt */
+.ct-trang-giang-sinh aside a.border-blue-600 { background: linear-gradient(90deg, #16a34a, #15803d) !important; border-color: #15803d !important; color: #fff !important; }
+.ct-trang-giang-sinh aside a.border-blue-600:hover { filter: brightness(1.08); background: linear-gradient(90deg, #16a34a, #15803d) !important; }
+.ct-trang-giang-sinh aside button.border-slate-300 { background: #fff !important; border: 2px solid #dc2626 !important; color: #b91c1c !important; }
+.ct-trang-giang-sinh aside button.border-slate-300:hover { background: #fee2e2 !important; }
+.ct-trang-giang-sinh aside button.border-red-200 { background: #dc2626 !important; border-color: #dc2626 !important; color: #fff !important; }
+/* Tim / lấp lánh bay lên khi mở phong bì thiệp (ThiepQua.jsx IntroThiep) */
+.tim-bay { left: 0; top: 0; opacity: 0; transform: translate(-50%, -50%) scale(0.3); animation: tim-bay 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.2)); }
+@keyframes tim-bay { 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--xoay)) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .tim-bay { display: none; } }
+
+/* COMBO 3D (thẻ tri ân VIP – ThiepQua.jsx): 2 trang web chồng lệch nghiêng; hiện lần lượt; rê chuột nâng + xòe; chọn thì nảy + viền vàng sáng */
+.combo-3d { transform-style: preserve-3d; transform: rotateX(10deg) rotateY(-8deg); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2); animation: combo-vao 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes combo-vao { from { opacity: 0; transform: rotateX(35deg) rotateY(-8deg) translateY(30px) scale(0.85); } }
+.combo-3d .combo-sau { transform: translateZ(-20px) rotate(4deg); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2); }
+.combo-3d .combo-truoc { transform: translateZ(20px) rotate(-3deg); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2); }
+.combo-3d:hover { transform: rotateX(4deg) rotateY(0deg) translateY(-6px) scale(1.03); }
+.combo-3d:hover .combo-sau { transform: translateZ(-10px) translateX(10px) rotate(8deg); }
+.combo-3d:hover .combo-truoc { transform: translateZ(40px) translateX(-10px) rotate(-6deg); }
+.combo-3d.combo-chon { transform: rotateX(0) rotateY(0) translateY(-8px) scale(1.06); animation: combo-nay 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.combo-3d.combo-chon :is(.combo-sau, .combo-truoc) { box-shadow: 0 0 0 4px #facc15, 0 0 26px 4px rgb(250 204 21 / 0.65), 0 20px 36px -12px rgb(0 0 0 / 0.6) !important; }
+.combo-3d.combo-chon .combo-sau { transform: translateZ(-10px) translateX(14px) rotate(9deg); }
+.combo-3d.combo-chon .combo-truoc { transform: translateZ(40px) translateX(-14px) rotate(-7deg); }
+@keyframes combo-nay { 0% { transform: scale(0.94); } 60% { transform: translateY(-14px) scale(1.1); } 100% { transform: translateY(-8px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .combo-3d, .combo-3d * { animation: none !important; transition: none !important; } }
+
+/* Bày combo kiểu ảnh sản phẩm trưng bày (ThiepQua.jsx): khăn picnic kẻ ô, bục gỗ tròn, huy hiệu tròn răng cưa */
+.khan-picnic { background: repeating-linear-gradient(0deg, rgb(254 243 199 / 0.5) 0 22px, transparent 22px 44px), repeating-linear-gradient(90deg, rgb(254 243 199 / 0.5) 0 22px, transparent 22px 44px), rgb(255 251 235 / 0.3); box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.35), 0 20px 40px -20px rgb(0 0 0 / 0.35); transform: perspective(900px) rotateX(18deg); }
+.buc-go { border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #f3d9a8 0 55%, #d9b57a 70%, #b88a4a 100%); box-shadow: 0 10px 0 -2px #9a6b34, 0 18px 20px -8px rgb(0 0 0 / 0.45); }
+.huy-hieu { background: #15803d; clip-path: polygon(50% 0, 61% 6%, 74% 3%, 80% 14%, 93% 17%, 92% 30%, 100% 40%, 94% 51%, 99% 63%, 89% 71%, 89% 84%, 76% 86%, 68% 97%, 56% 92%, 44% 100%, 35% 91%, 22% 94%, 18% 82%, 6% 77%, 9% 64%, 0 55%, 7% 44%, 2% 32%, 13% 25%, 15% 12%, 28% 11%, 36% 2%); filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.35)); transform: rotate(-8deg); }
+.combo-3d.combo-chon .huy-hieu { background: #facc15; color: #14532d; }
+
+/* Khung nổi bật màu (Quản trị → Mẫu website): cùng hình dạng thẻ Tổng quan — tai lõm giữa mép trên, 2 ray dọc mờ 2 bên (vẽ ở style nền), thanh sáng giữa mép dưới (--day) */
+.khung-noi { position: relative; isolation: isolate; }
+.khung-noi::before { content: ''; position: absolute; top: 0; left: 30%; width: 40%; height: 10px; clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); background: rgb(0 0 0 / 0.22); box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.25); pointer-events: none; }
+.khung-noi::after { content: ''; position: absolute; bottom: 0; left: 40px; right: 40px; height: 7px; border-radius: 6px 6px 0 0; background: var(--day, #3b82f6); pointer-events: none; }
+/* Dải hạng trong thẻ mẫu: cùng kiểu khung nổi bật (tai lõm giữa mép trên + thanh sáng giữa mép dưới), không đổi position */
+.dai-hang::before { content: ''; position: absolute; top: 0; left: 32%; width: 36%; height: 7px; clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); background: rgb(0 0 0 / 0.22); pointer-events: none; }
+.dai-hang::after { content: ''; position: absolute; bottom: 0; left: 25%; width: 50%; height: 3px; border-radius: 3px 3px 0 0; background: var(--day); box-shadow: 0 0 8px var(--day); pointer-events: none; }
+/* Dải Tổng (Quản trị → Mẫu website): số tiền / lượt bán đổi màu theo giao diện sáng / tối */
+.so-tong { background-image: linear-gradient(180deg, #2f80ff 0%, #1d4ed8 100%); }
+.admin-toi .so-tong { background-image: linear-gradient(180deg, #ffffff 0%, #7cc4ff 100%); }
+.luot-tong { color: #2563eb; }
+.admin-toi .luot-tong { color: #7cc4ff; }
+/* Màn mở quà: thẻ quà úp lật 3D sang mặt mẫu (ThiepQua.jsx ManMoQua) */
+.lat-qua { transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }
+.lat-qua.da-lat { transform: rotateY(180deg); }
+.mat-qua { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mat-truoc-qua { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .lat-qua { transition: none; } }
+/* Bảng xếp hạng 3D (Tổng quan): chữ ánh kim bạc + khung tràn hết bề ngang vùng nội dung (kể cả lề trong của <main>) */
+.chu-kim { color: transparent; background-image: linear-gradient(180deg, #ffffff 0%, #e5e7eb 45%, #9ca3af 55%, #f3f4f6 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6)); }
+.vung-noi-dung { container-type: inline-size; }
+.tran-ngang { margin-inline: calc((100% - 100cqw) / 2 - 1rem); }
+@media (min-width: 640px) { .tran-ngang { margin-inline: calc((100% - 100cqw) / 2 - 1.5rem); } }
+/* Giỏ hàng / thanh toán có mẫu Giáng Sinh (GioHang.jsx .gio-giang-sinh), tiết chế: nền đỏ rượu → xanh thông trầm,
+   3 khung giữ trắng như cũ chỉ thêm 1 dải sọc kẹo gậy mảnh ở mép trên, nút chính đỏ */
+/* Nền cảnh tuyết: trời đêm xanh lạnh, đốm tuyết li ti, 3 lớp đồi tuyết trắng ở chân trang */
+.gio-giang-sinh { position: relative; background:
+    radial-gradient(ellipse 70% 160px at 15% 100%, #ffffff 97%, transparent 100%),
+    radial-gradient(ellipse 60% 200px at 88% 100%, #eef5fc 97%, transparent 100%),
+    radial-gradient(ellipse 90% 120px at 50% 100%, #dde9f6 97%, transparent 100%),
+    radial-gradient(circle 220px at 12% 22%, rgb(250 204 21 / 0.10), transparent 70%),
+    radial-gradient(circle 260px at 86% 30%, rgb(220 38 38 / 0.12), transparent 70%),
+    radial-gradient(circle 180px at 55% 8%, rgb(34 197 94 / 0.10), transparent 70%),
+    radial-gradient(circle at 17px 23px, rgb(255 255 255 / 0.45) 1px, transparent 1.6px) 0 0 / 71px 67px,
+    radial-gradient(circle at 44px 9px, rgb(255 255 255 / 0.25) 0.8px, transparent 1.4px) 0 0 / 97px 83px,
+    linear-gradient(180deg, #14213d 0%, #1f3a63 50%, #4a6f99 85%, #8fb0d1 100%) !important; }
+.gio-giang-sinh .grid.lg\:grid-cols-3 > * { position: relative; overflow: hidden; }
+.gio-giang-sinh .grid.lg\:grid-cols-3 > *::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: repeating-linear-gradient(135deg, #dc2626 0 10px, #fff 10px 20px); pointer-events: none; }
+.gio-giang-sinh :is(.bg-cyan-400, .bg-blue-600):not(.fixed *) { background-color: #c81e1e !important; color: #fff !important; }
+.gio-giang-sinh .bg-blue-50:not(.fixed *) { background-color: #fee2e2 !important; }
+.gio-giang-sinh :is(.text-blue-700, .text-blue-600):not(.fixed *) { color: #b91c1c !important; }
+/* Trang hoàn tất đơn Giáng Sinh: khung trắng có dải sọc kẹo gậy mảnh ở mép trên, ô mã đơn đỏ nhạt */
+.gio-giang-sinh .tc-hien { position: relative; overflow: hidden; }
+.gio-giang-sinh .tc-hien::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 6px; background: repeating-linear-gradient(135deg, #dc2626 0 10px, #fff 10px 20px); }
+.gio-giang-sinh .tc-hien .bg-blue-50 { background-color: #fef2f2 !important; --tw-ring-color: #fecaca !important; }
+.gio-giang-sinh .tc-hien :is(.text-blue-500, .text-blue-700) { color: #b91c1c !important; }
+/* Bảng xếp hạng 3D (Tổng quan) ở GIAO DIỆN SÁNG: nền trắng, lưới phối cảnh xanh dương, chữ tối (khung thẻ mẫu giữ nguyên) */
+.khu-admin:not(.admin-toi) .bxh .bxh-nen { background: linear-gradient(180deg, #ffffff 0%, #f1f6ff 100%) !important; }
+.khu-admin:not(.admin-toi) .bxh [data-luoi] { background-image: linear-gradient(rgb(37 99 235 / 0.22) 1px, transparent 1px), linear-gradient(90deg, rgb(37 99 235 / 0.22) 1px, transparent 1px) !important; }
+.khu-admin:not(.admin-toi) .bxh :is(.bxh-tieude, .bxh-tab-chon) { color: #0f1b45 !important; }
+.khu-admin:not(.admin-toi) .bxh p[aria-hidden="true"] { -webkit-text-stroke: 1px rgb(37 99 235 / 0.25) !important; }
+.khu-admin:not(.admin-toi) .bxh .chu-kim { background-image: linear-gradient(180deg, #1e3a8a 0%, #2563eb 55%, #1e40af 100%); filter: none; }
+.khu-admin:not(.admin-toi) .bxh :is(.text-\[\#8b8f98\], .text-\[\#7c818c\], .text-\[\#9ca3af\]) { color: #64748b !important; }
+.khu-admin:not(.admin-toi) .bxh button.text-\[\#d4d4d8\] { color: #334155 !important; --tw-ring-color: rgb(15 23 42 / 0.2) !important; }
+.khu-admin:not(.admin-toi) .bxh button.rounded-full[aria-pressed="false"] { background: #e2e8f0 !important; color: #475569 !important; }

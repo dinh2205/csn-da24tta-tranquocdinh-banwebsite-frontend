@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Thư mục mã nguồn gốc tải lên để nén nguon.zip (có node_modules, rất nặng) – không đưa lên git / Vercel
+public/mau-web/*/*/node_modules
+public/mau-web/LDBacSi1/LDBacSi1/

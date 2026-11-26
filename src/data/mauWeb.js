@@ -16,9 +16,9 @@ export const mauGoc = [
     nganh: 'khac',
     mau: 'xanh-la',
     gia: 1000 /* TẠM ĐỂ THỬ THANH TOÁN QR, nhớ đổi lại */,
-    giaGoc: 650000, // giá gốc (có = đang khuyến mãi)
+    giaGoc: 1500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website bán cây xanh: giới thiệu, thực đơn, hệ thống cửa hàng, khuyến mãi, giỏ hàng và đặt bàn.',
-    danhGia: { diem: 4.8, luot: 9 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 22 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-09-25',
     boCuc: 'Landing + 4 mục (Giới thiệu, Thực đơn, Cửa hàng, Khuyến mãi)',
     soTrang: '4 mục + giỏ hàng, đặt bàn, chi tiết món',
@@ -45,9 +45,9 @@ export const mauGoc = [
     nganh: 'giao-duc',
     mau: 'xanh-la',
     gia: 1000 /* TẠM ĐỂ THỬ THANH TOÁN QR, nhớ đổi lại */,
-    giaGoc: 800000, // giá gốc (có = đang khuyến mãi)
+    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Landing page trung tâm luyện thi IELTS phong cách trẻ trung (sticker, doodle, giấy xé): khóa học, lộ trình học, giảng viên, cảm nhận học viên và form đăng ký tư vấn.',
-    danhGia: { diem: 4.9, luot: 14 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.8, luot: 39 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
     boCuc: 'Landing page một trang cuộn dọc',
     soTrang: '1 trang, 6 mục (Trang chủ, Giới thiệu, Khóa học, Lộ trình, Học viên, Đăng ký)',
@@ -71,10 +71,10 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'y-te',
     mau: 'xanh-duong',
-    gia: 300000,
-    giaGoc: 400000, // giá gốc (có = đang khuyến mãi)
+    gia: 380000,
+    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Landing page phòng khám đa khoa: giới thiệu dịch vụ, đội ngũ bác sĩ, đặt lịch khám trực tuyến, tra cứu lịch hẹn và cảm nhận bệnh nhân.',
-    danhGia: { diem: 4.7, luot: 11 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 5.0, luot: 22 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
     boCuc: 'Landing page một trang cuộn dọc',
     soTrang: '1 trang, 5 mục (Trang chủ, Dịch vụ, Bác sĩ, Giới thiệu, Liên hệ) + form đặt lịch',
@@ -98,9 +98,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'y-te',
     mau: 'xanh-duong',
-    gia: 200000,
+    gia: 440000,
     moTa: 'Landing page phòng khám VitaCare: ảnh nền lớn, giới thiệu đội ngũ bác sĩ, các dịch vụ chuyên khoa, đặt lịch khám và thông tin liên hệ trong hộp thoại.',
-    danhGia: { diem: 4.6, luot: 8 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 13 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
     boCuc: 'Landing page một trang, đầu trang ảnh lớn',
     soTrang: '1 trang, 3 mục (Trang chủ, Giới thiệu, Dịch vụ) + hộp đặt lịch, bác sĩ, liên hệ',
@@ -124,9 +124,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'thoi-trang',
     mau: 'cam',
-    gia: 100000,
+    gia: 970000,
     moTa: 'Website bán hàng thương hiệu thời trang hiện đại: bộ sưu tập, sản phẩm nổi bật lọc theo Nam/Nữ/Phụ kiện, xem nhanh sản phẩm, giỏ hàng, danh sách yêu thích và đăng ký nhận tin.',
-    danhGia: { diem: 4.8, luot: 12 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.2, luot: 19 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
     boCuc: 'Landing page một trang cuộn dọc, có giỏ hàng',
     soTrang: '1 trang, 6 mục (Trang chủ, Hàng mới, Nữ, Nam, Phụ kiện, Bộ sưu tập) + giỏ hàng, yêu thích',
@@ -151,9 +151,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'noi-that',
     mau: 'cam',
-    gia: 100000,
+    gia: 300000,
     moTa: 'Landing page thương hiệu nội thất: bộ sưu tập sofa, ghế thư giãn, xích đu, đèn trang trí, đồ ngoài trời; xem chi tiết sản phẩm, giỏ hàng, đăng nhập, dịch vụ và liên hệ.',
-    danhGia: { diem: 4.7, luot: 10 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 10 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
     boCuc: 'Landing page một trang cuộn dọc, có giỏ hàng',
     soTrang: '1 trang, 3 mục (Trang chủ, Sản phẩm, Về chúng tôi) + hộp dịch vụ, liên hệ, giỏ hàng',
@@ -177,10 +177,10 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'khac',
     mau: 'xanh-la',
-    gia: 50000,
-    giaGoc: 100000, // giá gốc (có = đang khuyến mãi)
+    gia: 300000,
+    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Landing page thương hiệu nước trái cây thiên nhiên phong cách tươi mát: giới thiệu thương hiệu, sản phẩm theo vị, khuyến mãi, lợi ích, cảm nhận khách hàng, giỏ hàng và đăng ký nhận tin.',
-    danhGia: { diem: 4.9, luot: 10 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 28 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-17',
     moi: true, // nhãn "Mới"
     boCuc: 'Landing page một trang cuộn dọc, có giỏ hàng',
@@ -205,9 +205,9 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'xanh-dam',
-    gia: 100000,
+    gia: 300000,
     moTa: 'Portfolio cá nhân cho nhà thiết kế UI/UX: giới thiệu, dự án tiêu biểu (xem chi tiết từng dự án), dịch vụ, kỹ năng, cảm nhận khách hàng, đặt lịch tư vấn và liên hệ; nền xanh navy hiện đại.',
-    danhGia: { diem: 4.8, luot: 7 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.6, luot: 11 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-17',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang cuộn dọc, nền tối, có hộp xem chi tiết dự án',
@@ -234,7 +234,7 @@ export const mauGoc = [
     mau: 'do',
     gia: 100000,
     moTa: 'Website báo điện tử tin tức: trang chủ tin nổi bật, 11 chuyên mục (thời sự, công nghệ, giáo dục, thể thao, kinh tế, sức khỏe, du lịch...), xem chi tiết bài viết và bình luận, tìm kiếm, lưu bài viết.',
-    danhGia: { diem: 4.6, luot: 9 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 3.9, luot: 12 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-18',
     moi: true, // nhãn "Mới"
     boCuc: 'Báo điện tử nhiều chuyên mục, có cột tin bên phải',
@@ -262,10 +262,10 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'khac',
     mau: 'xanh-duong',
-    gia: 255000,
-    giaGoc: 510000, // giá gốc (có = đang khuyến mãi)
+    gia: 900000,
+    giaGoc: 1500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website văn phòng phẩm: giới thiệu, sản phẩm, hệ thống cửa hàng, khuyến mãi, giỏ hàng và đặt hàng.',
-    danhGia: { diem: 4.5, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 5.0, luot: 20 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-09-25',
     boCuc: 'Landing + 4 mục (Giới thiệu, Sản phẩm, Cửa hàng, Khuyến mãi)',
     soTrang: '4 mục + giỏ hàng, đặt hàng, chi tiết sản phẩm',
@@ -290,10 +290,10 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'du-lich',
     mau: 'xanh-dam',
-    gia: 100000,
-    giaGoc: 200000, // giá gốc (có = đang khuyến mãi)
+    gia: 500000,
+    giaGoc: 700000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website giới thiệu làng nghề và di sản thủ công truyền thống Việt Nam: nghệ nhân, di sản, sự kiện, tin tức, bản đồ làng nghề và trang liên hệ, có tìm kiếm và xem ảnh lớn.',
-    danhGia: { diem: 4.9, luot: 13 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.8, luot: 30 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-16',
     boCuc: 'Nhiều trang, có trang chi tiết cho từng di sản, nghệ nhân, sự kiện, bài viết',
     soTrang: '8 trang chính (Trang chủ, Về chúng tôi, Nghệ nhân, Di sản, Sự kiện, Tin tức, Bản đồ làng nghề, Liên hệ) + trang chi tiết',
@@ -320,10 +320,10 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'giao-duc',
     mau: 'xanh-duong',
-    gia: 200000,
-    giaGoc: 400000, // giá gốc (có = đang khuyến mãi)
+    gia: 400000,
+    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Trang quản trị câu lạc bộ sinh viên Trường Đại học Trà Vinh, chuyển nhanh giữa 3 vai trò quản lý: ban chủ nhiệm quản lý thành viên, yêu cầu gia nhập, nhiệm kỳ, hoạt động, điểm danh QR, đề xuất điểm rèn luyện và thống kê; ban quản lý trường duyệt hoạt động, duyệt thành lập CLB, xác nhận điểm rèn luyện, báo cáo toàn trường; quản trị viên phân quyền tài khoản.',
-    danhGia: { diem: 4.8, luot: 5 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 8 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',
     boCuc: 'Thanh menu bên trái, bảng dữ liệu, đổi giao diện theo 3 vai trò quản lý',
     soTrang: '17 màn hình cho 3 vai trò (ban chủ nhiệm, ban quản lý trường, quản trị viên)',
@@ -348,9 +348,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'giao-duc',
     mau: 'xanh-duong',
-    gia: 250000,
+    gia: 570000,
     moTa: 'Website giới thiệu câu lạc bộ sinh viên Trường Đại học Trà Vinh tông xanh dương: banner tìm kiếm CLB và hoạt động, CLB nổi bật, danh sách câu lạc bộ có lọc theo lĩnh vực kèm trang chi tiết, lịch hoạt động sắp diễn ra có trang chi tiết, tin tức và trang giới thiệu.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.8, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, banner ảnh lớn, thẻ CLB và hoạt động',
@@ -377,10 +377,10 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'khac',
     mau: 'toi',
-    gia: 175000,
-    giaGoc: 350000, // giá gốc (có = đang khuyến mãi)
+    gia: 500000,
+    giaGoc: 700000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website giới thiệu showroom ô tô giao diện tối hiện đại: danh sách xe có lọc theo dòng xe, hãng, khoảng giá; trang chi tiết xe chọn màu, thông số; dịch vụ bảo dưỡng, tin tức, liên hệ và đặt lịch lái thử lưu lại trên trình duyệt.',
-    danhGia: { diem: 5.0, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.4, luot: 40 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-31',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, menu trên cùng, có trang chi tiết cho từng xe và hộp tìm kiếm nhanh',
@@ -407,10 +407,10 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'giao-duc',
     mau: 'xanh-dam',
-    gia: 450000,
-    giaGoc: 600000, // giá gốc (có = đang khuyến mãi)
+    gia: 1130000,
+    giaGoc: 1500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website bán khóa học trực tuyến: danh sách khóa học có lọc theo danh mục, mức giá, trình độ; trang chi tiết khóa học, combo ưu đãi, giảng viên, blog, giỏ hàng, đăng nhập / đăng ký, trang học tập và lịch sử đơn hàng.',
-    danhGia: { diem: 4.9, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.7, luot: 5 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, menu trên cùng, có giỏ hàng và tài khoản học viên',
@@ -438,10 +438,10 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'giao-duc',
     mau: 'xanh-duong',
-    gia: 250000,
-    giaGoc: 350000, // giá gốc (có = đang khuyến mãi)
+    gia: 360000,
+    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Landing page trung tâm tiếng Hàn: khóa học TOPIK lọc theo cấp độ, hoạt động văn hóa Hàn Quốc, đội ngũ giảng viên, đánh giá học viên, giỏ hàng, thanh toán khóa học và form đăng ký tư vấn.',
-    danhGia: { diem: 4.8, luot: 5 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 9 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Landing page một trang cuộn dọc, có giỏ hàng',
@@ -467,9 +467,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'giao-duc',
     mau: 'do',
-    gia: 200000,
+    gia: 300000,
     moTa: 'Landing page khóa học tiếng Nhật N5 – N2 và tư vấn du học Nhật Bản: lộ trình học theo cấp độ, lý do chọn trung tâm, ưu đãi có đếm ngược, giảng viên, cảm nhận học viên, câu hỏi thường gặp và form đăng ký lưu lịch sử.',
-    danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.0, luot: 6 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Landing page một trang cuộn dọc',
@@ -496,10 +496,10 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'xanh-la',
-    gia: 150000,
-    giaGoc: 300000, // giá gốc (có = đang khuyến mãi)
+    gia: 300000,
+    giaGoc: 450000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Portfolio cá nhân phong cách scrapbook thiên nhiên cho nhiếp ảnh gia, content creator: giới thiệu, dự án nổi bật (trang chi tiết từng dự án), dịch vụ, đối tác, liên hệ; có trang tùy chỉnh nội dung và ảnh ngay trên trình duyệt.',
-    danhGia: { diem: 4.9, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.4, luot: 4 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang cuộn dọc dạng thẻ, có trang chi tiết dự án và trang tùy chỉnh',
@@ -526,9 +526,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'giao-duc',
     mau: 'cam',
-    gia: 350000,
+    gia: 500000,
     moTa: 'Website giới thiệu trung tâm tiếng Anh cho trẻ em và thanh thiếu niên: giới thiệu trung tâm, khóa học lọc theo độ tuổi và trình độ, trang chi tiết khóa học, hoạt động ngoại khóa, tin tức, hệ thống cơ sở và form đăng ký tư vấn.',
-    danhGia: { diem: 4.8, luot: 6 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 8 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, menu trên cùng, có trang chi tiết khóa học, hoạt động, bài viết',
@@ -555,10 +555,10 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'cong-nghe',
     mau: 'xanh-dam',
-    gia: 600000,
-    giaGoc: 800000, // giá gốc (có = đang khuyến mãi)
+    gia: 1130000,
+    giaGoc: 1500000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website bán thiết bị điện tử giao diện tối: sản phẩm lọc theo danh mục, giá, thương hiệu; chi tiết sản phẩm chọn màu và phiên bản, kho voucher khuyến mãi, tin tức, giỏ hàng, tài khoản và trang quản trị sản phẩm, đơn hàng, danh mục.',
-    danhGia: { diem: 4.9, luot: 5 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.4, luot: 10 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, menu trên cùng, có khu quản trị riêng',
@@ -586,9 +586,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'cong-nghe',
     mau: 'toi',
-    gia: 550000,
+    gia: 1250000,
     moTa: 'Website bán thiết bị công nghệ phong cách neon: menu danh mục bên trái, giỏ hàng luôn hiện bên phải, flash sale đếm ngược, hàng mới, chi tiết sản phẩm, thanh toán, theo dõi đơn hàng, yêu thích, tài khoản và trang quản trị.',
-    danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.2, luot: 6 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Bố cục 3 cột (danh mục, nội dung, giỏ hàng), có khu quản trị riêng',
@@ -616,10 +616,10 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'khac',
     mau: 'hong',
-    gia: 150000,
-    giaGoc: 200000, // Flash Sale -25%
+    gia: 380000,
+    giaGoc: 500000, // Flash Sale -25%
     moTa: 'Landing page HTML cho studio chụp ảnh: dịch vụ chụp, portfolio xem ảnh lớn, lý do chọn studio, cảm nhận khách hàng, bảng giá các gói chụp và form đặt lịch.',
-    danhGia: { diem: 4.8, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 3 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Landing page HTML một trang cuộn dọc',
@@ -646,10 +646,10 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'xay-dung',
     mau: 'toi',
-    gia: 400000,
-    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
+    gia: 560000,
+    giaGoc: 700000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Website giới thiệu công ty xây dựng và phát triển nhà ở cao cấp, phong cách sang trọng nền tối: bộ lọc tìm nhà nhiều tiêu chí (thành phố, loại hình, diện tích, phòng ngủ...), danh mục biệt thự và căn hộ, xem chi tiết từng công trình, lưu yêu thích, đổi giá VND / USD, đội ngũ tư vấn, bản tin và đặt lịch xem nhà.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 3 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-08',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang cuộn dọc nền tối, menu chuyển mục, có hộp chi tiết công trình và đặt lịch',
@@ -675,10 +675,10 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'am-thuc',
     mau: 'xanh-duong',
-    gia: 300000,
-    giaGoc: 400000, // Flash Sale -25%
+    gia: 1130000,
+    giaGoc: 1500000, // Flash Sale -25%
     moTa: 'Website bán đồ ăn nhanh phong cách burger đường phố tông xanh hoàng gia và vàng nổi bật, chữ in hoa mạnh mẽ: hệ thống cửa hàng có tìm kiếm theo thành phố và bản đồ, giới thiệu thương hiệu, thực đơn lọc theo nhóm món, xem chi tiết món, giỏ hàng đặt món nhanh, kho mã giảm giá và đặt bàn.',
-    danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.4, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-31',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang đổi mục bằng menu, có giỏ hàng trượt bên và hộp đặt bàn',
@@ -702,9 +702,9 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'xanh-dam',
-    gia: 200000,
+    gia: 440000,
     moTa: 'Website portfolio cá nhân cho lập trình viên frontend và nhà thiết kế UI/UX phong cách cyber neon nền xanh đêm: ảnh chân dung tách nền đổi được ngay trên trang, giới thiệu bản thân, danh mục dự án có lọc và trang chi tiết, bảng kỹ năng theo nhóm, blog chia sẻ kinh nghiệm, tải CV và form liên hệ hợp tác.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.6, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền tối hiệu ứng neon, ảnh chân dung lớn ở đầu trang',
@@ -731,9 +731,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'lam-dep',
     mau: 'hong',
-    gia: 450000,
+    gia: 640000,
     moTa: 'Website giới thiệu thương hiệu mỹ phẩm chăm sóc da tông hồng pastel dịu nhẹ, khung bo tròn mềm mại: banner sản phẩm nổi bật, danh mục kem chống nắng, serum, kem dưỡng có lọc và tìm kiếm, chi tiết sản phẩm kèm hướng dẫn dùng, bộ sưu tập theo bộ, cẩm nang dưỡng da, trang đánh giá khách hàng và form đặt lịch tư vấn da.',
-    danhGia: { diem: 4.8, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, khung hồng bo tròn lớn, banner người mẫu bên phải',
@@ -755,42 +755,15 @@ export const mauGoc = [
     nguonZip: '/mau-web/BHGlowSkin/nguon.zip',
   },
   {
-    id: 'LDDiorama',
-    ten: 'Kawaii Diorama – Căn phòng 3D',
-    luotBanCoSan: 3, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
-    loai: 'landing-page',
-    nganh: 'khac',
-    mau: 'hong',
-    gia: 150000,
-    moTa: 'Landing page 3D tương tác (giao diện tiếng Anh): căn phòng hoạt hình dựng bằng Three.js, nhân vật thỏ Mochi đi lại theo cú bấm, bấm vào TV, khung tranh, tủ đồ, hộp thư để mở từng mục giới thiệu, phòng trưng bày, danh sách tính năng và form gửi lời nhắn. Thiết kế gốc của Tooplate (ghi nguồn ở chân trang).',
-    danhGia: { diem: 4.6, luot: 2 }, // sao trung bình, số lượt đánh giá
-    ngayTao: '2026-11-10',
-    moi: true, // nhãn "Mới"
-    boCuc: 'Một trang 3D, mỗi đồ vật trong phòng mở một mục nội dung',
-    soTrang: '1 trang 3D, 4 mục (Giới thiệu, Phòng trưng bày, Tủ đồ, Hộp thư)',
-    bienThe: 'Hồng, xanh mint, tím pastel',
-    anh: [layAnh('LDDiorama')],
-    anhToanTrang: { 'may-tinh': '/mau-web/LDDiorama/toan-trang/may-tinh.webp' },
-    anhTrang: [
-      { ten: 'Căn phòng 3D', anh: '/mau-web/LDDiorama/anh-trang-tu-dong/01-Căn phòng 3D.webp' },
-      { ten: 'Giới thiệu', anh: '/mau-web/LDDiorama/anh-trang-tu-dong/02-Giới thiệu.webp' },
-      { ten: 'Phòng trưng bày', anh: '/mau-web/LDDiorama/anh-trang-tu-dong/03-Phòng trưng bày.webp' },
-      { ten: 'Tủ đồ', anh: '/mau-web/LDDiorama/anh-trang-tu-dong/04-Tủ đồ.webp' },
-      { ten: 'Hộp thư liên hệ', anh: '/mau-web/LDDiorama/anh-trang-tu-dong/05-Hộp thư liên hệ.webp' },
-    ],
-    demo: '/mau-web/LDDiorama/ban-build/index.html',
-    nguonZip: '/mau-web/LDDiorama/nguon.zip',
-  },
-  {
     id: 'BHExoSome',
     ten: 'ExoSome – Mỹ phẩm công nghệ sinh học',
     luotBanCoSan: 4, // lượt bán có sẵn, cộng thêm lượt bán từ đơn thật
     loai: 'gioi-thieu',
     nganh: 'lam-dep',
     mau: 'xanh-duong',
-    gia: 450000,
+    gia: 500000,
     moTa: 'Website giới thiệu thương hiệu mỹ phẩm công nghệ Exosome tông xanh dương khoa học sáng sạch: banner hiệu ứng tế bào, giới thiệu thương hiệu, trang giải thích công nghệ, danh mục serum, kem dưỡng có lọc và sắp xếp, chi tiết sản phẩm, ứng dụng theo vấn đề da, cảm nhận khách hàng, quy trình dùng sáng tối, yêu thích và form tư vấn.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 5.0, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền trắng xanh nhạt, banner hình tế bào phát sáng',
@@ -819,10 +792,10 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'lam-dep',
     mau: 'xanh-la',
-    gia: 400000,
-    giaGoc: 500000, // Flash Sale -20%
+    gia: 1200000,
+    giaGoc: 1500000, // Flash Sale -20%
     moTa: 'Website bán sản phẩm dinh dưỡng rau mầm tự nhiên tông xanh lá tươi mát: banner ưu đãi có mã giảm giá, danh mục sản phẩm có tìm kiếm và lọc, chi tiết sản phẩm kèm thành phần và cách dùng, trang lợi ích dinh dưỡng, đánh giá khách hàng có form gửi cảm nhận, câu hỏi thường gặp, giỏ hàng, thanh toán và form tư vấn.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 3.9, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền trắng xanh lá, banner ưu đãi bo cong',
@@ -851,9 +824,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'lam-dep',
     mau: 'xanh-duong',
-    gia: 200000,
+    gia: 440000,
     moTa: 'Landing page giới thiệu một sản phẩm serum cấp ẩm tông xanh nước trong trẻo: banner người mẫu và chai serum, lợi ích nổi bật, công nghệ và thành phần có thẻ bấm đổi nội dung, hiệu quả trên làn da kèm quy trình dùng 4 bước, đánh giá khách hàng, câu hỏi thường gặp và khối kêu gọi đặt mua, hộp xem chi tiết sản phẩm.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang cuộn dọc, menu cuộn tới từng mục, hộp chi tiết sản phẩm',
@@ -882,7 +855,7 @@ export const mauGoc = [
     mau: 'cam',
     gia: 350000,
     moTa: 'Website tin tức địa phương kiểu báo điện tử tông cam trắng: thanh chuyên mục (giải trí, sức khỏe, thể thao, công nghệ), tin nổi bật và tin mới nhất, trang tất cả tin có lọc theo chuyên mục, chi tiết bài viết kèm tin đọc nhiều, kênh video, tìm kiếm, lưu bài viết để đọc lại, khối quảng cáo, giới thiệu tòa soạn và form gửi tin, đóng góp bài viết.',
-    danhGia: { diem: 4.7, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, đầu trang kiểu báo (ngày giờ, thời tiết, thanh chuyên mục cam), cột phải tin đọc nhiều và quảng cáo',
@@ -910,9 +883,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'xay-dung',
     mau: 'cam',
-    gia: 300000,
+    gia: 570000,
     moTa: 'Website giới thiệu doanh nghiệp sản xuất ống nhựa PVC tông xanh navy và cam: banner giải pháp, giới thiệu nhà máy kèm số liệu nổi bật, danh mục sản phẩm ống và phụ kiện kèm tiêu chuẩn, cam kết chất lượng, ứng dụng theo lĩnh vực, tải brochure và form nhận báo giá nhanh.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang cuộn dọc, menu cuộn tới từng mục, thanh thông tin liên hệ trên cùng',
@@ -938,9 +911,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'xay-dung',
     mau: 'xanh-la',
-    gia: 450000,
+    gia: 640000,
     moTa: 'Website giới thiệu tập đoàn đầu tư và xây dựng tông xanh rêu sang trọng: banner trình chiếu, giới thiệu doanh nghiệp, lĩnh vực kinh doanh có trang chi tiết từng lĩnh vực, danh mục dự án lọc theo loại kèm thông số kỹ thuật, tin tức hoạt động, trang tuyển dụng và form liên hệ hợp tác.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, menu có danh mục con, banner trang con nền xanh rêu',
@@ -969,9 +942,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'xay-dung',
     mau: 'do',
-    gia: 400000,
+    gia: 500000,
     moTa: 'Website giới thiệu doanh nghiệp vật liệu mái lợp tông đỏ đậm mạnh mẽ: banner công trình, câu chuyện thương hiệu, 4 nhóm sản phẩm và dịch vụ có trang chi tiết, danh mục dự án lọc theo loại kèm thông tin công trình, bản tin ngành xây dựng và form yêu cầu tư vấn, dự toán.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.5, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, logo dạng tab đỏ xéo góc, banner trang con nền đỏ',
@@ -999,10 +972,10 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'du-lich',
     mau: 'xanh-la',
-    gia: 450000,
-    giaGoc: 600000, // Flash Sale -25%
+    gia: 530000,
+    giaGoc: 700000, // Flash Sale -25%
     moTa: 'Website giới thiệu khu nghỉ dưỡng và biệt thự ven biển tông xanh rêu, vàng đồng sang trọng: banner toàn cảnh, câu chuyện thương hiệu, dự án và sơ đồ quy hoạch, bộ sưu tập biệt thự có lọc theo loại kèm trang chi tiết, tiện ích 5 sao, định hướng đầu tư, thư viện ảnh và video, tin tức và form đăng ký tư vấn.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.6, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, banner trang con nền xanh rêu, sơ đồ dự án',
@@ -1031,9 +1004,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'xay-dung',
     mau: 'xanh-dam',
-    gia: 250000,
+    gia: 300000,
     moTa: 'Landing page dịch vụ thi công sơn nhà nền xanh đậm, chữ in hoa mạnh mẽ: banner dịch vụ, giới thiệu đội thợ và lý do chọn, 6 dịch vụ sơn nội thất, ngoại thất, chống thấm, bảng màu sơn chọn thử trực tiếp, công trình đã làm, đánh giá khách hàng, nút gọi và Zalo nổi, form nhận báo giá.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.7, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Một trang cuộn dọc, menu cuộn tới từng mục, nút liên hệ nổi',
@@ -1059,9 +1032,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'thoi-trang',
     mau: 'hong',
-    gia: 550000,
+    gia: 1460000,
     moTa: 'Website bán hàng thời trang nữ tông hồng phấn nhẹ nhàng, chữ có chân sang trọng: banner bộ sưu tập, tìm sản phẩm theo phong cách, màu sắc và giá, danh sách có bộ lọc, trang chi tiết chọn màu và size, xem nhanh, yêu thích, mã giảm giá, giỏ hàng, thanh toán mô phỏng, tài khoản và lịch sử đơn hàng, blog phối đồ.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.8, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền trắng hồng phấn, thẻ sản phẩm bo góc',
@@ -1090,9 +1063,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'thoi-trang',
     mau: 'do',
-    gia: 550000,
+    gia: 920000,
     moTa: 'Website bán hàng thời trang trẻ trung phong cách đường phố, chữ in hoa cỡ lớn, tông đỏ cam nổi bật: dải chữ chạy, banner mùa mới, danh mục Nam, Nữ, Trẻ em, bộ lọc size và màu, trang chi tiết sản phẩm, xem nhanh, yêu thích, mã ưu đãi, giỏ hàng có thanh miễn phí vận chuyển, thanh toán mô phỏng và theo dõi đơn hàng.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, chữ in hoa lớn, banner gradient đỏ cam',
@@ -1121,9 +1094,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'khac',
     mau: 'tim',
-    gia: 400000,
+    gia: 640000,
     moTa: 'Website giới thiệu công ty dịch vụ SEO và marketing số ứng dụng AI tông trắng tím hiện đại: banner sự kiện, giới thiệu doanh nghiệp, các gói dịch vụ có trang chi tiết kèm form báo giá, giải pháp công nghệ, dự án và số liệu tăng trưởng, sự kiện hội thảo, tin tức kiến thức và form liên hệ tư vấn.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 5.0, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền trắng tím nhạt, thẻ dịch vụ và case study',
@@ -1152,9 +1125,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'thoi-trang',
     mau: 'xanh-la',
-    gia: 500000,
+    gia: 990000,
     moTa: 'Website bán hàng thời trang phong cách tối giản tông xanh ngọc tươi mát: banner trình chiếu, danh mục Nam, Nữ, Phụ kiện, bộ lọc theo loại và giá, trang chi tiết chọn màu và size, bộ sưu tập theo mùa, khuyến mãi, yêu thích, giỏ hàng, thanh toán mô phỏng, tài khoản và lịch sử đơn hàng.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 3.9, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền trắng, điểm nhấn xanh ngọc',
@@ -1183,9 +1156,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'thoi-trang',
     mau: 'toi',
-    gia: 450000,
+    gia: 500000,
     moTa: 'Website giới thiệu thương hiệu thời trang đường phố nền đen cá tính, chữ in hoa đậm: dải chữ chạy, banner bộ sưu tập, câu chuyện thương hiệu, bộ sưu tập theo mùa có trang chi tiết, lookbook lọc theo phong cách, tin tức chiến dịch và form liên hệ hợp tác.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.0, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền đen, chữ in hoa, ảnh khổ lớn',
@@ -1213,9 +1186,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'thoi-trang',
     mau: 'xanh-dam',
-    gia: 400000,
+    gia: 570000,
     moTa: 'Website giới thiệu thương hiệu thời trang thể thao thanh lịch tông xanh navy tối giản: banner trình chiếu, câu chuyện thương hiệu, bộ sưu tập có lọc theo loại và trang chi tiết, lookbook, tin tức có bài viết chi tiết, hệ thống cửa hàng và form liên hệ.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, nền trắng, banner trang con xanh navy',
@@ -1243,9 +1216,9 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'y-te',
     mau: 'xanh-dam',
-    gia: 450000,
+    gia: 470000,
     moTa: 'Giao diện phần mềm quản lý phòng khám ngoại trú tông xanh navy chuyên nghiệp: tổng quan hàng đợi trong ngày, tiếp nhận bệnh nhân, danh sách lượt khám, lịch trực bác sĩ, khám bệnh và chẩn đoán, chỉ định cận lâm sàng, kê đơn thuốc, thu ngân viện phí, cấp phát thuốc, danh mục thuốc, thống kê doanh thu và phân quyền tài khoản. Kèm mã nguồn C# WinForms và SQL Server. Giao diện dành cho máy tính.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.2, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh menu bên trái, bảng dữ liệu và thẻ số liệu',
@@ -1277,9 +1250,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'khac',
     mau: 'xanh-dam',
-    gia: 450000,
+    gia: 1060000,
     moTa: 'Website tìm và thuê phòng trọ tông xanh navy, điểm nhấn xanh chanh: ô tìm phòng theo khu vực, danh sách phòng có bộ lọc giá, diện tích, tiện ích, trang chi tiết phòng có thư viện ảnh và đặt lịch xem phòng, hướng dẫn thuê, giới thiệu, liên hệ, tài khoản khách với phòng yêu thích và theo dõi yêu cầu đặt phòng.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, ô tìm kiếm lớn ở đầu trang, thẻ phòng có ảnh và giá',
@@ -1308,9 +1281,9 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'khac',
     mau: 'xanh-dam',
-    gia: 400000,
+    gia: 430000,
     moTa: 'Trang quản trị cho sàn cho thuê phòng trọ, thanh menu xanh navy: tổng quan số liệu toàn sàn, duyệt tin đăng, quản lý tài khoản, nhà trọ và phòng trọ, yêu cầu đặt phòng, xử lý báo cáo vi phạm, quản lý khu vực, thống kê và cài đặt hệ thống.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.4, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-11',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh menu bên trái, thẻ số liệu, bảng dữ liệu có lọc',
@@ -1340,10 +1313,10 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'noi-that',
     mau: 'xanh-dam',
-    gia: 350000,
-    giaGoc: 450000, // Flash Sale -22%
+    gia: 540000,
+    giaGoc: 700000, // Flash Sale -22%
     moTa: 'Website giới thiệu công ty thiết kế và thi công nội thất phong cách Japandi Luxury nền xanh navy sang trọng: banner trình chiếu, giới thiệu công ty, dịch vụ trọn gói, danh mục dự án có bộ lọc theo loại công trình, trang chi tiết từng dự án với thư viện ảnh, tìm kiếm nhanh và form đăng ký tư vấn.',
-    danhGia: { diem: 4.8, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, menu nổi bo góc, banner trình chiếu, lưới dự án có bộ lọc',
@@ -1369,10 +1342,10 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'noi-that',
     mau: 'nau',
-    gia: 350000,
-    giaGoc: 450000, // Flash Sale -22%
+    gia: 540000,
+    giaGoc: 700000, // Flash Sale -22%
     moTa: 'Website giới thiệu studio nội thất phong cách Warm Minimalism tông kem ấm, chữ lớn thoáng đãng: bộ sưu tập dự án có lọc theo loại và tìm kiếm, chi tiết dự án, dịch vụ thiết kế và thi công, đội ngũ kiến trúc sư, câu chuyện thương hiệu và form đặt lịch tư vấn, khảo sát.',
-    danhGia: { diem: 4.7, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.5, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, tối giản nhiều khoảng trắng, ảnh lớn bo góc',
@@ -1399,9 +1372,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'noi-that',
     mau: 'xanh-duong',
-    gia: 500000,
+    gia: 1130000,
     moTa: 'Website bán ghế sofa hiện đại tông xanh dương bo tròn mềm mại: banner trình chiếu, danh mục sản phẩm, lọc và sắp xếp sản phẩm, trang chi tiết chọn màu vải và số lượng, bộ sưu tập theo phong cách, yêu thích, giỏ hàng, thanh toán, blog cẩm nang và form nhận tư vấn.',
-    danhGia: { diem: 4.8, luot: 5 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.4, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, khung bo tròn lớn, logo dạng tab giữa đầu trang',
@@ -1429,9 +1402,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'noi-that',
     mau: 'nau',
-    gia: 550000,
+    gia: 1200000,
     moTa: 'Website bán bàn nội thất cao cấp tông nâu gỗ ấm: bộ lọc theo danh mục, chất liệu, khoảng giá, chi tiết sản phẩm chọn màu, bộ sưu tập theo không gian, trang khuyến mãi có mã giảm giá, yêu thích, giỏ hàng, thanh toán, theo dõi đơn hàng, tài khoản và blog kinh nghiệm.',
-    danhGia: { diem: 4.7, luot: 4 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.6, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, thanh thông báo trên cùng, bộ lọc cột trái ở trang sản phẩm',
@@ -1459,9 +1432,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'cong-nghe',
     mau: 'vang',
-    gia: 550000,
+    gia: 1270000,
     moTa: 'Website bán điện thoại và phụ kiện công nghệ tông đen vàng nổi bật: menu danh mục nhiều cấp, ô tìm kiếm lớn, banner sản phẩm mới, lọc theo hãng và giá, chi tiết chọn dung lượng và màu, kho mã giảm giá, tin tức công nghệ, giỏ hàng, thanh toán, tài khoản, theo dõi đơn và hệ thống cửa hàng.',
-    danhGia: { diem: 4.8, luot: 5 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.5, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-10',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, đầu trang 3 tầng (thông báo, tìm kiếm, menu danh mục)',
@@ -1489,9 +1462,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'am-thuc',
     mau: 'do',
-    gia: 450000,
+    gia: 570000,
     moTa: 'Website giới thiệu nhà hàng lẩu tông đỏ rượu sang trọng: câu chuyện thương hiệu, thực đơn lọc theo nhóm món, trang chi tiết món kèm thành phần, chương trình ưu đãi, không gian nhà hàng, đặt bàn trực tuyến và hệ thống chi nhánh.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: 'Trang chủ + 7 trang (Giới thiệu, Thực đơn, Chi tiết món, Ưu đãi, Không gian, Đặt bàn, Liên hệ)',
@@ -1519,9 +1492,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'y-te',
     mau: 'xanh-dam',
-    gia: 500000,
+    gia: 640000,
     moTa: 'Website giới thiệu bệnh viện đa khoa tông xanh y tế: tổng quan bệnh viện, danh mục chuyên khoa và trang chi tiết từng khoa, đội ngũ bác sĩ có hồ sơ riêng, tin tức sức khỏe, đặt lịch khám trực tuyến và trang liên hệ có bản đồ.',
-    danhGia: { diem: 4.9, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 3.9, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: 'Trang chủ + 8 trang (Giới thiệu, Chuyên khoa, Chi tiết khoa, Bác sĩ, Hồ sơ bác sĩ, Tin tức, Đặt lịch, Liên hệ)',
@@ -1550,9 +1523,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'cong-nghe',
     mau: 'xanh-la',
-    gia: 600000,
+    gia: 1340000,
     moTa: 'Website bán điện thoại và phụ kiện tông xanh lá tươi sáng: danh mục theo dòng máy có bộ lọc giá, trang chi tiết chọn màu và dung lượng, phụ kiện, bộ sưu tập, mã khuyến mãi, tìm kiếm, yêu thích, giỏ hàng, thanh toán, theo dõi đơn hàng và trung tâm hỗ trợ.',
-    danhGia: { diem: 4.8, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 5.0, luot: 2 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: 'Trang chủ + 13 trang bán hàng đầy đủ',
@@ -1581,9 +1554,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'y-te',
     mau: 'xanh-ngoc',
-    gia: 350000,
+    gia: 370000,
     moTa: 'Landing page phòng khám tông xanh ngọc hiện đại: banner bác sĩ nổi bật, giới thiệu kèm số liệu, các dịch vụ khám, đội ngũ bác sĩ, đánh giá của khách hàng và biểu mẫu đặt lịch tư vấn ngay trên trang.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.1, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 6 mục (Trang chủ, Giới thiệu, Dịch vụ, Bác sĩ, Đánh giá, Đặt lịch)',
@@ -1609,9 +1582,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'y-te',
     mau: 'xanh-ngoc',
-    gia: 350000,
+    gia: 440000,
     moTa: 'Landing page phòng khám tông xanh ngọc điểm nhấn xanh chanh: banner có thẻ số liệu nổi, đối tác y tế, giới thiệu, dịch vụ nổi bật, đội ngũ bác sĩ, câu hỏi thường gặp dạng mở/đóng và biểu mẫu đặt lịch khám.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.2, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 6 mục (Trang chủ, Giới thiệu, Dịch vụ, Bác sĩ, Câu hỏi, Đặt lịch)',
@@ -1637,9 +1610,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'du-lich',
     mau: 'xanh-duong',
-    gia: 350000,
+    gia: 300000,
     moTa: 'Landing page quảng bá tour du lịch Huế tông xanh hoàng gia điểm đỏ: banner cố đô có ảnh polaroid, điểm tham quan nổi bật, ẩm thực và trải nghiệm văn hóa, lịch trình các gói tour kèm giá, biểu mẫu đặt tour ngay trên trang.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn (Trang chủ, Giới thiệu, Điểm tham quan, Ẩm thực, Trải nghiệm, Lịch trình tour, Đặt tour)',
@@ -1666,7 +1639,7 @@ export const mauGoc = [
     mau: 'xanh-la',
     gia: 500000,
     moTa: 'Website giới thiệu công ty du lịch tông xanh rừng: tìm tour ngay trên banner, câu chuyện thương hiệu, điểm đến lọc theo vùng miền và trang chi tiết điểm đến, danh sách tour có bộ lọc và trang chi tiết lịch trình, trải nghiệm văn hóa, ẩm thực, cẩm nang du lịch, đặt tour và liên hệ.',
-    danhGia: { diem: 4.9, luot: 3 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.3, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: 'Trang chủ + 10 trang (Giới thiệu, Điểm đến, Chi tiết điểm đến, Tour, Chi tiết tour, Trải nghiệm, Ẩm thực, Blog, Đặt tour, Liên hệ)',
@@ -1697,9 +1670,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'du-lich',
     mau: 'xanh-duong',
-    gia: 350000,
+    gia: 370000,
     moTa: 'Landing page công ty lữ hành tông xanh dương và cam năng động: banner kèm combo vé máy bay và khách sạn, ô ưu đãi dạng lưới, điểm đến nổi bật, tour lọc theo điểm đến, dịch vụ du lịch và phiếu yêu cầu tư vấn.',
-    danhGia: { diem: 4.7, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.5, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn (Trang chủ, Dịch vụ, Tour, Ưu đãi, Điểm đến, Tư vấn, Liên hệ)',
@@ -1723,9 +1696,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'du-lich',
     mau: 'xanh-la',
-    gia: 500000,
+    gia: 570000,
     moTa: 'Website giới thiệu khu du lịch di sản tông xanh rêu huyền bí điểm cam: banner núi non sông nước, giới thiệu di sản UNESCO kèm số liệu, điểm đến lọc theo nhóm và trang chi tiết, lịch trình tour có trang chi tiết, trải nghiệm tham quan, bảo tồn và du lịch bền vững, liên hệ tư vấn tour.',
-    danhGia: { diem: 4.9, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.6, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: 'Trang chủ + 8 trang (Giới thiệu, Điểm đến, Chi tiết điểm đến, Tour, Chi tiết tour, Trải nghiệm, Bảo tồn, Liên hệ)',
@@ -1754,9 +1727,9 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'xanh-duong',
-    gia: 200000,
+    gia: 350000,
     moTa: 'Portfolio lập trình viên front-end phong cách bàn làm việc sáng tạo tông xanh dương điểm xanh chanh: chữ PORTFOLIO cỡ lớn giữa các vật dụng nổi, sổ tay giới thiệu kèm ảnh tem thư, hành trình phát triển, kỹ năng lọc theo nhóm, dự án nổi bật có xem chi tiết, quy trình làm việc 4 bước và biểu mẫu liên hệ.',
-    danhGia: { diem: 4.9, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.7, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 7 mục (Trang chủ, Về mình, Hành trình, Kỹ năng, Dự án, Quy trình, Liên hệ)',
@@ -1782,9 +1755,9 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'do',
-    gia: 200000,
+    gia: 420000,
     moTa: 'Portfolio biên tập viên và nhà sáng tạo nội dung tông đỏ rượu ánh vàng sang trọng: ảnh chân dung khung mạng xã hội, câu chuyện cá nhân, kỹ năng chuyên môn, tác phẩm lọc theo thể loại có xem chi tiết, thư viện khoảnh khắc, hành trình nghề nghiệp, quy trình và liên hệ.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.8, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 8 mục (Trang chủ, Về tôi, Kỹ năng, Tác phẩm, Thư viện, Hành trình, Quy trình, Liên hệ)',
@@ -1811,9 +1784,9 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'xanh-duong',
-    gia: 200000,
+    gia: 330000,
     moTa: 'Portfolio UI/UX designer phong cách Pop Art xanh dương và cam vàng bố cục uốn lượn: chân dung trong khung tròn, giới thiệu và thanh kỹ năng, thành tích, dự án lọc theo loại, sở thích, liên hệ; có nút tùy biến để tự đổi tên, ảnh và thông tin ngay trên trang.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 4.9, luot: 1 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-12',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 7 mục (Trang chủ, Về mình, Kỹ năng, Thành tích, Dự án, Sở thích, Liên hệ)',
@@ -1838,9 +1811,9 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'khac',
     mau: 'toi',
-    gia: 450000,
+    gia: 500000,
     moTa: 'Giao diện trang quản trị tông tối kiểu phần mềm gaming, điểm nhấn xanh dương, dành cho website bán mẫu website hoặc sản phẩm số: tổng quan doanh thu hôm nay và 7 ngày, lối tắt, danh mục bán chạy, biểu đồ doanh thu, quản lý mẫu (thêm, sửa, ẩn, xóa), đơn hàng có xác nhận thanh toán và xuất CSV, khách hàng kèm lịch sử mua, yêu cầu dịch vụ chốt giá đến hoàn thành, chat hỗ trợ và cài đặt cửa hàng. Chạy tốt trên máy tính và điện thoại.',
-    danhGia: { diem: 4.9, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh menu bên trái thu gọn được, thẻ số liệu, bảng dữ liệu và hộp chi tiết',
@@ -1867,9 +1840,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'cong-nghe',
     mau: 'xanh-duong',
-    gia: 350000,
+    gia: 440000,
     moTa: 'Landing page thương hiệu máy ảnh tông xanh dương điểm vàng tươi sáng: banner lớn kèm 4 dòng sản phẩm nổi, giới thiệu thương hiệu, danh mục sản phẩm lọc theo loại (Mirrorless, DSLR, ống kính, phụ kiện) có xem chi tiết, công nghệ nhiếp ảnh dạng tab, thư viện ảnh lọc theo chủ đề, lý do chọn và biểu mẫu tư vấn.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 7 mục (Trang chủ, Giới thiệu, Sản phẩm, Công nghệ, Bộ sưu tập, Lý do chọn, Liên hệ)',
@@ -1896,9 +1869,9 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'thoi-trang',
     mau: 'cam',
-    gia: 450000,
+    gia: 460000,
     moTa: 'Trang quản trị cửa hàng thời trang nền trắng điểm cam đỏ trẻ trung: tổng quan doanh thu kèm biểu đồ 7 ngày và trạng thái đơn, quản lý sản phẩm, danh mục, đơn hàng có trang chi tiết, khách hàng, kho hàng theo size và màu cảnh báo sắp hết, chương trình khuyến mãi, phản hồi đánh giá, báo cáo kinh doanh xuất CSV và cài đặt cửa hàng.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh menu bên trái, thẻ số liệu, biểu đồ và bảng dữ liệu',
@@ -1928,9 +1901,9 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'khac',
     mau: 'xanh-dam',
-    gia: 500000,
+    gia: 420000,
     moTa: 'Trang quản trị sàn bán mẫu website tông xanh navy ánh cyan, có thanh khuyến mãi Black Friday đếm ngược: tổng quan doanh thu và lượt bán, quản lý mẫu website, danh mục, đơn hàng có chi tiết, khách hàng, quyền tải mã nguồn, doanh thu và sổ cái thanh toán, khuyến mãi, hỗ trợ khách hàng dạng chat, đánh giá, báo cáo và cài đặt.',
-    danhGia: { diem: 4.9, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh menu bên trái, thanh tìm kiếm, thẻ số liệu, biểu đồ và bảng dữ liệu',
@@ -1962,9 +1935,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'lam-dep',
     mau: 'vang',
-    gia: 350000,
+    gia: 300000,
     moTa: 'Landing page spa chăm sóc da tông kem ánh vàng sang trọng, chữ có chân thanh lịch: banner minh họa kèm huy hiệu giảm giá, liệu trình lọc theo nhóm có xem chi tiết, khung giờ vàng ưu đãi, quy trình 4 bước, lý do chọn, cảm nhận khách hàng và biểu mẫu đặt lịch chọn ngày giờ.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, 7 mục (Trang chủ, Dịch vụ, Ưu đãi, Quy trình, Lý do chọn, Đánh giá, Liên hệ)',
@@ -1991,9 +1964,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'lam-dep',
     mau: 'hong',
-    gia: 450000,
+    gia: 370000,
     moTa: 'Landing page spa làm đẹp tông hồng phấn nhẹ nhàng: banner ảnh thật kèm video giới thiệu, lý do chọn, dịch vụ nổi bật có xem chi tiết, bảng giá, quy trình chăm sóc 4 bước, cảm nhận khách hàng dạng trượt, ưu đãi hôm nay và đặt lịch online hoặc qua form.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, các mục Trang chủ, Dịch vụ, Bảng giá, Ưu đãi, Khách hàng, Liên hệ',
@@ -2017,9 +1990,9 @@ export const mauGoc = [
     loai: 'admin-dashboard',
     nganh: 'noi-that',
     mau: 'nau',
-    gia: 450000,
+    gia: 490000,
     moTa: 'Trang quản trị cửa hàng nội thất tông kem nâu gỗ ấm áp: tổng quan doanh thu kèm biểu đồ 7 ngày và trạng thái đơn, quản lý sản phẩm, danh mục, đơn hàng có trang chi tiết, khách hàng, kho hàng theo SKU có nhập kho và cảnh báo sắp hết, khuyến mãi, phản hồi đánh giá, báo cáo kinh doanh xuất CSV và cài đặt.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh menu bên trái, thẻ số liệu, biểu đồ và bảng dữ liệu',
@@ -2049,9 +2022,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'cong-nghe',
     mau: 'do',
-    gia: 350000,
+    gia: 440000,
     moTa: 'Landing page ra mắt tai nghe tông đen đỏ neon mạnh mẽ: banner trượt nhiều ảnh, điểm nổi bật, thông số kỹ thuật, thư viện ảnh có phóng to, giá khuyến mãi kèm thêm vào giỏ và yêu thích, video giới thiệu, câu trích dẫn, sản phẩm liên quan dạng trượt và đăng ký nhận tin.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, các mục Trang chủ, Sản phẩm, Sản phẩm liên quan, Liên hệ',
@@ -2077,7 +2050,7 @@ export const mauGoc = [
     mau: 'xanh-duong',
     gia: 350000,
     moTa: 'Cổng tin tức tổng hợp tông xanh dương trắng hiện đại: tin tiêu điểm lớn kèm tin phụ, banner tài trợ, thanh tin nhanh chạy chữ, khối chuyển đổi số, video nổi bật, tin đọc nhiều, trang tin mới, chuyên mục (xã hội, giải trí, công nghệ, sức khỏe, giáo dục, du lịch), chi tiết bài viết, chi tiết video, tìm kiếm và lưu tin để đọc lại.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh chuyên mục trên cùng, tin tiêu điểm, lưới tin và cột đọc nhiều',
@@ -2107,7 +2080,7 @@ export const mauGoc = [
     mau: 'xanh-la',
     gia: 350000,
     moTa: 'Báo điện tử tông xanh lá tươi mát, hình minh họa phẳng nhẹ nhàng: tiêu điểm dạng trượt, tin phụ có chuyên mục, khối Sống xanh khỏe, thanh tin nhanh, banner lan tỏa lối sống xanh, video nổi bật, tin đọc nhiều, trang tin mới, chuyên mục, chi tiết bài viết và video, tìm kiếm, lưu tin và các trang thông tin.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh chuyên mục xanh lá, tiêu điểm trượt, lưới tin và cột đọc nhiều',
@@ -2137,7 +2110,7 @@ export const mauGoc = [
     mau: 'xanh-dam',
     gia: 350000,
     moTa: 'Cổng tin tức tông xanh navy và xanh cyan, ảnh thật về ô tô, xe máy và đời sống: tiêu điểm trượt, thanh tin nhanh, khối chuyên mục ngắn (xã hội, kinh tế, công nghệ, ô tô – xe máy), banner quảng cáo, video nổi bật, tin đọc nhiều, trang tin mới, chuyên mục, chi tiết bài viết và video, tìm kiếm và lưu tin.',
-    danhGia: { diem: 4.8, luot: 2 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-13',
     moi: true, // nhãn "Mới"
     boCuc: 'Thanh chuyên mục navy, tiêu điểm trượt, khối chuyên mục và cột đọc nhiều',
@@ -2227,7 +2200,7 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'hong',
-    gia: 350000,
+    gia: 400000,
     moTa: 'Portfolio cá nhân trẻ trung tông hồng neon cho sinh viên thiết kế: chữ PORTFOLIO cỡ lớn, ảnh chân dung tách nền ở giữa, thẻ giới thiệu, khối kỹ năng phần mềm thiết kế, ảnh polaroid, trang dự án, chi tiết dự án, giới thiệu và liên hệ.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-14',
@@ -2254,7 +2227,7 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'xanh-la',
-    gia: 350000,
+    gia: 310000,
     moTa: 'Portfolio cho content creator và video editor tông xanh lá tươi kiểu poster: giới thiệu bản thân, thanh kỹ năng theo phần trăm, dự án nổi bật lọc theo chủ đề (Study With Me, Travel Vlog, Editing Tips), chi tiết dự án, giới thiệu và liên hệ.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-14',
@@ -2281,7 +2254,7 @@ export const mauGoc = [
     loai: 'portfolio',
     nganh: 'khac',
     mau: 'do',
-    gia: 350000,
+    gia: 380000,
     moTa: 'Portfolio cá nhân phong cách scrapbook tông đỏ và kem: ảnh dán kiểu polaroid, giấy xé, băng dính, sổ gáy lò xo, thông tin nhanh, kỹ năng phần mềm, thế mạnh, dự án nổi bật lọc theo nhóm, chi tiết dự án, giới thiệu và liên hệ. Dễ thay tên, ảnh và thông tin của bạn.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-14',
@@ -2339,7 +2312,7 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'giao-duc',
     mau: 'xanh-duong',
-    gia: 450000,
+    gia: 640000,
     moTa: 'Hệ thống quản lý hoạt động câu lạc bộ sinh viên Trường Đại học Trà Vinh, có màn hình chào và đăng nhập nhanh theo 4 vai trò (Sinh viên, Ban chủ nhiệm CLB, Ban quản lý trường, Quản trị viên). Gồm trang giới thiệu hệ thống, trang chủ có dải thông báo chạy, danh sách và chi tiết CLB, hoạt động có đăng ký và điểm danh, tin tức, thư viện khoảnh khắc, trang cá nhân sinh viên với điểm rèn luyện; phía quản lý có duyệt hoạt động, duyệt thành lập CLB, quản lý thành viên, nhiệm kỳ, báo cáo thống kê và nhật ký hệ thống.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-16',
@@ -2371,7 +2344,7 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'am-thuc',
     mau: 'cam',
-    gia: 550000,
+    gia: 1410000,
     moTa: 'Website đặt hải sản trực tuyến tông cam ấm: thực đơn theo loại, combo hải sản, chọn cấp độ sốt Cajun, ưu đãi, giỏ hàng, đặt hàng, theo dõi đơn và tài khoản khách hàng.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-17',
@@ -2401,7 +2374,7 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'am-thuc',
     mau: 'toi',
-    gia: 450000,
+    gia: 500000,
     moTa: 'Website giới thiệu nhà hàng Hàn Quốc tông tối ấm cúng: banner mặt tiền quán, thực đơn theo nhóm món kèm tên tiếng Hàn, chi tiết món, không gian quán, tin tức và đặt bàn online.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-17',
@@ -2431,7 +2404,7 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'am-thuc',
     mau: 'xanh-la',
-    gia: 500000,
+    gia: 1480000,
     moTa: 'Website đặt món chay tông xanh lá thanh lành: thực đơn có lọc và tìm kiếm, chi tiết món, giỏ hàng, mã giảm giá, đặt hàng, theo dõi đơn giao hàng và tài khoản khách hàng.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-17',
@@ -2460,7 +2433,7 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'y-te',
     mau: 'xanh-duong',
-    gia: 450000,
+    gia: 570000,
     moTa: 'Website giới thiệu phòng khám đa khoa tông xanh dương tin cậy: dịch vụ y tế, các chuyên khoa, đội ngũ và hồ sơ bác sĩ, tin tức sức khỏe và form đặt lịch khám online.',
     danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-17',
@@ -2492,9 +2465,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'noi-that',
     mau: 'vang',
-    gia: 550000,
+    gia: 940000,
     moTa: 'Website bán nệm, chăn, ga và gối cao cấp tông kem vàng sang trọng: danh mục sản phẩm có lọc, chi tiết sản phẩm, bộ sưu tập phòng ngủ, ưu đãi, giỏ hàng, thanh toán, theo dõi đơn hàng và tin tức.',
-    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, banner ảnh phòng ngủ lớn, danh mục sản phẩm dạng thẻ ảnh, giỏ hàng và thanh toán',
@@ -2523,9 +2496,9 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'cong-nghe',
     mau: 'xanh-duong',
-    gia: 550000,
+    gia: 1010000,
     moTa: 'Website bán thiết bị công nghệ tông xanh dương hiện đại: điện thoại, laptop, đồng hồ thông minh, gaming và phụ kiện; danh mục dọc, chi tiết sản phẩm, khuyến mãi, giỏ hàng, thanh toán, yêu thích, đăng nhập và tài khoản khách hàng.',
-    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, thanh tìm kiếm lớn, menu danh mục dọc cạnh banner trượt, lưới sản phẩm',
@@ -2554,9 +2527,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'y-te',
     mau: 'xanh-duong',
-    gia: 350000,
+    gia: 300000,
     moTa: 'Landing page phòng khám đa khoa tông xanh dương: banner ảnh bác sĩ, giới thiệu dịch vụ, dịch vụ chính, đội ngũ bác sĩ, đánh giá bệnh nhân, tin tức sức khỏe và form đặt lịch khám; xem chi tiết bác sĩ, dịch vụ, bài viết bằng cửa sổ nổi.',
-    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, banner xanh ảnh bác sĩ, thẻ lịch hẹn nổi, chi tiết mở bằng cửa sổ nổi',
@@ -2583,9 +2556,9 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'am-thuc',
     mau: 'xanh-la',
-    gia: 350000,
+    gia: 370000,
     moTa: 'Landing page quán phở tông xanh lá và vàng: banner ảnh tô phở, câu chuyện thương hiệu, thực đơn có chi tiết món, nguyên liệu tự nhiên, quy trình nấu nước dùng, không gian quán và thông tin liên hệ.',
-    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',
     moi: true, // nhãn "Mới"
     boCuc: '1 trang cuộn, banner xanh lá ảnh món, thực đơn dạng thẻ, quy trình theo bước',
@@ -2612,9 +2585,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'xay-dung',
     mau: 'toi',
-    gia: 450000,
+    gia: 640000,
     moTa: 'Website giới thiệu doanh nghiệp xây dựng và bất động sản tông tối sang trọng: dự án căn hộ, biệt thự, khu đô thị kèm trang chi tiết, danh sách căn hộ, dịch vụ tư vấn, tin tức và form liên hệ nhận tư vấn.',
-    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, banner trượt ảnh tòa nhà về đêm, chữ có chân, dự án dạng thẻ ảnh lớn',
@@ -2643,9 +2616,9 @@ export const mauGoc = [
     loai: 'gioi-thieu',
     nganh: 'du-lich',
     mau: 'do',
-    gia: 450000,
+    gia: 500000,
     moTa: 'Website du lịch tông đỏ và xanh tươi trẻ: giới thiệu điểm đến Việt Nam kèm trang chi tiết, tour tham khảo có lịch trình, cẩm nang du lịch, danh sách yêu thích và form liên hệ.',
-    danhGia: { diem: 0, luot: 0 }, // sao trung bình, số lượt đánh giá
+    danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',
     moi: true, // nhãn "Mới"
     boCuc: 'Nhiều trang, banner ảnh phong cảnh tràn màn hình, chủ đề du lịch dạng thẻ nổi, tour theo lịch trình',

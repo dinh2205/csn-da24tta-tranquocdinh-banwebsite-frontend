@@ -15,6 +15,9 @@ import ThanhMuaDienThoai from './ThanhMuaDienThoai';
 import MauLienQuan from './MauLienQuan';
 import { docDanhSach } from '../MauWeb/nhoDanhSach';
 import { ghiLuotXem } from '../../utils/flashSale';
+import TuyetRoi from '../../components/giangsinh/TuyetRoi';
+import { useDauGiangSinh } from '../../utils/cheDoNoel';
+import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 
 // Vào từ trang khác (vd giỏ hàng) thì link gửi kèm state.quayVe = { to, ten }: nút quay về đúng trang đó.
 // Không có thì quay về danh sách đúng bộ lọc, đúng chỗ đang xem (nhớ ở nhoDanhSach.js)
@@ -41,6 +44,10 @@ function ChiTietMau() {
     // Mẫu quản trị đã ẩn khỏi cửa hàng: chỉ người đã mua (xem lại mẫu mình mua) và quản trị mới còn mở được
     const timThay = timMau(id);
     const mau = timThay && (!timThay.daAn || daMua(id) || laAdmin) ? timThay : null;
+    // Mẫu đang giảm giá trong sự kiện Giáng Sinh: cả trang theo phong cách Giáng Sinh như trang Mẫu website
+    // (tuyết rơi, nền kem chấm đỏ xanh, đầu trang xanh thông + sọc kẹo gậy, thẻ giá đỏ nhung, nút đỏ)
+    const giangSinh = mau?.suKienTuTao?.id === 'sk-giang-sinh' && !mau.suKienTuTao.sapDienRa;
+    useDauGiangSinh(giangSinh);
 
     // Mở mẫu khác thì cuộn lên đầu và tính 1 lượt xem (mỗi mẫu 1 lần / phiên, xem utils/flashSale.js)
     useEffect(() => {
@@ -61,7 +68,9 @@ function ChiTietMau() {
 
     return (
         // pb-28: chừa chỗ thanh mua ở đáy (điện thoại)
-        <>
+        <div className={giangSinh ? 'giang-sinh ct-trang-giang-sinh' : ''}>
+        {giangSinh && <TuyetRoi />}
+        {giangSinh && <NutNhacGiangSinh />}
         <div className="mx-auto max-w-trang px-4 pb-16 pt-8 sm:px-6">
             <NutQuayLai />
 
@@ -95,7 +104,7 @@ function ChiTietMau() {
 
         {/* 8. KHO MẪU: khối nền xanh tràn 2 mép màn hình, sát footer (pb-28: chừa chỗ thanh mua ở đáy trên điện thoại) */}
         <KhoMauCuoi boQua={mau.id} />
-        </>
+        </div>
     );
 }
 

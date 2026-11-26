@@ -177,8 +177,8 @@ export function DonHangProvider({ children }) {
     };
 
     // Khách thân thiết nhận 1 mẫu quà (đơn 0 đ, xem data/quaTang.js). Trả về mã đơn quà
-    const tangMau = (email, hoTen, mau) => {
-        const don = taoDonQua(email, hoTen, mau);
+    const tangMau = (email, hoTen, mau, sinhNhat = false) => {
+        const don = taoDonQua(email, hoTen, mau, sinhNhat);
         luuDon([...doc(KHOA_DON, []), don]);
         return don.ma;
     };

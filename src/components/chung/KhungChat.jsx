@@ -41,16 +41,15 @@ function DoiCo({ className = '' }) {
         </svg>
     );
 }
-// Biểu tượng chat: bong bóng trắng có 2 chồi lá xanh dương trên đỉnh
+// Biểu tượng chat: 2 bong bóng chồng nhau (bong bóng sau xanh nhạt, bong bóng trước trắng bo tròn có đuôi + 3 chấm xanh). Không còn chồi lá
 export function IconChatLa({ className = 'h-7 w-7' }) {
     return (
         <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-            <path d="M16 5.5c1-3 3.6-4.3 6.5-4-.2 3-2.4 5-6.5 5.2Z" fill="#7dd3fc" />
-            <path d="M16 6.7c-1.1-2.6-3.4-3.6-5.8-3.2.3 2.6 2.4 4 5.8 3.8Z" fill="#3b82f6" />
-            <path d="M16 7.5c6.9 0 12 4.6 12 10.3S22.9 28 16 28c-1.6 0-3.1-.2-4.5-.7L5.5 29l1.7-4.6C5.2 22.6 4 20.3 4 17.8 4 12.1 9.1 7.5 16 7.5Z" fill="#fff" />
-            <circle cx="11.2" cy="18" r="1.7" fill="#2563eb" />
-            <circle cx="16" cy="18" r="1.7" fill="#2563eb" />
-            <circle cx="20.8" cy="18" r="1.7" fill="#2563eb" />
+            <path d="M13 4h12.5A4.5 4.5 0 0 1 30 8.5v6a4.5 4.5 0 0 1-4.5 4.5H25l.4 3.2-3.6-3.2H13a4.5 4.5 0 0 1-4.5-4.5v-6A4.5 4.5 0 0 1 13 4Z" fill="#93c5fd" />
+            <path d="M6.5 10h13A4.5 4.5 0 0 1 24 14.5v7a4.5 4.5 0 0 1-4.5 4.5h-8l-4.7 3.8.6-3.8h-.9A4.5 4.5 0 0 1 2 21.5v-7A4.5 4.5 0 0 1 6.5 10Z" fill="#fff" />
+            <circle cx="8.2" cy="18" r="1.6" fill="#2563eb" />
+            <circle cx="13" cy="18" r="1.6" fill="#2563eb" />
+            <circle cx="17.8" cy="18" r="1.6" fill="#2563eb" />
         </svg>
     );
 }

@@ -11,7 +11,7 @@ import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import MauDaMua from './MauDaMua';
 import TheDiemThuong from './TheDiemThuong';
 import { SU_KIEN_MO_CHON_QUA, SU_KIEN_MO_THIEP } from '../../components/chung/ThiepQua';
-import { GIA_MAU_QUA, GIAM_SINH_NHAT, MOC_CHI_TIEU, nhanVoucherSinhNhat, quaConNo } from '../../data/quaTang';
+import { GIA_MAU_QUA, GIAM_SINH_NHAT, MOC_CHI_TIEU, nhanVoucherSinhNhat, quaConNo, quaDaNhan } from '../../data/quaTang';
 import PosterLienHe from './PosterLienHe';
 import bannerUuDaiNgang from '../../assets/banner-mau-website.webp';
 import anhDonHang from '../../assets/tai-khoan/don-hang.svg';
@@ -121,13 +121,25 @@ function TongQuan() {
                         onBam={() => window.dispatchEvent(new Event(SU_KIEN_MO_CHON_QUA))}
                     />
                 )}
+                {/* Đã nhận quà tri ân: dải vẫn còn như quà sinh nhật, ghi combo đã nhận, bấm xem lại màn mở quà */}
+                {quaConNo(donCuaToi, user.email) === 0 && quaDaNhan(donCuaToi, user.email).length > 0 && (
+                    <DaiNhacQua
+                        nhan="Tri ân VIP"
+                        icon="🎁"
+                        nen="from-[#16a34a] via-[#15803d] to-[#166534]"
+                        tieuDe="Quà tri ân VIP · Đã nhận combo 2 mẫu"
+                        noiDung={`${tenSanPham(quaDaNhan(donCuaToi, user.email).at(-1))} · đã vào Đơn hàng`}
+                        nut="Xem quà"
+                        onBam={() => window.dispatchEvent(new Event(SU_KIEN_MO_CHON_QUA))}
+                    />
+                )}
                 {vSN && (
                     <DaiNhacQua
                         nhan="Sinh nhật"
                         icon="🎂"
                         nen="from-[#db2777] via-[#c026d3] to-[#7c3aed]"
-                        tieuDe={`Mã ${vSN.ma} · Giảm ${GIAM_SINH_NHAT}%`}
-                        noiDung={`Cho 1 mẫu website · Dùng đến ${dinhDangNgay(vSN.hetHan)}`}
+                        tieuDe={`Quà sinh nhật · Tặng 1 mẫu + giảm ${GIAM_SINH_NHAT}%`}
+                        noiDung={`Mã ${vSN.ma} giảm 30% đơn từ 500k · Dùng đến ${dinhDangNgay(vSN.hetHan)}`}
                         nut="Xem thiệp"
                         onBam={() => window.dispatchEvent(new Event(SU_KIEN_MO_THIEP))}
                     />

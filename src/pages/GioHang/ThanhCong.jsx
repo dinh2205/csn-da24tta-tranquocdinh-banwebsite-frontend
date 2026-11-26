@@ -1,9 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import ThanhBuoc from './ThanhBuoc';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
 import anhThanhCong from '../../assets/gio-hang/thanh-toan-thanh-cong.svg';
+import { tingThanhToan } from '../../utils/amThanhQua';
+import TuyetRoi from '../../components/giangsinh/TuyetRoi';
+import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 
 // 5. THANH TOÁN THÀNH CÔNG (bước 3): hiện ngay trên trang Giỏ hàng sau khi tạo đơn.
 // Cùng ảnh nền xanh với trang Giỏ hàng, cao gần hết màn hình cho nền không bị cụt.
@@ -17,14 +20,22 @@ const PHAO = [
 ];
 function ThanhCong({ don }) {
     // Thanh toán xong (đang ở giữa / cuối trang giỏ hàng) thì cuộn lên đầu để thấy ngay thanh 3 bước + khung "Thanh toán thành công"
-    // (Đã bỏ âm thanh báo thanh toán thành công)
+    // + tiếng "ka-ching" như máy tính tiền (tự tạo bằng Web Audio, utils/amThanhQua.js)
+    const daKeu = useRef(null); // mỗi đơn chỉ kêu 1 lần (chế độ dev chạy useEffect 2 lần)
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (daKeu.current !== don.ma) {
+            daKeu.current = don.ma;
+            tingThanhToan();
+        }
     }, [don.ma]);
 
     return (
-        <div className="bg-[#1c7fe8] bg-cover bg-center" style={{ backgroundImage: `url(${nenGioHang})` }}>
-            <div className="mx-auto min-h-[calc(100vh-5rem)] max-w-trang px-4 py-10 sm:px-6">
+        // Đơn có mẫu Giáng Sinh: cùng tông Giáng Sinh với giỏ hàng (nền đỏ rượu → xanh thông, tuyết, nhạc + nút loa)
+        <div className={`relative bg-[#1c7fe8] bg-cover bg-center ${don.giangSinh ? 'gio-giang-sinh' : ''}`} style={don.giangSinh ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
+            {don.giangSinh && <TuyetRoi />}
+            {don.giangSinh && <NutNhacGiangSinh />}
+            <div className="relative mx-auto min-h-[calc(100vh-5rem)] max-w-trang px-4 py-10 sm:px-6">
                 <ThanhBuoc buoc={3} nenToi />
                 <div className="tc-hien mx-auto max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">
                     {/* Hình minh họa: túi mua sắm có dấu tích (bật nảy) + pháo giấy bung ra */}
@@ -52,12 +63,6 @@ function ThanhCong({ don }) {
                     {don.maGiam && (
                         <p className="mt-1 text-sm font-medium text-emerald-600">
                             Đã áp dụng mã {don.maGiam}, tiết kiệm {dinhDangGia(don.giamGia)}
-                        </p>
-                    )}
-                    {don.choXacNhan && (
-                        <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full bg-amber-100 px-3.5 py-1.5 text-sm font-bold text-amber-700">
-                            <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden="true" />
-                            Chờ xác nhận thanh toán
                         </p>
                     )}
                     <div className="mt-7 grid gap-3 sm:grid-cols-2">

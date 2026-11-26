@@ -36,8 +36,8 @@ export const kiemTraMa = (nhap, { tamTinh, soMau, email, giaMax }) => {
     if (!ma) return { ok: false, loi: 'Vui lòng nhập mã giảm giá' };
     const m = docMaGiam().find((x) => x.ma === ma);
     if (!m) {
-        // Không phải mã của admin: thử voucher sinh nhật (giảm 75% mẫu đắt nhất trong giỏ), rồi voucher đổi từ điểm thưởng
-        const sn = kiemTraMaSinhNhat(email, ma, giaMax);
+        // Không phải mã của admin: thử voucher sinh nhật (giảm 30% đơn từ 500k), rồi voucher đổi từ điểm thưởng
+        const sn = kiemTraMaSinhNhat(email, ma, giaMax, tamTinh);
         if (sn) return sn;
         const v = timVoucher(email, ma);
         if (!v) return { ok: false, loi: `Mã "${ma}" không tồn tại` };

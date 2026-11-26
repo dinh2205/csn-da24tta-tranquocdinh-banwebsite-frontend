@@ -27,7 +27,7 @@ const ICON_GHIM = 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 1
 const PHUONG_THUC = [
     { ten: 'Gọi hotline', moTa: '0989 264 583', nut: 'Gọi ngay', href: 'tel:0989264583', logo: kenhNhanh[0]?.logo, nen: '#dcfce7', mau: '#16a34a' },
     { ten: 'Nhắn Zalo', moTa: 'Phản hồi trong vài phút', nut: 'Mở Zalo', href: 'https://zalo.me/0989264583', ngoai: true, logo: kenhNhanh[1]?.logo, nen: '#e0f2fe', mau: '#0068ff' },
-    { ten: 'Gửi email', moTa: 'quocdinhvta@gmail.com', nut: 'Viết thư', href: 'mailto:quocdinhvta@gmail.com', logo: kenhNhanh[2]?.logo, nen: '#fee2e2', mau: '#dc2626' },
+    { ten: 'Gửi email', moTa: 'quocdinhvta@gmail.com', nut: 'Viết thư', khungEmail: true, logo: kenhNhanh[2]?.logo, nen: '#fee2e2', mau: '#dc2626' },
     { ten: 'Chat trên web', moTa: 'Trò chuyện ngay trong trang', nut: 'Chat ngay', onClick: () => moChat(), icon: 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z', nen: '#dcfce7', mau: '#15803d' },
     { ten: 'Ghé văn phòng', moTa: DIA_CHI, nut: 'Chỉ đường', href: LINK_CHI_DUONG, ngoai: true, icon: ICON_GHIM, nen: '#fef3c7', mau: '#d97706', rong: true },
 ];
@@ -86,6 +86,9 @@ function CayTao({ className = '' }) {
 // Dịch vụ khách quan tâm (ô chọn trong khung liên hệ)
 const DICH_VU = ['Tư vấn chọn mẫu', 'Mua mẫu website', 'Chỉnh sửa / tùy biến theo yêu cầu', 'Cài đặt & đưa website lên mạng', 'Hỗ trợ sau mua (lỗi, tải mã nguồn)', 'Thanh toán, đơn hàng', 'Hợp tác', 'Khác'];
 const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm outline-none transition focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]';
+// Ô nội dung lời nhắn: bắt buộc, tối thiểu 20 từ
+const SO_TU_TOI_THIEU = 20;
+const demTu = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const vienO = (loi) => (loi ? 'border-red-400' : 'border-slate-300');
 
 // Ô TÌM MẪU: gõ tên / lĩnh vực → danh sách gợi ý (ảnh nhỏ, tên, giá); bấm chọn thì hiện thẻ mẫu đã chọn + nút bỏ.
@@ -183,6 +186,9 @@ function KhungLoiNhan() {
         if (!hoTen.trim()) l.hoTen = 'Vui lòng nhập họ tên';
         if (!/^0\d{9}$/.test(so)) l.sdt = 'Số điện thoại gồm 10 số, bắt đầu bằng 0';
         if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) l.email = 'Email chưa đúng định dạng';
+        // Nội dung bắt buộc, tối thiểu SO_TU_TOI_THIEU từ để đội ngũ hiểu rõ nhu cầu (chặn gửi trống / gửi bừa)
+        const soTu = demTu(ghiChu);
+        if (soTu < SO_TU_TOI_THIEU) l.ghiChu = soTu ? `Nội dung cần ít nhất ${SO_TU_TOI_THIEU} từ (hiện có ${soTu} từ)` : 'Vui lòng nhập nội dung cần hỗ trợ';
         setLoi(l);
         if (Object.keys(l).length) return;
         if (bay) return;
@@ -273,8 +279,12 @@ function KhungLoiNhan() {
                         <OTimMau chon={mauChon} onChon={setMauChon} mauDaMua={mauDaMua} />
                     </div>
                     <label className="block text-sm font-bold text-slate-800">
-                        Ghi chú <span className="font-medium text-slate-400">(ngân sách, lĩnh vực, thời gian cần...)</span>
-                        <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={4} placeholder="Ví dụ: mình cần mẫu bán mỹ phẩm, ngân sách khoảng 500.000 đ, cần trong tuần này" className={`${O_NHAP} ${vienO()} resize-y`} />
+                        Nội dung * <span className="font-medium text-slate-400">(ngân sách, lĩnh vực, thời gian cần... tối thiểu {SO_TU_TOI_THIEU} từ)</span>
+                        <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={4} aria-invalid={!!loi.ghiChu} placeholder="Ví dụ: mình cần mẫu bán mỹ phẩm, ngân sách khoảng 500.000 đ, cần trong tuần này" className={`${O_NHAP} ${vienO(loi.ghiChu)} resize-y`} />
+                        <span className="mt-1 flex items-center justify-between gap-2 text-xs font-medium">
+                            <span className="text-red-500">{loi.ghiChu}</span>
+                            <span className={demTu(ghiChu) >= SO_TU_TOI_THIEU ? 'text-emerald-600' : 'text-slate-400'}>{demTu(ghiChu)}/{SO_TU_TOI_THIEU} từ</span>
+                        </span>
                     </label>
                     {loi.chung && <p role="alert" className="rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">{loi.chung}</p>}
                     <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -296,7 +306,86 @@ function KhungLoiNhan() {
     );
 }
 
+// KHUNG SOẠN EMAIL (bấm ô "Gửi email"): kiểu cửa sổ soạn thư – Người gửi (email tài khoản đang đăng nhập, chưa đăng nhập thì tự nhập),
+// Người nhận (email Website Design, cố định), Tiêu đề, Nội dung. Bấm "Gửi":
+//  - lưu vào danh sách Yêu cầu liên hệ (admin xem ở Tổng quan quản trị)
+//  - mở Gmail soạn sẵn thư (đúng người nhận / tiêu đề / nội dung) để thư thật sự đi từ hộp thư của khách
+// Web chưa có máy chủ gửi thư nên không tự gửi được; thư đi từ Gmail của chính khách
+const EMAIL_NHAN = 'quocdinhvta@gmail.com';
+function KhungEmail({ onDong }) {
+    const { user } = useTaiKhoan();
+    const [nguoiGui, setNguoiGui] = useState(user?.email ?? '');
+    const [tieuDe, setTieuDe] = useState('');
+    const [noiDung, setNoiDung] = useState('');
+    const [loi, setLoi] = useState('');
+    const [daGui, setDaGui] = useState(false);
+    const gui = (e) => {
+        e.preventDefault();
+        if (!/^\S+@\S+\.\S+$/.test(nguoiGui.trim())) return setLoi('Email người gửi chưa đúng');
+        if (!tieuDe.trim()) return setLoi('Vui lòng nhập tiêu đề');
+        if (noiDung.trim().length < 5) return setLoi('Nội dung quá ngắn');
+        themLienHe({ hoTen: user?.hoTen ?? nguoiGui.trim(), sdt: user?.sdt ?? '', email: nguoiGui.trim(), dichVu: 'Email', mau: null, ghiChu: `${tieuDe.trim()} – ${noiDung.trim()}`, emailTaiKhoan: user?.email ?? null });
+        const thanThu = `${noiDung.trim()}\n\n—\nGửi từ trang Liên hệ Website Design\nNgười gửi: ${user?.hoTen ? `${user.hoTen} ` : ''}<${nguoiGui.trim()}>`;
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_NHAN}&su=${encodeURIComponent(tieuDe.trim())}&body=${encodeURIComponent(thanThu)}`, '_blank', 'noopener');
+        setDaGui(true);
+    };
+    const o = 'w-full border-0 bg-transparent px-0 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400';
+    return (
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-slate-950/40 p-4 backdrop-blur-sm sm:items-center" onClick={onDong}>
+            <form onSubmit={gui} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Soạn email" className="tb-truot w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200">
+                {/* Thanh tiêu đề kiểu cửa sổ soạn thư */}
+                <div className="flex items-center gap-3 bg-[#0f1b45] px-4 py-3 text-white">
+                    {kenhNhanh[2]?.logo && <img src={kenhNhanh[2].logo} alt="" className="h-6 w-6 rounded bg-white p-0.5" />}
+                    <p className="flex-1 font-bold">Thư mới</p>
+                    <button type="button" onClick={onDong} aria-label="Đóng" className="rounded-full p-1 transition hover:bg-white/15">
+                        <Icon d="M6 6l12 12M18 6 6 18" className="h-5 w-5" />
+                    </button>
+                </div>
+                {daGui ? (
+                    <div className="px-6 py-10 text-center">
+                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#dcfce7] text-[#16a34a]">
+                            <Icon d="M5 12l5 5L20 7" className="h-7 w-7" />
+                        </span>
+                        <p className="mt-3 text-lg font-extrabold text-[#0f1b45]">Đã soạn xong thư!</p>
+                        <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
+                            Gmail đã mở ở tab mới với nội dung soạn sẵn, bạn bấm <b>Gửi</b> trong Gmail là xong. Đội ngũ cũng đã nhận yêu cầu của bạn.
+                        </p>
+                        <button type="button" onClick={onDong} className="mt-5 rounded-xl bg-[#16a34a] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#15803d]">
+                            Đóng
+                        </button>
+                    </div>
+                ) : (
+                    <div className="px-5">
+                        <label className="flex items-center gap-3 border-b border-slate-100">
+                            <span className="w-16 flex-none text-sm text-slate-500">Từ</span>
+                            <input value={nguoiGui} onChange={(e) => { setNguoiGui(e.target.value); setLoi(''); }} readOnly={!!user} type="email" placeholder="email của bạn" className={`${o} ${user ? 'font-semibold text-[#0f1b45]' : ''}`} />
+                        </label>
+                        <div className="flex items-center gap-3 border-b border-slate-100 py-2">
+                            <span className="w-16 flex-none text-sm text-slate-500">Đến</span>
+                            <span className="rounded-full bg-[#fee2e2] px-3 py-1 text-sm font-semibold text-[#b91c1c]">Website Design &lt;{EMAIL_NHAN}&gt;</span>
+                        </div>
+                        <label className="flex items-center gap-3 border-b border-slate-100">
+                            <span className="w-16 flex-none text-sm text-slate-500">Tiêu đề</span>
+                            <input value={tieuDe} onChange={(e) => { setTieuDe(e.target.value); setLoi(''); }} placeholder="Vd: Tư vấn mẫu website bán hàng" className={o} autoFocus />
+                        </label>
+                        <textarea value={noiDung} onChange={(e) => { setNoiDung(e.target.value); setLoi(''); }} rows={7} placeholder="Nội dung thư..." className={`${o} resize-none py-3`} />
+                        {loi && <p className="pb-2 text-sm font-medium text-red-600">{loi}</p>}
+                        <div className="flex items-center gap-3 border-t border-slate-100 py-3">
+                            <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-[#dc2626] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#b91c1c] active:scale-95">
+                                Gửi
+                                <Icon d="M4 12h15M13 6l6 6-6 6" className="h-4 w-4" />
+                            </button>
+                            <span className="text-xs text-slate-400">Thư sẽ mở trong Gmail để bạn gửi</span>
+                        </div>
+                    </div>
+                )}
+            </form>
+        </div>
+    );
+}
+
 function LienHe() {
+    const [moEmail, setMoEmail] = useState(false);
     return (
         <div className="bg-white">
             {/* Đầu trang tông trời xanh + đồi cỏ xanh lá (cùng dải tư vấn / Góc mẹo làm web): mây trắng, hoa, chồi lá,
@@ -350,8 +439,8 @@ function LienHe() {
                         const vien = { '--tw-ring-color': p.mau };
                         return (
                             <li key={p.ten} title={`${p.nut}: ${p.moTa}`}>
-                                {p.onClick ? (
-                                    <button type="button" onClick={p.onClick} className={kieu} style={vien}>
+                                {p.onClick || p.khungEmail ? (
+                                    <button type="button" onClick={p.khungEmail ? () => setMoEmail(true) : p.onClick} className={kieu} style={vien}>
                                         {ben}
                                     </button>
                                 ) : (
@@ -363,6 +452,8 @@ function LienHe() {
                         );
                     })}
                 </ul>
+
+                {moEmail && <KhungEmail onDong={() => setMoEmail(false)} />}
 
                 {/* KHUNG GỬI LỜI NHẮN: rộng hết hàng như cụm 2 thẻ trên. Không cần đăng nhập; lời nhắn lưu thành phiếu hỗ trợ (loai "Liên hệ")
                     → hiện ở Quản trị → Tin nhắn hỗ trợ để đội ngũ gọi / email lại */}

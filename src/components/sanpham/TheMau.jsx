@@ -89,7 +89,7 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
 
   return (
     <article
-      className={`the-mau group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
+      className={`the-mau ${giangSinh ? 'the-gs' : ''} group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
  dacBiet ? ' ' : blackFriday ? ' ' : flash ? ' ' : ''
  }`}
     >

@@ -75,3 +75,62 @@ export const bungQua = () => {
     o.stop(t + 0.25);
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => chuong(c, t + 0.12 + i * 0.09, f, 0.1, i === 3 ? 1.4 : 0.7));
 };
+
+// TIẾNG MỞ LÁ THƯ (bấm phong bì thiệp): tiếng giấy sột soạt ngắn + chuỗi chuông lấp lánh đi lên kiểu đàn hạc (lãng mạn)
+export const moLaThu = () => {
+    const c = layCtx();
+    if (!c) return;
+    const t = c.currentTime + 0.02;
+    // giấy sột soạt: nhiễu lọc dải cao, tắt nhanh
+    const n = c.createBuffer(1, c.sampleRate * 0.25, c.sampleRate);
+    const d = n.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
+    const s = c.createBufferSource();
+    s.buffer = n;
+    const loc = c.createBiquadFilter();
+    loc.type = 'bandpass';
+    loc.frequency.value = 3200;
+    loc.Q.value = 0.8;
+    const g = c.createGain();
+    g.gain.value = 0.18;
+    s.connect(loc).connect(g).connect(c.destination);
+    s.start(t);
+    // đàn hạc lấp lánh: C6 E6 G6 B6 D7 G7, mỗi nốt cách 70ms, ngân dài
+    [1046.5, 1318.5, 1568, 1975.5, 2349.3, 3136].forEach((f, i) => chuong(c, t + 0.15 + i * 0.07, f, 0.07, 1.6));
+};
+
+// TIẾNG THANH TOÁN "KA-CHING" (màn hình đặt hàng xong): tiếng ngăn kéo két tiền bật ra + vài tiếng xu leng keng + chuông trong vang 2 nốt
+export const tingThanhToan = () => {
+    const c = layCtx();
+    if (!c) return;
+    const t = c.currentTime + 0.03;
+    // "ka": ngăn kéo bật, tiếng gõ kim loại ngắn
+    go(c, t, 0.35);
+    go(c, t + 0.05, 0.22);
+    // xu leng keng: các nốt cao rất ngắn, lệch nhịp
+    [2637, 3136, 2794, 3520, 2960].forEach((f, i) => chuong(c, t + 0.06 + i * 0.035, f, 0.035, 0.18));
+    // "ching": chuông 2 nốt vang dài (E6 rồi B6)
+    chuong(c, t + 0.16, 1318.5, 0.12, 0.6);
+    chuong(c, t + 0.26, 1975.5, 0.13, 1.5);
+};
+
+// TIẾNG CHỌN QUÀ (bấm 1 combo ở thiệp tri ân): tiếng "bóc" bong bóng vui + chuỗi 3 nốt chuông lấp lánh đi lên + tiếng "vút" nhẹ
+export const chonQua = () => {
+    const c = layCtx();
+    if (!c) return;
+    const t = c.currentTime + 0.02;
+    // "bóc": sine trượt cao độ lên nhanh
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(300, t);
+    o.frequency.exponentialRampToValueAtTime(900, t + 0.08);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o.connect(g).connect(c.destination);
+    o.start(t);
+    o.stop(t + 0.15);
+    // lấp lánh: G6 – C7 – E7
+    [1568, 2093, 2637].forEach((f, i) => chuong(c, t + 0.07 + i * 0.06, f, 0.06, i === 2 ? 0.9 : 0.4));
+};

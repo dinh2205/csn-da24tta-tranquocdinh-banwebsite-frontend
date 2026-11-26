@@ -212,10 +212,10 @@ function QuanLyKhach() {
                                                 <span className="ml-auto flex flex-none flex-col items-end gap-1">
                                                         {(k.testSinhNhat || trongTuanSinhNhat(k.ngaySinh)) &&
                                                             (duQuaSinhNhat(k) ? (
-                                                                <span title="Hôm nay là sinh nhật, web đã tự gửi voucher giảm 75%" className="flex-none rounded-md bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold text-pink-600">🎂 Sinh nhật</span>
+                                                                <span title="Hôm nay là sinh nhật, web đã tự gửi quà (1 mẫu + giảm 30%)" className="flex-none rounded-md bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold text-pink-600">🎂 Sinh nhật</span>
                                                             ) : (
                                                                 daTangVoucherSN(k.email) ? (
-                                                                    <span title="Admin đã tặng voucher sinh nhật giảm 75%" className="flex-none rounded-md bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold text-pink-600">🎂 Đã tặng quà sinh nhật</span>
+                                                                    <span title="Admin đã tặng quà sinh nhật" className="flex-none rounded-md bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold text-pink-600">🎂 Đã tặng quà sinh nhật</span>
                                                                 ) : (
                                                                     <span className="flex flex-none items-center gap-1.5">
                                                                         <span title="Ngày sinh chưa được xác minh bằng giấy tờ nên web không tự tặng" className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500">🎂 Sinh nhật · chưa xác minh</span>
@@ -223,7 +223,7 @@ function QuanLyKhach() {
                                                                             type="button"
                                                                             onClick={() => {
                                                                                 const v = tangVoucherSinhNhat(k.email);
-                                                                                if (v) setThongBao(`Đã tặng voucher sinh nhật ${v.ma} (giảm 75% cho 1 mẫu) cho ${k.hoTen}. Khách mở web sẽ thấy thiệp chúc mừng.`);
+                                                                                if (v) setThongBao(`Đã tặng voucher sinh nhật ${v.ma} (tặng 1 mẫu + giảm 30% đơn từ 500k) cho ${k.hoTen}. Khách mở web sẽ thấy thiệp chúc mừng.`);
                                                                             }}
                                                                             className="rounded-md bg-pink-600 px-2 py-0.5 text-[11px] font-bold text-white transition hover:bg-pink-500"
                                                                         >

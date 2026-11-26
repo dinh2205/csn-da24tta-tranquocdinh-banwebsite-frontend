@@ -7,6 +7,40 @@ import OTimKiem from '../sanpham/OTimKiem';
 import AnhDaiDien from './AnhDaiDien';
 import { useSoMoi } from '../../utils/yeuCauDichVu';
 import NutDanhMuc from './NutDanhMuc';
+import { datCheDoNoel, useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
+import { chaoGiangSinh, roiGiangSinh } from '../../utils/amThanhGiangSinh';
+import NutNhacGiangSinh from '../giangsinh/NutNhacGiangSinh';
+
+// CÔNG TẮC CHẾ ĐỘ NOEL cạnh logo: bật / tắt ở bất kỳ trang nào (nhớ trên máy). Bật: đầu trang tông Giáng Sinh ở mọi trang,
+// trang Mẫu website vào chế độ Giáng Sinh, giỏ hàng / thanh toán đổi tông Giáng Sinh, phát nhạc Jingle Bells (nút loa vẫn tắt được)
+function NutNoel() {
+  const noel = useCheDoNoel();
+  useDauGiangSinh(false);
+  const doi = () => {
+    datCheDoNoel(!noel);
+    if (!noel) chaoGiangSinh();
+    else roiGiangSinh();
+  };
+  return (
+    <>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={noel}
+      onClick={doi}
+      title={noel ? 'Tắt chế độ Noel' : 'Bật chế độ Noel'}
+      className="flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-xs font-bold ring-1 transition hover:brightness-110"
+      style={noel ? { background: '#b91c1c', color: '#fff', '--tw-ring-color': '#fde68a' } : { background: 'rgb(255 255 255 / 0.08)', color: '#cbd5e1', '--tw-ring-color': 'rgb(255 255 255 / 0.2)' }}
+    >
+      <span className="relative flex h-5 w-9 flex-none items-center rounded-full transition" style={{ background: noel ? '#15803d' : 'rgb(255 255 255 / 0.2)' }} aria-hidden="true">
+        <span className="absolute flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] shadow transition-all" style={{ left: noel ? 16 : 0 }}>🎄</span>
+      </span>
+      <span className="hidden sm:inline">Noel</span>
+    </button>
+    {noel && <NutNhacGiangSinh chung />}
+    </>
+  );
+}
 
 // Thứ tự menu: Trang chủ → Giới thiệu → Sản phẩm (Mẫu website) → Đơn hàng của người dùng → Hỗ trợ → Liên hệ (cuối)
 const MENU = [
@@ -91,9 +125,12 @@ function Header() {
         {/* Máy tính (lg): lưới 3 cột (logo | ô tìm kiếm | giỏ hàng + tài khoản), 2 cột bên rộng bằng nhau nên ô tìm kiếm
             nằm chính giữa trang, thẳng hàng với menu tầng 2. Ô rộng tối đa 48rem, màn hẹp hơn thì thu lại chừa chỗ 2 bên */}
         <div className="mx-auto flex max-w-trang items-center gap-6 px-4 py-3 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
-          <Link to="/" className="flex-none justify-self-start">
-            <img src={logo} alt="Website Design" width="480" height="199" className="h-10 w-auto sm:h-12 lg:h-14" />
-          </Link>
+          <div className="flex flex-none items-center gap-3 justify-self-start">
+            <Link to="/" className="flex-none">
+              <img src={logo} alt="Website Design" width="480" height="199" className="h-10 w-auto sm:h-12 lg:h-14" />
+            </Link>
+            <NutNoel />
+          </div>
 
           {/* Ô tìm kiếm (từ máy tính bảng; máy tính bảng lệch về phía giỏ hàng, máy tính ở giữa).
               Trang nào cũng hiện gợi ý. Ở trang Mẫu website gõ tới đâu lọc danh sách tới đó; trang khác Enter để sang trang Mẫu website */}

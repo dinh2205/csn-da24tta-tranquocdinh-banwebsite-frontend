@@ -3,7 +3,7 @@ import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { GIAM_SINH_NHAT } from '../../data/quaTang';
 
-// XÁC MINH NGÀY SINH (trang Thông tin cá nhân): muốn nhận quà sinh nhật (voucher giảm 75%) thì gửi ảnh giấy tờ có họ tên + ngày sinh.
+// XÁC MINH NGÀY SINH (trang Thông tin cá nhân): muốn nhận quà sinh nhật (tặng 1 mẫu + giảm 30%) thì gửi ảnh giấy tờ có họ tên + ngày sinh.
 // Admin xem ở Quản trị → Khách hàng rồi Duyệt / Từ chối; duyệt xong ảnh bị xóa khỏi hệ thống.
 // Trạng thái (user.xacMinhNgaySinh): chưa gửi | 'cho-duyet' | 'da-duyet' | 'tu-choi' (kèm lyDoTuChoi)
 // Ảnh được thu nhỏ (cạnh dài tối đa 1200px, JPEG) trước khi lưu cho nhẹ
@@ -76,7 +76,7 @@ function XacMinhNgaySinh() {
     return (
         <div className="overflow-hidden rounded-2xl border border-pink-100 bg-linear-to-br from-[#fdf2f8] to-white">
             {/* BANNER POSTER tông hồng: nền hồng đậm → hồng tím, giấy màu + bóng bay + sao, chữ trắng to viền hồng;
-                bên phải là "phiếu" GIẢM 75% nghiêng; trạng thái xác minh là nhãn trắng góc trên */}
+                bên phải là "phiếu" GIẢM 30% nghiêng; trạng thái xác minh là nhãn trắng góc trên */}
             <div className="relative overflow-hidden bg-linear-to-br from-[#ec4899] via-[#f472b6] to-[#c026d3] px-5 py-5 text-white sm:px-6">
                 <span className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-white/20 blur-2xl" aria-hidden="true" />
                 <span className="pointer-events-none absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-[#fde68a]/25 blur-2xl" aria-hidden="true" />
@@ -103,11 +103,11 @@ function XacMinhNgaySinh() {
                             Nhận quà trong <b className="text-[#fde047]">tuần sinh nhật</b> (7 ngày kể từ ngày sinh). Mỗi người chỉ xác minh cho 1 tài khoản.
                         </p>
                     </div>
-                    {/* Phiếu GIẢM 75% nghiêng, nền trắng chữ hồng */}
+                    {/* Phiếu GIẢM 30% nghiêng, nền trắng chữ hồng */}
                     <div className="relative flex-none -rotate-6 rounded-2xl bg-white px-5 py-2.5 text-center shadow-[0_12px_24px_-10px_rgb(131_24_67/0.7)] ring-4 ring-white/40 [mask-image:radial-gradient(circle_at_0_50%,transparent_8px,black_9px),radial-gradient(circle_at_100%_50%,transparent_8px,black_9px)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
                         <p className="font-sticker text-xs font-extrabold uppercase leading-none text-pink-500">Voucher giảm</p>
                         <p className="font-sticker text-5xl font-extrabold leading-none text-[#ec4899] drop-shadow-[0_2px_0_#fbcfe8]">{GIAM_SINH_NHAT}%</p>
-                        <p className="text-[11px] font-bold text-pink-600">cho 1 mẫu website</p>
+                        <p className="text-[11px] font-bold text-pink-600">+ tặng 1 mẫu web</p>
                     </div>
                 </div>
             </div>

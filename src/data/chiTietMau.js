@@ -71,7 +71,6 @@ const fontIconTheoMau = {
     BHBemiCro: 'Be Vietnam Pro · Lucide Icons',
     BHExoSome: 'Be Vietnam Pro · Lucide Icons',
     BHGlowSkin: 'Be Vietnam Pro · Lucide Icons',
-    LDDiorama: 'Nunito, Quicksand · Three.js',
     BHPlatesMeal: 'Anton, Bebas Neue, Oswald, Inter, Montserrat · Material Symbols',
     PLNgocDev: 'Be Vietnam Pro, Plus Jakarta Sans, JetBrains Mono · Lucide Icons',
     GTAnGia: 'Be Vietnam Pro, Playfair Display · Lucide Icons',

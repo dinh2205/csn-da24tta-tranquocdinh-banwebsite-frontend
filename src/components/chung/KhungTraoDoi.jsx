@@ -19,7 +19,7 @@ function mocGio(iso) {
 //   toi: bên đang xem (tin của mình bên phải, nền xanh)
 //   tuCuon: mở lên là cuộn xuống tin mới nhất. Có tin mới thì luôn cuộn tới
 //   onThuHoi(chiSo): có thì tin của mình hiện nút "Thu hồi" khi rê chuột / chạm (hỏi lại trước khi thu hồi)
-function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, onThuHoi, zalo = false }) {
+function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, onThuHoi, zalo = false, messenger = false, avtKhach = null }) {
     const cuoi = useRef(null);
     const lanDau = useRef(true);
     const [dangHoi, setDangHoi] = useState(null);
@@ -42,7 +42,7 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
         cuoi.current?.scrollIntoView({ block: 'nearest' });
     }, [traoDoi.length, tuCuon]);
 
-    const mo = sang ? 'text-slate-400' : 'text-[#5d6370]';
+    const mo = messenger ? "text-[#65676b]" : sang ? 'text-slate-400' : 'text-[#5d6370]';
     const ten = (t) => (t.ai === 'admin' ? 'Đội ngũ hỗ trợ' : tenKhach) + (t.tuDong ? ' (tự động)' : '');
 
     return (
@@ -63,7 +63,7 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                     return [
                         moc,
                         <li key={i} className="my-2 flex justify-center">
-                            <span title={ngayGio(t.luc)} className={`rounded-full px-3 py-1 text-center text-[11px] ${sang ? 'bg-slate-200/70 text-slate-500' : 'bg-white/[0.06] text-[#8a909c]'}`}>
+                            <span title={ngayGio(t.luc)} className={`rounded-full px-3 py-1 text-center text-[11px] ${messenger ? 'bg-[#f0f2f5] text-[#65676b]' : sang ? 'bg-slate-200/70 text-slate-500' : 'bg-white/[0.06] text-[#8a909c]'}`}>
                                 {t.noiDung}
                             </span>
                         </li>,
@@ -85,8 +85,10 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                     moc,
                     <li key={i} className={`group flex ${cuaToi ? 'justify-end' : 'justify-start'} ${dauCum ? 'mt-2' : 'mt-0.5'}`}>
                         <div className="max-w-[85%]">
-                            {dauCum && !cuaToi && <p className={`mb-1 px-1 text-[11px] ${mo}`}>{ten(t)}</p>}
+                            {dauCum && !cuaToi && !messenger && <p className={`mb-1 px-1 text-[11px] ${mo}`}>{ten(t)}</p>}
                             <div className={`flex items-center gap-2 ${cuaToi ? 'flex-row-reverse' : ''}`}>
+                                {/* Messenger: ảnh khách nhỏ cạnh tin cuối của cụm */}
+                                {messenger && !cuaToi && <span className="flex h-7 w-7 flex-none self-end">{cuoiCum && avtKhach}</span>}
                                 {dangSoan(t) ? (
                                     <p className={`flex items-center gap-1 px-4 py-3 ${goc} bg-slate-200/70`} role="status" aria-label="Đội ngũ đang soạn tin">
                                         {[0, 1, 2].map((k) => (
@@ -94,14 +96,14 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                                         ))}
                                     </p>
                                 ) : t.thuHoi ? (
-                                    <p title={ngayGio(t.luc)} className={`rounded-2xl border border-dashed px-3.5 py-2 text-sm italic ${sang ? 'border-slate-300 text-slate-400' : 'border-white/15 text-[#5d6370]'}`}>
+                                    <p title={ngayGio(t.luc)} className={`rounded-2xl border border-dashed px-3.5 py-2 text-sm italic ${messenger ? 'border-[#ced0d4] text-[#65676b]' : sang ? 'border-slate-300 text-slate-400' : 'border-white/15 text-[#5d6370]'}`}>
                                         Tin nhắn đã được thu hồi
                                     </p>
                                 ) : (
                                     <p
                                         title={ngayGio(t.luc)}
                                         className={`whitespace-pre-line break-words px-3.5 py-2 text-sm leading-relaxed ${goc} ${
-                                            zalo ? (cuaToi ? 'bg-[#dbebff] text-[#081c36] shadow-sm ring-1 ring-[#c3dbfb]' : 'bg-[#ffffff] text-[#081c36] shadow-sm ring-1 ring-[#e1e4ea]') : cuaToi ? 'bg-blue-600 text-white' : sang ? 'bg-slate-200/70 text-slate-800' : 'bg-white/[0.07] text-[#e8eaf0]'
+                                            messenger ? (cuaToi ? 'bg-[#0866ff] text-[#ffffff] text-[15px]' : 'bg-[#f0f0f0] text-[#050505] text-[15px]') : zalo ? (cuaToi ? 'bg-[#dbebff] text-[#081c36] shadow-sm ring-1 ring-[#c3dbfb]' : 'bg-[#ffffff] text-[#081c36] shadow-sm ring-1 ring-[#e1e4ea]') : cuaToi ? 'bg-blue-600 text-white' : sang ? 'bg-slate-200/70 text-slate-800' : 'bg-white/[0.07] text-[#e8eaf0]'
                                         }`}
                                     >
                                         {t.noiDung}
@@ -111,7 +113,7 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                                 {!dangSoan(t) && <span className={`flex-none text-[10px] opacity-0 transition group-hover:opacity-100 ${mo}`}>{gio(t.luc)}</span>}
                                 {thuHoiDuoc &&
                                     (dangHoi === i ? (
-                                        <span className={`flex flex-none items-center gap-1 text-xs ${sang ? 'text-slate-500' : 'text-[#8a909c]'}`}>
+                                        <span className={`flex flex-none items-center gap-1 text-xs ${messenger ? 'text-[#65676b]' : sang ? 'text-slate-500' : 'text-[#8a909c]'}`}>
                                             Thu hồi?
                                             <button
                                                 type="button"
@@ -131,7 +133,7 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                                         <button
                                             type="button"
                                             onClick={() => setDangHoi(i)}
-                                            className={`flex-none rounded-md px-1.5 py-1 text-[11px] font-semibold opacity-0 transition focus:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100 ${sang ? 'text-slate-400 hover:bg-slate-200 hover:text-red-600' : 'text-[#5d6370] hover:bg-white/10 hover:text-red-300'}`}
+                                            className={`flex-none rounded-md px-1.5 py-1 text-[11px] font-semibold opacity-0 transition focus:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100 ${messenger || sang ? 'text-[#65676b] hover:bg-[#f0f2f5] hover:text-red-600' : 'text-[#5d6370] hover:bg-white/10 hover:text-red-300'}`}
                                         >
                                             Thu hồi
                                         </button>

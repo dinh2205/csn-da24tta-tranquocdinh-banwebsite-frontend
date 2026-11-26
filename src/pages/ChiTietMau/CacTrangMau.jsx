@@ -41,7 +41,7 @@ function CacTrangMau({ dsTrang }) {
                 {dsTrang.map((t) => (
                     <figure
                         key={t.ten}
-                        className="w-[calc((100%-0.75rem)/2)] flex-none snap-start overflow-hidden rounded-xl border border-slate-200 bg-white sm:w-[calc((100%-2.25rem)/4)]"
+                        className="the-trang-mau w-[calc((100%-0.75rem)/2)] flex-none snap-start overflow-hidden rounded-xl border border-slate-200 bg-white sm:w-[calc((100%-2.25rem)/4)]"
                     >
                         {t.anh && t.anh !== '#' ? (
                             <img src={t.anh} alt={t.ten} loading="lazy" className="aspect-[16/10] w-full bg-slate-100 object-cover object-top" />

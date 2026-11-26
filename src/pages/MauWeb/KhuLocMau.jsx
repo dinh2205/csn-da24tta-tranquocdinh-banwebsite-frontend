@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import BannerGiangSinh from '../../components/giangsinh/BannerGiangSinh';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
-import { chaoGiangSinh, dungAmThanh } from '../../utils/amThanhGiangSinh';
+import { datCheDoNoel, useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
+import { chaoGiangSinh, daTatTieng, datTatTieng, dungAmThanh, roiGiangSinh } from '../../utils/amThanhGiangSinh';
 import { MAU_GIANG_SINH } from '../../data/suKienCoSan';
 import { docSuKien } from '../../data/suKienKM';
 import bannerFlashSale from '../../assets/banner-flash-sale.webp';
@@ -28,16 +29,30 @@ function KhuLocMau({ loc }) {
     // nền + thẻ mẫu đổi tông đỏ – xanh thông (index.css .giang-sinh), nút nghe lại tiếng ông già Noel / tắt chế độ
     const [thamSo, setThamSo] = useSearchParams();
     // Bật bằng ?giang-sinh=1 (banner) hoặc chọn ưu đãi "Giáng Sinh" ở bộ lọc
-    const giangSinh = thamSo.get('giang-sinh') === '1' || loc.boLoc.uuDai === 'giangSinh';
+    // hoặc đang bật chế độ Noel chung (công tắc cạnh logo ở đầu trang)
+    const noel = useCheDoNoel();
+    // locGS: đang LỌC mẫu Giáng Sinh (bấm banner / chọn ưu đãi). Chế độ Noel chung chỉ đổi giao diện + nhạc, bộ lọc vẫn chọn bình thường
+    const locGS = thamSo.get('giang-sinh') === '1' || loc.boLoc.uuDai === 'giangSinh';
+    const giangSinh = noel || locGS;
+    useDauGiangSinh(giangSinh);
     // Đổi luôn thanh đầu trang (Header, nằm ngoài trang này) sang tông Giáng Sinh: gắn lớp lên <body>, rời trang / tắt thì gỡ
     useEffect(() => {
-        document.body.classList.toggle('dau-giang-sinh', giangSinh);
+        // Quay lại trang này ở chế độ Giáng Sinh (vd từ trang chi tiết): nhạc tiếp tục chạy
+        if (giangSinh) chaoGiangSinh();
         // Thoát chế độ Giáng Sinh (tắt, chọn ưu đãi khác, rời trang): gỡ lớp + DỪNG âm thanh ông già Noel đang phát
         return () => {
-            document.body.classList.remove('dau-giang-sinh');
-            if (giangSinh) dungAmThanh();
+            if (giangSinh) roiGiangSinh();
         };
     }, [giangSinh]);
+    // Nút loa: tắt / bật nhạc Jingle Bells (nhớ trên máy)
+    const [tatTieng, setTatTieng] = useState(daTatTieng);
+    const doiTieng = () => {
+        const moi = !tatTieng;
+        setTatTieng(moi);
+        datTatTieng(moi);
+        if (moi) dungAmThanh();
+        else chaoGiangSinh();
+    };
     const datGiangSinh = (bat) => {
         const moi = new URLSearchParams(thamSo);
         if (bat) moi.set('giang-sinh', '1');
@@ -45,6 +60,7 @@ function KhuLocMau({ loc }) {
         setThamSo(moi, { replace: true });
         if (bat) chaoGiangSinh();
         else {
+            datCheDoNoel(false);
             dungAmThanh();
             if (loc.boLoc.uuDai === 'giangSinh') loc.setBoLoc({ ...loc.boLoc, uuDai: '' });
         }
@@ -57,6 +73,9 @@ function KhuLocMau({ loc }) {
     const bannerUuDai = BANNER_UU_DAI[uuDai] ?? (skDangLoc ? { src: skDangLoc.anh, alt: `Banner sự kiện ${skDangLoc.ten}` } : undefined);
     const bannerLoai = bannerUuDai?.src ?? (loc.loai ? layBannerDanhMuc(loc.loai) : null);
     const coBanner = Boolean(bannerUuDai) || (loc.loai ? Boolean(bannerLoai) : tatCaBannerDanhMuc.length > 0);
+    // Banner Giáng Sinh lớn: khi đang lọc Giáng Sinh, hoặc chế độ Noel mà chưa chọn ưu đãi / sự kiện nào có banner riêng.
+    // Chọn ưu đãi khác (Black Friday, 20/11...) thì hiện banner của ưu đãi đó như bình thường
+    const bannerGS = locGS || (giangSinh && !bannerUuDai);
 
     // Chọn bộ lọc thì trang đứng yên, không bị kéo lên đầu.
     // Đổi danh mục / bật tắt ưu đãi có banner làm banner phía trên đổi chiều cao → bù lại độ cuộn để khung lọc giữ nguyên chỗ trên màn hình
@@ -92,7 +111,7 @@ function KhuLocMau({ loc }) {
         // Chọn ưu đãi Giáng Sinh: phát lời chào ông già Noel (đang trong lượt bấm nên trình duyệt cho phát)
         if (moi.uuDai === 'giangSinh' && !giangSinh) chaoGiangSinh();
         // Bỏ chọn Giáng Sinh khi đang bật bằng đường link thì tắt luôn chế độ
-        if (giangSinh && moi.uuDai !== 'giangSinh' && thamSo.get('giang-sinh') === '1') {
+        if (locGS && moi.uuDai !== 'giangSinh' && thamSo.get('giang-sinh') === '1') {
             const bo = new URLSearchParams(thamSo);
             bo.delete('giang-sinh');
             setThamSo(bo, { replace: true });
@@ -119,27 +138,41 @@ function KhuLocMau({ loc }) {
     return (
         <section className={`overflow-x-clip bg-[#ebedf4] ${giangSinh ? 'giang-sinh' : ''}`}>
             {giangSinh && <TuyetRoi />}
-            {giangSinh && (
+            {/* NÚT LOA nổi góc dưới trái: bật / tắt nhạc Jingle Bells */}
+            {giangSinh && !noel && (
+                <button
+                    type="button"
+                    onClick={doiTieng}
+                    aria-pressed={!tatTieng}
+                    aria-label={tatTieng ? 'Bật nhạc Giáng Sinh' : 'Tắt nhạc Giáng Sinh'}
+                    title={tatTieng ? 'Bật nhạc' : 'Tắt nhạc'}
+                    className="fixed bottom-5 left-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg ring-2 ring-white/70 transition hover:scale-105"
+                    style={{ background: tatTieng ? '#64748b' : '#dc2626' }}
+                >
+                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" />
+                        {tatTieng ? <path d="m23 9-6 6M17 9l6 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />}
+                    </svg>
+                </button>
+            )}
+            {bannerGS && (
                 <BannerGiangSinh tiLe="aspect-2560/705" nhan="Mùa Giáng Sinh · Mẫu web đón lễ hội" giam={50}>
                     <span className="mt-[2%] flex flex-wrap items-center justify-center gap-2 text-[clamp(0.65rem,1.1vw,1rem)]">
-                        <button type="button" onClick={() => chaoGiangSinh()} className="rounded-full bg-[#15803d] px-[1.2em] py-[0.5em] font-bold text-white ring-2 ring-white/60 transition hover:bg-[#166534]">
-                            🔔 Nghe lời chào ông già Noel
-                        </button>
-                        <button type="button" onClick={() => datGiangSinh(false)} className="rounded-full bg-white/20 px-[1.2em] py-[0.5em] font-bold text-white ring-2 ring-white/50 transition hover:bg-white/30">
-                            Tắt chế độ Giáng Sinh
-                        </button>
+                        {/* 2 nhãn thông tin (không bấm): bật / tắt Noel dùng công tắc cạnh logo, tắt nhạc dùng nút loa */}
+                        <span className="rounded-full bg-[#15803d] px-[1.2em] py-[0.5em] font-bold text-white ring-2 ring-white/60">🎁 20 mẫu đón lễ hội</span>
+                        <span className="rounded-full bg-white/20 px-[1.2em] py-[0.5em] font-bold text-white ring-2 ring-white/50">🎄 Ưu đãi đến hết 26/12</span>
                     </span>
                 </BannerGiangSinh>
             )}
             {/* Banner tràn hết bề ngang màn hình: danh mục đang chọn hoặc ưu đãi có banner (cùng 1 khung cao như nhau), "Tất cả" thì slider mọi danh mục.
                 Ô tìm kiếm nằm trên thanh menu (Header), gõ tới đâu lọc danh sách tới đó */}
-            {!giangSinh && coBanner && (
+            {!bannerGS && coBanner && (
                 <div className="relative">
                     {bannerLoai ? <img src={bannerLoai} alt={bannerUuDai?.alt ?? ''} className={`block h-auto w-full object-cover ${skDangLoc ? 'aspect-2400/573' : 'aspect-2560/705'}`} /> : <SliderBannerDanhMuc onGiangSinh={() => datGiangSinh(true)} />}
                 </div>
             )}
 
-            <div className={`mx-auto max-w-trang px-4 pb-8 sm:px-6 lg:pb-0 ${coBanner || giangSinh ? 'pt-0' : 'pt-8'}`}>
+            <div className={`mx-auto max-w-trang px-4 pb-8 sm:px-6 lg:pb-0 ${coBanner || bannerGS ? 'pt-0' : 'pt-8'}`}>
                 {/* Có banner thì dải lĩnh vực nằm sát ngay dưới banner, không chừa khoảng trống */}
                 {/* 3. TAB LĨNH VỰC */}
                 <TabLinhVuc nganh={loc.boLoc.nganh} onChon={(id) => loc.setBoLoc({ ...loc.boLoc, nganh: id })} />
@@ -151,7 +184,7 @@ function KhuLocMau({ loc }) {
                     <BoLoc
                         onAn={() => doiAnLoc(true)}
                         // Đang chế độ Giáng Sinh (kể cả bật bằng link) thì ô ưu đãi Giáng Sinh hiện là đang chọn
-                        boLoc={giangSinh ? { ...loc.boLoc, uuDai: 'giangSinh' } : loc.boLoc}
+                        boLoc={locGS ? { ...loc.boLoc, uuDai: 'giangSinh' } : loc.boLoc}
                         setBoLoc={doiBoLoc}
                         loai={loc.loai}
                         onChonLoai={(id) => {
@@ -168,7 +201,7 @@ function KhuLocMau({ loc }) {
                     {/* 5. DANH SÁCH MẪU */}
                     <DanhSachMau
                         // Chế độ Giáng Sinh: chỉ 20 mẫu của sự kiện Giáng Sinh (giảm 20–50%)
-                        ketQua={giangSinh ? loc.ketQua.filter((m) => MAU_GIANG_SINH.includes(m.id)) : loc.ketQua}
+                        ketQua={locGS ? loc.ketQua.filter((m) => MAU_GIANG_SINH.includes(m.id)) : loc.ketQua}
                         uuDai={loc.boLoc.uuDai}
                         // Nhãn Khuyến mãi / Mẫu mới: chỉ bỏ lọc ưu đãi, trang đứng yên (không đổi banner)
                         onBoUuDai={() => loc.setBoLoc({ ...loc.boLoc, uuDai: '' })}

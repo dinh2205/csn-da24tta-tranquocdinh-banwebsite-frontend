@@ -379,7 +379,7 @@ function ManMoQua({ mau, onXong, loai = 'vip' }) {
             {buoc === 1 && (
                 <div className="qua-nut relative z-10 mt-[4vh] flex flex-wrap items-center justify-center gap-3">
                     <Link to="/tai-khoan/don-hang" onClick={onXong} className={`rounded-xl px-10 py-3 text-base font-extrabold transition hover:brightness-105 active:translate-y-0.5 active:shadow-none ${t.nut} ${t.chuNut}`}>
-                        Xem trong Đơn hàng →
+                        Xem trong Đơn hàng
                     </Link>
                     <button type="button" onClick={onXong} className="rounded-xl px-6 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10">
                         Đóng

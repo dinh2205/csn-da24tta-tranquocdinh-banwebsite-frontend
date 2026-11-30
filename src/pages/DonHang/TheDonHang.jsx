@@ -115,7 +115,7 @@ function TheDonHang({ don }) {
                         }}
                         className="font-semibold text-blue-700 hover:underline"
                     >
-                        {xemCaDon ? 'Chỉ xem mẫu khớp' : `Xem cả đơn (${caDon.length} mẫu) →`}
+                        {xemCaDon ? 'Chỉ xem mẫu khớp' : `Xem cả đơn (${caDon.length} mẫu)`}
                     </button>
                 </div>
             )}

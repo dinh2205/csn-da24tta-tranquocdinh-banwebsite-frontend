@@ -202,7 +202,7 @@ function KhuyenMai({ chon, onChon }) {
                             style={suKien.kieu?.nut}
                             className={`inline-flex items-center gap-2 rounded-xl px-10 py-3 font-bold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${suKien.tuTao ? 'hover:brightness-110' : `bg-gradient-to-r ${suKien.mau.nut}`}`}
                         >
-                            Xem tất cả {tatCaMau.length} mẫu →
+                            Xem tất cả {tatCaMau.length} mẫu
                         </Link>
                     </div>
                 )}

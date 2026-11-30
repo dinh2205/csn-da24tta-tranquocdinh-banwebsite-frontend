@@ -134,7 +134,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                     </select>
                     {p.maYeuCau ? (
                         <Link to="/admin/yeu-cau-dich-vu" className="rounded-full px-3 py-1 font-bold" style={{ background: '#d1fae5', color: '#047857' }}>
-                            Đã chốt · {p.maYeuCau} →
+                            Đã chốt · {p.maYeuCau}
                         </Link>
                     ) : (
                         LOAI_DV.includes(p.loai) && p.loai !== 'Trò chuyện' && (

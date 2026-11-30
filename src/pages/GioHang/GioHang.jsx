@@ -164,6 +164,11 @@ function GioHang() {
         );
     }
 
+    // Đang thanh toán: cả trang giỏ hàng nhường chỗ cho trang quét mã QR (không dùng hộp nổi)
+    if (canXacNhan?.loai === 'thanhToan') {
+        return <HopQRThanhToan maDon={canXacNhan.ma} soTien={tongCong} soMau={daChon.length} onXong={hoanTatThanhToan} onHuy={() => setCanXacNhan(null)} />;
+    }
+
     return (
         // Nền ảnh xanh (16:9) tràn hết bề ngang, phủ kín cả trang
         <div className={`bg-[#1c7fe8] bg-cover bg-center ${giangSinh ? 'gio-giang-sinh' : ''}`} style={giangSinh ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
@@ -310,7 +315,7 @@ function GioHang() {
                     />
                 </div>
 
-                {/* HỘP HỎI LẠI xóa mẫu khỏi giỏ / HỘP MÃ QR thanh toán */}
+                {/* HỘP HỎI LẠI xóa mẫu khỏi giỏ */}
                 {canXacNhan?.loai === 'xoa' && (
                     <HopXacNhan
                         tieuDe="Xóa khỏi giỏ hàng?"
@@ -323,9 +328,7 @@ function GioHang() {
                         }}
                         onHuy={() => setCanXacNhan(null)}
                     />
-                )}
-                {canXacNhan?.loai === 'thanhToan' && <HopQRThanhToan maDon={canXacNhan.ma} soTien={tongCong} soMau={daChon.length} onXong={hoanTatThanhToan} onHuy={() => setCanXacNhan(null)} />}
-            </div>
+                )}            </div>
         </div>
     );
 }

@@ -145,7 +145,7 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
                             )}
                             {linkHopLe(linkDrive) && (
                                 <a href={linkDrive.trim()} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-blue-600 hover:underline">
-                                    Mở thử link →
+                                    Mở thử link
                                 </a>
                             )}
                         </label>
@@ -173,7 +173,7 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
                             )}
                             {linkWeb.trim() && (
                                 <a href={linkWeb.trim()} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-semibold text-blue-600 hover:underline">
-                                    Mở thử link →
+                                    Mở thử link
                                 </a>
                             )}
                         </label>

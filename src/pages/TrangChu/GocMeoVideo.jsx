@@ -86,7 +86,7 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
             <div className="relative mx-auto max-w-trang px-trang">
                 {/* Tiêu đề */}
                 <div className="text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#15803d] ring-2 ring-[#bbf7d0] sm:text-sm">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#15803d] ring-2 ring-[#bbf7d0] sm:px-4 sm:text-sm sm:tracking-[0.18em]">
                         <svg viewBox="0 0 24 24" className="h-4 w-4 fill-[#ff0033]" aria-hidden="true">
                             <path d={NGUON.youtube.logo} />
                         </svg>
@@ -94,7 +94,8 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                     </span>
                     <h2 className="mt-4 font-sticker text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight">
                         <span className="block text-white [-webkit-text-stroke:2px_#15803d] [paint-order:stroke_fill] drop-shadow-[0_4px_0_#15803d]">Góc mẹo làm web</span>
-                        <span className="mt-1 block text-[0.55em] text-[#14532d]">
+                        {/* Điện thoại: "Học nhanh" 1 dòng, khung trắng xuống dòng dưới cho khỏi tràn */}
+                        <span className="mt-2 flex flex-col items-center gap-1 text-[0.5em] text-[#14532d] sm:mt-1 sm:block sm:text-[0.55em]">
                             Học nhanh <span className="rounded-lg bg-white px-2 text-[#16a34a]">màu sắc · hình ảnh · chữ · tốc độ</span>
                         </span>
                     </h2>
@@ -103,7 +104,8 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                 {/* Nút chọn chủ đề (xanh lá), chỉ ở trang Hỗ trợ */}
                 {chonChuDe && (
                     <div className="mt-7 flex justify-center">
-                        <div className="-m-2 flex max-w-full gap-2 overflow-x-auto p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {/* Điện thoại: nút xuống dòng, canh giữa (không bị cắt); máy tính: 1 hàng */}
+                        <div className="-m-2 flex max-w-full flex-wrap justify-center gap-2 p-2 sm:flex-nowrap sm:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                             {tabs.map((t) => (
                                 <button
                                     key={t.id || 'tat-ca'}
@@ -113,7 +115,7 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                                         setChuDe(t.id);
                                         ke.current?.scrollTo({ left: 0 });
                                     }}
-                                    className={`flex-none rounded-full px-5 py-2 text-sm font-bold transition active:scale-95 ${chuDe === t.id ? 'bg-[#16a34a] text-white ring-4 ring-white/70' : 'bg-white text-[#15803d] ring-2 ring-[#bbf7d0] hover:bg-[#dcfce7]'}`}
+                                    className={`flex-none rounded-full px-4 py-1.5 text-[13px] font-bold sm:px-5 sm:py-2 sm:text-sm transition active:scale-95 ${chuDe === t.id ? 'bg-[#16a34a] text-white ring-4 ring-white/70' : 'bg-white text-[#15803d] ring-2 ring-[#bbf7d0] hover:bg-[#dcfce7]'}`}
                                 >
                                     {t.ten}
                                 </button>
@@ -129,7 +131,8 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                             const cd = chuDeTheoId[v.chuDe];
                             const ng = NGUON[v.nguon] ?? NGUON.youtube;
                             return (
-                                <li key={v.ten} className="w-72 flex-none snap-start sm:w-[calc((100%-3.75rem)/4)]">
+                                // Điện thoại: mỗi lần 1 thẻ vừa khít khung (vuốt ngang xem tiếp); máy tính: 4 thẻ
+                                <li key={v.ten} className="w-full flex-none snap-center sm:w-[calc((100%-3.75rem)/4)] sm:snap-start">
                                     <button type="button" onClick={() => setDangXem(v)} className="group flex h-full w-full flex-col rounded-3xl bg-white p-2.5 text-left ring-1 ring-slate-100 transition hover:-translate-y-1 hover:ring-[#22c55e]/50">
                                         <span className="block overflow-hidden rounded-2xl">
                                             <AnhBia v={v} cd={cd} />

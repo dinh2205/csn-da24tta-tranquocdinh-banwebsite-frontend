@@ -62,7 +62,7 @@ function YeuThich() {
                             </span>
                         </h2>
                         <Link to="/mau-website" className="text-sm font-semibold text-rose-600 hover:underline">
-                            Khám phá thêm mẫu →
+                            Khám phá thêm mẫu
                         </Link>
                     </div>
                     {dsHien.length === 0 ? (

@@ -265,7 +265,7 @@ function TongQuan() {
                             <p className="font-medium text-slate-700">Bạn chưa có đơn hàng nào</p>
                             <p className="mt-1 text-sm text-slate-500">Đơn hàng sau khi thanh toán sẽ hiện ở đây.</p>
                             <Link to="/mau-website" className="mt-3 inline-block text-sm font-semibold text-blue-600 hover:underline">
-                                Chọn mẫu website →
+                                Chọn mẫu website
                             </Link>
                         </div>
                     ) : (

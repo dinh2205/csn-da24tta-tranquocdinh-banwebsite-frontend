@@ -302,7 +302,7 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
               </ul>
               {/* Xem hết kết quả = bấm Tìm kiếm */}
               <button type="submit" className="block w-full border-t border-slate-100 px-5 py-3 text-left text-sm font-semibold text-blue-700 transition hover:bg-slate-50">
-                Xem tất cả {ketQuaGoiY.length} kết quả cho "{chuGo}" →
+                Xem tất cả {ketQuaGoiY.length} kết quả cho "{chuGo}"
               </button>
             </>
           )}

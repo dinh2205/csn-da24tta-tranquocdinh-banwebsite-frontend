@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import DaiThongBao from '../components/chung/DaiThongBao'
 import Header from '../components/chung/Header'
@@ -6,7 +7,8 @@ import CuonTrang from '../components/chung/CuonTrang'
 import ThongBaoGioHang from '../components/chung/ThongBaoGioHang'
 import NutLenDau from '../components/chung/NutLenDau'
 import KhungChat from '../components/chung/KhungChat'
-import ThiepQua from '../components/chung/ThiepQua'
+// Thiệp quà (~57 kB) chỉ hiện khi có quà → tải sau, không làm nặng file JS đầu
+const ThiepQua = lazy(() => import('../components/chung/ThiepQua'))
 import TuyetRoi from '../components/giangsinh/TuyetRoi'
 import { useCheDoNoel } from '../utils/cheDoNoel'
 
@@ -36,7 +38,9 @@ function MainLayout() {
       {/* Chat với đội ngũ hỗ trợ (góc dưới phải), admin trả lời ở Quản trị → Tin nhắn hỗ trợ */}
       <KhungChat />
       {/* Thiệp sinh nhật (voucher 50%) / quà tri ân khách thân thiết: tự mở 1 lần khi có quà mới */}
-      <ThiepQua />
+      <Suspense fallback={null}>
+        <ThiepQua />
+      </Suspense>
     </div>
   )
 }

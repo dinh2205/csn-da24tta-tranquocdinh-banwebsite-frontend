@@ -65,7 +65,8 @@ function BannerTrangChu() {
             {/* Dải ảnh trượt ngang */}
             <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${hienTai * 100}%)` }}>
                 {bannerList.map((b, i) => (
-                    <div key={b.src} className="relative w-full flex-none" aria-hidden={i !== hienTai}>
+                    // Banner không đang xem: ẩn sau khi trượt xong (visibility đổi trễ 700ms) → không lộ lằn 1px mép banner kế bên do làm tròn pixel
+                    <div key={b.src} className={`relative w-full flex-none transition-[visibility] duration-700 ${i === hienTai ? 'visible' : 'invisible'}`} aria-hidden={i !== hienTai}>
                         {b.giangSinh ? (
                             <BannerGiangSinhChinh>
                                 <Link
@@ -83,7 +84,11 @@ function BannerTrangChu() {
                             alt={b.alt}
                             width={2000}
                             height={784}
-                            fetchPriority={i === 0 ? 'high' : 'auto'} // ảnh đầu tải trước
+                            // Ảnh đầu tiên (sau banner Giáng Sinh tự vẽ) tải trước
+                            // Banner đang xem và banner kế tiếp tải ngay, còn lại tải lười
+                            fetchPriority={i === 1 ? 'high' : 'auto'}
+                            loading={i === 1 || i === hienTai || i === (hienTai + 1) % bannerList.length ? 'eager' : 'lazy'}
+                            decoding="async"
                             className="block aspect-255/100 h-auto w-full object-cover"
                         />
                         )}

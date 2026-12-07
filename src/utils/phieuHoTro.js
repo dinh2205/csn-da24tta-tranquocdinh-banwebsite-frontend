@@ -157,3 +157,11 @@ export function useSoPhieuMoi(phia, email) {
     }, [phia, email]);
     return so;
 }
+
+// Phiếu CHƯA TRẢ LỜI: tin cuối cùng (bỏ dòng hệ thống / câu chào tự động) là của khách và phiếu chưa đóng.
+// Khác "chưa đọc" (moiChoAdmin): admin mở xem rồi mà chưa nhắn lại thì vẫn tính là chưa trả lời
+export const chuaTraLoi = (p) => {
+    if (p.trangThai === 'da-dong') return false;
+    const cuoi = [...(p.traoDoi ?? [])].reverse().find((t) => !t.heThong && !t.tuDong);
+    return cuoi?.ai === 'khach';
+};

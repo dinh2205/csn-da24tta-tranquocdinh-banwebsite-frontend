@@ -16,7 +16,7 @@ import MauLienQuan from './MauLienQuan';
 import { docDanhSach } from '../MauWeb/nhoDanhSach';
 import { ghiLuotXem } from '../../utils/flashSale';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
-import { useDauGiangSinh } from '../../utils/cheDoNoel';
+import { useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
 import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 
 // Vào từ trang khác (vd giỏ hàng) thì link gửi kèm state.quayVe = { to, ten }: nút quay về đúng trang đó.
@@ -46,7 +46,9 @@ function ChiTietMau() {
     const mau = timThay && (!timThay.daAn || daMua(id) || laAdmin) ? timThay : null;
     // Mẫu đang giảm giá trong sự kiện Giáng Sinh: cả trang theo phong cách Giáng Sinh như trang Mẫu website
     // (tuyết rơi, nền kem chấm đỏ xanh, đầu trang xanh thông + sọc kẹo gậy, thẻ giá đỏ nhung, nút đỏ)
-    const giangSinh = mau?.suKienTuTao?.id === 'sk-giang-sinh' && !mau.suKienTuTao.sapDienRa;
+    // Chỉ khi công tắc Noel (cạnh logo) đang BẬT: tắt công tắc thì trang về giao diện thường (giá ưu đãi Giáng Sinh vẫn giữ)
+    const noel = useCheDoNoel();
+    const giangSinh = noel && mau?.suKienTuTao?.id === 'sk-giang-sinh' && !mau.suKienTuTao.sapDienRa;
     useDauGiangSinh(giangSinh);
 
     // Mở mẫu khác thì cuộn lên đầu và tính 1 lượt xem (mỗi mẫu 1 lần / phiên, xem utils/flashSale.js)

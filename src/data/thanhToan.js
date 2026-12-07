@@ -51,7 +51,10 @@ const goiApi = async (url, tuyChon = {}) => {
     }
 };
 // Khách: gửi đơn vừa tạo lên máy chủ để admin thấy
-export const guiDonLenMay = (don) => goiApi('/api/don-hang', { method: 'POST', body: JSON.stringify({ don }) });
+// nhap = true: mới mở mã QR (đơn nháp, tiền về máy chủ tự chốt). keepalive: khách đóng trang ngay thì tin vẫn gửi đi
+export const guiDonLenMay = (don, nhap = false) => goiApi('/api/don-hang', { method: 'POST', keepalive: true, body: JSON.stringify({ don, nhap }) });
+// Khách bật / tắt nhận email chúc mừng sinh nhật (api/sinh-nhat.js)
+export const datEmailSinhNhat = (dsMa, ngaySinh, bat) => goiApi('/api/sinh-nhat', { method: 'POST', body: JSON.stringify({ dsMa, ngaySinh, bat }) });
 // Khách: lấy trạng thái mới nhất của các đơn theo mã
 export const layDonTheoMa = (dsMa) => goiApi(`/api/don-hang?ma=${encodeURIComponent(dsMa.join(','))}`);
 

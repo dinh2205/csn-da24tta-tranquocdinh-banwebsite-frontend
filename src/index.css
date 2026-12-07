@@ -661,9 +661,10 @@
 
 
 /* Đáy menu trái nền trắng: chữ Thu gọn / Đăng xuất màu navy */
-aside.thanh-ben .day-menu button { color: #08245e !important; font-weight: 600; }
-aside.thanh-ben .day-menu button:hover { background-color: #eef3fc !important; color: #1d4ed8 !important; }
-aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !important; color: #dc2626 !important; }
+/* Đáy menu nền xanh #2f6bff: chữ / icon trắng, rê chuột nền trắng mờ */
+aside.thanh-ben .day-menu button { color: #ffffff !important; font-weight: 600; }
+aside.thanh-ben .day-menu button:hover { background-color: rgb(255 255 255 / 0.18) !important; color: #ffffff !important; }
+aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 255 255 / 0.18) !important; color: #ffffff !important; }
 
 /* ===== Giao diện tối: hiệu ứng viền khung kiểu Legion Zone =====
    - 2 thanh ray mảnh dọc sát mép trái / phải (mờ dần ở 2 đầu)
@@ -1035,3 +1036,35 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: #fef2f2 !i
 .khu-admin:not(.admin-toi) .bxh :is(.text-\[\#8b8f98\], .text-\[\#7c818c\], .text-\[\#9ca3af\]) { color: #64748b !important; }
 .khu-admin:not(.admin-toi) .bxh button.text-\[\#d4d4d8\] { color: #334155 !important; --tw-ring-color: rgb(15 23 42 / 0.2) !important; }
 .khu-admin:not(.admin-toi) .bxh button.rounded-full[aria-pressed="false"] { background: #e2e8f0 !important; color: #475569 !important; }
+
+/* Chữ phụ xám trên nền tối: tăng độ tương phản (vd "so với hôm qua", "Chưa có đơn bị hủy") */
+.admin-toi.admin-toi .text-slate-500:not(.khu-sang *) { color: #b6c2d3; }
+.admin-toi.admin-toi .text-slate-400:not(.khu-sang *) { color: #9aa7ba; }
+
+/* ===== Quản trị tối: trang Tin nhắn hỗ trợ (khung kiểu Messenger dùng biến màu, mặc định là màu sáng) ===== */
+.admin-toi {
+  --cn: #15181e;   /* nền khung */
+  --cn2: #1b1f27;  /* dải phụ */
+  --cc: #f1f5f9;   /* chữ chính */
+  --cp: #aab4c3;   /* chữ phụ */
+  --co: #242a34;   /* ô tìm, viên lọc, bong bóng tin của khách */
+  --co2: #2c333f;  /* nút phụ */
+  --cv: #3a4250;   /* viền */
+  --cx: rgb(59 130 246 / 0.18);  /* viên đang chọn */
+  --cx2: rgb(59 130 246 / 0.14); /* đoạn chat đang chọn */
+  --ch: #1f242d;   /* rê chuột */
+}
+.admin-toi main section[style*="--cn"] { border: 1px solid rgb(148 163 184 / 0.22); }
+
+/* ===== Bảng xếp hạng: quầng sáng màu tab. Tối: quầng đậm kiểu gaming; sáng: nền xanh trắng + quầng pastel nhẹ ===== */
+.bxh .bxh-quang { background: radial-gradient(ellipse 34% 55% at 50% 22%, var(--q-toi), transparent 75%); }
+.khu-admin:not(.admin-toi) .bxh .bxh-quang { background: radial-gradient(ellipse 42% 60% at 50% 18%, var(--q-sang), transparent 72%); }
+.khu-admin:not(.admin-toi) .bxh .bxh-nen { background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 55%, #e4ecfb 100%) !important; }
+.khu-admin:not(.admin-toi) .bxh [data-luoi] { background-image: linear-gradient(rgb(37 99 235 / 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(37 99 235 / 0.1) 1px, transparent 1px) !important; }
+/* Thẻ mẫu 2 bên: bóng đổ mềm thay vì tối đen trên nền sáng */
+.khu-admin:not(.admin-toi) .bxh button[aria-label^="Xem TOP"] { filter: brightness(0.97) saturate(0.85) !important; }
+.khu-admin:not(.admin-toi) .bxh button[aria-label] > span:first-child { box-shadow: 0 18px 40px -18px rgb(15 27 69 / 0.45), 0 0 0 1px rgb(15 23 42 / 0.08) !important; }
+
+/* Nút ở đáy menu quản trị: bấm chuột không hiện khung viền, chỉ hiện khi dùng bàn phím */
+aside.thanh-ben .day-menu button { outline: none !important; border: 0 !important; box-shadow: none !important; }
+aside.thanh-ben .day-menu button:focus-visible { box-shadow: 0 0 0 2px #ffffff !important; }

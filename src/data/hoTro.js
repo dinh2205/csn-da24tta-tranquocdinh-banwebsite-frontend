@@ -8,6 +8,13 @@ import nenLogo from '../assets/ho-tro/nen-thiet-ke-logo.svg';
 import nenTenMien from '../assets/ho-tro/nen-ten-mien-hosting.svg';
 import nenTinhNang from '../assets/ho-tro/nen-them-tinh-nang.svg';
 import nenSeo from '../assets/ho-tro/nen-toi-uu-seo.svg';
+// Video hướng dẫn quay sẵn (assets/ho-tro/bai-*.mp4), phát ngay trên trang
+import videoBai1 from '../assets/ho-tro/bai-1-tai-ve-va-mo-website.mp4';
+import videoBai2 from '../assets/ho-tro/bai-2-dang-nhap-quan-tri.mp4';
+import videoBai3 from '../assets/ho-tro/bai-3-che-do-chinh-sua.mp4';
+import videoBai4 from '../assets/ho-tro/bai-4-thay-chu-hinh-anh.mp4';
+import videoBai5 from '../assets/ho-tro/bai-5-sao-luu-chuyen-may.mp4';
+import videoBai6 from '../assets/ho-tro/bai-6-dua-len-mang-vercel.mp4';
 
 // Icon (đường vẽ SVG 24x24, dùng với components/chung/Icon)
 export const ICON_HT = {
@@ -26,14 +33,15 @@ export const kenhNhanh = [
 ];
 
 // Video hướng dẫn đi kèm mọi mẫu đã mua.
+// video: file mp4 trong assets/ho-tro (ưu tiên hơn youtube), thoiLuong lấy đúng theo độ dài file
 // youtube: mã video YouTube (phần sau "v=" trong link, vd 'dQw4w9WgXcQ'); để trống = khung video báo "đang cập nhật"
 export const videoHuongDan = [
-    { ten: 'Tải về & mở website trên máy', thoiLuong: '02:30', moTa: 'Tải file zip ở Lịch sử mua hàng, giải nén, bấm đúp index.html. Nên dùng Chrome hoặc Edge. Không cần cài gì thêm.', youtube: 'D1AANWLh2ak' },
-    { ten: 'Đăng nhập quản trị & đổi mật khẩu', thoiLuong: '03:00', moTa: 'Nút "Đăng nhập" trên menu hoặc ở chân trang. Tài khoản admin / admin123. Đổi tên đăng nhập và mật khẩu ngay từ thanh quản trị.', youtube: 'ZSmF_kuAmy0' },
-    { ten: 'Làm quen chế độ chỉnh sửa', thoiLuong: '05:00', moTa: 'Nút Sửa màu cam, ẩn/hiện, ▲▼ đổi thứ tự, ô "+ Thêm". Khung sửa bên trái, xem trước bên phải, Lưu/Hủy. "Xem như khách". Các nút trên thanh quản trị.', youtube: '7FGIXzgnXCY' },
-    { ten: 'Thay chữ, hình ảnh & thông tin website', thoiLuong: '10:00', moTa: 'Banner, giới thiệu, sản phẩm / dịch vụ; tải ảnh và canh ảnh; tên thương hiệu, logo, hotline, mạng xã hội, SEO.', youtube: 'OEyVBQvCPZA' },
-    { ten: 'Sao lưu & chuyển sang máy khác', thoiLuong: '04:00', moTa: 'Nút Sao lưu và Khôi phục. Xóa lịch sử trình duyệt sẽ mất nội dung đã sửa. Bộ nhớ có hạn (khoảng 5MB).', youtube: '3biN2N7meTI' },
-    { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '06:00', moTa: 'Tạo tài khoản Vercel, tải thư mục website lên để có đường link miễn phí cho mọi người xem. Lưu ý: nội dung đã sửa nằm trong trình duyệt của bạn, nên Sao lưu rồi Khôi phục lại trên trang vừa đưa lên.', youtube: 'X6boIuWzBhg' },
+    { ten: 'Tải về & mở website trên máy', thoiLuong: '01:14', moTa: 'Tải file zip ở Lịch sử mua hàng, giải nén, bấm đúp index.html. Nên dùng Chrome hoặc Edge. Không cần cài gì thêm.', video: videoBai1 },
+    { ten: 'Đăng nhập quản trị & đổi mật khẩu', thoiLuong: '01:28', moTa: 'Nút "Đăng nhập" trên menu hoặc ở chân trang. Tài khoản admin / admin123. Đổi tên đăng nhập và mật khẩu ngay từ thanh quản trị.', video: videoBai2 },
+    { ten: 'Làm quen chế độ chỉnh sửa', thoiLuong: '01:34', moTa: 'Nút Sửa màu cam, ẩn/hiện, ▲▼ đổi thứ tự, ô "+ Thêm". Khung sửa bên trái, xem trước bên phải, Lưu/Hủy. "Xem như khách". Các nút trên thanh quản trị.', video: videoBai3 },
+    { ten: 'Thay chữ, hình ảnh & thông tin website', thoiLuong: '02:04', moTa: 'Banner, giới thiệu, sản phẩm / dịch vụ; tải ảnh và canh ảnh; tên thương hiệu, logo, hotline, mạng xã hội, SEO.', video: videoBai4 },
+    { ten: 'Sao lưu & chuyển sang máy khác', thoiLuong: '01:21', moTa: 'Nút Sao lưu và Khôi phục. Xóa lịch sử trình duyệt sẽ mất nội dung đã sửa. Bộ nhớ có hạn (khoảng 5MB).', video: videoBai5 },
+    { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '01:57', moTa: 'Tạo tài khoản Vercel, tải thư mục website lên để có đường link miễn phí cho mọi người xem. Lưu ý: nội dung đã sửa nằm trong trình duyệt của bạn, nên Sao lưu rồi Khôi phục lại trên trang vừa đưa lên.', video: videoBai6 },
 ];
 
 // GÓC MẸO HAY: video mẹo thiết kế, xem miễn phí (không cần mua mẫu). Mới nhất tự xếp lên đầu.

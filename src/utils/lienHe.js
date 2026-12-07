@@ -5,6 +5,9 @@ import { doc, ghi } from './luuTru';
 //   wd_lien_he: [{ ma, luc, hoTen, sdt, email, dichVu, mau: { id, ten } | null, ghiChu, emailTaiKhoan, trangThai: 'moi' | 'da-lien-he' }]
 // Chưa có máy chủ nên yêu cầu chỉ lưu trên trình duyệt nơi khách gửi.
 export const KHOA_LIEN_HE = 'wd_lien_he';
+// Yêu cầu GẤP: khách đã mua mà gặp lỗi (không tải được, lỗi, hết hạn link, hoàn tiền...) → đẩy lên đầu, tô đỏ (Việc cần làm + bảng Yêu cầu liên hệ)
+const TU_GAP = /không tải|tải không|lỗi|hết hạn|không mở|không vào|hoàn tiền|mất tiền|chưa nhận/i;
+export const laGapLienHe = (x) => x.trangThai !== 'da-lien-he' && TU_GAP.test(`${x.dichVu} ${x.ghiChu}`);
 export const SU_KIEN_LIEN_HE = 'wd-lien-he-doi';
 
 // DỮ LIỆU MẪU (giả) để bảng có nội dung khi chạy demo: chỉ nạp 1 lần khi trình duyệt chưa có khóa wd_lien_he

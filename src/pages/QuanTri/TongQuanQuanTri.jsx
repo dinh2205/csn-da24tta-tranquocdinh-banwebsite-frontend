@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { loaiList, nganhList } from '../../data/danhmuc';
-import { layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data/thongKe';
+import { gopLuotCoSan, layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data/thongKe';
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
 import { useDongBo } from '../../utils/useDongBo';
-import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu } from '../../utils/phieuHoTro';
-import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, doiTrangThaiLienHe, xoaLienHe, xoaNhieuLienHe } from '../../utils/lienHe';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils/phieuHoTro';
+import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, doiTrangThaiLienHe, laGapLienHe, xoaLienHe, xoaNhieuLienHe } from '../../utils/lienHe';
 import { anhKhachMau } from '../../data/khachMau';
+import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
 import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
 import TheKhuyenMai from '../../components/quantri/TheKhuyenMai';
 import { layBannerDanhMuc } from '../MauWeb/bannerDanhMuc';
@@ -19,6 +20,8 @@ import { THE } from './mauQuanTri';
 import HopXacNhan from '../../components/chung/HopXacNhan';
 import HeroTongQuan from '../../components/quantri/HeroTongQuan';
 import BangXepHang3D from '../../components/quantri/BangXepHang3D';
+import ViecCanLam from '../../components/quantri/ViecCanLam';
+import SucKhoeBanHang from '../../components/quantri/SucKhoeBanHang';
 
 // Quản trị – Tổng quan (/admin): màn hình đầu tiên sau khi admin đăng nhập. Số liệu hôm nay / 7 ngày, lối tắt sang
 // các trang quản lý, danh mục bán chạy nhất, yêu cầu dịch vụ mới, bảng doanh thu theo tháng (hoặc theo ngày),
@@ -255,8 +258,21 @@ function YeuCauMoi() {
     useDongBo(KHOA_YEU_CAU, SU_KIEN_DOI, () => setDs(docYeuCau()));
     const moiNhat = [...ds].reverse().slice(0, 5);
     const tienDV = tinhDoanhThuDichVu(ds);
+    // Chưa có yêu cầu nào: thu gọn còn 1 dòng
+    if (ds.length === 0)
+        return (
+            <section className={`relative z-[1] flex items-center justify-between gap-3 px-5 py-3.5 ${THE}`}>
+                <p className="text-sm">
+                    <span className="font-bold text-slate-900">Yêu cầu dịch vụ</span>
+                    <span className="text-slate-500"> · chưa có yêu cầu nào</span>
+                </p>
+                <Link to="/admin/yeu-cau-dich-vu" className="text-sm font-medium text-blue-600 hover:text-blue-700">
+                    Quản lý
+                </Link>
+            </section>
+        );
     return (
-        <section className={`flex min-w-0 flex-col p-5 ${THE}`}>
+        <section className={`relative z-[1] flex min-w-0 flex-col p-5 ${THE}`}>
             <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-bold text-slate-900">Yêu cầu dịch vụ</h2>
                 <Link to="/admin/yeu-cau-dich-vu" className="text-sm font-medium text-blue-600 hover:text-blue-700">
@@ -317,13 +333,17 @@ function Avt({ ten = '' }) {
     return <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-full text-sm font-bold text-white ${mau}`} aria-hidden="true">{chu}</span>;
 }
 
-// Mũi tên + % so với kỳ trước: xanh lá khi tăng, đỏ khi giảm. truoc = 0 mà nay > 0 thì ghi "Mới"
-function XuHuong({ nay, truoc, sau, sang }) {
+// Mũi tên + % so với kỳ trước: xanh lá khi tăng, đỏ khi giảm; sau: kỳ so sánh (vd "so với hôm qua").
+// Kỳ trước = 0 thì không tính được % → ghi số chênh lệch (dinhDang: cách ghi số, vd tiền)
+function XuHuong({ nay, truoc, sau, sang, nhanTruoc, dinhDang = (v) => v.toLocaleString('vi-VN') }) {
     const tang = nay >= truoc;
-    const chu = truoc === 0 ? (nay > 0 ? 'Mới' : '0%') : `${tang ? '+' : ''}${(((nay - truoc) / truoc) * 100).toFixed(1)}%`;
+    // Kỳ trước = 0 thì % vô nghĩa: chỉ ghi giá trị kỳ trước (vd "Hôm qua: 0 đ"), không có mũi tên
+    if (truoc === 0 && nhanTruoc)
+        return <p className={`mt-3 text-sm font-semibold ${sang ? 'text-blue-100' : 'text-slate-500'}`}>{nhanTruoc}: {dinhDang(0)}</p>;
+    const chu = nay === truoc ? 'Không đổi' : truoc === 0 ? `+${dinhDang(nay)}` : `${tang ? '+' : ''}${(((nay - truoc) / truoc) * 100).toFixed(0)}%`;
     return (
         <p className={`mt-3 flex flex-wrap items-center gap-2 text-sm ${sang ? 'text-blue-100' : 'text-slate-500'}`}>
-            <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold ${sang ? 'bg-white/20 text-white' : tang ? 'bg-[#10b981]/15 text-[#34d399]' : 'bg-[#f43f5e]/15 text-[#fb7185]'}`}>
+            <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 font-bold ${sang ? 'bg-white/20 text-white' : tang ? 'bg-[#10b981]/15 text-[#34d399]' : 'bg-[#f43f5e]/15 text-[#fb7185]'}`}>
                 <Icon d={tang ? 'M12 19V5M5 12l7-7 7 7' : 'M12 5v14M5 12l7 7 7-7'} className="h-3.5 w-3.5" />
                 {chu}
             </span>
@@ -374,9 +394,9 @@ function TheNho({ icon, so, ten, tien, to, children }) {
             {/* Vệt sáng xanh chạy vòng theo viền khi rê chuột (CSS .vien-chay) */}
             <span className="vien-chay" aria-hidden="true" />
             <Icon d={icon} className="h-7 w-7 text-[#2f80ff]" />
-            <span className="mt-3 line-clamp-2 min-h-[2.75em] text-sm font-black uppercase italic leading-snug tracking-wide text-[#2f80ff]">{ten}</span>
+            <span className="mt-3 line-clamp-2 min-h-[2.75em] text-sm font-bold leading-snug text-slate-600">{ten}</span>
             <p
-                className="so-bac mt-2 whitespace-nowrap bg-clip-text pr-1 text-[1.6rem] font-black italic leading-tight tracking-tight text-transparent"
+                className="so-bac mt-2 whitespace-nowrap bg-clip-text pr-1 text-[clamp(1.1rem,1.55vw,1.6rem)] font-extrabold leading-tight tracking-tight text-transparent"
                 style={{ backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #7cc4ff 100%)' }}
             >
                 {so}
@@ -407,7 +427,8 @@ function ChuCai({ ten, anh, mau }) {
         </span>
     );
 }
-function TheViec({ icon, ten, so, mau, to, chuXem, trong, rong, children }) {
+// chuSo: chữ nhỏ dưới con số cho biết số đó đếm gì (vd "chưa trả lời")
+function TheViec({ icon, ten, so, chuSo, mau, to, chuXem, trong, rong, children }) {
     return (
         <div className={`flex min-h-[14rem] flex-1 flex-col p-4 ${THE}`}>
             <div className="flex items-center gap-3">
@@ -415,7 +436,10 @@ function TheViec({ icon, ten, so, mau, to, chuXem, trong, rong, children }) {
                     <Icon d={icon} className="h-5 w-5" />
                 </span>
                 <p className="min-w-0 flex-1 text-sm font-bold text-slate-900">{ten}</p>
-                <span className="text-3xl font-black italic leading-none" style={{ color: so ? mau : '#64748b' }}>{so}</span>
+                <span className="text-right">
+                    <span className="block text-3xl font-black italic leading-none" style={{ color: so ? mau : '#64748b' }}>{so}</span>
+                    {chuSo && <span className="block text-[10px] font-semibold text-slate-500">{chuSo}</span>}
+                </span>
             </div>
             <div className="mt-3 min-h-0 flex-1 space-y-0.5 overflow-hidden">
                 {rong ? <p className="py-4 text-center text-sm text-slate-400">{trong}</p> : children}
@@ -427,13 +451,14 @@ function TheViec({ icon, ten, so, mau, to, chuXem, trong, rong, children }) {
         </div>
     );
 }
-// THẺ MẪU HOT NHẤT: ảnh mẫu nhiều lượt bán nhất (bằng nhau thì mẫu nhiều lượt xem hơn), tràn thẻ, phủ tối dần xuống;
+// THẺ MẪU HOT NHẤT: ảnh mẫu nhiều lượt bán nhất từ trước tới giờ (gồm lượt bán có sẵn, cùng cách tính với Bảng xếp hạng → khớp TOP 1 Bán chạy;
+// bằng nhau thì mẫu nhiều doanh số rồi nhiều lượt xem hơn), tràn thẻ, phủ tối dần xuống;
 // nhãn lửa góc trái, đáy là tên + 3 chip: lượt bán, lượt xem, doanh số. Bấm vào mở trang mẫu
 function TheMauHot({ thongKeMau }) {
     const xemThat = docLuotXem();
     const hot = thongKeMau
-        .map((m) => ({ ...m, xem: tinhLuotXem(m.mau, xemThat) }))
-        .sort((x, y) => y.luot - x.luot || y.xem - x.xem)[0];
+        .map((m) => ({ ...gopLuotCoSan(m), xem: tinhLuotXem(m.mau, xemThat) }))
+        .sort((x, y) => y.luot - x.luot || y.doanhSo - x.doanhSo || y.xem - x.xem)[0];
     if (!hot) return null;
     const xemGon = hot.xem >= 1000 ? `${(hot.xem / 1000).toFixed(1).replace('.', ',')}k` : hot.xem;
     return (
@@ -451,7 +476,7 @@ function TheMauHot({ thongKeMau }) {
                 <span className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs font-bold">
                     <span className="rounded-md bg-white/10 px-2 py-1 ring-1 ring-white/15 backdrop-blur-sm" style={{ color: '#e2e8f0' }}>{hot.luot} lượt bán</span>
                     <span className="rounded-md bg-white/10 px-2 py-1 ring-1 ring-white/15 backdrop-blur-sm" style={{ color: '#e2e8f0' }}>{xemGon} lượt xem</span>
-                    <span className="rounded-md bg-[#38b6ff]/15 px-2 py-1 ring-1 ring-[#38b6ff]/40" style={{ color: '#7dd3fc' }}>{dinhDangGia(hot.doanhSo)}</span>
+                    <span className="rounded-md bg-[#38b6ff]/15 px-2 py-1 ring-1 ring-[#38b6ff]/40" style={{ color: '#7dd3fc' }}>Doanh thu: {dinhDangGia(hot.doanhSo)}</span>
                 </span>
             </span>
         </Link>
@@ -460,13 +485,15 @@ function TheMauHot({ thongKeMau }) {
 function TheTinNhan() {
     const [phieu, setPhieu] = useState(docPhieu);
     useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setPhieu(docPhieu()));
-    const chuaDoc = phieu.filter((p) => p.moiChoAdmin);
-    // Ưu tiên tin chưa đọc, rồi tin gần nhất
+    // Số to = phiếu CHƯA TRẢ LỜI (tin cuối là của khách), không phải "chưa đọc": đã mở xem mà chưa nhắn lại vẫn tính
+    const canTraLoi = phieu.filter(chuaTraLoi);
+    // Tin mới nhất lên đầu (theo giờ tin nhắn cuối); tin chưa đọc đánh dấu chấm đỏ
+    const lucCuoi = (p) => new Date(p.traoDoi.at(-1)?.luc ?? 0).getTime() || 0;
     const ds = [...phieu]
-        .sort((x, y) => (y.moiChoAdmin ? 1 : 0) - (x.moiChoAdmin ? 1 : 0) || String(y.traoDoi.at(-1)?.luc ?? '').localeCompare(String(x.traoDoi.at(-1)?.luc ?? '')))
+        .sort((x, y) => lucCuoi(y) - lucCuoi(x))
         .slice(0, 2);
     return (
-        <TheViec icon="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" ten="Tin nhắn hỗ trợ" so={chuaDoc.length} rong={ds.length === 0} mau="#38b6ff" to="/admin/phieu-ho-tro" chuXem="Trả lời khách" trong="Chưa có tin nhắn nào">
+        <TheViec icon="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" ten="Tin nhắn hỗ trợ" so={canTraLoi.length} chuSo="chưa trả lời" rong={ds.length === 0} mau="#38b6ff" to="/admin/phieu-ho-tro" chuXem="Trả lời khách" trong="Chưa có tin nhắn nào">
             {ds.map((p) => {
                 const cuoi = p.traoDoi.at(-1);
                 return (
@@ -482,7 +509,7 @@ function TheTinNhan() {
                                 {cuoi?.thuHoi ? 'Tin nhắn đã được thu hồi' : cuoi?.noiDung}
                             </span>
                         </span>
-                        {p.moiChoAdmin && <span className="h-2 w-2 flex-none rounded-full bg-red-500" />}
+                        {chuaTraLoi(p) && <span className="h-2 w-2 flex-none rounded-full bg-red-500" title="Chưa trả lời" />}
                     </Link>
                 );
             })}
@@ -501,7 +528,9 @@ const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const gon = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(n % 1e6 ? 1 : 0).replace('.', ',')}tr` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
 function BieuDoDoanhThu({ donDaTra }) {
     const nay = new Date();
-    const [theo, setTheo] = useState('ngay'); // 'ngay' | 'thang' | 'nam'
+    const [theo, setTheo] = useState('ngay'); // 'ngay' (trong tuần: thứ 2 → chủ nhật tuần này) | 'thang' | 'nam'
+    // Thứ 2 đầu tuần này (getDay: CN = 0 → lùi 6 ngày)
+    const dauTuan = new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - ((nay.getDay() + 6) % 7));
     const [chiSo, setChiSo] = useState('tien'); // 'tien' | 'don'
     const [thangChon, setThangChon] = useState(khoaNgay(nay).slice(0, 7)); // 'YYYY-MM'
     const [namChon, setNamChon] = useState(nay.getFullYear());
@@ -527,7 +556,7 @@ function BieuDoDoanhThu({ donDaTra }) {
         });
     } else {
         cot = Array.from({ length: 7 }, (_, i) => {
-            const d = new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - 6 + i);
+            const d = new Date(dauTuan.getFullYear(), dauTuan.getMonth(), dauTuan.getDate() + i);
             const k = khoaNgay(d);
             return { khoa: k, nhan: THU[d.getDay()], chiTiet: `${THU[d.getDay()]}, ${hai(d.getDate())}/${hai(d.getMonth() + 1)}/${d.getFullYear()}`, ...tinh((x) => x.ngay.slice(0, 10) === k) };
         });
@@ -543,7 +572,7 @@ function BieuDoDoanhThu({ donDaTra }) {
     const dinh = buoc * 4;
     const tong = cot.reduce((t, c) => t + c.tien, 0);
     const soDon = cot.reduce((t, c) => t + c.so, 0);
-    const tenKy = theo === 'nam' ? `năm ${namChon}` : theo === 'thang' ? `tháng ${thangChon.split('-').reverse().join('/')}` : '7 ngày';
+    const tenKy = theo === 'nam' ? `năm ${namChon}` : theo === 'thang' ? `tháng ${thangChon.split('-').reverse().join('/')}` : 'trong tuần';
     const day = cot.length > 16;
     const n = cot.length;
     const diem = cot.map((c, i) => [((i + 0.5) / n) * 100, 100 - (gt(c) / dinh) * 100]);
@@ -558,7 +587,8 @@ function BieuDoDoanhThu({ donDaTra }) {
             return `C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p[0]},${p[1]}`;
         })
         .join(' ');
-    const dangChon = diemChon ?? (theo === 'ngay' ? n - 1 : null);
+    // Cả 3 cách xem cùng 1 kiểu: chưa rê chuột thì không hiện nhãn; chấm tròn hiện sẵn khi ít điểm (7 ngày, 12 tháng)
+    const dangChon = diemChon;
     // Kỳ trước (7 ngày trước đó / tháng trước / năm trước) để so sánh tổng doanh thu
     const tongTruoc = (() => {
         if (theo === 'nam') return tinh((x) => x.ngay.slice(0, 4) === String(namChon - 1)).tien;
@@ -567,17 +597,19 @@ function BieuDoDoanhThu({ donDaTra }) {
             const truoc = m === 1 ? `${y - 1}-12` : `${y}-${hai(m - 1)}`;
             return tinh((x) => x.ngay.slice(0, 7) === truoc).tien;
         }
-        const tu = khoaNgay(new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - 13));
-        const den = khoaNgay(new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - 7));
+        // Tuần trước: thứ 2 → chủ nhật tuần trước
+        const tu = khoaNgay(new Date(dauTuan.getFullYear(), dauTuan.getMonth(), dauTuan.getDate() - 7));
+        const den = khoaNgay(new Date(dauTuan.getFullYear(), dauTuan.getMonth(), dauTuan.getDate() - 1));
         return tinh((x) => x.ngay.slice(0, 10) >= tu && x.ngay.slice(0, 10) <= den).tien;
     })();
-    const tenTruoc = theo === 'nam' ? 'năm trước' : theo === 'thang' ? 'tháng trước' : '7 ngày trước';
+    const tenTruoc = theo === 'nam' ? 'năm trước' : theo === 'thang' ? 'tháng trước' : 'tuần trước';
     const o = 'h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-sm text-slate-800 outline-none focus:border-blue-500';
     const nutCap = (dang) => `whitespace-nowrap rounded-md px-3 py-1.5 transition ${dang ? 'bg-white text-slate-900 shadow' : 'text-slate-500 hover:text-slate-900'}`;
 
     return (
-        <section className={`min-w-0 p-5 sm:p-6 ${THE}`}>
-            <div className="flex flex-wrap items-start justify-between gap-3">
+        <section className={`flex min-w-0 flex-1 flex-col p-5 sm:p-6 ${THE}`}>
+            {/* Tiêu đề + tổng ở trên, hàng bộ lọc luôn nằm riêng bên dưới (cả 3 cách xem cùng bố cục) */}
+            <div className="flex flex-col items-start gap-3">
                 <div>
                     <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
                         <Icon d="M3 17l6-6 4 4 8-8M15 7h6v6" className="h-6 w-6 text-[#3b82f6]" />
@@ -594,6 +626,11 @@ function BieuDoDoanhThu({ donDaTra }) {
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                    {theo === 'ngay' && (
+                        <span className={`${o} inline-flex items-center`} aria-label="Tuần này (thứ 2 – chủ nhật)">
+                            {cot[0].chiTiet.split(', ')[1].slice(0, 5)} – {cot[n - 1].chiTiet.split(', ')[1].slice(0, 5)}/{nay.getFullYear()}
+                        </span>
+                    )}
                     {theo === 'thang' && <input type="month" value={thangChon} max={khoaNgay(nay).slice(0, 7)} onChange={(e) => e.target.value && setThangChon(e.target.value)} aria-label="Chọn tháng" className={o} />}
                     {theo === 'nam' && (
                         <select value={namChon} onChange={(e) => setNamChon(Number(e.target.value))} aria-label="Chọn năm" className={o}>
@@ -605,7 +642,7 @@ function BieuDoDoanhThu({ donDaTra }) {
                         </select>
                     )}
                     <select value={theo} onChange={(e) => setTheo(e.target.value)} aria-label="Khoảng thời gian" className={o}>
-                        <option value="ngay">7 ngày</option>
+                        <option value="ngay">Trong tuần</option>
                         <option value="thang">Theo tháng</option>
                         <option value="nam">Theo năm</option>
                     </select>
@@ -620,17 +657,18 @@ function BieuDoDoanhThu({ donDaTra }) {
                 </div>
             </div>
 
-            <div className="mt-12 flex gap-3">
-                {/* Trục số bên trái */}
-                <div className="flex h-60 w-10 flex-none flex-col justify-between text-right text-[11px] text-slate-400">
+            {/* Vùng biểu đồ giãn hết chiều cao còn lại của khung (tối thiểu 15rem) */}
+            <div className="mt-10 flex min-h-60 flex-1 gap-3">
+                {/* Trục số bên trái (chừa đáy bằng hàng nhãn ngày) */}
+                <div className="mb-6 flex w-10 flex-none flex-col justify-between text-right text-[11px] text-slate-400">
                     {[4, 3, 2, 1, 0].map((k) => (
                         <span key={k} className="-translate-y-1/2 leading-none first:translate-y-0 last:translate-y-0">
                             {chiSo === 'tien' ? gon(buoc * k) : buoc * k}
                         </span>
                     ))}
                 </div>
-                <div className="min-w-0 flex-1">
-                    <div key={`${theo}${thangChon}${namChon}${chiSo}`} className="relative h-60" onMouseLeave={() => setDiemChon(null)}>
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <div key={`${theo}${thangChon}${namChon}${chiSo}`} className="relative flex-1" onMouseLeave={() => setDiemChon(null)}>
                         {/* Vạch ngang */}
                         {[0, 1, 2, 3, 4].map((k) => (
                             <span key={k} className="absolute inset-x-0 border-t border-slate-100" style={{ top: `${k * 25}%` }} aria-hidden="true" />
@@ -690,7 +728,7 @@ function BieuDoDoanhThu({ donDaTra }) {
                             ))}
                         </div>
                     </div>
-                    <div className='mt-2 flex'>
+                    <div className="mt-2 flex h-4">
                         {cot.map((c, i) => (
                             <span key={c.khoa} className={`min-w-0 flex-1 truncate text-center text-[10px] text-slate-400 sm:text-xs ${day && i % 2 ? 'invisible' : ''}`}>
                                 {c.nhan}
@@ -705,7 +743,14 @@ function BieuDoDoanhThu({ donDaTra }) {
 
 function TongQuanQuanTri() {
     const { taiKhoan } = useTaiKhoan();
-    const { donHang, donChoXacNhan } = useDonHang();
+    // Mở từ chuông thông báo (/admin#yeu-cau-lien-he): cuộn tới đúng khối
+    const { hash } = useLocation();
+    useEffect(() => {
+        if (!hash) return;
+        const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        return () => clearTimeout(t);
+    }, [hash]);
+    const { donHang, donChoXacNhan, donDaHuy } = useDonHang();
     const homNay = tinhThongKe(1, donHang);
     const haiNgay = tinhThongKe(2, donHang); // hôm nay + hôm qua → trừ ra số hôm qua để so sánh
     const homQua = { doanhThu: haiNgay.doanhThu - homNay.doanhThu, soDon: haiNgay.soDon - homNay.soDon };
@@ -729,6 +774,23 @@ function TongQuanQuanTri() {
         return `${ct.trangThai === 'sap-dien-ra' ? 'bắt đầu sau' : 'còn'} ${ngay ? `${ngay} ngày ` : ''}${gio} giờ`;
     };
 
+    // Hiệu quả chương trình nổi bật: đơn đã thanh toán trong thời gian chạy có mẫu thuộc chương trình → số đơn, doanh thu từ các mẫu đó,
+    // số đơn có dùng mã giảm giá trong cùng thời gian
+    const hieuQuaKM = (() => {
+        if (!ctNoiBat || ctNoiBat.trangThai === 'sap-dien-ra') return null;
+        const idCT = new Set(ctNoiBat.dsMau.map((m) => m.id));
+        const trongKy = donDaTra.filter((d) => {
+            const t = new Date(d.lucDat ?? d.ngay).getTime();
+            return t >= ctNoiBat.batDau && t <= ctNoiBat.ketThuc;
+        });
+        const coMau = trongKy.filter((d) => d.items.some((it) => idCT.has(it.id)));
+        return {
+            soDon: coMau.length,
+            doanhThu: coMau.reduce((t, d) => t + d.items.filter((it) => idCT.has(it.id)).reduce((s, it) => s + it.gia, 0), 0),
+            dungMa: trongKy.filter((d) => d.maGiam || d.giamGia > 0).length,
+        };
+    })();
+
     // Giờ lúc mở trang (lời chào, ngày hôm nay, năm mặc định của bảng doanh thu)
 
 
@@ -738,27 +800,33 @@ function TongQuanQuanTri() {
             {/* 1. BANNER "DASHBOARD": các dải sóng xanh dương / xanh ngọc uốn cong cắt ngang,
                 phải là nền navy đậm với chữ "Dashboard" xanh ngọc to + lời chào. Màu viết thẳng để giao diện tối không đổi */}
             <h1 className="sr-only">Tổng quan</h1>
-            <HeroTongQuan soDonCho={donChoXacNhan.length} />
+            <HeroTongQuan soDonCho={donChoXacNhan.length} tongLuotBan={thongKeMau.reduce((t, m) => t + gopLuotCoSan(m).luot, 0)} soDonWeb={donDaTra.filter((d) => !d.quaTang).length} />
+
+            {/* VIỆC CẦN LÀM: việc gấp lên đầu tô đỏ, ghi đã chờ bao lâu */}
+            <ViecCanLam donChoXacNhan={donChoXacNhan} />
 
             {/* 2. BỐ CỤC KIỂU LEGION ZONE: trái = khung biểu đồ doanh thu lớn + hàng 4 thẻ nhỏ; phải = cột 3 thẻ dọc
                 (khuyến mãi đang chạy + 2 mẫu bán chạy nhất dạng thẻ ảnh) */}
             <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
                 <div className="flex min-w-0 flex-col gap-5">
-                    <BieuDoDoanhThu donDaTra={donDaTra} />
-                    <div className="grid flex-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    {/* 4 thẻ KPI trên cùng: liếc là thấy ngay */}
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         <TheNho to="/admin/don-hang" tien icon="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2" so={dinhDangGia(homNay.doanhThu)} ten="Doanh thu hôm nay">
-                            <XuHuong nay={homNay.doanhThu} truoc={homQua.doanhThu} sau="" />
+                            <XuHuong nay={homNay.doanhThu} truoc={homQua.doanhThu} dinhDang={dinhDangGia} nhanTruoc="Hôm qua" sau={<span className="text-xs">so với hôm qua</span>} />
                         </TheNho>
                         <TheNho to="/admin/don-hang" icon="M3 4h2l2.4 11h11l2-8H6.2M9 20h.01M18 20h.01" so={homNay.soDon} ten="Đơn hàng mới">
-                            <XuHuong nay={homNay.soDon} truoc={homQua.soDon} sau="" />
+                            <XuHuong nay={homNay.soDon} truoc={homQua.soDon} dinhDang={(v) => `${v} đơn`} nhanTruoc="Hôm qua" sau={<span className="text-xs">so với hôm qua</span>} />
                         </TheNho>
                         <TheNho to="/admin/mau-website" icon="M4 4h16v16H4zM4 9h16M9 9v11" so={thongKeMau.length} ten="Mẫu đang bán">
                             <span className="text-xs font-semibold text-slate-500">Quản lý mẫu</span>
                         </TheNho>
-                        <TheNho to="/admin/khach-hang" icon="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0" so={soKhach} ten="Khách hàng">
-                            <XuHuong nay={soKhach} truoc={soKhach - tuan.soKhachMoi} sau="" />
+                        <TheNho to="/admin/khach-hang" icon="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0" so={soKhach} ten="Tổng khách hàng">
+                            <p className="text-sm text-slate-500">
+                                <b className={tuan.soKhachMoi ? 'text-emerald-500' : 'text-slate-600'}>+{tuan.soKhachMoi}</b> khách mới trong 7 ngày
+                            </p>
                         </TheNho>
                     </div>
+                    <BieuDoDoanhThu donDaTra={donDaTra} />
                 </div>
                 <div className="flex min-h-[36rem] flex-col gap-5 xl:min-h-0">
                     {/* Thẻ khuyến mãi: nền tối, tên chương trình + thời gian còn lại */}
@@ -766,6 +834,23 @@ function TongQuanQuanTri() {
                         <Icon d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01" className="h-9 w-9 text-slate-400" />
                         <p className="mt-3 text-xl font-extrabold leading-snug text-slate-900">{ctNoiBat ? ctNoiBat.ten : 'Chưa có khuyến mãi'}</p>
                         {ctNoiBat && <p className="mt-1 text-sm text-slate-500">Giảm đến {ctNoiBat.giam} · {conLai(ctNoiBat)}</p>}
+                        {/* Hiệu quả: đơn có mẫu trong chương trình, doanh thu từ các mẫu đó, đơn dùng mã giảm giá (trong thời gian chạy) */}
+                        {hieuQuaKM && (
+                            <span className="mt-3 grid w-full grid-cols-3 divide-x divide-slate-200 rounded-xl bg-slate-50 py-2 text-center">
+                                <span>
+                                    <span className="block text-base font-extrabold text-slate-900">{hieuQuaKM.soDon}</span>
+                                    <span className="block text-[11px] text-slate-500">đơn</span>
+                                </span>
+                                <span>
+                                    <span className="so-tien block whitespace-nowrap px-1 text-base font-extrabold text-red-600">{dinhDangGia(hieuQuaKM.doanhThu)}</span>
+                                    <span className="block text-[11px] text-slate-500">doanh thu</span>
+                                </span>
+                                <span>
+                                    <span className="block text-base font-extrabold text-slate-900">{hieuQuaKM.dungMa}</span>
+                                    <span className="block text-[11px] text-slate-500">dùng mã</span>
+                                </span>
+                            </span>
+                        )}
                         <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#22d3ee] transition group-hover:gap-2">
                             Quản lý khuyến mãi
                             <Icon d="M9 6l6 6-6 6" className="h-4 w-4" />
@@ -775,6 +860,9 @@ function TongQuanQuanTri() {
                     <TheTinNhan />
                 </div>
             </div>
+
+            {/* SỨC KHỎE BÁN HÀNG: giá trị TB / đơn, đơn chờ thanh toán, đơn hủy, mẫu 30 ngày chưa bán + tỷ lệ xem → mua */}
+            <SucKhoeBanHang donDaTra={donDaTra} donChoXacNhan={donChoXacNhan} donDaHuy={donDaHuy} thongKeMau={thongKeMau} />
 
             {/* 3. BẢNG XẾP HẠNG 3D: tràn hết chiều ngang, TOP 1 giữa + TOP 2 / TOP 3 nghiêng 2 bên, lọc theo tiêu chí và loại website */}
             <BangXepHang3D thongKeMau={thongKeMau} />
@@ -798,7 +886,7 @@ function TongQuanQuanTri() {
                                 <th className="pb-3 font-semibold">Khách hàng</th>
                                 <th className="pb-3 font-semibold">Ngày</th>
                                 <th className="pb-3 font-semibold">Trạng thái</th>
-                                <th className="pb-3 text-right font-semibold">Tổng tiền</th>
+                                <th className="pb-3 pr-4 text-right font-semibold">Tổng tiền</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -815,11 +903,14 @@ function TongQuanQuanTri() {
                                     <td className="py-3.5">
                                         {d.choXacNhan ? (
                                             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">Chờ xác nhận</span>
+                                        ) : d.quaTang ? (
+                                            // Đơn quà tặng (mã QT…): quà sinh nhật / quà tri ân VIP, 0 đ
+                                            <span className="rounded-full bg-fuchsia-100 px-3 py-1 text-xs font-bold text-fuchsia-700" title={d.nguoiMua?.ghiChu}>Quà tặng</span>
                                         ) : (
                                             <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Đã thanh toán</span>
                                         )}
                                     </td>
-                                    <td className="so-tien whitespace-nowrap py-3.5 text-right font-bold text-red-600">{dinhDangGia(d.tong)}</td>
+                                    <td className="so-tien whitespace-nowrap py-3.5 pr-4 text-right font-bold text-red-600">{dinhDangGia(d.tong)}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -832,6 +923,12 @@ function TongQuanQuanTri() {
         </div>
     );
 }
+
+// Đã chờ bao lâu: "25 phút", "5 giờ", "2 ngày"
+const daChoLH = (luc) => {
+    const ph = Math.max(0, Math.floor((Date.now() - new Date(luc)) / 60000));
+    return ph < 60 ? `${Math.max(1, ph)} phút` : ph < 1440 ? `${Math.floor(ph / 60)} giờ` : `${Math.floor(ph / 1440)} ngày`;
+};
 
 // Bảng yêu cầu liên hệ: mới nhất trước; mỗi dòng: mã, khách (tên + SĐT bấm gọi + email), dịch vụ, mẫu muốn hỏi, ghi chú, thời gian,
 // trạng thái (Mới / Đã liên hệ – bấm để đổi), nút xóa. Tab lọc: Tất cả / Chưa liên hệ
@@ -846,30 +943,25 @@ function YeuCauLienHe() {
     const [xem, setXem] = useState(null);
     const boDauTV = (v) => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
     const tu = boDauTV(tim.trim());
-    const loc1 = [...ds].reverse().filter((x) => loc === 'tat' || x.trangThai !== 'da-lien-he');
+    // Mới nhất trước, nhưng yêu cầu GẤP (khách đã mua mà gặp lỗi) luôn lên đầu
+    const loc1 = [...ds].reverse().filter((x) => loc === 'tat' || x.trangThai !== 'da-lien-he').sort((a, b) => laGapLienHe(b) - laGapLienHe(a));
     const timThay = tu ? loc1.filter((x) => boDauTV(`${x.ma} ${x.hoTen} ${x.sdt} ${x.email} ${x.dichVu} ${x.mau?.ten ?? ''} ${x.ghiChu}`).includes(tu)) : loc1;
     const SO_DONG = 10;
     const soTrang = Math.max(1, Math.ceil(timThay.length / SO_DONG));
     const trangHien = Math.min(trang, soTrang);
     const hien = timThay.slice((trangHien - 1) * SO_DONG, trangHien * SO_DONG);
     const dangXem = xem && ds.find((x) => x.ma === xem);
-    // Chọn nhiều dòng để xóa 1 lần (dọn spam); số lần cùng 1 SĐT gửi → nhãn "gửi N lần"
-    const [chon, setChon] = useState([]);
-    const chonHien = chon.filter((ma) => hien.some((x) => x.ma === ma));
-    const chonHet = hien.length > 0 && chonHien.length === hien.length;
-    const doiChon = (ma) => setChon(chon.includes(ma) ? chon.filter((m) => m !== ma) : [...chon, ma]);
+    // Số lần cùng 1 SĐT gửi → nhãn "gửi N lần" (dễ thấy spam)
     const soLanGui = ds.reduce((m, x) => ({ ...m, [x.sdt]: (m[x.sdt] ?? 0) + 1 }), {});
     // Mọi thao tác xóa đều hỏi lại bằng hộp xác nhận: canXoa = danh sách mã cần xóa
     const [canXoa, setCanXoa] = useState(null);
-    const xoaDaChon = () => setCanXoa(chonHien);
     const xacNhanXoa = () => {
         if (canXoa.length === 1) xoaLienHe(canXoa[0]);
         else xoaNhieuLienHe(canXoa);
-        setChon(chon.filter((m) => !canXoa.includes(m)));
         setCanXoa(null);
     };
     return (
-        <section className={`min-w-0 p-5 sm:p-6 ${THE}`}>
+        <section id="yeu-cau-lien-he" className={`min-w-0 scroll-mt-24 p-5 sm:p-6 ${THE}`}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
                     Yêu cầu liên hệ
@@ -887,12 +979,6 @@ function YeuCauLienHe() {
                         className="h-10 w-64 rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500"
                     />
                 </label>
-                {chonHien.length > 0 && (
-                    <button type="button" onClick={xoaDaChon} className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3 py-2 text-sm font-bold text-white transition hover:bg-red-500">
-                        <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" className="h-4 w-4" />
-                        Xóa {chonHien.length} đã chọn
-                    </button>
-                )}
                 <div className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm font-semibold">
                     {[['moi', 'Chưa liên hệ'], ['tat', 'Tất cả']].map(([id, ten]) => (
                         <button key={id} type="button" onClick={() => { setLoc(id); setTrang(1); }} aria-pressed={loc === id} className={`rounded-lg px-3 py-1.5 transition ${loc === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}>
@@ -903,84 +989,80 @@ function YeuCauLienHe() {
                 </div>
             </div>
             {hien.length === 0 ? (
-                <p className="py-10 text-center text-sm text-slate-400">{ds.length === 0 ? 'Chưa có yêu cầu liên hệ nào' : tu ? 'Không tìm thấy yêu cầu phù hợp' : 'Đã liên hệ hết các yêu cầu 🎉'}</p>
+                <p className="py-10 text-center text-sm text-slate-400">{ds.length === 0 ? 'Chưa có yêu cầu liên hệ nào' : tu ? 'Không tìm thấy yêu cầu phù hợp' : 'Đã liên hệ hết các yêu cầu'}</p>
             ) : (
-                <div className="-mx-5 overflow-x-auto px-5 sm:-mx-6 sm:px-6">
-                    <table className="w-full min-w-[900px] text-left text-sm">
-                        <thead className="text-xs uppercase tracking-wider text-slate-400">
-                            <tr>
-                                <th className="w-8 pb-3">
-                                    <input type="checkbox" checked={chonHet} onChange={() => setChon(chonHet ? [] : hien.map((x) => x.ma))} aria-label="Chọn tất cả" className="h-4 w-4 cursor-pointer accent-red-600" />
-                                </th>
-                                <th className="pb-3 font-semibold">Mã</th>
-                                <th className="pb-3 font-semibold">Khách</th>
-                                <th className="pb-3 font-semibold">Dịch vụ / Mẫu</th>
-                                <th className="pb-3 font-semibold">Ghi chú</th>
-                                <th className="pb-3 font-semibold">Thời gian</th>
-                                <th className="pb-3 text-right font-semibold">Trạng thái</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100">
-                            {hien.map((x) => {
-                                const xong = x.trangThai === 'da-lien-he';
-                                return (
-                                    <tr
-                                        key={x.ma}
-                                        onClick={(e) => !e.target.closest('a, button, input') && setXem(x.ma)}
-                                        title="Bấm để xem đầy đủ"
-                                        className={`cursor-pointer align-top transition hover:bg-slate-50 ${xong ? 'opacity-60' : ''} ${chon.includes(x.ma) ? 'bg-red-500/5' : ''}`}
+                // DANH SÁCH GỌN: mỗi yêu cầu 1 dòng = khách + nội dung ngắn + thời gian; bên phải các nút liên hệ nhanh (Zalo, gọi, email)
+                // + đánh dấu đã liên hệ + xóa. Bấm vào dòng để xem đầy đủ
+                <ul className="divide-y divide-slate-100">
+                    {hien.map((x) => {
+                        const xong = x.trangThai === 'da-lien-he';
+                        const gap = laGapLienHe(x);
+                        const sdtZalo = String(x.sdt).replace(/\D/g, '');
+                        return (
+                            <li
+                                key={x.ma}
+                                onClick={(e) => !e.target.closest('a, button') && setXem(x.ma)}
+                                title="Bấm để xem đầy đủ"
+                                className={`flex cursor-pointer items-center gap-4 rounded-xl px-3 py-3.5 transition hover:bg-slate-50 ${xong ? 'opacity-60' : ''}`}
+                            >
+                                <Avt ten={x.hoTen} />
+                                <div className="min-w-0 flex-1">
+                                    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                        <span className="font-semibold text-slate-900">{x.hoTen}</span>
+                                        {gap ? (
+                                            // Cần xử lý trước: nhãn cam viền mảnh có icon cảnh báo (khách đã mua mà gặp lỗi)
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/15 px-2 py-px text-[11px] font-bold text-orange-500 ring-1 ring-orange-500/40">
+                                                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true"><path d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" /></svg>
+                                                Cần xử lý trước
+                                            </span>
+                                        ) : xong ? (
+                                            <span className="rounded-full bg-emerald-100 px-2 py-px text-[11px] font-bold text-emerald-700">Đã liên hệ</span>
+                                        ) : (
+                                            <span className="rounded-full bg-amber-100 px-2 py-px text-[11px] font-bold text-amber-700">Mới</span>
+                                        )}
+                                        {soLanGui[x.sdt] > 1 && <span className="text-[11px] font-semibold text-amber-600">gửi {soLanGui[x.sdt]} lần</span>}
+                                    </p>
+                                    <p className="mt-0.5 truncate text-sm text-slate-600">
+                                        <span className="font-semibold text-slate-700">{x.dichVu}</span>
+                                        {x.ghiChu && <> · {x.ghiChu}</>}
+                                    </p>
+                                    <p className="mt-0.5 text-xs text-slate-400">
+                                        {daChoLH(x.luc)} trước{x.mau && <> · Mẫu: {mauWeb.find((m) => m.id === x.mau.id)?.ten ?? x.mau.ten}</>}
+                                    </p>
+                                </div>
+                                {/* Nút liên hệ nhanh */}
+                                <div className="flex flex-none items-center gap-1.5">
+                                    <a href={`https://zalo.me/${sdtZalo}`} target="_blank" rel="noreferrer" title={`Nhắn Zalo ${x.sdt}`} aria-label={`Nhắn Zalo cho ${x.hoTen}`} className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-slate-200 transition hover:scale-105">
+                                        <img src={logoZalo} alt="" className="h-full w-full object-cover" />
+                                    </a>
+                                    <a href={`tel:${x.sdt}`} title={`Gọi ${x.sdt}`} aria-label={`Gọi cho ${x.hoTen}`} className="grid h-10 w-10 place-items-center rounded-full bg-emerald-500 text-white shadow-sm transition hover:scale-105 hover:bg-emerald-600">
+                                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z" /></svg>
+                                    </a>
+                                    {x.email ? (
+                                        <a href={`mailto:${x.email}`} title={`Email ${x.email}`} aria-label={`Gửi email cho ${x.hoTen}`} className="grid h-10 w-10 place-items-center rounded-full bg-blue-600 text-white shadow-sm transition hover:scale-105 hover:bg-blue-500">
+                                            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z" /><path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z" /></svg>
+                                        </a>
+                                    ) : (
+                                        <span className="h-10 w-10" aria-hidden="true" />
+                                    )}
+                                    <span className="mx-1 h-6 w-px bg-slate-200" aria-hidden="true" />
+                                    <button
+                                        type="button"
+                                        onClick={() => doiTrangThaiLienHe(x.ma, xong ? 'moi' : 'da-lien-he')}
+                                        title={xong ? 'Đánh dấu lại là chưa liên hệ' : 'Đánh dấu đã liên hệ'}
+                                        aria-label={xong ? `Đánh dấu ${x.ma} chưa liên hệ` : `Đánh dấu ${x.ma} đã liên hệ`}
+                                        className={`grid h-10 w-10 place-items-center rounded-full transition ${xong ? 'bg-emerald-500 text-white' : 'text-slate-400 ring-1 ring-slate-300 hover:text-emerald-500 hover:ring-emerald-400'}`}
                                     >
-                                        <td className="py-3.5 pr-2">
-                                            <input type="checkbox" checked={chon.includes(x.ma)} onChange={() => doiChon(x.ma)} aria-label={`Chọn ${x.ma}`} className="h-4 w-4 cursor-pointer accent-red-600" />
-                                        </td>
-                                        <td className="py-3.5 pr-3 font-mono font-bold text-slate-900">
-                                            {x.ma}
-                                            {x.duLieuMau && <span title="Dữ liệu mẫu để chạy thử" className="mt-1 block w-fit rounded bg-slate-100 px-1.5 font-sans text-[10px] font-semibold text-slate-400">mẫu</span>}
-                                        </td>
-                                        <td className="py-3.5 pr-3">
-                                            <span className="flex items-start gap-2.5">
-                                                <Avt ten={x.hoTen} />
-                                                <span className="min-w-0">
-                                                    <span className="block font-semibold text-slate-800">{x.hoTen}</span>
-                                                    <a href={`tel:${x.sdt}`} className="block text-xs font-semibold text-blue-600 hover:underline">{x.sdt}</a>
-                                                    {soLanGui[x.sdt] > 1 && <span title="Cùng số điện thoại đã gửi nhiều yêu cầu" className="mt-0.5 inline-block rounded bg-amber-100 px-1.5 text-[10px] font-bold text-amber-700">gửi {soLanGui[x.sdt]} lần</span>}
-                                                    {x.email && <a href={`mailto:${x.email}`} className="block truncate text-xs text-slate-500 hover:underline">{x.email}</a>}
-                                                </span>
-                                            </span>
-                                        </td>
-                                        <td className="py-3.5 pr-3">
-                                            <span className="block font-semibold text-slate-800">{x.dichVu}</span>
-                                            {x.mau && (
-                                                <Link to={`/mau-website/${x.mau.id}`} target="_blank" className="mt-0.5 block max-w-[14rem] truncate text-xs font-semibold text-emerald-600 hover:underline">
-                                                    Mẫu: {mauWeb.find((m) => m.id === x.mau.id)?.ten ?? x.mau.ten}
-                                                </Link>
-                                            )}
-                                        </td>
-                                        <td className="max-w-[18rem] py-3.5 pr-3 text-slate-600">
-                                            <span className="line-clamp-2" title={x.ghiChu}>{x.ghiChu || <span className="text-slate-400">—</span>}</span>
-                                        </td>
-                                        <td className="whitespace-nowrap py-3.5 pr-3 text-slate-500">{new Date(x.luc).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })}</td>
-                                        <td className="py-3.5 text-right">
-                                            <span className="inline-flex items-center gap-1.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => doiTrangThaiLienHe(x.ma, xong ? 'moi' : 'da-lien-he')}
-                                                    title={xong ? 'Bấm để đánh dấu lại là chưa liên hệ' : 'Bấm khi đã gọi / email cho khách'}
-                                                    className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold transition ${xong ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'}`}
-                                                >
-                                                    {xong ? '✓ Đã liên hệ' : 'Mới · Đánh dấu đã liên hệ'}
-                                                </button>
-                                                <button type="button" onClick={() => setCanXoa([x.ma])} aria-label={`Xóa yêu cầu ${x.ma}`} title="Xóa yêu cầu" className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-500/10 hover:text-red-500">
-                                                    <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" className="h-4 w-4" />
-                                                </button>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
-                </div>
+                                        <Icon d="M5 12l5 5L20 7" className="h-5 w-5" />
+                                    </button>
+                                    <button type="button" onClick={() => setCanXoa([x.ma])} title="Xóa yêu cầu" aria-label={`Xóa yêu cầu ${x.ma}`} className="grid h-10 w-10 place-items-center rounded-full text-slate-400 transition hover:bg-red-500/10 hover:text-red-500">
+                                        <Icon d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" className="h-[18px] w-[18px]" />
+                                    </button>
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
             )}
             {/* Phân trang: 10 dòng / trang */}
             {timThay.length > 0 && (
@@ -1022,7 +1104,8 @@ function YeuCauLienHe() {
             {/* KHUNG CHI TIẾT: bấm 1 dòng → hiện đầy đủ thông tin (ghi chú dài không bị cắt) + gọi / email / đánh dấu / xóa */}
             {dangXem && (
                 <div className="fixed inset-0 z-80 flex items-center justify-center bg-slate-900/60 p-4" onMouseDown={(e) => e.target === e.currentTarget && setXem(null)} role="dialog" aria-modal="true" aria-label={`Yêu cầu ${dangXem.ma}`}>
-                    <div className="khu-sang w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl" style={{ color: '#1e293b' }}>
+                    {/* Theo giao diện sáng / tối của trang quản trị (màu dùng class, chế độ tối tự đổi) */}
+                    <div className="w-full max-w-lg overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl">
                         <div className="flex items-center gap-3 px-5 py-4" style={{ background: '#0b1f4d', color: '#fff' }}>
                             <Avt ten={dangXem.hoTen} />
                             <div className="min-w-0 flex-1">
@@ -1035,33 +1118,32 @@ function YeuCauLienHe() {
                         </div>
                         <dl className="space-y-3 px-5 py-5 text-sm">
                             {[
-                                ['Số điện thoại', <a key="s" href={`tel:${dangXem.sdt}`} className="font-semibold" style={{ color: '#2563eb' }}>{dangXem.sdt}{soLanGui[dangXem.sdt] > 1 ? ` · gửi ${soLanGui[dangXem.sdt]} lần` : ''}</a>],
-                                ['Email', dangXem.email ? <a key="e" href={`mailto:${dangXem.email}`} style={{ color: '#2563eb' }}>{dangXem.email}</a> : '—'],
+                                ['Số điện thoại', <a key="s" href={`tel:${dangXem.sdt}`} className="font-semibold text-blue-600 hover:underline">{dangXem.sdt}{soLanGui[dangXem.sdt] > 1 ? ` · gửi ${soLanGui[dangXem.sdt]} lần` : ''}</a>],
+                                 ['Email', dangXem.email ? <a key="e" href={`mailto:${dangXem.email}`} className="text-blue-600 hover:underline">{dangXem.email}</a> : '—'],
                                 ['Dịch vụ', dangXem.dichVu || '—'],
-                                ['Mẫu quan tâm', dangXem.mau ? <Link key="m" to={`/mau-website/${dangXem.mau.id}`} target="_blank" className="font-semibold" style={{ color: '#059669' }}>{mauWeb.find((m) => m.id === dangXem.mau.id)?.ten ?? dangXem.mau.ten} ↗</Link> : '—'],
+                                ['Mẫu quan tâm', dangXem.mau ? <Link key="m" to={`/mau-website/${dangXem.mau.id}`} target="_blank" className="font-semibold text-emerald-700 hover:underline">{mauWeb.find((m) => m.id === dangXem.mau.id)?.ten ?? dangXem.mau.ten} ↗</Link> : '—'],
                             ].map(([nhan, gt]) => (
                                 <div key={nhan} className="grid grid-cols-[7.5rem_1fr] gap-3">
-                                    <dt style={{ color: '#64748b' }}>{nhan}</dt>
-                                    <dd className="min-w-0 break-words font-medium">{gt}</dd>
+                                    <dt className="text-slate-500">{nhan}</dt>
+                                    <dd className="min-w-0 break-words font-medium text-slate-800">{gt === '—' ? <span className="text-slate-400">Không có</span> : gt}</dd>
                                 </div>
                             ))}
                             <div>
-                                <dt className="mb-1.5" style={{ color: '#64748b' }}>Ghi chú</dt>
-                                <dd className="max-h-60 overflow-y-auto whitespace-pre-line break-words rounded-xl p-3 leading-relaxed" style={{ background: '#f1f5f9' }}>{dangXem.ghiChu || '—'}</dd>
+                                <dt className="mb-1.5 text-slate-500">Ghi chú</dt>
+                                <dd className="max-h-60 overflow-y-auto whitespace-pre-line break-words rounded-xl border border-slate-200 bg-slate-100 p-3 leading-relaxed text-slate-800">{dangXem.ghiChu || '—'}</dd>
                             </div>
                         </dl>
                         <div className="flex flex-wrap items-center gap-2 px-5 pb-5">
-                            <a href={`tel:${dangXem.sdt}`} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#2563eb', color: '#fff' }}>Gọi khách</a>
-                            {dangXem.email && <a href={`mailto:${dangXem.email}`} className="rounded-xl px-4 py-2 text-sm font-bold" style={{ background: '#e2e8f0', color: '#0f172a' }}>Gửi email</a>}
+                            <a href={`tel:${dangXem.sdt}`} className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-500">Gọi khách</a>
+                            {dangXem.email && <a href={`mailto:${dangXem.email}`} className="rounded-xl bg-slate-200 px-4 py-2 text-sm font-bold text-slate-900 transition hover:bg-slate-300">Gửi email</a>}
                             <button
                                 type="button"
                                 onClick={() => doiTrangThaiLienHe(dangXem.ma, dangXem.trangThai === 'da-lien-he' ? 'moi' : 'da-lien-he')}
-                                className="rounded-xl px-4 py-2 text-sm font-bold"
-                                style={dangXem.trangThai === 'da-lien-he' ? { background: '#d1fae5', color: '#047857' } : { background: '#fef3c7', color: '#b45309' }}
+                                className={`rounded-xl px-4 py-2 text-sm font-bold transition ${dangXem.trangThai === 'da-lien-he' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}
                             >
                                 {dangXem.trangThai === 'da-lien-he' ? '✓ Đã liên hệ' : 'Đánh dấu đã liên hệ'}
                             </button>
-                            <button type="button" onClick={() => { setCanXoa([dangXem.ma]); setXem(null); }} className="ml-auto rounded-xl px-3 py-2 text-sm font-bold" style={{ color: '#dc2626' }}>Xóa</button>
+                            <button type="button" onClick={() => { setCanXoa([dangXem.ma]); setXem(null); }} className="ml-auto rounded-xl px-3 py-2 text-sm font-bold text-red-500 transition hover:bg-red-500/10">Xóa</button>
                         </div>
                     </div>
                 </div>

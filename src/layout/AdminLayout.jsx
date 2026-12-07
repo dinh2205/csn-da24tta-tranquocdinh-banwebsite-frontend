@@ -49,7 +49,8 @@ function AdminLayout() {
   const [toi, setToi] = useState(true);
   const doiGiaoDien = () => setToi(!toi);
   // Chữ trong thanh menu ẩn khi thu gọn (chỉ máy tính; điện thoại menu trượt ra luôn đầy đủ)
-  const anChu = thuGon ? 'lg:hidden' : '';
+  // Thu gọn: chữ mờ dần (không ẩn hẳn) để khi mở rộng chữ hiện lại mượt theo bề rộng thanh, icon đứng yên một chỗ
+  const anChu = `transition-opacity duration-200 ${thuGon ? 'lg:pointer-events-none lg:opacity-0' : 'opacity-100 delay-100'}`;
   // Số yêu cầu dịch vụ khách vừa gửi / vừa phản hồi mà admin chưa mở xem (số đỏ trên menu)
   const soMoi = { yeuCau: useSoMoi('admin'), phieu: useSoPhieuMoi('admin') };
 
@@ -64,7 +65,7 @@ function AdminLayout() {
       {/* 1. THANH BÊN: cố định trên máy tính, trượt ra khi bấm nút ☰ trên màn hẹp.
           Nền navy đậm, mục đang chọn: nền sáng mờ + chữ và vạch xanh ngọc bên trái */}
       <aside
-        className={`thanh-ben fixed inset-y-0 left-0 z-40 flex w-64 flex-none flex-col bg-[#1c1e24] transition-[transform,width] duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${thuGon ? 'lg:w-[4.75rem]' : ''} ${moMenu ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+        className={`thanh-ben fixed inset-y-0 left-0 z-40 flex w-64 flex-none flex-col overflow-x-hidden bg-[#1c1e24] transition-[transform,width] duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${thuGon ? 'lg:w-[4.75rem]' : ''} ${moMenu ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
           }`}
       >
         {/* Vùng logo */}
@@ -74,16 +75,18 @@ function AdminLayout() {
         >
           <img src={logo} alt="Website Design – về trang bán hàng" className={`relative h-10 w-auto ${thuGon ? 'lg:h-6' : ''}`} />
         </Link>
-        <nav className="flex-1 overflow-y-auto pt-4">
+        {/* Chỉ cuộn dọc; chữ đang mờ khi thu gọn vẫn chiếm chỗ nên phải cắt ngang, không thì hiện thanh cuộn ngang */}
+        <nav className="flex-1 overflow-y-auto overflow-x-hidden pt-4 [scrollbar-width:thin]">
           {menu.map((m) => (
             <NavLink
               key={m.ten}
               to={m.to}
               end
               onClick={() => setMoMenu(false)}
-              title={thuGon ? m.ten : undefined}
+              title={m.ten}
+              aria-label={m.ten}
               className={({ isActive }) =>
-                `relative flex h-[4.25rem] items-center gap-4 px-7 text-base font-semibold transition ${thuGon ? 'lg:justify-center lg:px-0' : ''} ${isActive
+                `relative flex h-[4.25rem] items-center gap-4 px-7 text-base font-semibold transition ${isActive
                   ? 'muc-dang-chon bg-[#2e3038] text-white'
                   : 'muc-menu text-[#c9ccd3] hover:bg-[#25272e] hover:text-white'
                 }`
@@ -99,20 +102,18 @@ function AdminLayout() {
             </NavLink>
           ))}
         </nav>
-        {/* Đáy menu kiểu footer: nền xanh ở trên, cắt chéo với 2 vạch xanh dương + vàng cam, dưới cùng nền trắng (chứa Thu gọn / Đăng xuất) */}
+        {/* Đáy menu: nền xanh dương #1d6fd8 (chứa Thu gọn / Đăng xuất), mép trên cắt chéo nhẹ */}
         <svg viewBox="0 0 256 200" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-48 w-full" aria-hidden="true">
-          <polygon points="0,62 256,8 256,200 0,200" fill="#2563eb" />
-          <polygon points="0,76 256,22 256,200 0,200" fill="#f7b733" />
-          <polygon points="0,90 256,36 256,200 0,200" fill="#ffffff" />
+          <polygon points="0,90 256,36 256,200 0,200" fill="#1d6fd8" />
         </svg>
-        <div className="day-menu relative z-10 space-y-1 p-4">
+        <div className="day-menu relative z-10 space-y-1 overflow-hidden p-4">
           {/* Thu gọn / mở rộng thanh menu (chỉ máy tính) */}
           <button
             type="button"
             onClick={doiThuGon}
             title={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
             aria-label={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
-            className={`hidden w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-[#25272e] hover:text-white lg:flex ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
+            className="hidden w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-[#25272e] hover:text-white lg:flex"
           >
             <Icon d={thuGon ? 'M13 6l6 6-6 6M5 6l6 6-6 6' : 'M11 18l-6-6 6-6M19 18l-6-6 6-6'} />
             <span className={`whitespace-nowrap ${anChu}`}>Thu gọn menu</span>
@@ -120,8 +121,8 @@ function AdminLayout() {
           <button
             type="button"
             onClick={() => setHoiDangXuat(true)}
-            title={thuGon ? 'Đăng xuất' : undefined}
-            className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-red-500/10 hover:text-red-400 ${thuGon ? 'lg:justify-center lg:px-0' : ''}`}
+            title="Đăng xuất"
+            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-red-500/10 hover:text-red-400"
           >
             <Icon d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" />
             <span className={`whitespace-nowrap ${anChu}`}>Đăng xuất</span>

@@ -42,7 +42,7 @@ const luuNguoiMua = (email, hoTen, sdt) => email && ghi(KHOA_NGUOI_MUA, { ...doc
 function GioHang() {
     const { user } = useTaiKhoan();
     const { items, xoaKhoiGio, xoaNhieu } = useGioHang();
-    const { taoDon, maDonTiep } = useDonHang();
+    const { taoDon, taoDonNhap, maDonTiep } = useDonHang();
 
     // Điền sẵn: thông tin lần mua trước của tài khoản này, không có thì lấy từ hồ sơ
     const [khach, setKhach] = useState(() => {
@@ -113,37 +113,50 @@ function GioHang() {
         if (!/^0\d{9}$/.test(khach.sdt)) l.sdt = 'Số điện thoại gồm 10 số, bắt đầu bằng 0';
         setLoi(l);
         // Mã đơn lấy 1 lần lúc mở hộp QR (giữ nguyên dù trang vẽ lại) để mã QR không đổi giữa chừng
-        if (Object.keys(l).length === 0) setCanXacNhan({ loai: 'thanhToan', ma: maDonTiep() });
+        if (Object.keys(l).length > 0) return;
+        const ma = maDonTiep();
+        // Chốt cứng thông tin đơn từ lúc mở QR: trong lúc chờ tiền giỏ có thể đổi (tab khác nhận được đơn thì mẫu tự rời giỏ)
+        const don = {
+            ma,
+            items: daChon,
+            maGiam: giamGia > 0 ? maDung : '',
+            giamGia,
+            nguoiMua: { hoTen: khach.hoTen.trim(), sdt: khach.sdt, ghiChu: khach.ghiChu.trim() },
+        };
+        taoDonNhap(don); // lưu trước ở máy chủ: khách quét xong đóng trang vẫn có đơn + email
+        setCanXacNhan({ loai: 'thanhToan', don, tong: tongCong });
     };
 
     // Tạo đơn với các mẫu đã chọn → bỏ các mẫu đó khỏi giỏ → hiện màn hình Hoàn tất.
     // daTra = true: máy chủ báo đã nhận đủ tiền (tự động); false: khách bấm "Tôi đã chuyển khoản" khi tiền chưa về
     const hoanTatThanhToan = (daTra = false) => {
-        const ma = taoDon({
-            ma: canXacNhan.ma,
-            items: daChon,
-            maGiam: giamGia > 0 ? maDung : '',
-            giamGia,
-            nguoiMua: { hoTen: khach.hoTen.trim(), sdt: khach.sdt, ghiChu: khach.ghiChu.trim() },
-            daTra,
-        });
-        luuNguoiMua(user?.email, khach.hoTen.trim(), khach.sdt);
-        // Voucher đổi từ điểm thưởng chỉ dùng 1 lần: ghi lại đơn đã dùng (hiện ở Lịch sử đổi quà)
-        if (giamGia > 0 && kqMa?.voucherDiem) danhDauDaDung(user.email, maDung, ma);
-        if (giamGia > 0 && kqMa?.voucherSinhNhat) dungMaSinhNhat(user.email, maDung, ma);
-        xoaNhieu(daChon.map((m) => m.id));
+        const { don, tong } = canXacNhan;
+        const ma = taoDon({ ...don, daTra });
+        luuNguoiMua(user?.email, don.nguoiMua.hoTen, don.nguoiMua.sdt);
+        // Voucher đổi điểm / sinh nhật chỉ dùng 1 lần: ghi lại đơn đã dùng (mã loại khác thì 2 hàm này tự bỏ qua)
+        if (don.maGiam) {
+            danhDauDaDung(user.email, don.maGiam, ma);
+            dungMaSinhNhat(user.email, don.maGiam, ma);
+        }
+        xoaNhieu(don.items.map((m) => m.id));
         setCanXacNhan(null);
-        setDonDaTao({ ma, tong: tongCong, maGiam: giamGia > 0 ? maDung : null, giamGia, choXacNhan: !daTra, giangSinh });
+        setDonDaTao({ ma, tong, maGiam: don.maGiam || null, giamGia: don.giamGia, choXacNhan: !daTra, giangSinh });
         setMaDung(null);
     };
 
-    // Giỏ có mẫu đang giảm giá Giáng Sinh: cả trang thanh toán đổi tông Giáng Sinh (tuyết rơi, nền đỏ – xanh thông, nhạc Jingle Bells + nút loa)
-    // hoặc đang bật chế độ Noel chung (công tắc cạnh logo)
+    // Tông Giáng Sinh (tuyết rơi, nền đỏ – xanh thông, nhạc Jingle Bells + nút loa) chỉ theo công tắc Noel cạnh logo,
+    // để tắt công tắc là tắt luôn, kể cả khi giỏ có mẫu đang giảm giá Giáng Sinh
     const noel = useCheDoNoel();
-    const giangSinh = noel || items.some((m) => m.suKienTuTao?.id === 'sk-giang-sinh' && !m.suKienTuTao.sapDienRa);
+    const giangSinh = noel;
     useDauGiangSinh(giangSinh);
 
     if (donDaTao) return <ThanhCong don={donDaTao} />;
+
+    // Đang thanh toán: cả trang giỏ hàng nhường chỗ cho trang quét mã QR (không dùng hộp nổi)
+    if (canXacNhan?.loai === 'thanhToan') {
+        const { don, tong } = canXacNhan;
+        return <HopQRThanhToan maDon={don.ma} soTien={tong} soMau={don.items.length} onXong={hoanTatThanhToan} onHuy={() => setCanXacNhan(null)} />;
+    }
 
     // Giỏ trống: cùng nền ảnh xanh với giỏ có hàng, thẻ trắng ở giữa
     if (items.length === 0) {
@@ -162,11 +175,6 @@ function GioHang() {
                 </div>
             </div>
         );
-    }
-
-    // Đang thanh toán: cả trang giỏ hàng nhường chỗ cho trang quét mã QR (không dùng hộp nổi)
-    if (canXacNhan?.loai === 'thanhToan') {
-        return <HopQRThanhToan maDon={canXacNhan.ma} soTien={tongCong} soMau={daChon.length} onXong={hoanTatThanhToan} onHuy={() => setCanXacNhan(null)} />;
     }
 
     return (

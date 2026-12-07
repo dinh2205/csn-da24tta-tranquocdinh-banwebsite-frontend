@@ -15,13 +15,13 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'khac',
     mau: 'xanh-la',
-    gia: 1000 /* TẠM ĐỂ THỬ THANH TOÁN QR, nhớ đổi lại */,
-    giaGoc: 1500000, // giá gốc (có = đang khuyến mãi)
-    moTa: 'Website bán cây xanh: giới thiệu, thực đơn, hệ thống cửa hàng, khuyến mãi, giỏ hàng và đặt bàn.',
+    gia: 500000,
+    giaGoc: 650000, // giá gốc (có = đang khuyến mãi)
+    moTa: 'Website bán cây xanh: trang chủ, danh mục cây để bàn, cây nội thất, sen đá, xương rồng; giỏ hàng, yêu thích, đặt hàng và trang thông tin cá nhân.',
     danhGia: { diem: 4.9, luot: 22 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-09-25',
-    boCuc: 'Landing + 4 mục (Giới thiệu, Thực đơn, Cửa hàng, Khuyến mãi)',
-    soTrang: '4 mục + giỏ hàng, đặt bàn, chi tiết món',
+    boCuc: 'Trang giới thiệu + cửa hàng chia theo danh mục cây',
+    soTrang: '7 trang (Home, Trang chủ, Cây để bàn, Cây nội thất, Sen đá, Xương rồng, Thông tin cá nhân) + giỏ hàng',
     bienThe: 'Xanh hoàng gia',
     anh: [layAnh('BanCayXanh')],
     anhToanTrang: { 'may-tinh': '/mau-web/BanCayXanh/toan-trang/may-tinh.webp' },
@@ -44,8 +44,8 @@ export const mauGoc = [
     loai: 'landing-page',
     nganh: 'giao-duc',
     mau: 'xanh-la',
-    gia: 1000 /* TẠM ĐỂ THỬ THANH TOÁN QR, nhớ đổi lại */,
-    giaGoc: 500000, // giá gốc (có = đang khuyến mãi)
+    gia: 400000,
+    giaGoc: 800000, // giá gốc (có = đang khuyến mãi)
     moTa: 'Landing page trung tâm luyện thi IELTS phong cách trẻ trung (sticker, doodle, giấy xé): khóa học, lộ trình học, giảng viên, cảm nhận học viên và form đăng ký tư vấn.',
     danhGia: { diem: 4.8, luot: 39 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-10-15',

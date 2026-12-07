@@ -15,11 +15,23 @@ const TT = {
     'da-ket-thuc': ['Đã kết thúc', 'bg-slate-500 text-white'],
 };
 const SO_HIEN = 4;
+// Màu dải "Hạn hết sự kiện" theo banner từng sự kiện: [nền dải, màu số trong ô trắng]
+// Siêu sale xanh trời, Black Friday xanh navy, Flash sale xanh hoàng gia; sự kiện tự tạo theo màu thẻ / màu nhãn admin chọn (vd Giáng Sinh đỏ)
+const MAU_DEM = {
+    'sieu-sale': ['linear-gradient(90deg, #22b8f0, #0a6ce8)', '#0a6ce8'],
+    'black-friday': ['linear-gradient(90deg, #0b47c4, #04206b)', '#04206b'],
+    'flash-sale': ['linear-gradient(90deg, #2440aa, #1f277d)', '#1f277d'],
+};
+const mauDem = (ct) => {
+    if (MAU_DEM[ct.id]) return MAU_DEM[ct.id];
+    const m = ct.goc?.mauThe || ct.goc?.mauNhan;
+    return m ? [`linear-gradient(90deg, color-mix(in srgb, ${m} 80%, white), ${m})`, m] : ['#41abff', '#0b57c7'];
+};
 const ngay = (ms) => new Date(ms).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
 const hai = (n) => String(n).padStart(2, '0');
 
 // Đếm ngược dạng 4 ô (Ngày : Giờ : Phút : Giây) giống khung "Hạn hết sự kiện" ở banner Trang chủ
-function DemNguoc({ den }) {
+function DemNguoc({ den, mauSo = '#0b57c7' }) {
     const [bayGio, setBayGio] = useState(() => Date.now());
     useEffect(() => {
         const t = setInterval(() => setBayGio(Date.now()), 1000);
@@ -38,7 +50,7 @@ function DemNguoc({ den }) {
                 <span key={nhan} className="flex items-start gap-1">
                     {i > 0 && <span className="pt-1 text-base font-black" style={{ color: '#fff' }}>:</span>}
                     <span className="text-center">
-                        <span className="flex h-9 w-10 items-center justify-center rounded-lg text-base font-black tabular-nums shadow-md" style={{ background: '#fff', color: '#0b57c7' }}>
+                        <span className="flex h-9 w-10 items-center justify-center rounded-lg text-base font-black tabular-nums shadow-md" style={{ background: '#fff', color: mauSo }}>
                             {hai(so)}
                         </span>
                         <span className="mt-0.5 block text-[10px] font-semibold" style={{ color: '#fff' }}>{nhan}</span>
@@ -74,7 +86,7 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
             </div>
             {/* Khung thời gian ngay dưới banner (giống banner Khuyến mãi ở Trang chủ) */}
             {ct.trangThai !== 'da-ket-thuc' && (
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3" style={{ background: '#41abff' }}>
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3" style={{ background: mauDem(ct)[0] }}>
                     <span className="flex items-center gap-1.5 text-sm font-extrabold" style={{ color: '#fff' }}>
                         <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                             <circle cx="12" cy="13" r="8" />
@@ -82,7 +94,7 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                         </svg>
                         {ct.trangThai === 'sap-dien-ra' ? 'Bắt đầu sau' : 'Hạn hết sự kiện'}
                     </span>
-                    <DemNguoc den={ct.trangThai === 'sap-dien-ra' ? ct.batDau : ct.ketThuc} />
+                    <DemNguoc den={ct.trangThai === 'sap-dien-ra' ? ct.batDau : ct.ketThuc} mauSo={mauDem(ct)[1]} />
                 </div>
             )}
 

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "KM2010",
+    "code": "MUNG2010",
+    "name": "Mừng 20/10",
+    "start_at": "2026-10-15T00:00:00+07:00",
+    "end_at": "2026-10-20T23:59:59+07:00",
+    "discount_percent": 20,
+    "max_discount_percent": 20
+  },
+  {
+    "id": "KM1111",
+    "code": "SALE1111",
+    "name": "Siêu sale 11/11",
+    "start_at": "2026-11-09T00:00:00+07:00",
+    "end_at": "2026-11-11T23:59:59+07:00",
+    "discount_percent": 30,
+    "max_discount_percent": 30
+  },
+  {
+    "id": "KMBF",
+    "code": "BLACKFRIDAY",
+    "name": "Black Friday",
+    "start_at": "2026-11-20T00:00:00+07:00",
+    "end_at": "2026-11-30T23:59:59+07:00",
+    "discount_percent": 50,
+    "max_discount_percent": 50
+  },
+  {
+    "id": "KMXMAS",
+    "code": "NOEL2026",
+    "name": "Giáng Sinh",
+    "start_at": "2026-12-01T00:00:00+07:00",
+    "end_at": "2026-12-26T23:59:59+07:00",
+    "discount_percent": null,
+    "max_discount_percent": 50
+  }
+]

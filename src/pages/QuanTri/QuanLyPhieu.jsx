@@ -61,7 +61,7 @@ const truoc = (iso) => {
 const TRA_LOI_NHANH = ['Chào bạn, mình hỗ trợ ngay nhé!', 'Bạn gửi giúp mình mã đơn hàng nhé.', 'Mình đã kiểm tra, đơn đã được xác nhận.'];
 
 // Nút tròn icon xanh trên đầu khung chat
-const NUT_XANH = 'flex h-10 w-10 flex-none items-center justify-center rounded-full text-[#0866ff] transition hover:bg-[#f0f2f5]';
+const NUT_XANH = 'flex h-10 w-10 flex-none items-center justify-center rounded-full text-[#0866ff] transition hover:bg-[var(--ch,#f0f2f5)]';
 
 // KHUNG CHAT bên phải: đầu trắng (ảnh, tên, liên hệ, nút gọi / email / giải quyết / thông tin), tin nhắn, ô nhập bo tròn
 function KhungChatPhieu({ p, onDong, onDoi }) {
@@ -80,7 +80,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
     const moLai = () => onDoi(p.ma, { trangThai: 'dang-xu-ly' }, { noiDung: 'Cuộc trò chuyện được mở lại', heThong: true }, 'Đã mở lại');
 
     return (
-        <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl" style={{ background: '#fff' }}>
+        <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl" style={{ background: 'var(--cn, #fff)' }}>
             {/* Đầu khung */}
             <div className="flex items-center gap-3 px-3 py-2.5 shadow-[0_1px_3px_rgb(0_0_0/0.08)] sm:px-4">
                 <button type="button" onClick={onDong} aria-label="Quay lại danh sách" className={`${NUT_XANH} lg:hidden`}>
@@ -89,10 +89,10 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 <Avt ten={p.hoTen} anh={anh} className="h-11 w-11 text-base" />
                 <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2">
-                        <span className="truncate text-[17px] font-semibold" style={{ color: '#050505' }}>{p.hoTen}</span>
+                        <span className="truncate text-[17px] font-semibold" style={{ color: 'var(--cc, #050505)' }}>{p.hoTen}</span>
                         <NhanTT id={p.trangThai} />
                     </p>
-                    <p className="truncate text-[13px]" style={{ color: '#65676b' }}>
+                    <p className="truncate text-[13px]" style={{ color: 'var(--cp, #65676b)' }}>
                         {p.email || p.sdt || 'Khách chưa để lại liên hệ'} · {p.ma}
                     </p>
                 </div>
@@ -118,7 +118,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
 
             {/* Thanh thông tin: phân loại dịch vụ + CHỐT (tạo 1 yêu cầu mới ở Quản trị → Yêu cầu dịch vụ, ghi lại mã vào cuộc trò chuyện) */}
             {moTT && (
-                <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]" style={{ background: '#f7f8fa', color: '#65676b' }}>
+                <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]" style={{ background: 'var(--cn2, #f7f8fa)', color: 'var(--cp, #65676b)' }}>
                     <span className="font-semibold">Phân loại:</span>
                     <select
                         value={LOAI_DV.includes(p.loai) ? p.loai : 'Trò chuyện'}
@@ -126,7 +126,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                         onChange={(e) => onDoi(p.ma, { loai: e.target.value }, null, `Đã phân loại: ${e.target.value}`)}
                         aria-label="Phân loại dịch vụ"
                         className="max-w-full rounded-full px-3 py-1 text-[13px] font-semibold outline-none disabled:opacity-70"
-                        style={{ background: '#fff', color: '#050505', border: '1px solid #ced0d4' }}
+                        style={{ background: 'var(--cn, #fff)', color: 'var(--cc, #050505)', border: '1px solid var(--cv, #ced0d4)' }}
                     >
                         {LOAI_DV.map((l) => (
                             <option key={l} value={l}>{l}</option>
@@ -160,7 +160,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
             {hoiDong && (
                 <div className="flex flex-wrap items-center gap-2 px-4 py-2.5" style={{ background: '#ecfdf5' }}>
                     <p className="flex-1 text-sm" style={{ color: '#065f46' }}>Xác nhận vấn đề của khách đã được giải quyết?</p>
-                    <button type="button" onClick={() => setHoiDong(false)} className="rounded-full px-4 py-1.5 text-sm font-semibold transition hover:brightness-95" style={{ background: '#e4e6eb', color: '#050505' }}>Hủy</button>
+                    <button type="button" onClick={() => setHoiDong(false)} className="rounded-full px-4 py-1.5 text-sm font-semibold transition hover:brightness-95" style={{ background: 'var(--co2, #e4e6eb)', color: 'var(--cc, #050505)' }}>Hủy</button>
                     <button
                         type="button"
                         onClick={() => {
@@ -176,7 +176,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
             )}
 
             {/* Tin nhắn */}
-            <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:thin] sm:px-4" style={{ background: '#fff' }}>
+            <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:thin] sm:px-4" style={{ background: 'var(--cn, #fff)' }}>
                 <KhungTraoDoi
                     traoDoi={p.traoDoi}
                     toi="admin"
@@ -189,12 +189,12 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 />
                 {/* Đã giải quyết: thẻ xám giữa khung + nút mở lại */}
                 {daDong && (
-                    <div className="mx-auto mt-6 max-w-md rounded-3xl px-6 py-7 text-center" style={{ background: '#f0f2f5' }}>
+                    <div className="mx-auto mt-6 max-w-md rounded-3xl px-6 py-7 text-center" style={{ background: 'var(--co, #f0f2f5)' }}>
                         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full" style={{ color: XANH }}>
                             <svg viewBox="0 0 24 24" className="h-12 w-12" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm4.3 6.3-5.6 5.6-2.9-2.9-1.4 1.4 4.3 4.3 7-7-1.4-1.4Z" /></svg>
                         </span>
-                        <p className="mt-2 text-xl font-bold" style={{ color: '#050505' }}>Đã giải quyết</p>
-                        <p className="mt-1.5 text-sm" style={{ color: '#65676b' }}>Vấn đề của khách đã xong. Khách nhắn tiếp sẽ tự mở lại cuộc trò chuyện này.</p>
+                        <p className="mt-2 text-xl font-bold" style={{ color: 'var(--cc, #050505)' }}>Đã giải quyết</p>
+                        <p className="mt-1.5 text-sm" style={{ color: 'var(--cp, #65676b)' }}>Vấn đề của khách đã xong. Khách nhắn tiếp sẽ tự mở lại cuộc trò chuyện này.</p>
                         <button type="button" onClick={moLai} className="mt-5 w-full rounded-lg py-2.5 text-[15px] font-semibold transition hover:brightness-110" style={{ background: XANH, color: '#fff' }}>
                             Mở lại cuộc trò chuyện
                         </button>
@@ -208,7 +208,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                     {nhanh && (
                         <div className="mb-2 flex gap-2 overflow-x-auto [scrollbar-width:none]">
                             {TRA_LOI_NHANH.map((c) => (
-                                <button key={c} type="button" onClick={() => gui(c)} className="flex-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition hover:brightness-95" style={{ background: '#e7f0ff', color: XANH }}>
+                                <button key={c} type="button" onClick={() => gui(c)} className="flex-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition hover:brightness-95" style={{ background: 'var(--cx, #e7f0ff)', color: XANH }}>
                                     {c}
                                 </button>
                             ))}
@@ -232,7 +232,7 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                             aria-label="Nội dung trả lời"
                             placeholder="Aa"
                             className="max-h-32 min-h-9 flex-1 resize-none rounded-[1.25rem] px-4 py-[7px] text-[15px] outline-none placeholder:text-[#65676b]"
-                            style={{ background: '#f0f2f5', color: '#050505', border: 0 }}
+                            style={{ background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)', border: 0 }}
                         />
                         {traLoi.trim() ? (
                             <button type="button" onClick={() => gui(traLoi)} aria-label="Gửi" className={`${NUT_XANH} h-9 w-9`}>
@@ -267,7 +267,9 @@ function QuanLyPhieu() {
     const dangMo = ds.find((p) => p.ma === maMo);
 
     const tu = boDau(tim.trim());
-    const hien = [...ds].reverse().filter((p) => (!loc || p.trangThai === loc) && (!tu || boDau(`${p.ma} ${p.hoTen} ${p.email} ${p.sdt} ${p.loai} ${p.moTa}`).includes(tu)));
+    // Đoạn chat có tin nhắn mới nhất (của khách hoặc của mình) lên đầu, giống Messenger
+    const lucCuoi = (p) => new Date(p.traoDoi?.at(-1)?.luc ?? p.ngay).getTime() || 0;
+    const hien = [...ds].sort((a, b) => lucCuoi(b) - lucCuoi(a)).filter((p) => (!loc || p.trangThai === loc) && (!tu || boDau(`${p.ma} ${p.hoTen} ${p.email} ${p.sdt} ${p.loai} ${p.moTa}`).includes(tu)));
     const dem = (id) => (id ? ds.filter((p) => p.trangThai === id).length : ds.length);
 
     // Đang mở 1 cuộc mà khách nhắn thêm: tính là đã xem luôn
@@ -296,25 +298,25 @@ function QuanLyPhieu() {
             {/* HAI KHUNG TRẮNG BO TRÒN cách nhau: "Đoạn chat" bên trái, khung chat bên phải
                 (điện thoại: chưa chọn thì hiện danh sách, chọn rồi thì hiện khung chat) */}
             <div className={`grid h-[calc(100dvh-5rem)] min-h-[32rem] grid-cols-1 gap-3 p-3 transition-[grid-template-columns] duration-300 lg:h-dvh ${thuGon ? 'lg:grid-cols-[5.5rem_1fr]' : 'lg:grid-cols-[23rem_1fr]'}`}>
-                <section className={`min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl lg:flex ${dangMo ? 'hidden' : 'flex'}`} style={{ background: '#fff' }}>
+                <section className={`min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl lg:flex ${dangMo ? 'hidden' : 'flex'}`} style={{ background: 'var(--cn, #fff)' }}>
                     {/* Tiêu đề "Đoạn chat" + nút thu gọn, ô tìm bo tròn, lọc trạng thái dạng viên */}
                     {thuGon ? (
                         <div className="hidden justify-center py-4 lg:flex">
-                            <button type="button" onClick={() => setThuGon(false)} aria-label="Mở rộng danh sách" title="Mở rộng danh sách" className={nutTron} style={{ background: '#f0f2f5', color: '#050505' }}>
+                            <button type="button" onClick={() => setThuGon(false)} aria-label="Mở rộng danh sách" title="Mở rộng danh sách" className={nutTron} style={{ background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)' }}>
                                 <Icon d="m13 17 5-5-5-5M6 17l5-5-5-5" day={2.2} />
                             </button>
                         </div>
                     ) : null}
                     <div className={`space-y-3 px-4 pb-2 pt-4 ${thuGon ? 'lg:hidden' : ''}`}>
                         <div className="flex items-center justify-between gap-2">
-                            <p className="text-2xl font-bold" style={{ color: '#050505' }}>Đoạn chat</p>
-                            <button type="button" onClick={() => setThuGon(true)} aria-label="Thu gọn danh sách" title="Thu gọn danh sách" className={`${nutTron} hidden lg:flex`} style={{ background: '#f0f2f5', color: '#050505' }}>
+                            <p className="text-2xl font-bold" style={{ color: 'var(--cc, #050505)' }}>Đoạn chat</p>
+                            <button type="button" onClick={() => setThuGon(true)} aria-label="Thu gọn danh sách" title="Thu gọn danh sách" className={`${nutTron} hidden lg:flex`} style={{ background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)' }}>
                                 <Icon d="m11 17-5-5 5-5M18 17l-5-5 5-5" day={2.2} />
                             </button>
                         </div>
                         <label className="relative block">
                             <span className="sr-only">Tìm cuộc trò chuyện</span>
-                            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: '#65676b' }}>
+                            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--cp, #65676b)' }}>
                                 <Icon d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" className="h-4 w-4" day={2.2} />
                             </span>
                             <input
@@ -323,18 +325,19 @@ function QuanLyPhieu() {
                                 onChange={(e) => setTim(e.target.value)}
                                 placeholder="Tìm kiếm đoạn chat"
                                 className="h-10 w-full rounded-full pl-10 pr-4 text-[15px] outline-none placeholder:text-[#65676b]"
-                                style={{ background: '#f0f2f5', color: '#050505', border: 0 }}
+                                style={{ background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)', border: 0 }}
                             />
                         </label>
-                        <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+                        {/* Viên lọc trạng thái: xuống dòng khi không đủ chỗ (không bị cắt mất "Đã trả lời", "Đã giải quyết") */}
+                        <div className="flex flex-wrap gap-1.5 pb-1">
                             {[{ id: '', ten: 'Tất cả' }, ...TRANG_THAI_PHIEU].map((t) => (
                                 <button
                                     key={t.id || 'tat-ca'}
                                     type="button"
                                     aria-pressed={loc === t.id}
                                     onClick={() => setLoc(t.id)}
-                                    className="flex-none whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:brightness-95"
-                                    style={loc === t.id ? { background: '#e7f0ff', color: XANH } : { background: '#f0f2f5', color: '#050505' }}
+                                    className="flex-none whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold outline-none transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-[#0866ff]"
+                                    style={loc === t.id ? { background: 'var(--cx, #e7f0ff)', color: XANH } : { background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)' }}
                                 >
                                     {t.ten} <span style={{ opacity: 0.6 }}>{dem(t.id)}</span>
                                 </button>
@@ -345,8 +348,8 @@ function QuanLyPhieu() {
                     {/* Danh sách đoạn chat */}
                     {hien.length === 0 ? (
                         <div className={`px-6 py-16 text-center ${thuGon ? 'lg:hidden' : ''}`}>
-                            <p className="font-semibold" style={{ color: '#050505' }}>{ds.length === 0 ? 'Chưa có tin nhắn nào' : 'Không có đoạn chat phù hợp'}</p>
-                            <p className="mt-1 text-sm" style={{ color: '#65676b' }}>{ds.length === 0 ? 'Khách nhắn ở khung chat hỗ trợ sẽ hiện ở đây.' : 'Thử bỏ bộ lọc hoặc đổi từ khóa tìm.'}</p>
+                            <p className="font-semibold" style={{ color: 'var(--cc, #050505)' }}>{ds.length === 0 ? 'Chưa có tin nhắn nào' : 'Không có đoạn chat phù hợp'}</p>
+                            <p className="mt-1 text-sm" style={{ color: 'var(--cp, #65676b)' }}>{ds.length === 0 ? 'Khách nhắn ở khung chat hỗ trợ sẽ hiện ở đây.' : 'Thử bỏ bộ lọc hoặc đổi từ khóa tìm.'}</p>
                         </div>
                     ) : (
                         <ul className="min-h-0 flex-1 overflow-y-auto px-2 pb-2 [scrollbar-width:thin]">
@@ -361,18 +364,18 @@ function QuanLyPhieu() {
                                             onClick={() => mo(p.ma)}
                                             aria-current={dangChon ? 'true' : undefined}
                                             title={thuGon ? p.hoTen : undefined}
-                                            className={`flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition hover:bg-[#f2f2f2] ${thuGon ? 'lg:justify-center' : ''}`}
-                                            style={dangChon ? { background: '#ebf5ff' } : undefined}
+                                            className={`flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition hover:bg-[var(--ch,#f2f2f2)] ${thuGon ? 'lg:justify-center' : ''}`}
+                                            style={dangChon ? { background: 'var(--cx2, #ebf5ff)' } : undefined}
                                         >
                                             <span className="relative flex-none">
                                                 <Avt ten={p.hoTen} anh={anhKhachMau(p.email)} />
                                             </span>
                                             <span className={`min-w-0 flex-1 ${thuGon ? 'lg:hidden' : ''}`}>
                                                 <span className="flex items-center gap-2">
-                                                    <span className={`truncate text-[15px] ${moi ? 'font-bold' : 'font-medium'}`} style={{ color: '#050505' }}>{p.hoTen}</span>
+                                                    <span className={`truncate text-[15px] ${moi ? 'font-bold' : 'font-medium'}`} style={{ color: 'var(--cc, #050505)' }}>{p.hoTen}</span>
                                                     <NhanTT id={p.trangThai} />
                                                 </span>
-                                                <span className="mt-0.5 flex items-center text-[13px]" style={{ color: moi ? '#050505' : '#65676b' }}>
+                                                <span className="mt-0.5 flex items-center text-[13px]" style={{ color: moi ? 'var(--cc, #050505)' : 'var(--cp, #65676b)' }}>
                                                     <span className={`min-w-0 truncate ${moi ? 'font-bold' : ''}`}>
                                                         {cuoi.ai === 'admin' && !cuoi.heThong ? 'Bạn: ' : ''}
                                                         {cuoi.thuHoi ? 'Tin nhắn đã được thu hồi' : cuoi.noiDung}
@@ -393,12 +396,12 @@ function QuanLyPhieu() {
                 {dangMo ? (
                     <KhungChatPhieu key={dangMo.ma} p={dangMo} onDong={() => mo(null)} onDoi={doi} />
                 ) : (
-                    <section className="hidden flex-col items-center justify-center gap-3 rounded-2xl text-center lg:flex" style={{ background: '#fff' }}>
-                        <span className="flex h-20 w-20 items-center justify-center rounded-full" style={{ background: '#e7f0ff', color: XANH }}>
+                    <section className="hidden flex-col items-center justify-center gap-3 rounded-2xl text-center lg:flex" style={{ background: 'var(--cn, #fff)' }}>
+                        <span className="flex h-20 w-20 items-center justify-center rounded-full" style={{ background: 'var(--cx, #e7f0ff)', color: XANH }}>
                             <Icon d="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" className="h-10 w-10" />
                         </span>
-                        <p className="text-lg font-semibold" style={{ color: '#050505' }}>Chọn một đoạn chat</p>
-                        <p className="text-sm" style={{ color: '#65676b' }}>Tin nhắn khách gửi từ khung chat hỗ trợ sẽ hiện ở đây.</p>
+                        <p className="text-lg font-semibold" style={{ color: 'var(--cc, #050505)' }}>Chọn một đoạn chat</p>
+                        <p className="text-sm" style={{ color: 'var(--cp, #65676b)' }}>Tin nhắn khách gửi từ khung chat hỗ trợ sẽ hiện ở đây.</p>
                     </section>
                 )}
             </div>

@@ -7,11 +7,10 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { tongHopDanhGia } from '../../data/chiTietMau';
 import { loaiList, nganhList } from '../../data/danhmuc';
 import { anMau, banLaiMau } from '../../data/quanLyMau';
-import { layThongKeMau } from '../../data/thongKe';
+import { gopLuotCoSan, layDonHang, layThongKeMau } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
 import { O_NHAP, THE } from './mauQuanTri';
-import { mauChuTheoLoai, mauNhanTheoLoai } from '../MauWeb/bannerDanhMuc';
 
 // Màu từng loại website, giống trang bán hàng (thẻ Danh mục chính trang chủ, nhãn đơn hàng):
 // Landing page tím · Giới thiệu xanh dương · Bán hàng cam · Tin tức đỏ · Portfolio xanh lá · Admin dashboard xanh chàm
@@ -35,15 +34,31 @@ import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 // mỗi thẻ có số hạng (#1, #2...) + con số dùng để xếp (lượt bán / doanh số / sao / ngày tạo) để thấy rõ thứ tự giảm dần
 const TOP = 12;
 // Tiêu chí xếp hạng ("tat" = xem tất cả mẫu, không xếp hạng)
-const TIEU_CHI = [['luot', 'Lượt bán'], ['doanhSo', 'Doanh số'], ['danhGia', 'Đánh giá'], ['moi', 'Mẫu mới'], ['tat', 'Không xếp']];
+// luotThang: lượt bán chia cho số tháng từ ngày đăng (mẫu cũ không còn lợi thế cộng dồn); giaLuot: doanh thu ÷ lượt bán (giá thực thu mỗi lượt)
+// [id, tên trên nút, giải thích khi rê chuột]
+const TIEU_CHI = [
+    ['luot', 'Lượt bán', 'Tổng số lượt bán'],
+    ['doanhSo', 'Doanh thu', 'Tổng tiền thu được'],
+    ['luotThang', 'Lượt bán TB/tháng', 'Lượt bán chia cho số tháng kể từ ngày đăng mẫu'],
+    ['giaLuot', 'Giá bán TB', 'Doanh thu chia cho lượt bán: số tiền thu được trung bình mỗi lượt'],
+    ['danhGia', 'Đánh giá', 'Điểm sao trung bình'],
+    ['moi', 'Ngày đăng', 'Xếp theo ngày đăng mẫu'],
+    ['tat', 'Mặc định', 'Không xếp hạng, mẫu mới đăng lên trước'],
+];
+// Khoảng thời gian tính lượt bán / doanh số: 'tat' = từ trước tới giờ (gồm lượt bán có sẵn); còn lại chỉ tính đơn có ngày trong khoảng đó
+const KHOANG = [['tat', 'Từ trước tới giờ'], ['7', '7 ngày qua'], ['30', '30 ngày qua'], ['90', 'Quý này (90 ngày)']];
+// Tuổi mẫu: ẩn mẫu mới đăng để thấy đúng mẫu ế (mẫu mới chưa bán vì mới lên kệ)
+const TUOI = [['tat', 'Mọi mẫu'], ['30', 'Đăng hơn 30 ngày'], ['60', 'Đăng hơn 60 ngày']];
+// Xếp theo đánh giá thấp nhất: chỉ xét mẫu có từ chừng này lượt đánh giá (1–2 đánh giá chưa nói lên điều gì)
+const DG_TOI_THIEU = 3;
+const NGAY = 86400000;
 const TRANG_THAI = { 'dang-ban': 'Đang bán', 'da-an': 'Đã ẩn', tat: 'Tất cả trạng thái' };
 
-// Thang màu dải hạng theo tiêu chí xếp (đậm → nhạt). soTrang: số hạng đầu dùng chữ trắng
-const THANG_MAU = {
-    doanhSo: { ds: ['#15803d', '#16a34a', '#1fae55', '#22c55e', '#3dd072', '#4ade80', '#6ee59a', '#86efac', '#a2f3c0', '#bbf7d0', '#cdf9dc', '#dcfce7'], soTrang: 5, dam: '#14532d', daySang: '#bbf7d0', dayDam: '#16a34a' },
-    luot: { ds: ['#1d4ed8', '#2563eb', '#3270f0', '#3b82f6', '#4f8ff7', '#60a5fa', '#7ab4fb', '#93c5fd', '#a7d0fe', '#b9dafe', '#c9e2fe', '#dbeafe'], soTrang: 6, dam: '#1e3a8a', daySang: '#bfdbfe', dayDam: '#2563eb' },
-    danhGia: { ds: ['#a16207', '#b47a06', '#c58a05', '#d69e0a', '#eab308', '#f5c518', '#facc15', '#fcd34d', '#fde047', '#fde68a', '#fef08a', '#fef3c7'], soTrang: 3, dam: '#422006', daySang: '#fef08a', dayDam: '#a16207' },
-};
+// Màu chấm / thanh của từng loại website (cùng tông nhãn loại trên thẻ)
+const MAU_LOAI = { 'landing-page': '#8b5cf6', 'gioi-thieu': '#3b82f6', 'ban-hang': '#f97316', 'tin-tuc': '#ef4444', portfolio: '#22c55e', 'admin-dashboard': '#6366f1' };
+
+// Màu đặc của dải hạng theo tiêu chí xếp (cùng màu khung nổi bật phía trên)
+const MAU_DAI = { doanhSo: '#16a34a', luot: '#2563eb', luotThang: '#7c3aed', giaLuot: '#0d9488', danhGia: '#ca8a04' };
 
 // Nền khung nổi bật: màu đặc + 2 ray dọc mờ cách mép 8px (giống thẻ trang Tổng quan)
 const RAY = 'linear-gradient(to bottom, transparent 20%, rgb(255 255 255 / 0.28) 32%, rgb(255 255 255 / 0.28) 68%, transparent 80%)';
@@ -63,6 +78,19 @@ function Icon({ d, className = 'h-5 w-5' }) {
     );
 }
 
+// Ô chọn có icon bên trái (trạng thái, tuổi mẫu, khoảng thời gian)
+function OChon({ icon, value, onChange, ten, ds }) {
+    return (
+        <label className="relative" title={ten}>
+            <span className="sr-only">{ten}</span>
+            <Icon d={icon} className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <select value={value} onChange={(e) => onChange(e.target.value)} className={`${O_NHAP} pl-9`}>
+                {ds.map(([id, t]) => <option key={id} value={id}>{t}</option>)}
+            </select>
+        </label>
+    );
+}
+
 function QuanLyMau() {
     const { taiKhoan } = useTaiKhoan();
     const { donHang, danhGiaCuaMau } = useDonHang();
@@ -70,8 +98,9 @@ function QuanLyMau() {
     // Xếp theo: tiêu chí (luot / doanhSo / danhGia / moi, "tat" = không xếp hạng) + chiều (tang = thấp → cao) + số mẫu trong bảng (0 = tất cả)
     const [tieuChi, setTieuChi] = useState('luot');
     const [tang, setTang] = useState(false);
+    const [khoang, setKhoang] = useState('tat');
+    const [tuoi, setTuoi] = useState('tat');
     const [soTop, setSoTop] = useState(TOP);
-    const xep = tieuChi === 'tat' ? 'tat' : tieuChi === 'moi' ? (tang ? 'cu' : 'moi') : !tang ? tieuChi : { luot: 'luotIt', doanhSo: 'doanhSoIt', danhGia: 'danhGiaThap' }[tieuChi];
     const [trangThai, setTrangThai] = useState('dang-ban');
     // dangSua: mẫu đang mở form sửa ('moi' = thêm mẫu mới); canAn: mẫu chờ xác nhận ẩn
     const [dangSua, setDangSua] = useState(null);
@@ -101,55 +130,96 @@ function QuanLyMau() {
     // Tính sẵn điểm sao + lượt xem mỗi mẫu. Lượt bán / doanh số = lượt bán có sẵn (luotBanCoSan, giống số trang bán hàng hiện) + đơn thật
     // Doanh số lượt có sẵn = lượt × giá bán đang hiện trên thẻ. Mẫu đang để giá THỬ thanh toán QR (1.000 đ) thì tính theo giá gốc,
     // không thì 74 lượt chỉ ra 74k (mâu thuẫn với lượt bán)
-    const giaTinh = (mau) => (mau.gia < 10000 ? mau.giaGoc || mau.gia : mau.gia);
-    const tatCa = layThongKeMau(donHang, taiKhoan, { caAn: true }).map((m) => ({ ...m, luot: (m.mau.luotBanCoSan ?? 0) + m.luot, doanhSo: (m.mau.luotBanCoSan ?? 0) * giaTinh(m.mau) + m.doanhSo, diem: danhGia(m.mau).diem, soDG: danhGia(m.mau).luot, xem: tinhLuotXem(m.mau, xemThat) }));
+    // Chọn khoảng thời gian: chỉ đếm đơn có ngày trong khoảng (lượt bán có sẵn không có ngày nên không tính)
+    const bayGio = Date.now();
+    const donKy = khoang === 'tat' ? null : layDonHang(donHang, taiKhoan).filter((d) => !d.quaTang && new Date(d.lucDat ?? d.ngay).getTime() >= bayGio - Number(khoang) * NGAY);
+    const tatCa = layThongKeMau(donHang, taiKhoan, { caAn: true }).map((m) => {
+        const so = donKy
+            ? (() => {
+                  const it = donKy.flatMap((d) => d.items).filter((x) => x.id === m.mau.id);
+                  return { ...m, luot: it.length, doanhSo: it.reduce((t, x) => t + x.gia, 0) };
+              })()
+            : gopLuotCoSan(m);
+        const soThang = Math.max(1, (bayGio - new Date(m.mau.ngayTao).getTime()) / (30 * NGAY));
+        return {
+            ...so,
+            // Lượt bán TỪ TRƯỚC TỚI GIỜ (không theo khoảng thời gian): đi kèm đánh giá, vì đánh giá cũng cộng dồn từ trước tới giờ
+            luotTong: gopLuotCoSan(m).luot,
+            soThang,
+            luotThang: so.luot / soThang,
+            giaLuot: so.luot ? so.doanhSo / so.luot : 0,
+            diem: danhGia(m.mau).diem,
+            soDG: danhGia(m.mau).luot,
+            xem: tinhLuotXem(m.mau, xemThat),
+        };
+    });
+    const duTuoi = (m) => tuoi === 'tat' || bayGio - new Date(m.mau.ngayTao).getTime() >= Number(tuoi) * NGAY;
     // Bằng nhau ở tiêu chí chính thì xếp tiếp theo doanh số → sao → lượt xem (không bị lộn xộn khi nhiều mẫu cùng 0 lượt bán)
     const phu = (a, b) => b.doanhSo - a.doanhSo || b.diem - a.diem || b.xem - a.xem;
     const moiTruoc = (a, b) => b.mau.ngayTao.localeCompare(a.mau.ngayTao);
+    // Giá trị để xếp theo từng tiêu chí (đánh giá: sao trước, bằng sao thì nhiều lượt đánh giá hơn)
+    const GIA_TRI = { luot: (m) => m.luot, doanhSo: (m) => m.doanhSo, luotThang: (m) => m.luotThang, giaLuot: (m) => m.giaLuot, danhGia: (m) => Math.round(m.diem * 10) * 1000 + m.soDG };
+    // Bằng nhau: xếp CAO → THẤP thì tiếp theo doanh số / sao / lượt xem; xếp THẤP → CAO thì MẪU CŨ HƠN lên trước
+    // (mẫu cũ mà vẫn ít bán mới thật sự là mẫu ế, mẫu mới chưa bán vì mới lên kệ)
+    const cuTruoc = (a, b) => a.mau.ngayTao.localeCompare(b.mau.ngayTao);
+    const kieuXep =
+        tieuChi === 'tat' ? moiTruoc
+        : tieuChi === 'moi' ? (tang ? cuTruoc : moiTruoc)
+        : tang ? (a, b) => GIA_TRI[tieuChi](a) - GIA_TRI[tieuChi](b) || cuTruoc(a, b)
+        : (a, b) => GIA_TRI[tieuChi](b) - GIA_TRI[tieuChi](a) || phu(a, b);
     const du = tatCa
         .filter((m) => (trangThai === 'tat' ? true : trangThai === 'da-an' ? m.mau.daAn : !m.mau.daAn))
+        .filter(duTuoi)
         .filter((m) => !loai || m.mau.loai === loai)
-        .sort(
-            {
-                tat: moiTruoc,
-                luot: (a, b) => b.luot - a.luot || phu(a, b),
-                luotIt: (a, b) => a.luot - b.luot || -phu(a, b),
-                doanhSo: (a, b) => b.doanhSo - a.doanhSo || b.luot - a.luot || phu(a, b),
-                doanhSoIt: (a, b) => a.doanhSo - b.doanhSo || a.luot - b.luot || -phu(a, b),
-                moi: moiTruoc,
-                cu: (a, b) => -moiTruoc(a, b),
-                danhGia: (a, b) => b.diem - a.diem || b.soDG - a.soDG || phu(a, b),
-                danhGiaThap: (a, b) => a.diem - b.diem || b.soDG - a.soDG || -phu(a, b),
-            }[xep]
-        );
+        .sort(kieuXep);
     // Tìm theo tên, mô tả, lĩnh vực (không phân biệt dấu hoa / thường)
     const k = tuKhoa.trim().toLowerCase();
     const timThay = k ? du.filter((m) => `${m.mau.ten} ${m.mau.moTa} ${nganhList.find((n) => n.id === m.mau.nganh)?.ten ?? ''}`.toLowerCase().includes(k)) : du;
     // Bảng xếp hạng: chỉ lấy 12 mẫu đứng đầu
-    const xepHang = xep !== 'tat';
+    const xepHang = tieuChi !== 'tat';
     // Xếp theo đánh giá: mẫu CHƯA CÓ đánh giá (0 lượt) không đưa vào bảng (0.0 sao không có nghĩa là bị chấm thấp), đếm riêng
-    const chuaDG = tieuChi === 'danhGia' ? timThay.filter((m) => !m.soDG).length : 0;
-    const bang = tieuChi === 'danhGia' ? timThay.filter((m) => m.soDG) : timThay;
+    // Đánh giá thấp nhất trước: chỉ xét mẫu có từ DG_TOI_THIEU lượt đánh giá trở lên
+    const dgToiThieu = tieuChi === 'danhGia' ? (tang ? DG_TOI_THIEU : 1) : 0;
+    const chuaDG = tieuChi === 'danhGia' ? timThay.filter((m) => m.soDG < dgToiThieu).length : 0;
+    const bang = tieuChi === 'danhGia' ? timThay.filter((m) => m.soDG >= dgToiThieu) : timThay;
     // Giá trị dùng để xếp: bằng nhau thì ĐỒNG HẠNG (cùng số hạng, kiểu 1, 2, 2, 4)
-    const giaTri = (m) => ({ luot: m.luot, doanhSo: m.doanhSo, danhGia: Math.round(m.diem * 10) * 1000 + m.soDG, moi: m.mau.ngayTao.slice(0, 10) })[tieuChi];
+    const giaTri = (m) => (tieuChi === 'moi' ? m.mau.ngayTao.slice(0, 10) : tieuChi === 'tat' ? 0 : Math.round(GIA_TRI[tieuChi](m) * 100));
     const hang = [];
     bang.forEach((m, i) => hang.push(i && giaTri(m) === giaTri(bang[i - 1]) ? hang[i - 1] : i + 1));
-    const soCungHang = (i) => bang.filter((m) => giaTri(m) === giaTri(bang[i])).length;
     const duLoc = xepHang && soTop ? bang.slice(0, soTop) : bang;
     // Mẫu cuối bảng còn đồng hạng với các mẫu bị cắt: báo để bấm xem hết
     const conDongHang = xepHang && soTop && bang.length > soTop ? bang.slice(soTop).filter((m) => giaTri(m) === giaTri(bang[soTop - 1])).length : 0;
     // Con số hiện trên thẻ theo kiểu xếp đang chọn
     const chiSo = (m) =>
-        xep.startsWith('luot') ? `${m.luot} lượt bán`
-        : xep.startsWith('doanhSo') ? dinhDangGia(m.doanhSo)
-        : xep.startsWith('danhGia') ? `${m.diem.toFixed(1)} sao · ${m.soDG} lượt`
+        tieuChi === 'luot' ? `${m.luot} lượt bán`
+        : tieuChi === 'doanhSo' ? dinhDangGia(m.doanhSo)
+        : tieuChi === 'luotThang' ? `${m.luotThang.toFixed(1).replace('.', ',')} lượt bán/tháng`
+        : tieuChi === 'giaLuot' ? (m.luot ? `${rutGon(Math.round(m.giaLuot))} / lượt bán` : 'Chưa bán')
+        : tieuChi === 'danhGia' ? `${m.diem.toFixed(1)} sao · ${m.soDG} lượt`
         : `Tạo ${m.mau.ngayTao.slice(0, 10).split('-').reverse().join('/')}`;
     // Con số phụ trên tab: xếp theo lượt bán thì kèm doanh số, xếp theo doanh số thì kèm lượt bán (người quản trị thấy cả 2 cùng lúc)
-    const chiSoPhu = (m) => (tieuChi === 'luot' ? rutGon(m.doanhSo) : tieuChi === 'doanhSo' ? `${m.luot} lượt bán` : '');
+    const chiSoPhu = (m) =>
+        tieuChi === 'luot' ? rutGon(m.doanhSo)
+        : tieuChi === 'doanhSo' ? `${m.luot} lượt bán`
+        : tieuChi === 'luotThang' ? `${m.luot} lượt trong ${Math.round(m.soThang)} tháng`
+        : tieuChi === 'giaLuot' && m.luot ? (m.giaLuot >= tbLuot ? `trên TB ${Math.round((m.giaLuot / tbLuot - 1) * 100)}%` : `dưới TB ${Math.round((1 - m.giaLuot / tbLuot) * 100)}%`)
+        : tieuChi === 'danhGia' ? `${m.luotTong} lượt bán (tổng)`
+        : '';
 
     // KHU NỔI BẬT: trong các mẫu đang lọc (loại / trạng thái / ô tìm), mẫu doanh thu cao nhất và mẫu bán nhiều nhất + % đóng góp
     const tongDS = timThay.reduce((t, m) => t + m.doanhSo, 0);
     const tongLuot = timThay.reduce((t, m) => t + m.luot, 0);
+    // Mốc so giá: doanh thu trung bình mỗi lượt bán của các mẫu đang lọc
+    const tbLuot = tongLuot ? tongDS / tongLuot : 0;
+    // Theo loại website (bỏ qua bộ lọc loại, giữ trạng thái / tuổi / khoảng): doanh thu trung bình MỖI MẪU → loại nên làm thêm mẫu
+    const theoLoai = loaiList
+        .map((l) => {
+            const ds = tatCa.filter((m) => m.mau.loai === l.id && (trangThai === 'tat' ? true : trangThai === 'da-an' ? m.mau.daAn : !m.mau.daAn) && duTuoi(m));
+            const tong = ds.reduce((t, m) => t + m.doanhSo, 0);
+            return { ...l, soMau: ds.length, tong, tbMau: ds.length ? tong / ds.length : 0 };
+        })
+        .filter((l) => l.soMau)
+        .sort((a, b) => b.tbMau - a.tbMau);
     const dauDS = [...timThay].sort((a, b) => b.doanhSo - a.doanhSo || b.luot - a.luot)[0];
     const dauLuot = [...timThay].sort((a, b) => b.luot - a.luot || b.doanhSo - a.doanhSo)[0];
     // Đánh giá cao nhất: chỉ xét mẫu đã có đánh giá, bằng sao thì mẫu nhiều lượt đánh giá hơn đứng trước
@@ -169,70 +239,87 @@ function QuanLyMau() {
                     </button>
             </BannerQuanTri>
 
-            {/* 2. THANH LỌC: ô tìm tên mẫu + nút chọn loại website (cuộn ngang), dưới là trạng thái và sắp xếp */}
+            {/* 2. THANH LỌC: ô tìm tên mẫu + loại website + trạng thái + tuổi mẫu, dưới là xếp hạng */}
             <div className={`space-y-3 p-4 ${THE}`}>
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-                    <div className="flex flex-wrap gap-2">
-                        {[['', 'Tất cả'], ...loaiList.map((l) => [l.id, l.ten])].map(([id, ten]) => (
-                            <button
-                                key={id || 'tat-ca'}
-                                type="button"
-                                onClick={() => { setLoai(id); setSoHien(SO_MOI_LAN); }}
-                                aria-pressed={loai === id}
-                                className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-semibold transition ${loai === id ? (id ? `border-transparent bg-linear-to-r text-white shadow-md ${mauChuTheoLoai[id]}` : 'border-transparent bg-blue-600 text-white shadow-md') : id ? `border-transparent ${mauNhanTheoLoai[id]} hover:brightness-95` : 'border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-700'}`}
-                            >
-                                {ten}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                    <label className="relative w-full sm:w-72">
+                {/* Hàng lọc: ô tìm + trạng thái + tuổi mẫu (mỗi ô có icon), số mẫu đang hiện bên phải */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                    <label className="relative min-w-[14rem] flex-1 sm:max-w-sm">
                         <span className="sr-only">Tìm mẫu</span>
                         <Icon d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <input value={tuKhoa} onChange={(e) => { setTuKhoa(e.target.value); setSoHien(SO_MOI_LAN); }} placeholder="Tìm tên mẫu, lĩnh vực..." className={`${O_NHAP} w-full py-2.5 pl-9`} />
                     </label>
-                    <select value={trangThai} onChange={(e) => { setTrangThai(e.target.value); setSoHien(SO_MOI_LAN); }} aria-label="Trạng thái" className={O_NHAP}>
-                        {Object.entries(TRANG_THAI).map(([id, ten]) => <option key={id} value={id}>{ten}</option>)}
-                    </select>
-                    <span className="ml-auto text-sm text-slate-500">{xepHang ? `Hiện ${duLoc.length} / ${timThay.length} mẫu` : `${duLoc.length} mẫu`}</span>
+                    {/* Loại website (thay cho hàng nút loại) */}
+                    <OChon icon="M4 4h16v16H4zM4 9h16M9 9v11" value={loai} onChange={(v) => { setLoai(v); setSoHien(SO_MOI_LAN); }} ten="Loại website" ds={[['', 'Mọi loại website'], ...loaiList.map((l) => [l.id, l.ten])]} />
+                    <OChon icon="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" value={trangThai} onChange={(v) => { setTrangThai(v); setSoHien(SO_MOI_LAN); }} ten="Trạng thái" ds={Object.entries(TRANG_THAI)} />
+                    <OChon icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2" value={tuoi} onChange={(v) => { setTuoi(v); setSoHien(SO_MOI_LAN); }} ten="Tuổi mẫu (ẩn mẫu mới đăng để thấy đúng mẫu ế)" ds={TUOI} />
                 </div>
-                {/* XẾP HẠNG: chọn tiêu chí (viên), chiều cao → thấp / thấp → cao, số mẫu trong bảng */}
-                <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
-                    <span className="mr-1 text-sm font-semibold text-slate-500">Xếp hạng theo</span>
-                    <div className="flex flex-wrap gap-1 rounded-xl p-1" style={{ background: 'rgb(100 116 139 / 0.12)' }}>
-                        {TIEU_CHI.map(([id, ten]) => (
+                {/* Hàng xếp hạng: tiêu chí (viên) bên trái; bên phải: khoảng thời gian, chiều xếp, số mẫu */}
+                <div className="flex flex-wrap items-center gap-2.5 border-t border-slate-200 pt-3">
+                    <div className="flex max-w-full gap-1 overflow-x-auto rounded-xl p-1 [scrollbar-width:none]" style={{ background: 'rgb(100 116 139 / 0.12)' }} role="group" aria-label="Xếp hạng theo">
+                        {TIEU_CHI.map(([id, ten, giaiThich]) => (
                             <button
                                 key={id}
+                                title={giaiThich}
                                 type="button"
                                 aria-pressed={tieuChi === id}
                                 onClick={() => { setTieuChi(id); setSoHien(SO_MOI_LAN); }}
-                                className="rounded-lg px-3 py-1.5 text-sm font-semibold transition"
-                                style={tieuChi === id ? { background: '#2563eb', color: '#fff', boxShadow: '0 4px 10px -4px rgb(37 99 235 / 0.7)' } : { color: '#64748b' }}
+                                className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-blue-400"
+                                style={tieuChi === id ? { background: '#2563eb', color: '#fff', boxShadow: '0 4px 10px -4px rgb(37 99 235 / 0.7)' } : { color: '#94a3b8' }}
                             >
                                 {ten}
                             </button>
                         ))}
                     </div>
-                    {xepHang && (
-                        <>
-                            <button
-                                type="button"
-                                onClick={() => setTang(!tang)}
-                                title="Đổi chiều xếp"
-                                className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition hover:brightness-110"
-                                style={tang ? { background: 'rgb(239 68 68 / 0.14)', color: '#ef4444' } : { background: 'rgb(16 185 129 / 0.14)', color: '#10b981' }}
-                            >
-                                <Icon d={tang ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6'} className="h-4 w-4" />
-                                {tieuChi === 'moi' ? (tang ? 'Cũ nhất trước' : 'Mới nhất trước') : tang ? 'Thấp nhất trước' : 'Cao nhất trước'}
-                            </button>
-                            <select value={soTop} onChange={(e) => { setSoTop(Number(e.target.value)); setSoHien(SO_MOI_LAN); }} aria-label="Số mẫu trong bảng" className={O_NHAP}>
-                                <option value={12}>Top 12</option>
-                                <option value={24}>Top 24</option>
-                                <option value={0}>Tất cả</option>
-                            </select>
-                        </>
+                    <div className="ml-auto flex flex-wrap items-center gap-2">
+                        {/* Lọc thời gian: lượt bán / doanh số chỉ tính đơn trong khoảng đã chọn */}
+                        <OChon icon="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" value={khoang} onChange={(v) => { setKhoang(v); setSoHien(SO_MOI_LAN); }} ten="Khoảng thời gian tính lượt bán / doanh số" ds={KHOANG} />
+                        {xepHang && (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => setTang(!tang)}
+                                    title="Đổi chiều xếp"
+                                    className={`${O_NHAP} inline-flex items-center gap-1.5 whitespace-nowrap font-semibold`}
+                                >
+                                    <Icon d={tang ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6'} className={`h-4 w-4 ${tang ? 'text-rose-400' : 'text-emerald-400'}`} />
+                                    {tieuChi === 'moi' ? (tang ? 'Cũ nhất trước' : 'Mới nhất trước') : tang ? 'Thấp → cao' : 'Cao → thấp'}
+                                </button>
+                                <select value={soTop} onChange={(e) => { setSoTop(Number(e.target.value)); setSoHien(SO_MOI_LAN); }} aria-label="Số mẫu trong bảng" className={O_NHAP}>
+                                    <option value={12}>Top 12</option>
+                                    <option value={24}>Top 24</option>
+                                    <option value={0}>Tất cả</option>
+                                </select>
+                            </>
+                        )}
+                    </div>
+                    {tieuChi === 'danhGia' && chuaDG > 0 && (
+                        <p className="w-full text-xs text-slate-500">
+                            {tang ? `Chỉ xét mẫu có từ ${DG_TOI_THIEU} lượt đánh giá` : 'Bỏ qua mẫu chưa có đánh giá'} ({chuaDG} mẫu không tính)
+                        </p>
                     )}
+                </div>
+                {/* KẾT QUẢ LỌC (hàng cuối khung lọc): các ô số liệu nhãn nhỏ trên, giá trị to dưới; doanh thu nổi nhất. Bên phải: đang hiện bao nhiêu mẫu */}
+                <div className="flex flex-wrap items-end gap-x-10 gap-y-3 border-t border-slate-200 pt-4">
+                    {[
+                        ['Mẫu khớp bộ lọc', timThay.length.toLocaleString('vi-VN')],
+                        ['Doanh thu', dinhDangGia(tongDS), true],
+                        ['Lượt bán', tongLuot.toLocaleString('vi-VN')],
+                        ['Giá bán TB / lượt', tbLuot > 0 ? dinhDangGia(Math.round(tbLuot)) : '—'],
+                    ].map(([nhan, gt, chinh]) => (
+                        <div key={nhan}>
+                            <p className="text-xs font-semibold text-slate-500">{nhan}</p>
+                            <p
+                                className={`mt-0.5 whitespace-nowrap font-extrabold tracking-tight ${chinh ? 'so-bac bg-clip-text pr-1 text-3xl text-transparent' : 'text-xl text-slate-900'}`}
+                                style={chinh ? { backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #7cc4ff 100%)' } : undefined}
+                            >
+                                {gt}
+                            </p>
+                        </div>
+                    ))}
+                    <div className="ml-auto text-right">
+                        {khoang !== 'tat' && <p className="text-xs text-slate-500">Chỉ tính đơn trong {KHOANG.find((k) => k[0] === khoang)[1].toLowerCase()}</p>}
+                        <p className="text-sm text-slate-500">{xepHang ? `Đang hiện ${duLoc.length} / ${timThay.length} mẫu` : `${duLoc.length} mẫu`}</p>
+                    </div>
                 </div>
             </div>
 
@@ -240,17 +327,48 @@ function QuanLyMau() {
                 Bấm thẻ để xếp hạng theo tiêu chí đó */}
             {dauDS && (
                 <>
-                {/* Tổng: dải ngang trên cùng, dùng khung THE giống khung bộ lọc (giao diện tối: nền xám đen, sáng: nền trắng), chữ xanh nghiêng như trang Tổng quan */}
-                <div className={`flex flex-wrap items-center gap-x-6 gap-y-1 px-6 py-4 ${THE}`}>
-                    <span className="whitespace-nowrap text-sm font-black uppercase italic tracking-wide" style={{ color: '#2f80ff' }}>Tổng {timThay.length} mẫu đang lọc</span>
-                    <span className="so-tong whitespace-nowrap bg-clip-text pr-1 text-2xl font-black italic tracking-tight text-transparent">{dinhDangGia(tongDS)}</span>
-                    <span className="luot-tong whitespace-nowrap text-base font-extrabold italic">{tongLuot.toLocaleString('vi-VN')} lượt bán</span>
-                </div>
+                {/* DOANH THU TRUNG BÌNH MỖI MẪU THEO LOẠI: danh sách 1 cột, mỗi loại 1 dòng (tên · thanh mảnh · TB / mẫu · số mẫu + tổng),
+                    số thẳng cột để so nhanh. Loại đứng đầu là nơi nên làm thêm mẫu. Bấm 1 dòng để lọc loại đó */}
+                {theoLoai.length > 1 && (
+                    <div className={`p-5 ${THE}`}>
+                        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                            <p className="font-bold text-slate-900">Doanh thu trung bình mỗi mẫu theo loại</p>
+                            <p className="text-xs text-slate-500">Bấm 1 loại để lọc</p>
+                        </div>
+                        <ul className="divide-y divide-slate-100">
+                            {theoLoai.map((l, i) => (
+                                <li key={l.id}>
+                                    <button
+                                        type="button"
+                                        onClick={() => { setLoai(l.id); setSoHien(SO_MOI_LAN); }}
+                                        aria-pressed={loai === l.id}
+                                        className={`grid w-full grid-cols-[minmax(0,11rem)_1fr_auto] items-center gap-x-4 gap-y-1 rounded-lg px-2 py-2.5 text-left outline-none transition hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-400 sm:grid-cols-[minmax(0,17rem)_1fr_9.5rem_9rem] ${loai === l.id ? 'bg-slate-50' : ''}`}
+                                    >
+                                        <span className="flex min-w-0 items-center gap-2">
+                                            <span className="h-2.5 w-2.5 flex-none rounded-full" style={{ background: MAU_LOAI[l.id] ?? '#64748b' }} />
+                                            <span className="truncate text-sm font-semibold text-slate-800">{l.ten}</span>
+                                            {i === 0 && <span className="flex-none rounded-full bg-emerald-500/15 px-2 py-px text-[11px] font-bold text-emerald-500">Nên làm thêm</span>}
+                                        </span>
+                                        <span className="h-1.5 overflow-hidden rounded-full bg-slate-200">
+                                            <span className="block h-full rounded-full" style={{ width: `${(l.tbMau / theoLoai[0].tbMau) * 100}%`, background: MAU_LOAI[l.id] ?? '#64748b' }} />
+                                        </span>
+                                        <span className="whitespace-nowrap text-right text-base font-bold tabular-nums text-slate-900">
+                                            {dinhDangGia(Math.round(l.tbMau))}
+                                        </span>
+                                        <span className="col-span-3 whitespace-nowrap text-right text-xs text-slate-500 sm:col-span-1">
+                                            {l.soMau} mẫu · tổng {rutGon(l.tong)}
+                                        </span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
                     {[
-                        { id: 'doanhSo', ten: 'Doanh thu cao nhất', m: dauDS, so: dinhDangGia(dauDS.doanhSo), phan: tongDS ? Math.round((dauDS.doanhSo / tongDS) * 100) : 0, phu: `${dauDS.luot} lượt bán`, mau: '#22c55e' },
-                        { id: 'luot', ten: 'Bán nhiều nhất', m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff' },
-                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá · ${dauDG.luot} lượt bán`, mau: '#facc15' },
+                        tongDS > 0 && { id: 'doanhSo', ten: 'Doanh thu cao nhất', m: dauDS, so: dinhDangGia(dauDS.doanhSo), phan: tongDS ? Math.round((dauDS.doanhSo / tongDS) * 100) : 0, phu: `${dauDS.luot} lượt bán`, mau: '#22c55e' },
+                        tongLuot > 0 && { id: 'luot', ten: 'Bán nhiều nhất', m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff' },
+                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá · ${dauDG.luotTong} lượt bán từ trước tới giờ`, mau: '#facc15' },
                     ].filter(Boolean).map((o) => (
                         // Khung xám đen như các khung khác; nội dung theo màu nhấn: nhãn chữ hoa + số to nghiêng + viền ảnh + thanh mép dưới (xanh lá / xanh dương / vàng)
                         <button
@@ -282,59 +400,37 @@ function QuanLyMau() {
                 <div className={`luoi-mau grid gap-x-8 pb-8 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 pt-2`}>
                     {duLoc.slice(0, soHien).map((m, i) => {
                         const { diem, xem: luotXem } = m;
-                        const coTab = xepHang && tieuChi !== 'moi'; // có dải hạng ở mép trên ảnh thì nhãn loại / MỚI dời xuống
+                        const coSo = xepHang && tieuChi !== 'moi'; // đang xếp theo 1 tiêu chí → hiện nhãn số liệu góc phải trên
                         const nut = 'rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900';
                         return (
                             <article key={m.mau.id} className={`the-sang group relative hover:z-30 focus-within:z-30 ${THE} ${m.mau.daAn ? 'opacity-60' : ''}`}>
                                 <div className="the-loang relative aspect-[16/10] overflow-hidden rounded-[inherit] bg-slate-100" style={{ "--tre": `${(i % 6) * -0.7}s` }}>
                                     <img src={m.mau.anh?.[0]} alt={m.mau.ten} loading="lazy" className="h-full w-full object-cover object-top" />
-                                    <span className={`absolute left-2.5 ${coTab ? 'top-[3.25rem]' : 'top-2.5'} rounded-md px-2 py-0.5 text-[11px] font-bold text-white shadow-md backdrop-blur ${NEN_LOAI[m.mau.loai] ?? 'bg-slate-900/80'}`}>
+                                    <span className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[11px] font-bold text-white shadow-md backdrop-blur ${NEN_LOAI[m.mau.loai] ?? 'bg-slate-900/80'}`}>
                                         {loaiList.find((l) => l.id === m.mau.loai)?.ten}
                                     </span>
-                                    <span className={`absolute right-3 ${coTab ? 'top-[3.25rem]' : 'top-3'} flex gap-1.5`}>
-                                        {laMoi(m.mau) && <span className="rounded-md bg-emerald-500 px-2 py-1 text-xs font-bold text-white">MỚI</span>}
-                                        {m.mau.daAn && <span className="rounded-md bg-red-500/90 px-2 py-1 text-xs font-bold text-white">Đang ẩn</span>}
+                                    {/* Góc phải trên: nhãn SỐ LIỆU theo tiêu chí đang xếp (màu theo tiêu chí; số chính to, số phụ nhỏ), dưới là MỚI / Đang ẩn */}
+                                    <span className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
+                                        {coSo && (
+                                            <span className="rounded-lg px-2.5 py-1.5 text-right leading-tight text-white shadow-md" style={{ background: tang ? '#475569' : MAU_DAI[tieuChi] ?? MAU_DAI.luot }}>
+                                                <span className="block whitespace-nowrap text-sm font-black">{chiSo(m)}</span>
+                                                {chiSoPhu(m) && <span className="block whitespace-nowrap text-[11px] font-semibold opacity-85">{chiSoPhu(m)}</span>}
+                                            </span>
+                                        )}
+                                        <span className="flex gap-1.5">
+                                            {laMoi(m.mau) && <span className="rounded-md bg-emerald-500 px-2 py-1 text-xs font-bold text-white">MỚI</span>}
+                                            {m.mau.daAn && <span className="rounded-md bg-red-500/90 px-2 py-1 text-xs font-bold text-white">Đang ẩn</span>}
+                                        </span>
                                     </span>
                                 </div>
-                                {/* TAB HẠNG CHỦ ĐỀ ĐẠI DƯƠNG (màu phẳng, không chuyển sắc): dính mép trên bên trái thẻ.
-                                    Bọt nước tròn ghi số hạng + "TOP" + con số xếp. #1 ngọc trai, #2 bọt biển, #3 san hô, còn lại xanh biển sâu.
-                                    Xếp thấp → cao: san hô cho 3 mẫu cuối, còn lại xám đá. Đồng hạng: thêm chữ "đồng hạng" nhỏ */}
-                                {xepHang && tieuChi !== 'moi' && (() => {
-                                    const h = hang[i];
-                                    const dong = soCungHang(i) > 1;
-                                    const thap = tang;
-                                    // Màu dải theo tiêu chí đang xếp, cùng màu khung nổi bật phía trên: Doanh số xanh lá, Lượt bán xanh dương, Đánh giá vàng.
-                                    // TOP 1 đậm nổi bật nhất rồi nhạt dần theo hạng (hạng đậm chữ trắng, hạng nhạt chữ màu đậm).
-                                    // Xếp thấp → cao: 3 mẫu cuối san hô, còn lại xám đá
-                                    // [nền, chữ, nền nút số, chữ nút số, thanh sáng mép dưới]
-                                    const t = THANG_MAU[tieuChi] ?? THANG_MAU.luot;
-                                    const mauH = t.ds[Math.min(h, t.ds.length) - 1];
-                                    const [nen, chu, bot, chuBot, day] = thap
-                                        ? h <= 3 ? ['#e07a5f', '#ffffff', '#ffffff', '#a8432a', '#fecaca'] : ['#3d5a6c', '#dbe7ee', '#dbe7ee', '#3d5a6c', '#94a3b8']
-                                        : h <= t.soTrang ? [mauH, '#ffffff', '#ffffff', mauH, t.daySang] : [mauH, t.dam, t.dam, '#ffffff', t.dayDam];
-                                    return (
-                                        <div className="dai-hang pointer-events-none absolute -inset-x-px -top-px z-20 flex h-11 items-center gap-2 overflow-hidden rounded-t-2xl pl-3 pr-4 text-[13px] shadow-[0_6px_14px_-8px_rgb(0_0_0/0.5)]" style={{ background: nenKhung(nen), color: chu, '--day': day }}>
-                                            <span className="flex h-6 min-w-6 flex-none items-center justify-center rounded-full px-2 text-[13px] font-black shadow-[0_2px_0_rgb(0_0_0/0.2)]" style={{ background: bot, color: chuBot }}>{h}</span>
-                                            <span className="flex-none font-extrabold tracking-wider">{thap ? 'THẤP' : 'TOP'}</span>
-                                            {dong && <span className="whitespace-nowrap text-[10px] font-semibold italic" style={{ opacity: 0.75 }} title={`${soCungHang(i)} mẫu bằng nhau, cùng hạng ${h}`}>đồng hạng</span>}
-                                            {/* gợn sóng nhỏ làm vạch ngăn */}
-                                            <svg viewBox="0 0 16 6" className="h-1.5 w-4 flex-none" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={{ opacity: 0.5 }} aria-hidden="true">
-                                                <path d="M1 3c2-2.5 3-2.5 5 0s3 2.5 5 0 3-2.5 4 0" />
-                                            </svg>
-                                            <span className="whitespace-nowrap text-[15px] font-black">{chiSo(m)}</span>
-                                            {chiSoPhu(m) && (
-                                                <span className="ml-auto truncate font-semibold" style={{ opacity: 0.75 }}>{chiSoPhu(m)}</span>
-                                            )}
-                                        </div>
-                                    );
-                                })()}
                                 {/* THÔNG TIN HIỆN SẴN trên thẻ (không cần rê chuột): góc trái dưới ảnh = giá (chữ đỏ) + % giảm (nền đỏ) + số sao (nền tối như cụm nút, ngôi sao + số vàng);
                                     nút xem / sửa / ẩn luôn hiện ở góc phải dưới */}
                                 <div className="pointer-events-none absolute bottom-2 left-2 z-20 flex max-w-[calc(100%-10.5rem)] flex-wrap items-center gap-1.5">
                                     <span className="rounded-lg px-2.5 py-1.5 text-base font-black leading-none shadow-md" style={{ background: '#fff', color: '#e11d2a' }}>{dinhDangGia(m.mau.gia)}</span>
                                     {laKhuyenMai(m.mau) && <span className="rounded-lg bg-[#f43f5e] px-2 py-1.5 text-sm font-black leading-none text-white shadow-md">-{phanTramGiam(m.mau)}%</span>}
-                                    <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-extrabold leading-none shadow-md" style={{ background: '#fff', color: '#1f2937' }}>
-                                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#facc15" aria-hidden="true">
+                                    {/* Sao: nền trắng, số đen đậm cỡ to + sao vàng viền cam để nổi */}
+                                    <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-base font-black leading-none shadow-md" style={{ background: '#fff', color: '#0f172a' }}>
+                                        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="#facc15" stroke="#f59e0b" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
                                             <path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7Z" />
                                         </svg>
                                         {diem.toFixed(1)}

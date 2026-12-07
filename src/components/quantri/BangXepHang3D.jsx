@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
 import { tongHopDanhGia } from '../../data/chiTietMau';
 import { loaiList } from '../../data/danhmuc';
+import { gopLuotCoSan } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
+// BẢNG XẾP HẠNG 3D (Quản trị → Tổng quan). Nền đen kéo dài cả trên lẫn dưới (py-56) rồi lùi vào (-my-48) để phai dần tới tận
+// khung ngay trên và ngay dưới; 2 khung đó đặt relative z-[1] để nằm trên phần phai.
 // BẢNG XẾP HẠNG 3D (Quản trị → Tổng quan), kiểu bảng xếp hạng phần mềm gaming:
 // nền đen + lưới phối cảnh + quầng sáng màu tab phía sau; tab tiêu chí chữ nghiêng (Bán chạy / Doanh thu / Đánh giá) + tab loại website.
 // 3 mẫu đứng đầu xếp thành VÒNG QUAY 3D: 1 thẻ thẳng ở giữa trong KHUNG CÔNG NGHỆ (viền xanh nhạt, tai lõm trên, góc vát,
@@ -12,14 +15,16 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 // Số liệu giống trang Quản trị → Mẫu website: lượt bán có sẵn + đơn thật; doanh số = lượt có sẵn × giá + đơn thật.
 
 const TAB = [
-    { id: 'luot', ten: 'Bán chạy', mau: '#ff3b3b', sang: 'rgb(150 6 6 / 0.85)', chuyen: 'linear-gradient(90deg, #ff2d2d, #ff7a2f)' },
-    { id: 'doanhSo', ten: 'Doanh thu', mau: '#22c55e', sang: 'rgb(6 110 50 / 0.8)', chuyen: 'linear-gradient(90deg, #16d46a, #b6f23a)' },
-    { id: 'danhGia', ten: 'Đánh giá', mau: '#facc15', sang: 'rgb(150 100 0 / 0.8)', chuyen: 'linear-gradient(90deg, #ffd21f, #ff8a2b)' },
+    // sang: quầng sáng trên nền tối; sangNhat: quầng màu pastel nhẹ khi trang quản trị ở giao diện sáng
+    { id: 'luot', ten: 'Bán chạy', mau: '#ff3b3b', sang: 'rgb(150 6 6 / 0.85)', sangNhat: 'rgb(254 202 202 / 0.75)', mauSang: '#dc2626', chuyen: 'linear-gradient(90deg, #ff2d2d, #ff7a2f)' },
+    { id: 'doanhSo', ten: 'Doanh thu', mau: '#22c55e', sang: 'rgb(6 110 50 / 0.8)', sangNhat: 'rgb(187 247 208 / 0.8)', mauSang: '#16a34a', chuyen: 'linear-gradient(90deg, #16d46a, #b6f23a)' },
+    { id: 'danhGia', ten: 'Đánh giá', mau: '#facc15', sang: 'rgb(150 100 0 / 0.8)', sangNhat: 'rgb(253 230 138 / 0.8)', mauSang: '#ca8a04', chuyen: 'linear-gradient(90deg, #ffd21f, #ff8a2b)' },
 ];
 const VIEN = '#7dd3fc'; // viền khung giữa xanh nhạt
+// Kích thước thẻ CỐ ĐỊNH (không co giãn theo bề rộng màn hình), tỉ lệ 16:10 đúng ảnh chụp mẫu: 28rem × 17,5rem.
+// Chỉ màn hình hẹp hơn thẻ (điện thoại) mới thu lại cho khỏi tràn
+const RONG_THE = 'min(28rem, 72vw)';
 
-// Mẫu đang để giá thử QR (1.000 đ) thì tính theo giá gốc
-const giaTinh = (mau) => (mau.gia < 10000 ? mau.giaGoc || mau.gia : mau.gia);
 
 // Vị trí 3 thẻ trong vòng quay: giữa thẳng, trái / phải nghiêng ra sau
 // 5 vị trí: giữa thẳng, 2 thẻ sát giữa nghiêng (trai / phai), 2 thẻ ngoài cùng nghiêng sâu + tối hơn (trai2 / phai2)
@@ -44,8 +49,7 @@ function BangXepHang3D({ thongKeMau }) {
         .filter((m) => !loai || m.mau.loai === loai)
         .map((m) => {
             const dg = tongHopDanhGia(m.mau, danhGiaCuaMau(m.mau.id));
-            const coSan = m.mau.luotBanCoSan ?? 0;
-            return { ...m, luot: coSan + m.luot, doanhSo: coSan * giaTinh(m.mau) + m.doanhSo, diem: dg.diem, soDG: dg.luot };
+            return { ...gopLuotCoSan(m), diem: dg.diem, soDG: dg.luot };
         })
         .filter((m) => tab !== 'danhGia' || m.soDG > 0)
         .sort(
@@ -58,26 +62,32 @@ function BangXepHang3D({ thongKeMau }) {
         .slice(0, 5);
 
     const so = (m) => (tab === 'luot' ? `${m.luot.toLocaleString('vi-VN')} lượt bán` : tab === 'doanhSo' ? dinhDangGia(m.doanhSo) : `★ ${m.diem.toFixed(1)} · ${m.soDG} đánh giá`);
-    const phu = (m) => (tab === 'luot' ? dinhDangGia(m.doanhSo) : `${m.luot.toLocaleString('vi-VN')} lượt bán`);
+    const phu = (m) => (tab === 'luot' ? `Doanh thu: ${dinhDangGia(m.doanhSo)}` : `${m.luot.toLocaleString('vi-VN')} lượt bán`);
     const tenNgan = (m) => m.mau.ten.split(' – ')[0];
     const n = ds.length;
     // vai trò của thẻ i: giữa / trái (thẻ kế tiếp) / phải (thẻ sau nữa)
     // 5 mẫu xoay lần lượt: bấm thẻ trái → mẫu kế tiếp vào giữa, bấm thẻ phải → mẫu trước vào giữa
-    const vaiTro = (i) => (i === giua ? 'giua' : n > 1 && i === (giua + 1) % n ? 'trai' : n > 2 && i === (giua - 1 + n) % n ? 'phai' : 'an');
+    // Vòng quay: bên PHẢI = hạng kế tiếp, bên TRÁI = hạng trước đó (vòng lại cuối danh sách):
+    // giữa TOP 1 → trái TOP 5 | phải TOP 2; giữa TOP 2 → trái TOP 1 | phải TOP 3. Nút › đưa thẻ bên phải vào giữa
+    const benPhai = n > 1 ? (giua + 1) % n : -1;
+    const benTrai = n > 2 ? (giua - 1 + n) % n : -1;
+    const vaiTro = (i) => (i === giua ? 'giua' : i === benTrai ? 'trai' : i === benPhai ? 'phai' : 'an');
     const iTrai = ds.findIndex((_, i) => vaiTro(i) === 'trai');
     const iPhai = ds.findIndex((_, i) => vaiTro(i) === 'phai');
     const mGiua = ds[giua];
 
     return (
-        <section className="bxh tran-ngang relative flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden px-4 py-16 text-center sm:px-8" style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 90px, #000 calc(100% - 90px), transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 90px, #000 calc(100% - 90px), transparent)' }}>
+        <section className="bxh tran-ngang relative -my-48 flex flex-col justify-center overflow-hidden px-4 py-56 text-center sm:px-8" style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)' }}>
             <span aria-hidden="true" className="bxh-nen pointer-events-none absolute inset-0" style={{ background: "#0a0c12" }} />
             {/* quầng sáng màu tab + lưới phối cảnh (trần + sàn) */}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(ellipse 34% 55% at 50% 22%, ${t.sang}, transparent 75%)`, transition: 'background 0.5s' }} />
+            <span aria-hidden="true" className="bxh-quang pointer-events-none absolute inset-0" style={{ '--q-toi': t.sang, '--q-sang': t.sangNhat, transition: 'background 0.5s' }} />
+            {/* Màu chữ tab đang chọn ở giao diện sáng (đậm hơn màu tab cho dễ đọc trên nền sáng) */}
+            <style>{`.khu-admin:not(.admin-toi) .bxh .bxh-tab-chon.bxh-tab-chon { color: ${t.mauSang} !important; }`}</style>
             {['top-0 origin-top rotate-x-[-62deg]', 'bottom-0 origin-bottom'].map((v, k) => (
                 <span
                     key={v}
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-[-25%] h-[50%] ${k ? 'bottom-0 origin-bottom' : 'top-0 origin-top'}`}
+                    className={`pointer-events-none absolute inset-x-[-25%] h-[calc(50%-12rem)] ${k ? 'bottom-48 origin-bottom' : 'top-48 origin-top'}`}
                     data-luoi style={{ transform: `perspective(520px) rotateX(${k ? 62 : -62}deg)`, backgroundImage: 'linear-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.13) 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: `linear-gradient(${k ? 'to top' : 'to bottom'}, #000 25%, transparent)` }}
                 />
             ))}
@@ -98,7 +108,7 @@ function BangXepHang3D({ thongKeMau }) {
                         type="button"
                         onClick={() => setTab(x.id)}
                         aria-pressed={tab === x.id}
-                        className={`font-black italic transition ${tab === x.id ? 'text-2xl bxh-tab-chon !text-[#ffffff] sm:text-[1.7rem]' : 'text-base text-[#7c818c] hover:text-[#d1d5db] sm:text-lg'}`}
+                        className={`font-black italic outline-none transition focus-visible:underline ${tab === x.id ? 'text-2xl bxh-tab-chon !text-[#ffffff] sm:text-[1.7rem]' : 'text-base text-[#7c818c] hover:text-[#d1d5db] sm:text-lg'}`}
                     >
                         {x.ten}
                     </button>
@@ -125,8 +135,8 @@ function BangXepHang3D({ thongKeMau }) {
             ) : (
                 <>
                     {/* VÒNG QUAY 3D */}
-                    <div className="mx-auto mt-6 w-full max-w-6xl" style={{ containerType: 'inline-size' }}>
-                    <div className="relative" style={{ height: 'calc(min(44cqw, 36rem) * 0.625)', perspective: '1500px', transformStyle: 'preserve-3d' }}>
+                    <div className="mx-auto mt-4 w-full max-w-5xl" style={{ containerType: 'inline-size' }}>
+                    <div className="relative" style={{ height: `calc(${RONG_THE} * 0.625)`, perspective: '1500px', transformStyle: 'preserve-3d' }}>
                         {ds.map((m, i) => {
                             const vt = vaiTro(i);
                             const laGiua = vt === 'giua';
@@ -137,8 +147,8 @@ function BangXepHang3D({ thongKeMau }) {
                                     onClick={() => setGiua(i)}
                                     aria-label={laGiua ? `TOP ${i + 1}: ${m.mau.ten}` : `Xem TOP ${i + 1}: ${m.mau.ten}`}
                                     aria-current={laGiua ? 'true' : undefined}
-                                    className={`absolute left-1/2 top-0 h-full w-[min(44cqw,36rem)] ${laGiua ? 'cursor-default' : 'cursor-pointer'}`}
-                                    style={{ ...VI_TRI[vt], transition: 'transform 0.7s cubic-bezier(0.25, 0.9, 0.3, 1), filter 0.7s', transformStyle: 'preserve-3d' }}
+                                    className={`absolute left-1/2 top-0 h-full ${laGiua ? 'cursor-default' : 'cursor-pointer'}`}
+                                    style={{ ...VI_TRI[vt], width: RONG_THE, transition: 'transform 0.7s cubic-bezier(0.25, 0.9, 0.3, 1), filter 0.7s', transformStyle: 'preserve-3d' }}
                                 >
                                     {/* ảnh mẫu */}
                                     <span className="absolute inset-0 overflow-hidden" style={{ boxShadow: laGiua ? 'none' : '0 0 0 1px rgb(255 255 255 / 0.15)' }}>
@@ -177,19 +187,23 @@ function BangXepHang3D({ thongKeMau }) {
                     </div>
 
                     {/* NHÃN: trái · giữa · phải, 2 đường nối từ đáy khung xuống nhãn giữa */}
-                    <div className="relative mx-auto mt-2 grid w-full max-w-6xl grid-cols-[1fr_1.4fr_1fr] items-start gap-2">
+                    <div className="relative mx-auto mt-2 grid w-full max-w-5xl grid-cols-[1fr_1.4fr_1fr] items-start gap-2">
                         <NhanBen m={iTrai >= 0 ? ds[iTrai] : null} hang={iTrai + 1} so={so} ten={tenNgan} t={t} canh="left" onChon={() => setGiua(iTrai)} />
                         <div className="relative">
                             <svg viewBox="0 0 400 40" preserveAspectRatio="none" className="pointer-events-none absolute -top-3 left-[-18%] h-10 w-[136%]" aria-hidden="true">
                                 <path d="M0 2 H36 L64 34 H120" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                                 <path d="M400 2 H364 L336 34 H280" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                             </svg>
-                            <p key={mGiua.mau.id} className="qua-hien flex flex-wrap items-baseline justify-center gap-x-2.5 pt-1">
-                                <ChuTop so={giua + 1} t={t} lon />
-                                <span className="chu-kim text-lg font-black italic sm:text-2xl">{tenNgan(mGiua)}</span>
-                            </p>
-                            <p className="mt-1 inline-block bg-clip-text pr-1 text-xl font-black italic tracking-tight text-transparent sm:text-2xl" style={{ backgroundImage: t.chuyen }}>{so(mGiua)}</p>
-                            <p className="text-xs text-[#8b8f98]">{phu(mGiua)}</p>
+                            {/* Nhãn giữa như cũ: "TOP n" + tên cùng 1 dòng, dưới là con số chính và số phụ.
+                                Dòng đầu KHÔNG xuống dòng (tên dài thì cắt "…") + mỗi dòng cao cố định → đổi mẫu khung không co giãn */}
+                            <div key={mGiua.mau.id} className="qua-hien pt-1">
+                                <p className="flex h-12 items-baseline justify-center gap-x-2.5 overflow-hidden whitespace-nowrap sm:h-14">
+                                    <span className="flex-none"><ChuTop so={giua + 1} t={t} lon /></span>
+                                    <span className="chu-kim min-w-0 truncate text-lg font-black italic sm:text-2xl" title={mGiua.mau.ten}>{tenNgan(mGiua)}</span>
+                                </p>
+                                <p className="mt-1 inline-block h-8 bg-clip-text pr-1 text-xl font-black italic leading-8 tracking-tight text-transparent sm:h-9 sm:text-2xl sm:leading-9" style={{ backgroundImage: t.chuyen }}>{so(mGiua)}</p>
+                                <p className="h-5 text-xs leading-5 text-[#8b8f98]">{phu(mGiua)}</p>
+                            </div>
                         </div>
                         <NhanBen m={iPhai >= 0 ? ds[iPhai] : null} hang={iPhai + 1} so={so} ten={tenNgan} t={t} canh="right" onChon={() => setGiua(iPhai)} />
                     </div>
@@ -223,9 +237,9 @@ function NhanBen({ m, hang, so, ten, t, canh, onChon }) {
     if (!m) return <span />;
     return (
         <button type="button" onClick={onChon} className={`min-w-0 outline-none transition hover:opacity-100 focus-visible:opacity-100 ${canh === 'left' ? 'pl-[6%] text-left' : 'pr-[6%] text-right'}`} style={{ opacity: 0.8 }}>
-            <span className="block"><ChuTop so={hang} t={t} /></span>
-            <span className="chu-kim block truncate text-sm font-black italic">{ten(m)}</span>
-            <span className="block text-xs font-bold italic text-[#8b8f98]">{so(m)}</span>
+            <span className="block h-9"><ChuTop so={hang} t={t} /></span>
+            <span className="chu-kim block h-6 truncate text-sm font-black italic leading-6" title={m.mau.ten}>{ten(m)}</span>
+            <span className="block h-5 truncate text-xs font-bold italic leading-5 text-[#8b8f98]">{so(m)}</span>
         </button>
     );
 }

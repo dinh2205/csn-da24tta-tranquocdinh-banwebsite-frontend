@@ -1,4 +1,5 @@
-// KHÁCH HÀNG MẪU để xem thử trang Quản trị → Tin nhắn hỗ trợ: tên, email, ảnh đại diện minh họa (tự vẽ, không phải người thật)
+// KHÁCH HÀNG MẪU để xem thử trang Quản trị → Tin nhắn hỗ trợ: tên, email, ảnh đại diện (ảnh chân dung mẫu từ randomuser.me, kho ảnh dùng cho dữ liệu demo;
+// tên và nội dung chat là giả, không phải của người trong ảnh)
 // và vài cuộc trò chuyện mẫu. Thêm 1 lần vào dữ liệu tin nhắn (localStorage) ở máy đang mở, sau đó admin trả lời / xóa như thật.
 import lanAnh from '../assets/khach-mau/lan-anh.webp';
 import minhTuan from '../assets/khach-mau/minh-tuan.webp';

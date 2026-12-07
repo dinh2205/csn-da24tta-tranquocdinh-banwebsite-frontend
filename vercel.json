@@ -1,5 +1,6 @@
 {
   "git": { "deploymentEnabled": true },
+  "crons": [{ "path": "/api/sinh-nhat", "schedule": "0 1 * * *" }],
   "rewrites": [{ "source": "/((?!api/)(?!.*\\.).*)", "destination": "/index.html" }],
   "headers": [
     {

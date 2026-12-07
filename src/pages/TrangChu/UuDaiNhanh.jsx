@@ -8,7 +8,7 @@ import { anGoc, laFlashSale } from '../../utils/nhanMau';
 // cuonToi: bấm vào thì cuộn tới khối đó ngay trên trang chủ; suKien: mở đúng tab ở khung sự kiện
 const SIEU_SALE = { cuonToi: 'khuyen-mai', suKien: 'khuyen-mai', src: bannerKhuyenMai, alt: 'Siêu giảm giá mẫu website, ưu đãi đến 50%', width: 2400, height: 573 };
 const FLASH_SALE = { cuonToi: 'flash-sale', src: bannerFlashSale, alt: 'Flash sale 24h, giảm lên đến 29%', width: 2400, height: 742 };
-const BLACK_FRIDAY = { cuonToi: 'khuyen-mai', suKien: 'black-friday', src: bannerBlackFriday, alt: 'Black Friday, siêu sale giảm 50%, từ 20.11 đến 30.11', width: 2400, height: 750 };
+const BLACK_FRIDAY = { cuonToi: 'khuyen-mai', suKien: 'black-friday', src: bannerBlackFriday, alt: 'Black Friday, siêu sale giảm 50%', width: 2400, height: 750 };
 
 const DUNG = 3; // giây đứng yên mỗi banner
 const TRUOT = 0.7; // giây trượt lên banner kế
@@ -25,7 +25,7 @@ function DaiAnh({ cuonToi, suKien, src, alt, width, height, onChonSuKien, classN
     // Link đứng yên để nhận chuột, chỉ khung ảnh bên trong nhích lên: chuột ở sát mép không bị rơi ra ngoài nên không giật
     <a href={`#${cuonToi}`} onClick={cuon} className={`group relative block ${className}`}>
       <span className="relative block overflow-hidden rounded-xl transition-[translate] duration-300 ease-out will-change-[translate] group-hover:-translate-y-1 lg:absolute lg:inset-0">
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" className="block h-auto w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
+        <img src={src} alt={alt} width={width} height={height} decoding="async" className="block h-auto w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
       </span>
     </a>
   );

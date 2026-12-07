@@ -8,6 +8,7 @@ import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
 import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu } from '../../utils/phieuHoTro';
 import { useDongBo } from '../../utils/useDongBo';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, docYeuCau } from '../../utils/yeuCauDichVu';
+import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../utils/lienHe';
 import AnhDaiDien from '../chung/AnhDaiDien';
 
 // Thanh trên khu quản trị (bên phải): ô tìm kiếm chung, chuông thông báo, tin nhắn, khung tài khoản.
@@ -193,11 +194,18 @@ function ChuongThongBao() {
     const { donChoXacNhan } = useDonHang();
     const [yeuCau, setYeuCau] = useState(docYeuCau);
     useDongBo(KHOA_YEU_CAU, SU_KIEN_DOI, () => setYeuCau(docYeuCau()));
+    // Yêu cầu liên hệ khách gửi (trang Liên hệ) mà chưa gọi lại
+    const [lienHe, setLienHe] = useState(docLienHe);
+    useDongBo(KHOA_LIEN_HE, SU_KIEN_LIEN_HE, () => setLienHe(docLienHe()));
     const { mo, setMo, vung } = useHopXo();
 
     const ds = [
         ...donChoXacNhan.map((d) => ({ khoa: d.ma, to: '/admin/don-hang', chu: `Đơn ${d.ma} chờ xác nhận thanh toán`, phu: `${d.nguoiMua?.hoTen ?? d.email ?? ''}`, luc: d.ngay, mau: 'bg-amber-400' })),
         ...yeuCau.filter((y) => y.moiChoAdmin).map((y) => ({ khoa: y.ma, to: '/admin/yeu-cau-dich-vu', chu: `Yêu cầu mới: ${y.dichVu}`, phu: `${y.hoTen} · ${y.ma}`, luc: y.ngay, mau: 'bg-violet-400' })),
+        // Khách liên hệ chưa gọi lại → về Tổng quan, cuộn tới bảng Yêu cầu liên hệ; cần xử lý trước (khách đã mua gặp lỗi) chấm cam
+        ...lienHe
+            .filter((x) => x.trangThai !== 'da-lien-he')
+            .map((x) => ({ khoa: x.ma, to: '/admin#yeu-cau-lien-he', chu: `${x.hoTen} cần liên hệ: ${x.dichVu}`, phu: `${x.sdt} · ${x.ma}`, luc: x.luc, mau: laGapLienHe(x) ? 'bg-orange-500' : 'bg-sky-400' })),
     ].sort((a, b) => String(b.luc).localeCompare(String(a.luc)));
 
     return (

@@ -251,9 +251,16 @@ function KhungChat() {
                                     aria-label="Tin nhắn"
                                     className="max-h-32 min-h-10 flex-1 resize-none overflow-y-auto rounded-xl leading-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe]"
                                 />
-                                <button type="submit" disabled={!noiDung.trim()} aria-label="Gửi" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#2563eb] text-white transition hover:bg-[#1d4ed8] disabled:opacity-40">
-                                    <Icon d="M4 12 20 4l-6 16-3-7-7-1Z" />
-                                </button>
+                                {/* Có chữ: nút gửi; ô trống: nút like gửi 👍 (giống Messenger) */}
+                                {noiDung.trim() ? (
+                                    <button type="submit" aria-label="Gửi" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#2563eb] text-white transition hover:bg-[#1d4ed8]">
+                                        <Icon d="M4 12 20 4l-6 16-3-7-7-1Z" />
+                                    </button>
+                                ) : (
+                                    <button type="button" onClick={() => gui('👍')} aria-label="Gửi like" title="Gửi like" className="flex h-10 w-10 flex-none items-center justify-center rounded-full text-[#0866ff] transition hover:bg-[#eef4ff] active:scale-90">
+                                        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true"><path d="M2 10h4v11H2V10Zm6 11V10l4.6-7.4c.4-.6 1.2-.8 1.8-.4.6.3.9 1 .7 1.7L14 9h6a2 2 0 0 1 2 2.3l-1.3 7.9A2.2 2.2 0 0 1 18.5 21H8Z" /></svg>
+                                    </button>
+                                )}
                             </form>
                         </>
                     )}

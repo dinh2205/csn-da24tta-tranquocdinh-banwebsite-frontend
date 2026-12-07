@@ -18,3 +18,10 @@ export async function lenh(...thamSo) {
 
 // Mã đơn trong nội dung chuyển khoản: DH + 6 ký tự (ngân hàng có thể đổi chữ thường / bỏ dấu cách nên chuẩn hóa trước)
 export const timMaDon = (chu) => String(chu ?? '').toUpperCase().match(/DH[A-Z0-9]{6}/)?.[0] ?? null;
+
+// ĐƠN NHÁP nhap:<mã>: web gửi lên ngay lúc khách MỞ mã QR, giữ 7 ngày rồi tự xóa (khách mở QR rồi bỏ thì không thành đơn).
+// Có tiền về thì chuyển thành đơn thật ở đây, nên khách đóng trang ngay sau khi quét vẫn có đơn + email
+export async function chotDonNhap(ma) {
+    const nhap = await lenh('GET', `nhap:${ma}`);
+    if (nhap) await lenh('HSETNX', 'don', ma, nhap);
+}

@@ -203,6 +203,8 @@ const TT_DON = {
     'da-thanh-toan': { ten: 'Đã thanh toán', mau: 'bg-emerald-100 text-emerald-700' },
     'da-huy': { ten: 'Đã hủy', mau: 'bg-rose-100 text-rose-700' },
 };
+// Đơn quà tặng (mã QT…, 0 đ: quà sinh nhật / quà tri ân VIP, data/quaTang.js): nhãn riêng thay cho "Đã thanh toán" (vẫn tính là đơn hoàn tất)
+const NHAN_QUA = { ten: 'Quà tặng · 0 đ', mau: 'bg-fuchsia-100 text-fuchsia-700' };
 const ttDon = (d) => (d.trangThai === 'cho-xac-nhan' || d.trangThai === 'da-huy' ? d.trangThai : 'da-thanh-toan');
 
 const THOI_GIAN = [
@@ -338,7 +340,7 @@ function QuanLyDon() {
                                 <th className="hidden whitespace-nowrap px-4 py-3 lg:table-cell">Mẫu website</th>
                                 <th className="hidden whitespace-nowrap px-4 py-3 md:table-cell">Thời gian</th>
                                 <th className="whitespace-nowrap px-4 py-3">Trạng thái</th>
-                                <th className="whitespace-nowrap px-5 py-3 text-right sm:pr-6">Tổng tiền</th>
+                                <th className="whitespace-nowrap py-3 pl-5 pr-8 text-right sm:pr-10">Tổng tiền</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -350,7 +352,7 @@ function QuanLyDon() {
                                 </tr>
                             ) : (
                                 hien.map((d) => {
-                                    const tt = TT_DON[ttDon(d)];
+                                    const tt = d.quaTang && ttDon(d) === 'da-thanh-toan' ? NHAN_QUA : TT_DON[ttDon(d)];
                                     return (
                                         <tr key={`${d.nguon}-${d.ma}`} onClick={() => setMaXem(d.ma)} className="cursor-pointer transition hover:bg-slate-50">
                                             <td className="whitespace-nowrap px-5 py-4 font-mono text-[13px] font-bold text-slate-900 sm:pl-6">{d.ma}</td>
@@ -368,7 +370,8 @@ function QuanLyDon() {
                                             <td className="px-4 py-4">
                                                 <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${tt.mau}`}>{tt.ten}</span>
                                             </td>
-                                            <td className="so-tien whitespace-nowrap px-5 py-4 text-right font-bold text-red-600 sm:pr-6">{dinhDangGia(d.tong)}</td>
+                                            {/* Chừa lề phải rộng: số tiền in nghiêng không bị dính / cắt ở mép khung */}
+                                            <td className="so-tien whitespace-nowrap py-4 pl-5 pr-8 text-right font-bold text-red-600 sm:pr-10">{dinhDangGia(d.tong)}</td>
                                         </tr>
                                     );
                                 })

@@ -1,7 +1,9 @@
-import { coKho, lenh, timMaDon } from './_luuTru.js';
+import { chotDonNhap, coKho, lenh, timMaDon } from './_luuTru.js';
+import { guiEmailNeuDaTra, tongDon } from './_guiEmail.js';
 
 // ĐƠN HÀNG CHUNG trên máy chủ (kho Upstash): khách mua ở máy nào thì admin ở máy khác cũng thấy.
 //   POST  /api/don-hang                   khách gửi đơn vừa tạo (luôn lưu là 'cho-xac-nhan', không tin trạng thái từ trình duyệt)
+//         thêm { nhap: true }             khách vừa mở mã QR: lưu đơn nháp, tiền về mới thành đơn (xem _luuTru.js)
 //   GET   /api/don-hang?ma=DH..,DH..      khách xem lại đơn của mình theo mã (mã ngẫu nhiên nên người khác khó đoán)
 //   GET   /api/don-hang?tatCa=1           admin xem tất cả đơn          ┐ cần header "x-khoa-quan-tri" đúng
 //   PATCH /api/don-hang {ma, trangThai}   admin chốt tay / hủy đơn       ┘ biến môi trường ADMIN_API_KEY
@@ -9,7 +11,6 @@ import { coKho, lenh, timMaDon } from './_luuTru.js';
 // Kho: hash "don" (mã → đơn dạng JSON), tt:<mã> do api/sepay-webhook.js ghi
 
 const TRANG_THAI_ADMIN = ['da-thanh-toan', 'da-huy', 'cho-xac-nhan'];
-const tongDon = (d) => d.items.reduce((t, it) => t + (Number(it.gia) || 0), 0) - (Number(d.giamGia) || 0);
 const laAdmin = (req) => !!process.env.ADMIN_API_KEY && req.headers['x-khoa-quan-tri'] === process.env.ADMIN_API_KEY;
 
 // Gắn trạng thái thật cho danh sách đơn: đơn chưa chốt tay thì xem SePay đã báo đủ tiền chưa
@@ -34,19 +35,33 @@ export default async function handler(req, res) {
         const ma = timMaDon(d.ma);
         if (!ma || ma !== d.ma) return res.status(400).json({ loi: 'Mã đơn không hợp lệ' });
         if (!Array.isArray(d.items) || d.items.length === 0 || d.items.length > 50) return res.status(400).json({ loi: 'Đơn không có mẫu' });
-        if (await lenh('HEXISTS', 'don', ma)) return res.status(200).json({ ok: true, daCo: true });
+        if (await lenh('HEXISTS', 'don', ma)) {
+            await guiEmailNeuDaTra(ma);
+            return res.status(200).json({ ok: true, daCo: true });
+        }
         const sach = {
             ma,
             email: String(d.email ?? '').slice(0, 120),
             ngay: String(d.ngay ?? '').slice(0, 10),
             lucDat: new Date().toISOString(),
-            items: d.items.map((it) => ({ id: String(it.id).slice(0, 60), gia: Math.max(0, Number(it.gia) || 0) })),
+            items: d.items.map((it) => ({ id: String(it.id).slice(0, 60), ten: String(it.ten ?? '').slice(0, 120), gia: Math.max(0, Number(it.gia) || 0) })),
             maGiam: String(d.maGiam ?? '').slice(0, 30),
             giamGia: Math.max(0, Number(d.giamGia) || 0),
             nguoiMua: { hoTen: String(d.nguoiMua?.hoTen ?? '').slice(0, 80), sdt: String(d.nguoiMua?.sdt ?? '').slice(0, 15), ghiChu: String(d.nguoiMua?.ghiChu ?? '').slice(0, 500) },
             trangThai: 'cho-xac-nhan',
         };
-        await lenh('HSET', 'don', ma, JSON.stringify(sach));
+        if (than.nhap) {
+            await lenh('SET', `nhap:${ma}`, JSON.stringify(sach), 'EX', 60 * 60 * 24 * 7);
+            // Tiền về nhanh hơn cả tin này thì chốt luôn
+            if (await lenh('GET', `tt:${ma}`)) {
+                await chotDonNhap(ma);
+                await guiEmailNeuDaTra(ma);
+            }
+            return res.status(200).json({ ok: true });
+        }
+        await lenh('HSETNX', 'don', ma, JSON.stringify(sach));
+        // Trả tự động: tiền về trước, web gửi đơn lên sau → gửi email ở đây
+        await guiEmailNeuDaTra(ma);
         return res.status(200).json({ ok: true });
     }
 
@@ -76,6 +91,7 @@ export default async function handler(req, res) {
         if (!cu) return res.status(404).json({ loi: 'Không có đơn' });
         const moi = { ...JSON.parse(cu), trangThai: than.trangThai, ...(than.trangThai === 'da-thanh-toan' && { ngayXacNhan: new Date().toISOString() }) };
         await lenh('HSET', 'don', ma, JSON.stringify(moi));
+        await guiEmailNeuDaTra(ma); // admin chốt tay
         return res.status(200).json({ ok: true, don: moi });
     }
 

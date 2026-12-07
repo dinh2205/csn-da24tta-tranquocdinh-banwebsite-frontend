@@ -19,7 +19,7 @@ import SliderBannerDanhMuc from './SliderBannerDanhMuc';
 const BANNER_UU_DAI = {
     dacBiet: { src: bannerSieuSale, alt: 'Siêu giảm giá mẫu website' },
     flashSale: { src: bannerFlashSale, alt: 'Flash sale 24h, giảm lên đến 29%' },
-    blackFriday: { src: bannerBlackFriday, alt: 'Black Friday, siêu sale giảm 50%, từ 20.11 đến 30.11' },
+    blackFriday: { src: bannerBlackFriday, alt: 'Black Friday, siêu sale giảm 50%' },
 };
 
 // 3–5. KHU LỌC MẪU: tab lĩnh vực + bộ lọc + danh sách.
@@ -35,6 +35,29 @@ function KhuLocMau({ loc }) {
     const locGS = thamSo.get('giang-sinh') === '1' || loc.boLoc.uuDai === 'giangSinh';
     const giangSinh = noel || locGS;
     useDauGiangSinh(giangSinh);
+    // LIÊN KẾT công tắc Noel (cạnh logo) với ưu đãi "Giáng Sinh" ở bộ lọc:
+    // chọn Giáng Sinh → công tắc tự bật; tắt công tắc → bỏ chọn Giáng Sinh; bỏ chọn Giáng Sinh → tắt công tắc nếu do bộ lọc bật
+    const truoc = useRef({ noel: false, locGS: false });
+    const tuBat = useRef(false);
+    useEffect(() => {
+        const t = truoc.current;
+        truoc.current = { noel, locGS };
+        if (locGS && !t.locGS && !noel) {
+            tuBat.current = true;
+            datCheDoNoel(true);
+        } else if (locGS && t.noel && !noel) {
+            tuBat.current = false;
+            if (loc.boLoc.uuDai === 'giangSinh') loc.setBoLoc({ ...loc.boLoc, uuDai: '' });
+            if (thamSo.get('giang-sinh') === '1') {
+                const bo = new URLSearchParams(thamSo);
+                bo.delete('giang-sinh');
+                setThamSo(bo, { replace: true });
+            }
+        } else if (!locGS && t.locGS && tuBat.current) {
+            tuBat.current = false;
+            datCheDoNoel(false);
+        }
+    }, [noel, locGS, loc, thamSo, setThamSo]);
     // Đổi luôn thanh đầu trang (Header, nằm ngoài trang này) sang tông Giáng Sinh: gắn lớp lên <body>, rời trang / tắt thì gỡ
     useEffect(() => {
         // Quay lại trang này ở chế độ Giáng Sinh (vd từ trang chi tiết): nhạc tiếp tục chạy

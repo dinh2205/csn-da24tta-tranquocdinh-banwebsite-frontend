@@ -130,11 +130,19 @@ export const layKhachHang = (donThat, taiKhoan) => {
 
 // Mỗi mẫu kèm số lượt mua và doanh số thực tế (từ toàn bộ đơn). caAn = true: tính cả mẫu đã ẩn (trang quản trị Mẫu website)
 export const layThongKeMau = (donThat, taiKhoan, { caAn = false } = {}) => {
-    const dong = layDonHang(donThat, taiKhoan).flatMap((d) => d.items);
+    // Đơn quà tặng (0 đ, mã QT…) không phải lượt bán → không tính
+    const dong = layDonHang(donThat, taiKhoan).filter((d) => !d.quaTang).flatMap((d) => d.items);
     return (caAn ? tatCaMau : mauWeb).map((mau) => {
         const cuaMau = dong.filter((it) => it.id === mau.id);
         return { mau, luot: cuaMau.length, doanhSo: cuaMau.reduce((t, it) => t + it.gia, 0) };
     });
+};
+
+// Gộp lượt bán có sẵn (luotBanCoSan) vào số liệu từ đơn thật: lượt = có sẵn + đơn thật, doanh số = có sẵn × giá + đơn thật.
+// Mọi chỗ hiện "lượt bán" ở trang Quản trị (thẻ Mẫu hot nhất, Bảng xếp hạng, Quản lý mẫu) dùng hàm này để số liệu khớp nhau
+export const gopLuotCoSan = (m) => {
+    const coSan = m.mau.luotBanCoSan ?? 0;
+    return { ...m, luot: coSan + m.luot, doanhSo: coSan * m.mau.gia + m.doanhSo };
 };
 
 // ===== Bảng doanh thu ở trang Tổng quan: chọn năm (và tháng) để xem =====

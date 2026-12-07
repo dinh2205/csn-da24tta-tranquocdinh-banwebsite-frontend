@@ -5,7 +5,8 @@ import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, kiemTraThanhToan, lay
 import { doc, ghi } from '../utils/luuTru';
 import { useDongBo } from '../utils/useDongBo';
 import { useTaiKhoan } from './TaiKhoanContext';
-import { DON_CO_SAN, taoDonQua } from '../data/quaTang';
+import { DON_CO_SAN, dungMaSinhNhat, taoDonQua } from '../data/quaTang';
+import { danhDauDaDung } from '../utils/voucherDiem';
 
 // Đơn hàng đã thanh toán của mọi tài khoản, lưu chung 1 khóa; mỗi đơn ghi email người mua.
 //   wd_don_hang: [{ ma, email, ngay, items: [{ id, gia }], maGiam, giamGia, nguoiMua: { hoTen, sdt, ghiChu }, trangThai, ngayXacNhan }]
@@ -16,6 +17,9 @@ import { DON_CO_SAN, taoDonQua } from '../data/quaTang';
 export const daThanhToan = (d) => d.trangThai !== 'cho-xac-nhan' && d.trangThai !== 'da-huy';
 const SU_KIEN_DON = 'wd-don-hang-doi';
 const KHOA_DON = 'wd_don_hang';
+// Đơn nháp: mã các lần mở mã QR mà chưa hoàn tất trên trang, [{ ma, email, luc }], giữ 7 ngày như trên máy chủ
+const KHOA_NHAP = 'wd_don_nhap';
+const docNhap = () => doc(KHOA_NHAP, []).filter((x) => Date.now() - x.luc < 7 * 86400000);
 const KHOA_DANH_GIA = 'wd_danh_gia';
 
 const DonHangContext = createContext(null);
@@ -59,13 +63,13 @@ export function DonHangProvider({ children }) {
     // Ngẫu nhiên (không đánh số 001, 002) vì đơn lưu trên máy từng khách, đánh số sẽ trùng mã giữa các khách
     const maDonTiep = () => taoMaDon(tatCaDon.map((d) => d.ma));
     // Tạo đơn: daTra = true khi máy chủ đã báo nhận đủ tiền (tự động), false khi khách bấm "Tôi đã chuyển khoản" (chờ đối chiếu)
-    const taoDon = ({ ma, items, maGiam, giamGia, nguoiMua, daTra = false }) => {
+    const dungDon = ({ ma, items, maGiam, giamGia, nguoiMua, daTra = false }) => {
         const bayGio = new Date().toISOString();
-        const don = {
+        return {
             ma,
             email: user.email,
             ngay: homNay(),
-            items: items.map((m) => ({ id: m.id, gia: m.gia })),
+            items: items.map((m) => ({ id: m.id, ten: m.ten, gia: m.gia })), // ten: ghi trong email gửi khách
             maGiam,
             giamGia,
             nguoiMua,
@@ -73,7 +77,18 @@ export function DonHangProvider({ children }) {
             lucDat: bayGio,
             ...(daTra && { ngayXacNhan: bayGio, tuDong: true }),
         };
-        luuDon([...doc(KHOA_DON, []), don]);
+    };
+    // Khách vừa mở mã QR: gửi đơn nháp lên máy chủ. Tiền về thì máy chủ tự chốt đơn + gửi email, kể cả khi khách đã đóng trang
+    const taoDonNhap = (thongTin) => {
+        const don = dungDon(thongTin);
+        ghi(KHOA_NHAP, [...docNhap(), { ma: don.ma, email: don.email, luc: Date.now() }]);
+        guiDonLenMay(don, true);
+    };
+    const taoDon = (thongTin) => {
+        const don = dungDon(thongTin);
+        const { ma } = don;
+        ghi(KHOA_NHAP, docNhap().filter((x) => x.ma !== ma));
+        luuDon([...doc(KHOA_DON, []).filter((x) => x.ma !== ma), don]);
         // Gửi lên máy chủ để admin ở máy khác thấy (máy chủ luôn lưu là chờ, tự tính đã trả từ tin báo SePay)
         guiDonLenMay(don);
         return ma;
@@ -81,6 +96,31 @@ export function DonHangProvider({ children }) {
     // Đổi trạng thái 1 đơn trong bản lưu trên trình duyệt
     const datTrangThai = (ma, trangThai, them = {}) =>
         luuDon(doc(KHOA_DON, []).map((x) => (x.ma === ma ? { ...x, trangThai, ...(trangThai === 'da-thanh-toan' && { ngay: homNay(), ngayXacNhan: new Date().toISOString() }), ...them } : x)));
+
+    // Khách quét xong rồi đóng trang QR: lần sau mở web, đơn nháp nào đã có tiền về (máy chủ đã chốt) thì đưa vào đơn của khách
+    const emailKhach = user?.email;
+    useEffect(() => {
+        if (!emailKhach) return;
+        const kiem = async () => {
+            const nhap = docNhap().filter((x) => x.email === emailKhach).slice(-50);
+            if (nhap.length === 0) return;
+            const kq = await layDonTheoMa(nhap.map((x) => x.ma));
+            if (!kq.ok || kq.don.length === 0) return;
+            const daCo = doc(KHOA_DON, []);
+            const moi = kq.don.filter((d) => !daCo.some((x) => x.ma === d.ma));
+            // Mã giảm giá dùng 1 lần: ghi nhận đã dùng (mã loại khác thì 2 hàm này tự bỏ qua)
+            moi.filter((d) => d.maGiam).forEach((d) => {
+                danhDauDaDung(d.email, d.maGiam, d.ma);
+                dungMaSinhNhat(d.email, d.maGiam, d.ma);
+            });
+            ghi(KHOA_NHAP, docNhap().filter((x) => !kq.don.some((d) => d.ma === x.ma)));
+            if (moi.length) luuDon([...daCo, ...moi]);
+        };
+        kiem();
+        const h = setInterval(kiem, 15000);
+        return () => clearInterval(h);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [emailKhach]);
 
     // Đơn đang chờ của khách: cứ 15 giây hỏi máy chủ 1 lần. Đã trả (SePay báo) / admin chốt / admin hủy thì cập nhật theo
     // (khách bấm "Tôi đã chuyển khoản" trước khi tiền về, hoặc đóng hộp QR giữa chừng)
@@ -183,7 +223,7 @@ export function DonHangProvider({ children }) {
         return don.ma;
     };
 
-    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia, tangMau }}>{children}</DonHangContext.Provider>;
+    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, taoDonNhap, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia, tangMau }}>{children}</DonHangContext.Provider>;
 }
 
 export const useDonHang = () => useContext(DonHangContext);

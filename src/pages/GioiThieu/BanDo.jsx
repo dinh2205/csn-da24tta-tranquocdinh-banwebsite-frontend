@@ -7,8 +7,9 @@ import logoGmail from '../../assets/gioi-thieu/logo-gmail.webp';
 
 // Địa chỉ văn phòng (theo Google Maps)
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
-// Điểm ghim trên bản đồ + chỉ đường
-const VI_TRI = DIA_CHI;
+// Điểm ghim trên bản đồ + chỉ đường: TOA_DO (vĩ độ, kinh độ) ghim đúng nhà nhất; để trống thì dùng địa chỉ dạng Google Maps nhận ra
+const TOA_DO = '';
+const VI_TRI = TOA_DO || '327 Bùi Hữu Nghĩa, Long Đức, Vĩnh Long';
 const MA_VI_TRI = encodeURIComponent(VI_TRI);
 
 const ICON = {

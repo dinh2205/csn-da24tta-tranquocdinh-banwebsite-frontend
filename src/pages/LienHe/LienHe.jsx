@@ -11,7 +11,10 @@ import { Choi, Hoa, May } from '../TrangChu/GocMeoVideo';
 // Bấm ô nào là mở thẳng cách liên hệ đó; khung lời nhắn (KhungLoiNhan) lưu thành phiếu hỗ trợ
 // Bấm ô phương thức nào là mở thẳng cách liên hệ đó; bên dưới có thêm khung gửi lời nhắn (KhungLoiNhan)
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
-const MA_VI_TRI = encodeURIComponent(DIA_CHI);
+// Điểm ghim bản đồ + nút "Chỉ đường": TOA_DO (vĩ độ, kinh độ) ghim đúng nhà nhất; để trống thì dùng địa chỉ dạng Google Maps nhận ra
+const TOA_DO = '';
+const VI_TRI_MAPS = '327 Bùi Hữu Nghĩa, Long Đức, Vĩnh Long';
+const MA_VI_TRI = encodeURIComponent(TOA_DO || VI_TRI_MAPS);
 const LINK_CHI_DUONG = `https://www.google.com/maps/dir/?api=1&destination=${MA_VI_TRI}`;
 
 const Icon = ({ d, className = 'h-5 w-5' }) => (

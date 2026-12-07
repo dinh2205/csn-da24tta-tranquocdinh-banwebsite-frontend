@@ -13,8 +13,9 @@ export const GIAM_DAC_BIET = 50;
 export const laDacBiet = (mau) => !mau.suKienTuTao && !mau.blackFridayGiam && phanTramGiam(mau) === GIAM_DAC_BIET;
 // Thời gian gốc của 2 sự kiện có sẵn, dạng YYYY-MM-DD (cả ngày: 00:00 ngày đầu → 23:59:59 ngày cuối).
 // Admin sửa ở /admin/khuyen-mai thì lấy bản đã sửa (data/suKienKM.js, docSuaGoc), nên luôn gọi hàm thoiGian...() khi cần, không lưu sẵn
-const GOC_SIEU_SALE = { batDau: '2026-11-20', ketThuc: '2026-11-30' };
-const GOC_BLACK_FRIDAY = { batDau: '2026-11-20', ketThuc: '2026-11-30' };
+// Gia hạn tới hết 15/12/2026 (lúc đầu 20–30/11)
+const GOC_SIEU_SALE = { batDau: '2026-11-20', ketThuc: '2026-12-15' };
+const GOC_BLACK_FRIDAY = { batDau: '2026-11-20', ketThuc: '2026-12-15' };
 const thoiGianGoc = (id, goc) => moc(docSuaGoc(id)?.batDau ? docSuaGoc(id) : goc);
 // { batDau, ketThuc } tính bằng mili giây
 export const thoiGianSieuSale = () => thoiGianGoc('sieu-sale', GOC_SIEU_SALE);
@@ -48,7 +49,7 @@ export const mauBlackFriday = () => {
     return Array.isArray(s?.dsMau) ? Object.fromEntries(s.dsMau.map((id) => [id, Math.min(100, Math.max(0, Number(s.giam) || 0))])) : MAU_BLACK_FRIDAY;
 };
 export const laBlackFriday = (mau) => !mau.suKienTuTao && !!mau.blackFridayGiam;
-// Gắn nhãn Black Friday cho các mẫu trong danh sách; trong 20–30/11 giảm giá thật (làm tròn nghìn đồng), ngoài thời gian giữ giá cũ.
+// Gắn nhãn Black Friday cho các mẫu trong danh sách; trong thời gian sự kiện giảm giá thật (làm tròn nghìn đồng), ngoài thời gian giữ giá cũ.
 // giaDaNghi: giá đã khai báo, để form sửa mẫu ở trang quản trị không lưu nhầm giá sự kiện
 export const apGiaBlackFriday = (ds, bayGio = Date.now()) => {
     const { batDau, ketThuc } = thoiGianBlackFriday();

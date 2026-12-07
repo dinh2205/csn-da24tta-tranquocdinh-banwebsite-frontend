@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { GIAM_SINH_NHAT } from '../../data/quaTang';
+import { datEmailSinhNhat } from '../../data/thanhToan';
 
 // XÁC MINH NGÀY SINH (trang Thông tin cá nhân): muốn nhận quà sinh nhật (tặng 1 mẫu + giảm 30%) thì gửi ảnh giấy tờ có họ tên + ngày sinh.
 // Admin xem ở Quản trị → Khách hàng rồi Duyệt / Từ chối; duyệt xong ảnh bị xóa khỏi hệ thống.
@@ -36,7 +37,7 @@ const TRANG_THAI = {
 };
 
 function XacMinhNgaySinh() {
-    const { user, guiMinhChungNgaySinh } = useTaiKhoan();
+    const { user, guiMinhChungNgaySinh, capNhatHoSo } = useTaiKhoan();
     const [anh, setAnh] = useState('');
     const [dongY, setDongY] = useState(false);
     const [loi, setLoi] = useState('');
@@ -63,6 +64,17 @@ function XacMinhNgaySinh() {
         } catch {
             setLoi('Không đọc được ảnh này, vui lòng chọn ảnh khác');
         }
+    };
+    // Nhận email chúc mừng sinh nhật: máy chủ xác nhận bằng mã đơn đã mua rồi mới lưu ngày + tháng sinh (api/sinh-nhat.js)
+    const [dangLuuEmail, setDangLuuEmail] = useState(false);
+    const [loiEmail, setLoiEmail] = useState('');
+    const doiEmailSN = async (bat) => {
+        setDangLuuEmail(true);
+        setLoiEmail('');
+        const kq = await datEmailSinhNhat(donCuaToi.filter((d) => !d.quaTang).slice(0, 20).map((d) => d.ma), user.ngaySinh, bat);
+        setDangLuuEmail(false);
+        if (kq.ok) capNhatHoSo({ emailSinhNhat: bat });
+        else setLoiEmail('Chưa lưu được, bạn thử lại sau nhé');
     };
     const gui = () => {
         if (!anh) return setLoi('Vui lòng chọn ảnh giấy tờ');
@@ -137,6 +149,19 @@ function XacMinhNgaySinh() {
                 <p className="mt-3 text-sm text-red-600">
                     Lý do: {user.lyDoTuChoi || 'Ảnh không hợp lệ'}. Bạn có thể sửa ngày sinh (nếu nhập sai) rồi gửi lại ảnh khác.
                 </p>
+            )}
+
+            {coDon && user.ngaySinh && (
+                <div className="mt-3">
+                    <label className="flex cursor-pointer items-start gap-2 text-sm text-slate-700">
+                        <input type="checkbox" checked={!!user.emailSinhNhat} disabled={dangLuuEmail} onChange={(e) => doiEmailSN(e.target.checked)} className="mt-0.5 h-4 w-4 accent-pink-600" />
+                        <span>
+                            Gửi email chúc mừng cho tôi vào ngày sinh nhật
+                            <span className="block text-xs text-slate-500">Gửi tới {user.email}. Website Design chỉ lưu tên, email và ngày tháng sinh để gửi lời chúc.</span>
+                        </span>
+                    </label>
+                    {loiEmail && <p role="alert" className="mt-1 text-xs font-medium text-red-600">{loiEmail}</p>}
+                </div>
             )}
 
             {duocGui && (

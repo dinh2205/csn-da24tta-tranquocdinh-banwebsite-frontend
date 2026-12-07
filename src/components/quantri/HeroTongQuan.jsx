@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import mauWeb from '../../data/mauWeb';
 import anhTrangChu from '../../assets/quan-tri-trang-chu.webp';
 
 // KHỐI GIỚI THIỆU ĐẦU TRANG TỔNG QUAN (lấy cảm hứng trang "Trò chơi của tôi" của Legion Zone):
@@ -14,7 +13,9 @@ const TINH_NANG = [
     { ten: 'Hỗ trợ khách hàng', moTa: 'Trả lời tin nhắn, xử lý yêu cầu dịch vụ của khách', icon: 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z', to: '/admin/phieu-ho-tro' },
 ];
 
-function HeroTongQuan({ soDonCho = 0 }) {
+// tongLuotBan: tổng lượt bán mọi mẫu (thẻ nổi trên ảnh; số mẫu đang bán đã có ở thẻ KPI bên dưới nên không lặp lại)
+// soDonWeb: số đơn ghi nhận trên web (phần còn lại của lượt bán là lượt bán có sẵn trước khi có web)
+function HeroTongQuan({ soDonCho = 0, tongLuotBan = 0, soDonWeb = 0 }) {
     // Ảnh chụp trang chủ cửa hàng Website Design (đặt nghiêng bên phải)
     const anh = anhTrangChu;
     return (
@@ -78,8 +79,11 @@ function HeroTongQuan({ soDonCho = 0 }) {
                         {anh && <img src={anh} alt="" className="h-full w-full object-cover object-top" />}
                         {/* Thẻ nổi nhỏ trên ảnh (như các ô "Over Drive / Bộ nhớ" của Legion) */}
                         <span className="absolute left-6 top-6 rounded-lg bg-[#0b1426]/90 px-4 py-3 shadow-lg shadow-black/40">
-                            <span className="block text-2xl font-black italic" style={{ color: '#fff' }}>{mauWeb.length}+</span>
-                            <span className="block text-xs font-bold" style={{ color: '#93c5fd' }}>Mẫu đang bán</span>
+                            <span className="block text-2xl font-black italic" style={{ color: '#fff' }}>{tongLuotBan.toLocaleString('vi-VN')}</span>
+                            <span className="block text-xs font-bold" style={{ color: '#93c5fd' }}>Lượt bán từ trước tới giờ</span>
+                            <span className="block text-[11px]" style={{ color: '#cbd5e1' }} title="Gồm lượt bán có sẵn (trước khi có web, không có đơn chi tiết) và đơn ghi nhận trên web">
+                                trong đó {soDonWeb.toLocaleString('vi-VN')} đơn ghi nhận trên web
+                            </span>
                         </span>
                         <span className="absolute bottom-[34%] right-[36%] flex items-center gap-2 rounded-lg bg-[#0b1426]/90 px-3 py-2">
                             <span className="h-4 w-8 rounded-full bg-[#3b82f6] p-0.5"><span className="ml-auto block h-3 w-3 rounded-full bg-white" /></span>

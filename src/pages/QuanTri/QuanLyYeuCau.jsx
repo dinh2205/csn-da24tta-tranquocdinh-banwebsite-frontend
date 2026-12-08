@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu, timPhieuCuaYeuCau } from '../../utils/phieuHoTro';
+import AnhKhach from '../../components/quantri/AnhKhach';
 import ChamDo from '../../components/quantri/ChamDo';
 import { OThongKe, PhanTrangGon, TabLoc } from '../../components/quantri/BoKhungDanhSach';
 import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
@@ -136,13 +137,21 @@ function QuanLyYeuCau() {
                                             </td>
                                             <td className="px-4 py-4">
                                                 <span className="block font-semibold text-slate-900">{y.dichVu}</span>
-                                                {y.tenMau && <span className="block max-w-md truncate text-xs font-semibold text-blue-600">Mẫu: {y.tenMau}</span>}
-                                                <span className="block max-w-md truncate text-xs text-slate-500">{y.ghiChu || (y.giaTu ? `Giá từ ${y.giaTu}` : '')}</span>
-                                                <span className="block text-xs text-slate-500 md:hidden">{y.hoTen}</span>
+                                                {y.tenMau && <span className="block max-w-[15rem] truncate text-xs 2xl:max-w-md font-semibold text-blue-600">Mẫu: {y.tenMau}</span>}
+                                                <span className="block max-w-[15rem] truncate text-xs 2xl:max-w-md text-slate-500">{y.ghiChu || (y.giaTu ? `Giá từ ${y.giaTu}` : '')}</span>
+                                                <span className="mt-1.5 flex items-center gap-2 text-xs text-slate-500 md:hidden">
+                                                    <AnhKhach email={y.emailTaiKhoan ?? y.email} ten={y.hoTen} className="h-6 w-6" />
+                                                    {y.hoTen}
+                                                </span>
                                             </td>
                                             <td className="hidden px-4 py-4 md:table-cell">
-                                                <span className="block whitespace-nowrap font-medium text-slate-800">{y.hoTen}</span>
-                                                <span className="block text-xs text-slate-500">{y.sdt}</span>
+                                                <span className="flex items-center gap-3">
+                                                    <AnhKhach email={y.emailTaiKhoan ?? y.email} ten={y.hoTen} className="h-10 w-10" />
+                                                    <span>
+                                                        <span className="block whitespace-nowrap font-medium text-slate-800">{y.hoTen}</span>
+                                                        <span className="block text-xs text-slate-500">{y.sdt}</span>
+                                                    </span>
+                                                </span>
                                             </td>
                                             <td className="hidden whitespace-nowrap px-4 py-4 text-slate-500 lg:table-cell">{ngayVN(y.ngay)}</td>
                                             <td className="px-4 py-4">
@@ -162,8 +171,8 @@ function QuanLyYeuCau() {
                                                     </Link>
                                                 )}
                                             </td>
-                                            <td className="so-tien hidden whitespace-nowrap px-5 py-4 text-right font-bold text-red-600 sm:table-cell sm:pr-6">
-                                                {tienYeuCau(y) ? dinhDangGia(tienYeuCau(y)) : <span className="font-normal text-slate-400">Chưa ghi</span>}
+                                            <td className="hidden whitespace-nowrap px-5 py-4 text-right sm:table-cell sm:pr-6">
+                                                {tienYeuCau(y) ? <span className="so-tien font-bold text-red-600">{dinhDangGia(tienYeuCau(y))}</span> : <span className="text-slate-400">Chưa ghi</span>}
                                             </td>
                                         </tr>
                                     );

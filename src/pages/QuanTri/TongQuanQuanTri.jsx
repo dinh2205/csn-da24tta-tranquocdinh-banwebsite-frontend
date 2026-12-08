@@ -19,6 +19,7 @@ import { chuongTrinhNoiBat } from '../../utils/chuongTrinhKM';
 import { THE } from './mauQuanTri';
 import HopXacNhan from '../../components/chung/HopXacNhan';
 import BangXepHang3D from '../../components/quantri/BangXepHang3D';
+import AnhKhach from '../../components/quantri/AnhKhach';
 import ViecCanLam from '../../components/quantri/ViecCanLam';
 import SucKhoeBanHang from '../../components/quantri/SucKhoeBanHang';
 
@@ -304,6 +305,7 @@ function YeuCauMoi() {
                 <ul className="mt-4 divide-y divide-slate-100">
                     {moiNhat.map((y) => (
                         <li key={y.ma} className="flex items-center gap-3 py-2.5 text-sm">
+                            <AnhKhach email={y.emailTaiKhoan ?? y.email} ten={y.hoTen} />
                             <span className="min-w-0 flex-1">
                                 <span className="flex items-center gap-2 font-semibold text-slate-800">
                                     <span className="truncate">{y.dichVu}</span>
@@ -749,7 +751,7 @@ function TongQuanQuanTri() {
         const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
         return () => clearTimeout(t);
     }, [hash]);
-    const { donHang, donChoXacNhan, donDaHuy } = useDonHang();
+    const { donHang, donChoXacNhan } = useDonHang();
     const homNay = tinhThongKe(1, donHang);
     const haiNgay = tinhThongKe(2, donHang); // hôm nay + hôm qua → trừ ra số hôm qua để so sánh
     const homQua = { doanhThu: haiNgay.doanhThu - homNay.doanhThu, soDon: haiNgay.soDon - homNay.soDon };
@@ -857,8 +859,8 @@ function TongQuanQuanTri() {
                 </div>
             </div>
 
-            {/* SỨC KHỎE BÁN HÀNG: giá trị TB / đơn, đơn chờ thanh toán, đơn hủy, mẫu 30 ngày chưa bán + tỷ lệ xem → mua */}
-            <SucKhoeBanHang donDaTra={donDaTra} donChoXacNhan={donChoXacNhan} donDaHuy={donDaHuy} thongKeMau={thongKeMau} />
+            {/* SỨC KHỎE BÁN HÀNG: giá trị TB / đơn, doanh thu 30 ngày, đơn hôm nay / 7 ngày, mẫu 30 ngày chưa bán + tỷ lệ xem → mua */}
+            <SucKhoeBanHang donDaTra={donDaTra} thongKeMau={thongKeMau} />
 
             {/* 3. BẢNG XẾP HẠNG 3D: tràn hết chiều ngang, TOP 1 giữa + TOP 2 / TOP 3 nghiêng 2 bên, lọc theo tiêu chí và loại website */}
             <BangXepHang3D thongKeMau={thongKeMau} />

@@ -2,18 +2,24 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../chung/Icon';
 import { THE } from '../../pages/QuanTri/mauQuanTri';
+import { NGAY_MO_BAN } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
 
 // SỨC KHỎE BÁN HÀNG (Tổng quan quản trị): 4 chỉ số giúp biết chỗ nào cần chú ý
 //   - Giá trị trung bình mỗi đơn (không tính đơn quà tặng 0 đ)
-//   - Đơn chờ thanh toán (tổng tiền đang treo) và đơn đã hủy
+//   - Doanh thu 30 ngày (so với 30 ngày trước đó) và số đơn hôm nay / 7 ngày qua (có đơn mấy ngày trong tuần → bán đều hay không)
 //   - Mẫu không bán được trong 30 ngày → nên làm mới ảnh / giá hoặc ẩn bớt
 // + bảng TỶ LỆ CHUYỂN ĐỔI xem → mua của từng mẫu (mẫu nhiều lượt xem mà ít người mua thì nên xem lại giá hoặc ảnh demo)
 const NGAY = 86400000;
 const NGUONG_THAP = 1; // % chuyển đổi dưới mức này thì cảnh báo
 
-const tienDon = (d) => d.items.reduce((t, it) => t + it.gia, 0) - (d.giamGia ?? 0);
+// Ngày cách hôm nay n ngày, dạng '2026-12-08' (theo giờ máy, cùng dạng với ngày của đơn)
+const ngayTruoc = (n) => {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 // Ảnh thu nhỏ mẫu (16:10, cắt phần đầu trang) để nhận ra mẫu ngay trong bảng
 function AnhMau({ mau }) {
@@ -47,12 +53,20 @@ function OChiSo({ icon, ten, giaiThich, so, phu, mau, to, onClick, children }) {
     );
 }
 
-function SucKhoeBanHang({ donDaTra, donChoXacNhan, donDaHuy, thongKeMau }) {
+function SucKhoeBanHang({ donDaTra, thongKeMau }) {
     // Giá trị TB / đơn: đơn đã thanh toán, bỏ đơn quà tặng
     const donBan = donDaTra.filter((d) => !d.quaTang);
     const tongTien = donBan.reduce((t, d) => t + d.tong, 0);
     const tbDon = donBan.length ? Math.round(tongTien / donBan.length) : 0;
-    const tienCho = donChoXacNhan.reduce((t, d) => t + tienDon(d), 0);
+    // Đơn từ n ngày trước đến m ngày trước (tính cả 2 đầu, 0 = hôm nay)
+    const donTrong = (tu, den) => donBan.filter((d) => d.ngay.slice(0, 10) >= ngayTruoc(tu) && d.ngay.slice(0, 10) <= ngayTruoc(den));
+    const thu30 = donTrong(29, 0).reduce((t, d) => t + d.tong, 0);
+    const thu30Truoc = donTrong(59, 30).reduce((t, d) => t + d.tong, 0);
+    const tang30 = thu30 >= thu30Truoc;
+    const don7 = donTrong(6, 0);
+    const soNgayCoDon = new Set(don7.map((d) => d.ngay.slice(0, 10))).size;
+    // Kỳ trước có phần nằm trước ngày mở bán → chưa đủ 30 ngày, ghi rõ ở ⓘ để khỏi hiểu nhầm %
+    const thieuKyTruoc = ngayTruoc(59) < NGAY_MO_BAN;
     const [moDsKhongBan, setMoDsKhongBan] = useState(false);
     // Lần bán gần nhất của từng mẫu (đơn trên web)
     const banGanNhat = {};
@@ -101,21 +115,29 @@ function SucKhoeBanHang({ donDaTra, donChoXacNhan, donDaHuy, thongKeMau }) {
                 />
                 <OChiSo
                     to="/admin/don-hang"
-                    mau={donChoXacNhan.length ? '#f59e0b' : '#64748b'}
-                    icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2"
-                    ten="Chờ thanh toán"
-                    giaiThich="Khách đã chuyển khoản, đang chờ bạn kiểm tra tiền về rồi bấm xác nhận ở trang Đơn hàng."
-                    so={`${donChoXacNhan.length} đơn`}
-                    phu={donChoXacNhan.length ? `${dinhDangGia(tienCho)} chưa xác nhận` : 'Không có đơn treo'}
+                    mau="#10b981"
+                    icon="M3 17l6-6 4 4 8-8M15 7h6v6"
+                    ten="Doanh thu 30 ngày"
+                    giaiThich={`Tiền thu được trong 30 ngày qua (tính cả hôm nay). 30 ngày trước đó: ${dinhDangGia(thu30Truoc)}.${thieuKyTruoc ? ` Shop mở bán từ ${NGAY_MO_BAN.split('-').reverse().join('/')} nên kỳ trước chưa đủ 30 ngày, % chỉ để tham khảo.` : ''}`}
+                    so={dinhDangGia(thu30)}
+                    phu={
+                        thu30Truoc ? (
+                            <>
+                                <b className={tang30 ? 'text-emerald-500' : 'text-rose-500'}>{tang30 ? '↑ +' : '↓ '}{Math.round(((thu30 - thu30Truoc) / thu30Truoc) * 100)}%</b> so với 30 ngày trước
+                            </>
+                        ) : (
+                            '30 ngày trước chưa có đơn'
+                        )
+                    }
                 />
                 <OChiSo
                     to="/admin/don-hang"
-                    mau={donDaHuy.length ? '#ef4444' : '#64748b'}
-                    icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM15 9l-6 6M9 9l6 6"
-                    ten="Đơn đã hủy"
-                    giaiThich="Đơn bạn đã hủy vì không thấy tiền về. Khách của các đơn này không tải được mẫu."
-                    so={`${donDaHuy.length} đơn`}
-                    phu={donDaHuy.length ? `Gần nhất: ${donDaHuy[0].ma}` : 'Chưa có'}
+                    mau="#f59e0b"
+                    icon="M3 4h2l2.4 11h11l2-8H6.2M9 20h.01M18 20h.01"
+                    ten="Đơn hôm nay / 7 ngày"
+                    giaiThich="Số đơn đã thanh toán hôm nay và trong 7 ngày qua (tính cả hôm nay). Dòng dưới cho biết mấy ngày có đơn: càng gần 7 thì shop bán càng đều."
+                    so={`${donTrong(0, 0).length} / ${don7.length} đơn`}
+                    phu={`Có đơn ${soNgayCoDon}/7 ngày qua`}
                 />
                 <OChiSo
                     onClick={() => setMoDsKhongBan(true)}
@@ -223,11 +245,11 @@ function SucKhoeBanHang({ donDaTra, donChoXacNhan, donDaHuy, thongKeMau }) {
                             return (
                                 <tr key={m.mau.id}>
                                     <td className="max-w-0 py-2 pr-2">
-                                        {/* Ảnh thu nhỏ để nhận ra mẫu ngay + tên + mã mẫu (phân biệt 2 mẫu trùng tên) */}
+                                        {/* Ảnh thu nhỏ + tên đầy đủ + mã mẫu (tên ngắn bị trùng, vd có 3 mẫu VitaCare) */}
                                         <Link to={`/mau-website/${m.mau.id}`} target="_blank" className="flex items-center gap-3" title={m.mau.ten}>
                                             <AnhMau mau={m.mau} />
                                             <span className="min-w-0">
-                                                <span className="block truncate font-semibold text-slate-800 hover:text-blue-600">{m.mau.ten.split(' – ')[0]}</span>
+                                                <span className="block truncate font-semibold text-slate-800 hover:text-blue-600">{m.mau.ten}</span>
                                                 <span className="block truncate font-mono text-[10px] text-slate-400">{m.mau.id}</span>
                                             </span>
                                         </Link>

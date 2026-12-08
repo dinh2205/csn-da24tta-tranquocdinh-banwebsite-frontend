@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { daChotGia, daXong, doiYeuCau, layTrangThai } from '../../utils/yeuCauDichVu';
 import { O_NHAP } from './mauQuanTri';
+import AnhKhach from '../../components/quantri/AnhKhach';
 import IconDrive from '../../components/chung/IconDrive';
 
 const ngayGio = (iso) => (iso ? new Date(iso).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
@@ -69,6 +70,7 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && onDong()}>
             <div role="dialog" aria-modal="true" aria-labelledby="ct-yc-tieu-de" className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
                 <div className="flex items-start gap-3 border-b border-slate-200 px-5 py-4">
+                    <AnhKhach email={y.emailTaiKhoan ?? y.email} ten={y.hoTen} className="h-12 w-12" />
                     <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold text-blue-700">
                             {y.ma} · đặt lúc {ngayGio(y.ngay)}

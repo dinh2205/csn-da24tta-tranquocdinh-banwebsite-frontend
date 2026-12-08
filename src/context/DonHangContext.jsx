@@ -210,7 +210,7 @@ export function DonHangProvider({ children }) {
             .sort((a, b) => (b.ngay ?? '').localeCompare(a.ngay ?? ''));
     };
     const guiDanhGia = (id, { sao, nhanXet }) => {
-        if (!user) return;
+        if (!user || !daMua(id)) return; // mua rồi (đơn đã thanh toán) mới được đánh giá
         const moi = { ...danhGia, [user.email]: { ...danhGia[user.email], [id]: { sao, nhanXet: nhanXet.trim(), ngay: homNay(), hoTen: user.hoTen } } };
         setDanhGia(moi);
         ghi(KHOA_DANH_GIA, moi);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo-website-design.webp';
 import HopXacNhan from '../components/chung/HopXacNhan';
@@ -8,6 +8,7 @@ import { useTaiKhoan } from '../context/TaiKhoanContext';
 import { useSoPhieuMoi } from '../utils/phieuHoTro';
 import { useSoMoi } from '../utils/yeuCauDichVu';
 import { doc, ghi } from '../utils/luuTru';
+import { themYeuCauMauMotLan } from '../data/khachMau';
 
 // Khung trang quản trị (/admin): thanh bên trái (menu) + thanh trên (về trang bán hàng, tài khoản).
 // Tông sáng: nền xám rất nhạt, thanh bên trắng, điểm nhấn xanh dương (mục đang chọn là viên xanh chuyển màu).
@@ -53,6 +54,10 @@ function AdminLayout() {
   const anChu = `transition-opacity duration-200 ${thuGon ? 'lg:pointer-events-none lg:opacity-0' : 'opacity-100 delay-100'}`;
   // Số yêu cầu dịch vụ khách vừa gửi / vừa phản hồi mà admin chưa mở xem (số đỏ trên menu)
   const soMoi = { yeuCau: useSoMoi('admin'), phieu: useSoPhieuMoi('admin') };
+  // Lần đầu admin vào trên trình duyệt này: thêm vài yêu cầu dịch vụ mẫu
+  useEffect(() => {
+    if (laAdmin) themYeuCauMauMotLan();
+  }, [laAdmin]);
 
   if (!user) return <Navigate to="/admin/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Vui lòng đăng nhập tài khoản quản trị' }} />;
   if (!laAdmin) return <Navigate to="/admin/dang-nhap" replace state={{ from: location.pathname, thongBao: 'Tài khoản đang đăng nhập không có quyền quản trị' }} />;

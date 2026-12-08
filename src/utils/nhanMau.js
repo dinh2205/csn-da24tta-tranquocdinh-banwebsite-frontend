@@ -15,7 +15,7 @@ export const laDacBiet = (mau) => !mau.suKienTuTao && !mau.blackFridayGiam && ph
 // Admin sửa ở /admin/khuyen-mai thì lấy bản đã sửa (data/suKienKM.js, docSuaGoc), nên luôn gọi hàm thoiGian...() khi cần, không lưu sẵn
 // Gia hạn tới hết 15/12/2026 (lúc đầu 20–30/11)
 const GOC_SIEU_SALE = { batDau: '2026-11-20', ketThuc: '2026-12-15' };
-const GOC_BLACK_FRIDAY = { batDau: '2026-11-20', ketThuc: '2026-12-15' };
+export const GOC_BLACK_FRIDAY = { batDau: '2026-11-20', ketThuc: '2026-12-15' };
 const thoiGianGoc = (id, goc) => moc(docSuaGoc(id)?.batDau ? docSuaGoc(id) : goc);
 // { batDau, ketThuc } tính bằng mili giây
 export const thoiGianSieuSale = () => thoiGianGoc('sieu-sale', GOC_SIEU_SALE);
@@ -65,8 +65,9 @@ export const apGiaBlackFriday = (ds, bayGio = Date.now()) => {
 };
 export const daHetBlackFriday = () => Date.now() > thoiGianBlackFriday().ketThuc;
 
-// Mới: có cờ moi: true (không tính theo ngày)
-export const laMoi = (mau) => mau.moi === true;
+// Nhãn "Mới": có cờ moi: true VÀ đăng trong SO_NGAY_MOI ngày gần đây (trước đây không tính ngày nên gần như mẫu nào cũng "Mới")
+const SO_NGAY_MOI = 21;
+export const laMoi = (mau) => mau.moi === true && Date.now() - new Date(`${mau.ngayTao.slice(0, 10)}T00:00:00`).getTime() < (SO_NGAY_MOI + 1) * 86400000;
 
 // Xếp hạng bán chạy dùng chung (Mẫu bán chạy + Mẫu nổi bật): nhiều lượt bán trước,
 // bằng lượt thì điểm đánh giá cao trước, rồi nhiều lượt đánh giá trước

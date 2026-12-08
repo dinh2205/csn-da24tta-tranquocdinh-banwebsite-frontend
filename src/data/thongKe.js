@@ -1,6 +1,9 @@
 import mauWeb, { mauGoc, tatCaMau, timMau } from './mauWeb';
 import { tinhTienDon } from './donHang';
 import { boDau } from '../utils/chuyenDoi';
+import { BAT_TET } from '../utils/batTet';
+import { GOC_BLACK_FRIDAY, MAU_BLACK_FRIDAY } from '../utils/nhanMau';
+import { SU_KIEN_CO_SAN } from './suKienCoSan';
 
 // Số liệu cho các trang quản trị (/admin). Chưa có backend nên gộp 2 nguồn:
 //   - đơn thật: đơn khách thanh toán trên web (DonHangContext, lưu localStorage wd_don_hang)
@@ -28,6 +31,15 @@ const docNgay = (s) => new Date(`${s.slice(0, 10)}T12:00:00`);
 const HO = ['Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Võ', 'Đặng', 'Bùi', 'Huỳnh', 'Ngô'];
 const DEM_TEN = ['Minh Anh', 'Thị Bảo Ngọc', 'Quang Huy', 'Thị Mai', 'Văn Dũng', 'Gia Hân', 'Đức Huy', 'Thanh Tâm', 'Ngọc Lan', 'Hoàng Nam', 'Thu Hà', 'Quốc Bảo'];
 
+// Giá bán của mẫu vào 1 ngày đã qua (đơn mẫu ghi đúng giá khách trả lúc đó): đang chạy 20/11, Giáng Sinh, Black Friday... thì lấy giá đã giảm.
+// Dùng lịch khuyến mãi gốc trong mã nguồn, không theo bản admin sửa → admin đổi khuyến mãi không làm đổi doanh thu cũ
+const trongLich = (ngay, s) => ngay >= s.batDau && ngay <= s.ketThuc;
+const giaLucDo = (mau, ngay) => {
+    const sk = SU_KIEN_CO_SAN.filter((s) => (BAT_TET || s.id !== 'sk-tet') && trongLich(ngay, s) && s.dsMau.includes(mau.id)).sort((a, b) => b.giam - a.giam)[0];
+    const giam = sk ? sk.giamTheoMau?.[mau.id] ?? sk.giam : trongLich(ngay, GOC_BLACK_FRIDAY) ? MAU_BLACK_FRIDAY[mau.id] : 0;
+    return giam ? Math.round(((mau.giaGoc || mau.gia) * (100 - giam)) / 100 / 1000) * 1000 : mau.gia;
+};
+
 // Đơn mẫu: mỗi ngày từ ngày mở bán đến hôm nay có 0–2 đơn.
 // Sinh từ mẫu gốc (mauGoc) để quản trị sửa giá / thêm / ẩn mẫu không làm đổi các đơn đã có
 const taoDonMau = () => {
@@ -53,12 +65,14 @@ const taoDonMau = () => {
             } else kh = khach[Math.floor(r() * khach.length)];
             // Khoảng 1/6 đơn dùng mã WELCOME10 (giảm 10%)
             const coMa = r() < 0.16;
+            const ngay = chuoiNgay(new Date(homNay - i * NGAY));
+            const gia = giaLucDo(mau, ngay);
             don.push({
                 ma: `M${String(don.length + 1).padStart(4, '0')}`,
                 email: kh.email,
-                ngay: chuoiNgay(new Date(homNay - i * NGAY)),
-                items: [{ id: mau.id, gia: mau.gia }],
-                ...(coMa && { maGiam: 'WELCOME10', giamGia: Math.round((mau.gia * 0.1) / 1000) * 1000 }),
+                ngay,
+                items: [{ id: mau.id, gia }],
+                ...(coMa && { maGiam: 'WELCOME10', giamGia: Math.round((gia * 0.1) / 1000) * 1000 }),
             });
         }
     }

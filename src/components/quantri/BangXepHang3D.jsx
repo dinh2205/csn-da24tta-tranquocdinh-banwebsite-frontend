@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
-import { tongHopDanhGia } from '../../data/chiTietMau';
+import { danhGiaQuanTri } from '../../data/chiTietMau';
 import { loaiList } from '../../data/danhmuc';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
@@ -47,7 +47,7 @@ function BangXepHang3D({ thongKeMau }) {
     const ds = thongKeMau
         .filter((m) => !loai || m.mau.loai === loai)
         .map((m) => {
-            const dg = tongHopDanhGia(m.mau, danhGiaCuaMau(m.mau.id));
+            const dg = danhGiaQuanTri(m.mau, danhGiaCuaMau(m.mau.id), m.luot);
             return { ...m, diem: dg.diem, soDG: dg.luot };
         })
         .filter((m) => tab !== 'danhGia' || m.soDG > 0)
@@ -61,7 +61,7 @@ function BangXepHang3D({ thongKeMau }) {
         .slice(0, 5);
 
     const so = (m) => (tab === 'luot' ? `${m.luot.toLocaleString('vi-VN')} lượt bán` : tab === 'doanhSo' ? dinhDangGia(m.doanhSo) : `★ ${m.diem.toFixed(1)} · ${m.soDG} đánh giá`);
-    const phu = (m) => (tab === 'luot' ? `Doanh thu: ${dinhDangGia(m.doanhSo)}` : tab === 'danhGia' ? `Giá bán: ${dinhDangGia(m.mau.gia)}` : `${m.luot.toLocaleString('vi-VN')} lượt bán`);
+    const phu = (m) => (tab === 'luot' ? `Doanh thu: ${dinhDangGia(m.doanhSo)}` : `${m.luot.toLocaleString('vi-VN')} lượt bán`);
     const tenNgan = (m) => m.mau.ten.split(' – ')[0];
     const n = ds.length;
     // vai trò của thẻ i: giữa / trái (thẻ kế tiếp) / phải (thẻ sau nữa)

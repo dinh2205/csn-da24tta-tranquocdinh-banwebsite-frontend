@@ -4,7 +4,7 @@ import HopXacNhan from '../../components/chung/HopXacNhan';
 import HopSuaMau from '../../components/quantri/HopSuaMau';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { tongHopDanhGia } from '../../data/chiTietMau';
+import { danhGiaQuanTri } from '../../data/chiTietMau';
 import { loaiList, nganhList } from '../../data/danhmuc';
 import { anMau, banLaiMau } from '../../data/quanLyMau';
 import { layDonHang, layThongKeMau } from '../../data/thongKe';
@@ -126,7 +126,6 @@ function QuanLyMau() {
     }, [thongBao]);
 
     const xemThat = docLuotXem(); // lượt mở trang chi tiết thật (đếm trên trình duyệt)
-    const danhGia = (mau) => tongHopDanhGia(mau, danhGiaCuaMau(mau.id));
     // Tính sẵn điểm sao + lượt xem mỗi mẫu. Lượt bán / doanh số chỉ tính từ đơn đã thanh toán (khớp trang Tổng quan)
     // Chọn khoảng thời gian: chỉ đếm đơn có ngày trong khoảng
     const bayGio = Date.now();
@@ -138,6 +137,7 @@ function QuanLyMau() {
                   return { ...m, luot: it.length, doanhSo: it.reduce((t, x) => t + x.thu, 0) };
               })()
             : m;
+        const dg = danhGiaQuanTri(m.mau, danhGiaCuaMau(m.mau.id), m.luot);
         const soThang = Math.max(1, (bayGio - new Date(m.mau.ngayTao).getTime()) / (30 * NGAY));
         return {
             ...so,
@@ -146,8 +146,8 @@ function QuanLyMau() {
             soThang,
             luotThang: so.luot / soThang,
             giaLuot: so.luot ? so.doanhSo / so.luot : 0,
-            diem: danhGia(m.mau).diem,
-            soDG: danhGia(m.mau).luot,
+            diem: dg.diem,
+            soDG: dg.luot,
             xem: luotXemQuanTri(m.mau, xemThat),
         };
     });
@@ -197,11 +197,11 @@ function QuanLyMau() {
         : `Tạo ${m.mau.ngayTao.slice(0, 10).split('-').reverse().join('/')}`;
     // Con số phụ trên tab: xếp theo lượt bán thì kèm doanh số, xếp theo doanh số thì kèm lượt bán (người quản trị thấy cả 2 cùng lúc)
     const chiSoPhu = (m) =>
-        tieuChi === 'luot' ? rutGon(m.doanhSo)
-        : tieuChi === 'doanhSo' ? `${m.luot} lượt bán`
+        tieuChi === 'luot' ? `${rutGon(m.doanhSo)}${m.luot > 1 ? ` · TB ${rutGon(m.doanhSo / m.luot)}/lượt` : ''}`
+        : tieuChi === 'doanhSo' ? `${m.luot} lượt bán${m.luot > 1 ? ` · TB ${rutGon(m.doanhSo / m.luot)}` : ''}`
         : tieuChi === 'luotThang' ? `${m.luot} lượt trong ${Math.round(m.soThang)} tháng`
         : tieuChi === 'giaLuot' && m.luot ? (m.giaLuot >= tbLuot ? `trên TB ${Math.round((m.giaLuot / tbLuot - 1) * 100)}%` : `dưới TB ${Math.round((1 - m.giaLuot / tbLuot) * 100)}%`)
-        : tieuChi === 'danhGia' ? dinhDangGia(m.mau.gia)
+        : tieuChi === 'danhGia' ? `${m.luotTong} lượt bán`
         : '';
 
     // KHU NỔI BẬT: trong các mẫu đang lọc (loại / trạng thái / ô tìm), mẫu doanh thu cao nhất và mẫu bán nhiều nhất + % đóng góp
@@ -219,7 +219,11 @@ function QuanLyMau() {
         .filter((l) => l.soMau)
         .sort((a, b) => b.tbMau - a.tbMau);
     const dauDS = [...timThay].sort((a, b) => b.doanhSo - a.doanhSo || b.luot - a.luot)[0];
-    const dauLuot = [...timThay].sort((a, b) => b.luot - a.luot || b.doanhSo - a.doanhSo)[0];
+    // Mẫu doanh thu cao nhất cũng bán nhiều nhất thì thẻ thứ 2 lấy mẫu kế tiếp, khỏi hiện 2 thẻ cùng 1 mẫu
+    const xepLuot = [...timThay].sort((a, b) => b.luot - a.luot || b.doanhSo - a.doanhSo);
+    const trungDau = xepLuot[0] === dauDS && xepLuot[1]?.luot > 0;
+    const dauLuot = trungDau ? xepLuot[1] : xepLuot[0];
+    const tenThe2 = trungDau ? (dauLuot.luot === xepLuot[0].luot ? 'Đồng hạng lượt bán' : 'Bán nhiều thứ 2') : 'Bán nhiều nhất';
     // Đánh giá cao nhất: chỉ xét mẫu đã có đánh giá, bằng sao thì mẫu nhiều lượt đánh giá hơn đứng trước
     const dauDG = timThay.filter((m) => m.soDG).sort((a, b) => b.diem - a.diem || b.soDG - a.soDG)[0];
 
@@ -365,8 +369,8 @@ function QuanLyMau() {
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
                     {[
                         tongDS > 0 && { id: 'doanhSo', ten: 'Doanh thu cao nhất', m: dauDS, so: dinhDangGia(dauDS.doanhSo), phan: tongDS ? Math.round((dauDS.doanhSo / tongDS) * 100) : 0, phu: `${dauDS.luot} lượt bán`, mau: '#22c55e' },
-                        tongLuot > 0 && { id: 'luot', ten: 'Bán nhiều nhất', m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff' },
-                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá`, mau: '#facc15' },
+                        tongLuot > 0 && { id: 'luot', ten: tenThe2, m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff' },
+                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá · ${dauDG.luotTong} lượt bán`, mau: '#facc15' },
                     ].filter(Boolean).map((o) => (
                         // Khung xám đen như các khung khác; nội dung theo màu nhấn: nhãn chữ hoa + số to nghiêng + viền ảnh + thanh mép dưới (xanh lá / xanh dương / vàng)
                         <button
@@ -397,11 +401,11 @@ function QuanLyMau() {
             ) : (
                 <div className={`luoi-mau grid gap-x-8 pb-8 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 pt-2`}>
                     {duLoc.slice(0, soHien).map((m, i) => {
-                        const { diem, xem: luotXem } = m;
+                        const { diem, soDG, xem: luotXem } = m;
                         const coSo = xepHang && tieuChi !== 'moi'; // đang xếp theo 1 tiêu chí → hiện nhãn số liệu góc phải trên
                         const nut = 'rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900';
                         return (
-                            <article key={m.mau.id} className={`the-sang group relative hover:z-30 focus-within:z-30 ${THE} ${m.mau.daAn ? 'opacity-60' : ''}`}>
+                            <article key={m.mau.id} title={m.mau.ten} className={`the-sang group relative hover:z-30 focus-within:z-30 ${THE} ${m.mau.daAn ? 'opacity-60' : ''}`}>
                                 <div className="the-loang relative aspect-[16/10] overflow-hidden rounded-[inherit] bg-slate-100" style={{ "--tre": `${(i % 6) * -0.7}s` }}>
                                     <img src={m.mau.anh?.[0]} alt={m.mau.ten} loading="lazy" className="h-full w-full object-cover object-top" />
                                     <span className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[11px] font-bold text-white shadow-md backdrop-blur ${NEN_LOAI[m.mau.loai] ?? 'bg-slate-900/80'}`}>
@@ -427,12 +431,13 @@ function QuanLyMau() {
                                     <span className="rounded-lg px-2.5 py-1.5 text-base font-black leading-none shadow-md" style={{ background: '#fff', color: '#e11d2a' }}>{dinhDangGia(m.mau.gia)}</span>
                                     {laKhuyenMai(m.mau) && <span className="rounded-lg bg-[#f43f5e] px-2 py-1.5 text-sm font-black leading-none text-white shadow-md">-{phanTramGiam(m.mau)}%</span>}
                                     {/* Sao: nền trắng, số đen đậm cỡ to + sao vàng viền cam để nổi */}
-                                    <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-base font-black leading-none shadow-md" style={{ background: '#fff', color: '#0f172a' }}>
+                                    {!soDG && <span className="rounded-lg px-2 py-1.5 text-xs font-bold leading-none shadow-md" style={{ background: '#fff', color: '#64748b' }}>Chưa có đánh giá</span>}
+                                    {soDG > 0 && <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-base font-black leading-none shadow-md" style={{ background: '#fff', color: '#0f172a' }}>
                                         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="#facc15" stroke="#f59e0b" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
                                             <path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7Z" />
                                         </svg>
                                         {diem.toFixed(1)}
-                                    </span>
+                                    </span>}
                                 </div>
                                 <div className="nut-noi absolute bottom-2 right-2 z-30 rounded-lg bg-[#0f172a]/85 shadow-lg backdrop-blur">
                                         <span className="flex flex-none gap-0">

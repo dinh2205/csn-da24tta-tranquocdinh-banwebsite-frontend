@@ -149,3 +149,11 @@ export const tongHopDanhGia = (mau, dsNguoiDung = []) => {
     const tongSao = goc.diem * goc.luot + dsNguoiDung.reduce((tong, d) => tong + d.sao, 0);
     return { diem: luot ? tongSao / luot : 0, luot };
 };
+
+// Đánh giá ở trang QUẢN TRỊ: mua rồi mới đánh giá được nên số lượt không vượt quá số lượt bán tính từ đơn hàng.
+// Phần đánh giá có sẵn (dữ liệu mẫu) chỉ lấy tối đa bằng số lượt bán còn lại; điểm làm tròn về mức chấm được với số lượt đó (1 lượt thì phải là số sao chẵn)
+export const danhGiaQuanTri = (mau, dsNguoiDung = [], luotBan = 0) => {
+    const goc = mau.danhGia ?? { diem: 0, luot: 0 };
+    const luot = Math.min(goc.luot, Math.max(0, luotBan - dsNguoiDung.length));
+    return tongHopDanhGia({ danhGia: { diem: luot ? Math.round(goc.diem * luot) / luot : 0, luot } }, dsNguoiDung);
+};

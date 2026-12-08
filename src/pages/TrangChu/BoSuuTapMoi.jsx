@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import TheMau from '../../components/sanpham/TheMau';
 import { Choi, Hoa } from './GocMeoVideo';
 import { useDonHang } from '../../context/DonHangContext';
-import { laMoi } from '../../utils/nhanMau';
 
 // 12 mẫu cố định của khối, đúng thứ tự dưới đây (trang 1: 8 mẫu đầu, trang 2: 4 mẫu sau). Muốn đổi chỉ cần sửa id ở đây
 // (mẫu nào bị ẩn / xóa thì lấy mẫu "Mới" gần nhất bù vào cho đủ)
@@ -53,7 +52,7 @@ function BoSuuTapMoi() {
     const mauMoi = [
         ...coDinh,
         ...mauCoLuotBan
-            .filter((m) => laMoi(m) && !m.daAn && !MAU_CO_DINH.includes(m.id))
+            .filter((m) => !m.daAn && !MAU_CO_DINH.includes(m.id))
             .sort((a, b) => b.ngayTao.localeCompare(a.ngayTao))
             .slice(0, Math.max(0, MAU_CO_DINH.length - coDinh.length)),
     ];

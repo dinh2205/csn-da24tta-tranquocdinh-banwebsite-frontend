@@ -16,7 +16,7 @@ import { danhDauDaDung } from '../../utils/voucherDiem';
 import { dungMaSinhNhat } from '../../data/quaTang';
 import ThanhBuoc from './ThanhBuoc';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
-import { useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
+import { useCheDoLe, useDauLe } from '../../utils/cheDoNoel';
 import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
 import TomTatDon from './TomTatDon';
@@ -140,15 +140,15 @@ function GioHang() {
         }
         xoaNhieu(don.items.map((m) => m.id));
         setCanXacNhan(null);
-        setDonDaTao({ ma, email: user.email, tong, maGiam: don.maGiam || null, giamGia: don.giamGia, choXacNhan: !daTra, giangSinh });
+        setDonDaTao({ ma, email: user.email, tong, maGiam: don.maGiam || null, giamGia: don.giamGia, choXacNhan: !daTra, le });
         setMaDung(null);
     };
 
     // Tông Giáng Sinh (tuyết rơi, nền đỏ – xanh thông, nhạc Jingle Bells + nút loa) chỉ theo công tắc Noel cạnh logo,
     // để tắt công tắc là tắt luôn, kể cả khi giỏ có mẫu đang giảm giá Giáng Sinh
-    const noel = useCheDoNoel();
-    const giangSinh = noel;
-    useDauGiangSinh(giangSinh);
+    // Tết: cùng khung, nền đỏ hoa mai (lớp gio-tet)
+    const le = useCheDoLe();
+    useDauLe(le);
 
     if (donDaTao) return <ThanhCong don={donDaTao} />;
 
@@ -179,9 +179,9 @@ function GioHang() {
 
     return (
         // Nền ảnh xanh (16:9) tràn hết bề ngang, phủ kín cả trang
-        <div className={`bg-[#1c7fe8] bg-cover bg-center ${giangSinh ? 'gio-giang-sinh' : ''}`} style={giangSinh ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
-            {giangSinh && <TuyetRoi />}
-            {giangSinh && <NutNhacGiangSinh />}
+        <div className={`bg-[#1c7fe8] bg-cover bg-center ${le ? 'gio-giang-sinh' : ''} ${le === 'tet' ? 'gio-tet' : ''}`} style={le ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
+            {le && <TuyetRoi />}
+            {le && <NutNhacGiangSinh />}
             <div className="relative mx-auto max-w-trang px-4 py-8 sm:px-6">
                 {/* 1. THANH BƯỚC */}
                 <ThanhBuoc buoc={buoc} nenToi />

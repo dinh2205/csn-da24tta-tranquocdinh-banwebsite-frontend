@@ -4,8 +4,14 @@ import Icon from '../../components/chung/Icon';
 import { NGAN_HANG, kiemTraThanhToan, linkQR, noiDungCK } from '../../data/thanhToan';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import hoaBIDV from '../../assets/thanh-toan/hoa-bidv.png';
-import { useCheDoNoel } from '../../utils/cheDoNoel';
+import { useCheDoLe } from '../../utils/cheDoNoel';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
+
+const MAU_LE = {
+    thuong: { nut: 'bg-[#1a7cf0] shadow-blue-500/30 hover:bg-blue-600', chu: 'text-blue-700', saoChep: 'text-blue-600 hover:bg-blue-50' },
+    noel: { nut: 'bg-green-700 shadow-green-700/30 hover:bg-green-800', chu: 'text-green-700', saoChep: 'text-green-700 hover:bg-green-50' },
+    tet: { nut: 'bg-[#b3121a] shadow-red-900/30 hover:bg-[#8f0a10]', chu: 'text-[#b3121a]', saoChep: 'text-[#b3121a] hover:bg-red-50' },
+};
 
 // TRANG THANH TOÁN QR (thay cho trang giỏ hàng khi bấm "Thanh toán"): phủ trọn màn hình, ẩn thanh thông báo / menu / chân trang.
 // Bố cục: nền trắng có vạt chéo xanh, mã QR khung góc xanh lá bên trái, khung thông tin chuyển khoản bên phải (điện thoại xếp dọc).
@@ -15,8 +21,9 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
     const noiDung = noiDungCK(maDon);
     const [daChep, setDaChep] = useState('');
     const [loiAnh, setLoiAnh] = useState(false);
-    // Bật chế độ Noel (công tắc cạnh logo): vạt chéo đỏ, nút + chữ nhấn xanh lá
-    const noel = useCheDoNoel();
+    // Bật chế độ lễ (công tắc cạnh logo): vạt chéo đỏ; nút + chữ nhấn Noel xanh lá, Tết đỏ
+    const le = useCheDoLe();
+    const mauLe = MAU_LE[le] ?? MAU_LE.thuong;
 
     // Phủ trọn màn hình: khóa cuộn trang giỏ hàng phía sau, Esc để quay lại giỏ
     useEffect(() => {
@@ -68,10 +75,10 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
 
     return createPortal(
         <section aria-labelledby="qr-tieu-de" className="fixed inset-0 z-65 overflow-y-auto bg-white">
-            {noel && <TuyetRoi chung />}
+            {le && <TuyetRoi chung />}
             <div className="relative flex min-h-full items-center overflow-hidden">
                 {/* Vạt chéo xanh dương: cao bên trái (sau mã QR), thấp bên phải (điện thoại: chéo nhẹ vì xếp dọc) */}
-                <div className={`pointer-events-none absolute inset-0 ${noel ? 'bg-linear-to-br from-[#c62828] to-[#8e1414]' : 'bg-[#1a7cf0]'} [clip-path:polygon(0_62%,100%_55%,100%_100%,0_100%)] md:[clip-path:polygon(0_74%,100%_40%,100%_100%,0_100%)]`} aria-hidden="true" />
+                <div className={`pointer-events-none absolute inset-0 ${le ? 'bg-linear-to-br from-[#c62828] to-[#8e1414]' : 'bg-[#1a7cf0]'} [clip-path:polygon(0_62%,100%_55%,100%_100%,0_100%)] md:[clip-path:polygon(0_74%,100%_40%,100%_100%,0_100%)]`} aria-hidden="true" />
 
                 <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-10 sm:px-8 md:grid-cols-[1fr_auto] md:py-18 md:gap-14">
                     {/* BÊN PHẢI (máy tính) / DƯỚI khung nội dung (điện thoại): mã QR cỡ lớn với 4 góc khung xanh lá, co theo chiều cao màn hình */}
@@ -107,7 +114,7 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                         <button
                             type="button"
                             onClick={onHuy}
-                            className={`mb-4 inline-flex items-center gap-1.5 md:absolute md:bottom-full md:left-0 rounded-xl py-2.5 pl-3 pr-5 text-sm font-bold text-white shadow-md transition active:scale-[0.98] ${noel ? 'bg-green-700 shadow-green-700/30 hover:bg-green-800' : 'bg-[#1a7cf0] shadow-blue-500/30 hover:bg-blue-600'}`}
+                            className={`mb-4 inline-flex items-center gap-1.5 md:absolute md:bottom-full md:left-0 rounded-xl py-2.5 pl-3 pr-5 text-sm font-bold text-white shadow-md transition active:scale-[0.98] ${mauLe.nut}`}
                         >
                             <Icon d="M15 18l-6-6 6-6" className="h-5 w-5" strokeWidth={2.4} />
                             Quay lại giỏ hàng
@@ -128,12 +135,12 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                                 {dong.map(([ten, giaTri, chepDuoc]) => (
                                     <div key={ten} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                                         <dt className="w-24 flex-none text-slate-500 sm:w-28">{ten}</dt>
-                                        <dd className={`min-w-0 flex-1 font-semibold wrap-anywhere sm:truncate ${ten === 'Số tiền' ? 'text-red-600' : ten === 'Nội dung' ? (noel ? 'text-green-700' : 'text-blue-700') : 'text-slate-900'}`}>{giaTri}</dd>
+                                        <dd className={`min-w-0 flex-1 font-semibold wrap-anywhere sm:truncate ${ten === 'Số tiền' ? 'text-red-600' : ten === 'Nội dung' ? mauLe.chu : 'text-slate-900'}`}>{giaTri}</dd>
                                         {chepDuoc && (
                                             <button
                                                 type="button"
                                                 onClick={() => chep(ten, typeof chepDuoc === 'string' ? chepDuoc : giaTri)}
-                                                className={`flex-none rounded-md px-2 py-1 text-xs font-semibold transition ${noel ? 'text-green-700 hover:bg-green-50' : 'text-blue-600 hover:bg-blue-50'}`}
+                                                className={`flex-none rounded-md px-2 py-1 text-xs font-semibold transition ${mauLe.saoChep}`}
                                             >
                                                 {daChep === ten ? 'Đã chép ✓' : 'Chép'}
                                             </button>
@@ -145,7 +152,7 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                                 Giữ đúng nội dung <b>{noiDung}</b> để đơn được xác nhận. Sau khi nhận được tiền, đơn chuyển sang "Đã thanh toán" và bạn tải được mã nguồn.
                             </p>
                             <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
-                                <button type="button" onClick={() => onXong(false)} className={`rounded-xl py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.98] ${noel ? 'bg-green-700 shadow-green-700/30 hover:bg-green-800' : 'bg-[#1a7cf0] shadow-blue-500/30 hover:bg-blue-600'}`}>
+                                <button type="button" onClick={() => onXong(false)} className={`rounded-xl py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.98] ${mauLe.nut}`}>
                                     Tôi đã chuyển khoản
                                 </button>
                                 <button type="button" onClick={onHuy} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">

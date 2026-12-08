@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import bannerKhuyenMai from '../../assets/banner-khuyen-mai.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday.webp';
@@ -13,7 +14,7 @@ const BLACK_FRIDAY = { cuonToi: 'khuyen-mai', suKien: 'black-friday', src: banne
 const DUNG = 3; // giây đứng yên mỗi banner
 const TRUOT = 0.7; // giây trượt lên banner kế
 
-// Máy tính: ảnh phủ kín ô (absolute để ảnh không đẩy cao cột), chiều cao ô do lưới / băng cuộn chia
+// Màn nhỏ: mọi ảnh cùng 1 tỉ lệ cho băng ngang đều nhau. Máy tính: ảnh phủ kín ô (absolute để ảnh không đẩy cao cột), chiều cao ô do lưới / băng cuộn chia
 function DaiAnh({ cuonToi, suKien, src, alt, width, height, onChonSuKien, className = '' }) {
   const cuon = (e) => {
     e.preventDefault();
@@ -25,7 +26,7 @@ function DaiAnh({ cuonToi, suKien, src, alt, width, height, onChonSuKien, classN
     // Link đứng yên để nhận chuột, chỉ khung ảnh bên trong nhích lên: chuột ở sát mép không bị rơi ra ngoài nên không giật
     <a href={`#${cuonToi}`} onClick={cuon} className={`group relative block ${className}`}>
       <span className="relative block overflow-hidden rounded-xl transition-[translate] duration-300 ease-out will-change-[translate] group-hover:-translate-y-1 lg:absolute lg:inset-0">
-        <img src={src} alt={alt} width={width} height={height} decoding="async" className="block h-auto w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
+        <img src={src} alt={alt} width={width} height={height} decoding="async" className="block aspect-2400/640 h-auto w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
       </span>
     </a>
   );
@@ -44,9 +45,45 @@ const taoKhungHinh = (n) => {
   return { vong, css: `${cacMoc.join(' ')} 100%{${viTri(n)}}` };
 };
 
+// Máy tính bảng / điện thoại: băng ngang tự trượt từng banner (máy tính bảng thấy 2, điện thoại thấy 1), vẫn vuốt tay được.
+// Cuối băng có 2 bản sao banner đầu: trượt tới đó thì lặng lẽ nhảy về đầu nên vòng lặp liền mạch
+function BangNgang({ ds, onChonSuKien }) {
+  const khung = useRef(null);
+  const lanCham = useRef(0);
+  const n = ds.length;
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hen = setInterval(() => {
+      const k = khung.current;
+      // Đang ẩn (máy tính) hoặc khách vừa chạm / vuốt thì chưa trượt
+      if (!k?.clientWidth || Date.now() - lanCham.current < DUNG * 1000) return;
+      const buoc = k.children[1].offsetLeft - k.children[0].offsetLeft;
+      let i = Math.round(k.scrollLeft / buoc);
+      if (i >= n) {
+        i -= n;
+        k.scrollTo({ left: i * buoc, behavior: 'instant' });
+      }
+      k.scrollTo({ left: (i + 1) * buoc, behavior: 'smooth' });
+    }, (DUNG + TRUOT) * 1000);
+    return () => clearInterval(hen);
+  }, [n]);
+
+  const cham = () => {
+    lanCham.current = Date.now();
+  };
+  return (
+    <div ref={khung} onTouchStart={cham} onTouchEnd={cham} onWheel={cham} className="relative flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] lg:hidden">
+      {[...ds, ...ds.slice(0, 2)].map((b, i) => (
+        <DaiAnh key={i} {...b} onChonSuKien={onChonSuKien} className="w-full flex-none snap-start sm:w-[calc((100%-1rem)/2)]" />
+      ))}
+    </div>
+  );
+}
+
 // Dải ưu đãi bên phải slider: Siêu sale · Flash Sale · Black Friday + sự kiện admin tạo (chưa kết thúc, không tạm ẩn, có banner).
 // Máy tính: luôn thấy 3 ô; hơn 3 banner thì băng tự cuộn lên từng ô bằng CSS animation, chạy liên tục kể cả khi rê chuột (không dừng, không chạy lại từ đầu).
-// Máy tính bảng / điện thoại: chỉ 3 banner có sẵn như cũ
+// Máy tính bảng / điện thoại: băng ngang tự trượt đủ mọi banner (BangNgang)
 function UuDaiNhanh({ onChonSuKien }) {
   const { mauCoLuotBan } = useDonHang();
   // Flash Sale đang tạm ẩn (admin) thì dải giữa cũng dùng ảnh Siêu sale
@@ -63,14 +100,16 @@ function UuDaiNhanh({ onChonSuKien }) {
 
   return (
     <>
-      {/* Máy tính bảng / điện thoại (và máy tính khi chỉ có 3 banner): lưới 3 ô theo tỉ lệ ảnh như cũ */}
-      <div
-        className={`grid gap-4 sm:grid-cols-[4.19fr_3.24fr_3.19fr] lg:grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1.293fr)_minmax(0,1.313fr)] ${cuon ? 'lg:hidden' : ''}`}
-      >
-        {coSan.map((b, i) => (
-          <DaiAnh key={i} {...b} onChonSuKien={onChonSuKien} />
-        ))}
-      </div>
+      <BangNgang ds={tatCa} onChonSuKien={onChonSuKien} />
+
+      {/* Máy tính khi chỉ có 3 banner: 3 ô đứng yên */}
+      {!cuon && (
+        <div className="hidden gap-4 lg:grid lg:grid-rows-[minmax(0,1fr)_minmax(0,1.293fr)_minmax(0,1.313fr)]">
+          {coSan.map((b, i) => (
+            <DaiAnh key={i} {...b} onChonSuKien={onChonSuKien} />
+          ))}
+        </div>
+      )}
 
       {/* Máy tính, hơn 3 banner: băng dọc tự cuộn lên, mỗi ô cao 1/3 cột (trừ khe) */}
       {cuon && (

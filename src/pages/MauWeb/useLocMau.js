@@ -7,8 +7,9 @@ import { locTheoTuKhoa } from './timKiemMau';
 import { daHetBlackFriday, laBlackFriday, laDacBiet, laFlashSale } from '../../utils/nhanMau';
 import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
 import { docSuKien } from '../../data/suKienKM';
-import { MAU_GIANG_SINH } from '../../data/suKienCoSan';
-import { cheDoNoel, datCheDoNoel, useCheDoNoel } from '../../utils/cheDoNoel';
+import { BAT_TET } from '../../utils/batTet';
+import { MAU_GIANG_SINH, MAU_TET } from '../../data/suKienCoSan';
+import { cheDoLe, datCheDoLe, LE_CUA_UU_DAI, UU_DAI_CUA_LE, UU_DAI_CUA_SU_KIEN, useCheDoLe } from '../../utils/cheDoNoel';
 
 // uuDai: ưu đãi đang chọn, rỗng = Tất cả
 const boLocBanDau = { nganh: '', mau: '', giaToiThieu: 0, giaToiDa: GIA_TOI_DA, uuDai: '' };
@@ -69,6 +70,9 @@ const MAU_CUOI_NGANH = {
 // Ưu đãi trên đường link: ?uudai=..., link cũ ?giang-sinh=1 = ưu đãi Giáng Sinh
 const uuDaiTrenLink = (thamSo) => thamSo.get('uudai') ?? (thamSo.get('giang-sinh') === '1' ? 'giangSinh' : '');
 
+// Ưu đãi ứng với công tắc lễ đang bật ('' = không bật)
+const uuDaiTheoLe = () => UU_DAI_CUA_LE[cheDoLe()] ?? '';
+
 // Hook lọc trang Mẫu website; ?loai= và ?tim= nằm trên URL
 function useLocMau() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -85,9 +89,12 @@ function useLocMau() {
     // giangSinh: mẫu thuộc sự kiện Giáng Sinh (data/suKienCoSan.js), chọn ô này thì cả trang chuyển chế độ Giáng Sinh (KhuLocMau.jsx)
     // Hết sự kiện thì lấy 20 mẫu gốc, để công tắc Noel đang bật không ra trang trống
     const conGiangSinh = mauCoLuotBan.some((m) => m.suKienTuTao?.id === 'sk-giang-sinh');
+    const conTet = mauCoLuotBan.some((m) => m.suKienTuTao?.id === 'sk-tet');
     const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale, ...(daHetBlackFriday() ? {} : { blackFriday: laBlackFriday }), giangSinh: (m) => (conGiangSinh ? m.suKienTuTao?.id === 'sk-giang-sinh' : MAU_GIANG_SINH.includes(m.id)),
+        // tet: mẫu sự kiện Tết, cách làm như Giáng Sinh
+        ...(BAT_TET ? { tet: (m) => (conTet ? m.suKienTuTao?.id === 'sk-tet' : MAU_TET.includes(m.id)) } : {}),
         // Sự kiện có sẵn / admin tạo (vd sk-20-11): ?uudai=<id sự kiện> từ nút "Xem tất cả" ở khu Khuyến mãi trang chủ
-        ...Object.fromEntries(docSuKien().filter((k) => k.id !== 'sk-giang-sinh').map((k) => [k.id, (m) => m.suKienTuTao?.id === k.id])) };
+        ...Object.fromEntries(docSuKien().filter((k) => !UU_DAI_CUA_SU_KIEN[k.id]).map((k) => [k.id, (m) => m.suKienTuTao?.id === k.id])) };
 
     // Quay lại từ trang chi tiết thì lấy lại bộ lọc, sắp xếp đã chọn
     const laQuayLai = useLaQuayLai();
@@ -95,12 +102,12 @@ function useLocMau() {
 
     // ?uudai=dacBiet (vd bấm banner ưu đãi) thì chọn sẵn ưu đãi đó lúc mở trang
     const [boLoc, setBoLoc] = useState(() => {
-        // Quay lại trang: theo công tắc Noel hiện tại (có thể vừa bật / tắt ở trang khác).
+        // Quay lại trang: theo công tắc Noel / Tết hiện tại (có thể vừa bật / tắt ở trang khác).
         // Bộ lọc đã lưu: ưu đãi hết hạn hoặc lĩnh vực không còn (đã gộp / đổi tên) thì bỏ chọn
-        if (daLuu.boLoc) return { ...daLuu.boLoc, uuDai: cheDoNoel() ? 'giangSinh' : daLuu.boLoc.uuDai !== 'giangSinh' && kiemTraUuDai[daLuu.boLoc.uuDai] ? daLuu.boLoc.uuDai : '', nganh: nganhList.some((n) => n.id === daLuu.boLoc.nganh) ? daLuu.boLoc.nganh : '' };
-        // Link không kèm ưu đãi mà đang bật Noel: vào thẳng Giáng Sinh
+        if (daLuu.boLoc) return { ...daLuu.boLoc, uuDai: uuDaiTheoLe() || (!LE_CUA_UU_DAI[daLuu.boLoc.uuDai] && kiemTraUuDai[daLuu.boLoc.uuDai] ? daLuu.boLoc.uuDai : ''), nganh: nganhList.some((n) => n.id === daLuu.boLoc.nganh) ? daLuu.boLoc.nganh : '' };
+        // Link không kèm ưu đãi mà đang bật Noel / Tết: vào thẳng ưu đãi lễ đó
         const uuDai = uuDaiTrenLink(searchParams);
-        return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : cheDoNoel() ? 'giangSinh' : '', nganh: nganhHopLe(searchParams.get('nganh')) };
+        return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : uuDaiTheoLe(), nganh: nganhHopLe(searchParams.get('nganh')) };
     });
     // Đang ở trang này mà bấm link ?uudai= (vd "Săn sale ngay" trên dải chữ chạy): trang không mở lại nên phải tự chọn ưu đãi đó.
     // Theo key vì bấm lại đúng link cũ thì URL không đổi nhưng key đổi
@@ -112,23 +119,24 @@ function useLocMau() {
         if (kiemTraUuDai[uuDaiMoi]) setBoLoc({ ...boLocBanDau, uuDai: uuDaiMoi });
         // ?nganh= (vd bấm ô lĩnh vực ở Trang chủ): chọn sẵn tab lĩnh vực đó
         const nganhMoi = nganhHopLe(searchParams.get('nganh'));
-        if (nganhMoi) setBoLoc({ ...boLocBanDau, nganh: nganhMoi, uuDai: cheDoNoel() ? 'giangSinh' : '' });
+        if (nganhMoi) setBoLoc({ ...boLocBanDau, nganh: nganhMoi, uuDai: uuDaiTheoLe() });
     }
 
     // CÔNG TẮC NOEL (cạnh logo) VÀ ƯU ĐÃI GIÁNG SINH LUÔN ĐI CÙNG NHAU ở trang này:
     //   bật Noel → lọc Giáng Sinh; tắt Noel → bỏ lọc Giáng Sinh
     //   chọn Giáng Sinh → bật Noel; chọn sự kiện khác (Siêu sale, Flash sale, Black Friday...) hoặc bỏ chọn → tắt Noel
-    const noel = useCheDoNoel();
+    //   TẾT y như vậy: công tắc Tết ⇔ ưu đãi Tết
+    const le = useCheDoLe();
     const uuDaiChon = boLoc.uuDai;
     const uuDaiTruoc = useRef(null);
     useEffect(() => {
         const doiUuDai = uuDaiTruoc.current !== uuDaiChon; // người dùng vừa đổi ưu đãi (hoặc mới vào trang): công tắc chạy theo
         uuDaiTruoc.current = uuDaiChon;
-        const bat = cheDoNoel(); // đọc thẳng giá trị mới nhất
-        if (bat === (uuDaiChon === 'giangSinh')) return;
-        if (doiUuDai) datCheDoNoel(!bat);
-        else setBoLoc((b) => ({ ...b, uuDai: bat ? 'giangSinh' : '' }));
-    }, [noel, uuDaiChon]);
+        const leChon = LE_CUA_UU_DAI[uuDaiChon] ?? '';
+        if (cheDoLe() === leChon) return; // đọc thẳng giá trị mới nhất
+        if (doiUuDai) datCheDoLe(leChon);
+        else setBoLoc((b) => ({ ...b, uuDai: uuDaiTheoLe() }));
+    }, [le, uuDaiChon]);
     // Có từ khóa thì xếp "Phù hợp nhất", không thì "Mới nhất"
     // ?sapxep=ban-chay (vd link "Bán chạy" ở Danh mục chính, Trang chủ) thì chọn sẵn cách sắp xếp đó
     const sapXepUrl = searchParams.get('sapxep');
@@ -151,11 +159,11 @@ function useLocMau() {
         luuDanhSach({ boLoc, sapXep, trang });
     }, [boLoc, sapXep, trang]);
     const [moBoLoc, setMoBoLoc] = useState(false); // điện thoại: mở / đóng cột lọc
-    // Vừa vào Giáng Sinh: cột lọc đang mở trên điện thoại cũng thu lại (máy tính: KhuLocMau.jsx)
+    // Vừa vào Giáng Sinh / Tết: cột lọc đang mở trên điện thoại cũng thu lại (máy tính: KhuLocMau.jsx)
     const [uuDaiCu, setUuDaiCu] = useState(uuDaiChon);
     if (uuDaiChon !== uuDaiCu) {
         setUuDaiCu(uuDaiChon);
-        if (uuDaiChon === 'giangSinh') setMoBoLoc(false);
+        if (LE_CUA_UU_DAI[uuDaiChon]) setMoBoLoc(false);
     }
 
     const doiThamSo = (khoa, giaTri) => {

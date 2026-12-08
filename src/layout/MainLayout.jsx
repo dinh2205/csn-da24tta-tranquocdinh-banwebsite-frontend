@@ -10,16 +10,16 @@ import KhungChat from '../components/chung/KhungChat'
 // Thiệp quà (~57 kB) chỉ hiện khi có quà → tải sau, không làm nặng file JS đầu
 const ThiepQua = lazy(() => import('../components/chung/ThiepQua'))
 import TuyetRoi from '../components/giangsinh/TuyetRoi'
-import { useCheDoNoel } from '../utils/cheDoNoel'
+import { useCheDoLe } from '../utils/cheDoNoel'
 
 function MainLayout() {
-  // Bật chế độ Noel (công tắc cạnh logo): tuyết rơi ở mọi trang
-  const noel = useCheDoNoel()
+  // Bật chế độ Noel / Tết (công tắc cạnh logo): tuyết hoặc cánh hoa rơi ở mọi trang
+  const le = useCheDoLe()
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
       {/* Đặt trước nội dung trang để chạy trước */}
       <CuonTrang />
-      {noel && <TuyetRoi chung />}
+      {le && <TuyetRoi chung />}
       {/* Dải thông báo sự kiện, nằm trên thanh menu (cuộn trang thì trôi đi, menu vẫn dính trên cùng) */}
       <DaiThongBao />
       <Header />

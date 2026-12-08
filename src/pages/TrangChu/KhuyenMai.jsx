@@ -4,6 +4,7 @@ import bannerKhuyenMai from '../../assets/banner-khuyen-mai.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
 import TheMau from '../../components/sanpham/TheMau';
 import { chaoGiangSinh } from '../../utils/amThanhGiangSinh';
+import { LE_CUA_UU_DAI, UU_DAI_CUA_SU_KIEN } from '../../utils/cheDoNoel';
 import { useDonHang } from '../../context/DonHangContext';
 import { chuTren, docSuaGoc, moc, nenKhoi, useSuKienKM } from '../../data/suKienKM';
 import { laBlackFriday, laDacBiet, soSanhBanChay, thoiGianBlackFriday, thoiGianSieuSale } from '../../utils/nhanMau';
@@ -73,8 +74,8 @@ const tuSuKienTuTao = (k) => {
         batDau,
         het: ketThuc,
         locMau: (m) => (k.dsMau ?? []).includes(m.id),
-        // "Xem tất cả" → trang Mẫu website lọc sẵn sự kiện này (Giáng Sinh bật luôn chế độ Giáng Sinh)
-        link: k.id === 'sk-giang-sinh' ? '/mau-website?uudai=giangSinh' : `/mau-website?uudai=${k.id}`,
+        // "Xem tất cả" → trang Mẫu website lọc sẵn sự kiện này (Giáng Sinh / Tết bật luôn chế độ lễ đó)
+        link: `/mau-website?uudai=${UU_DAI_CUA_SU_KIEN[k.id] ?? k.id}`,
         tuTao: true,
         mau: { khung: '', tabChon: '', oSo: '', nut: '' },
         kieu: { khung: { background: nenKhoi(k.mauNen) }, chon, nut: chon },
@@ -150,7 +151,7 @@ function KhuyenMai({ chon, onChon }) {
                     <div className="mx-auto max-w-trang px-trang">
                     <div className="flex flex-col items-center gap-3 px-4 py-6 sm:px-6 lg:flex-row lg:justify-between">
                         <h2 className="sr-only">Sự kiện khuyến mãi</h2>
-                        <div role="group" aria-label="Chọn sự kiện" className="flex rounded-full bg-black/25 p-1">
+                        <div role="group" aria-label="Chọn sự kiện" className="flex flex-wrap justify-center rounded-3xl bg-black/25 p-1 lg:flex-nowrap lg:rounded-full">
                             {dsConHan.map((s) => (
                                 <button
                                     key={s.id}
@@ -160,7 +161,7 @@ function KhuyenMai({ chon, onChon }) {
                                     }}
                                     aria-pressed={s.id === suKien.id}
                                     style={s.id === suKien.id ? s.kieu?.chon : undefined}
-                                    className={`whitespace-nowrap rounded-full px-4 py-1.5 text-base font-extrabold uppercase tracking-wide transition sm:px-6 sm:py-2 sm:text-xl ${
+                                    className={`whitespace-nowrap rounded-full px-4 py-1.5 text-base font-extrabold uppercase tracking-wide transition sm:py-2 2xl:px-6 2xl:text-xl ${
                                         s.id === suKien.id ? `${s.mau.tabChon}` : 'text-white hover:bg-white/15'
                                     }`}
                                 >
@@ -198,7 +199,7 @@ function KhuyenMai({ chon, onChon }) {
                     <div className="mt-8 text-center">
                         <Link
                             to={suKien.link ?? '/mau-website'}
-                            onClick={() => suKien.id === 'sk-giang-sinh' && chaoGiangSinh()}
+                            onClick={() => UU_DAI_CUA_SU_KIEN[suKien.id] && chaoGiangSinh(LE_CUA_UU_DAI[UU_DAI_CUA_SU_KIEN[suKien.id]])}
                             style={suKien.kieu?.nut}
                             className={`inline-flex items-center gap-2 rounded-xl px-10 py-3 font-bold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${suKien.tuTao ? 'hover:brightness-110' : `bg-gradient-to-r ${suKien.mau.nut}`}`}
                         >

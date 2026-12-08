@@ -9,6 +9,9 @@ import { chuTren } from '../../data/suKienKM';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laDacBiet, laFlashSale, laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
 import TrangTriTheGiangSinh from '../giangsinh/TrangTriTheGiangSinh';
+import NhanTet from '../tet/NhanTet';
+import TrangTriTheTet from '../tet/TrangTriTheTet';
+import { leCuaMau } from '../../utils/cheDoNoel';
 
 // Nhãn sự kiện góc phải ảnh: dáng mảng cọ hơi xéo, chữ kiểu banner, cùng 1 cỡ ở mọi thẻ; mau: màu nền + bóng chữ của từng sự kiện
 function NhanSuKien({ mau, children }) {
@@ -64,7 +67,9 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
   const sangMau = dacBiet || (coMauSK && !skToi);
   const coNhanSK = !!sk;
   // Mẫu sự kiện Giáng Sinh: thân thẻ đỏ nhung + góc thông xanh viền vàng + kẹo gậy (TrangTriTheGiangSinh, index.css .than-giang-sinh)
-  const giangSinh = sk?.id === 'sk-giang-sinh';
+  // Mẫu sự kiện Tết: cùng khung thẻ, đỏ – vàng + hoa mai (thêm lớp the-tet / than-tet)
+  const le = leCuaMau(mau);
+  const tet = le === 'tet';
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const { user } = useTaiKhoan();
@@ -89,7 +94,7 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
 
   return (
     <article
-      className={`the-mau ${giangSinh ? 'the-gs' : ''} group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
+      className={`the-mau ${le ? 'the-gs' : ''} ${tet ? 'the-tet' : ''} group flex h-full flex-col overflow-hidden rounded-md bg-white transition hover:-translate-y-1 ${
  dacBiet ? ' ' : blackFriday ? ' ' : flash ? ' ' : ''
  }`}
     >
@@ -133,8 +138,11 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           )}
 
           {/* Sự kiện tự tạo: logo nhãn admin tải lên, chưa có logo thì ghi tên sự kiện trên nền màu nhấn */}
+          {/* Mẫu Tết: nhãn đầu dê + chữ; admin tải ảnh nhãn khác lên thì dùng ảnh đó */}
           {sk &&
-            (sk.anhNhan ? (
+            (tet && !/^data:image\/(?!svg)/.test(sk.anhNhan) ? (
+              <NhanTet />
+            ) : sk.anhNhan ? (
               <img src={sk.anhNhan} alt={sk.ten} className="pointer-events-none absolute right-2 top-2 h-10 w-auto max-w-[45%] object-contain @max-[15.5rem]:h-8" />
             ) : (
               <span className="absolute right-0 top-3 rounded-l-md px-3 py-1 text-sm font-black uppercase italic tracking-tight" style={{ background: sk.mauNhan, color: chuTren(sk.mauNhan) }}>
@@ -175,8 +183,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
         </div>
       </div>
       {/* Mẫu Siêu sale: thân thẻ nền xanh ngọc */}
-      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${giangSinh ? 'than-giang-sinh' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'bg-gradient-to-br from-cyan-300 to-cyan-400' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
-        {giangSinh && <TrangTriTheGiangSinh />}
+      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${le ? 'than-giang-sinh' : ''} ${tet ? 'than-tet' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'bg-gradient-to-br from-cyan-300 to-cyan-400' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
+        {le && (tet ? <TrangTriTheTet /> : <TrangTriTheGiangSinh />)}
         {/* Tên mẫu + nút trái tim (yêu thích) */}
         <div className="flex items-start justify-between gap-2">
           <h3 className={`line-clamp-2 font-bold ${nho ? 'text-sm leading-snug' : 'min-h-[2lh]'} ${sangMau ? 'text-[#0b1f4d]' : nenToi ? 'text-white' : 'text-slate-900'}`}>
@@ -199,8 +207,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           </button>
         </div>
 
-        {/* Giá bán + giá gốc gạch ngang, sao đánh giá bên phải */}
-        <div className={`mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ${nho ? 'pt-2' : 'pt-3'}`}>
+        {/* Giá bán + giá gốc gạch ngang, sao đánh giá bên phải (thẻ Tết: sao nằm dưới giá vì góc phải có hình bánh trái) */}
+        <div className={`mt-auto flex gap-x-3 gap-y-1 ${tet ? 'flex-col items-start' : 'flex-wrap items-center justify-between'} ${nho ? 'pt-2' : 'pt-3'}`}>
           <p className={`flex flex-wrap items-center ${nho ? 'gap-x-1.5' : 'gap-x-2'}`}>
             <span
               className={`whitespace-nowrap font-bold text-red-600 ${nho ? 'text-base' : 'text-lg'} ${sangMau || nenToi ? `rounded-lg bg-white py-0.5 font-extrabold ${nho ? 'px-1.5' : 'px-2.5'}` : ''}`}
@@ -213,8 +221,9 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
               </span>
             )}
           </p>
+          {tet && !danhGia.luot && <span className="h-5" aria-hidden="true" />}
           {danhGia.luot > 0 && (
-            <p className={`flex items-center gap-1 ${nho ? 'text-xs' : 'text-sm'} ${sangMau ? 'text-[#0b1f4d]/70' : nenToi ? 'text-white/70' : 'text-slate-500'}`}>
+            <p className={`flex items-center gap-1 ${tet ? 'h-5' : ''} ${nho ? 'text-xs' : 'text-sm'} ${sangMau ? 'text-[#0b1f4d]/70' : nenToi ? 'text-white/70' : 'text-slate-500'}`}>
               <svg viewBox="0 0 24 24" className="h-4 w-4 text-amber-400" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z" />
               </svg>

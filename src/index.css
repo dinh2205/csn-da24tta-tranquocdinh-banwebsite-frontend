@@ -1065,3 +1065,85 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 /* Nút ở đáy menu quản trị: bấm chuột không hiện khung viền, chỉ hiện khi dùng bàn phím */
 aside.thanh-ben .day-menu button { outline: none !important; border: 0 !important; box-shadow: none !important; }
 aside.thanh-ben .day-menu button:focus-visible { box-shadow: 0 0 0 2px #ffffff !important; }
+
+/* ===== CHẾ ĐỘ TẾT ĐINH MÙI =====
+   Dùng lại toàn bộ khung của chế độ Giáng Sinh (.giang-sinh, .dau-giang-sinh, .the-gs...), các lớp *-tet dưới đây chỉ đổi màu:
+   đỏ son + vàng, hoa mai thay cây thông; không viền vàng, không dải sọc ở mép trên */
+:root {
+  --hoa-mai: url('./assets/tet/bong-mai.svg');
+}
+/* Cánh hoa rơi (TuyetRoi.jsx), lồng đèn đung đưa nhẹ */
+.canh-roi { text-shadow: none; }
+.den-long { transform-origin: 50% 0; animation: den-long 3.6s ease-in-out infinite alternate; }
+@keyframes den-long { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .den-long { animation: none; } }
+
+/* Trang Mẫu website */
+.trang-tet.trang-tet { background: linear-gradient(180deg, #fffaf0, #fff3dc) !important; }
+.trang-tet .thanh-ket-qua.thanh-ket-qua, .trang-tet .thanh-ket-qua.thanh-ket-qua::before { background: linear-gradient(90deg, #8f0a10, #b3121a 50%, #8f0a10) !important; border-color: #8f0a10 !important; box-shadow: none; }
+@media (min-width: 1024px) { .trang-tet .thanh-ket-qua.thanh-ket-qua { background: transparent !important; border-color: transparent !important; } }
+/* Thẻ mẫu */
+.the-mau.the-gs.the-tet { background: #fff !important; box-shadow: 0 10px 24px -12px rgb(13 51 25 / 0.55); }
+.the-mau.the-gs.the-tet:hover { box-shadow: 0 14px 30px -12px rgb(13 51 25 / 0.7); }
+.than-giang-sinh.than-tet { background: linear-gradient(135deg, #2a6b3c, #1d5530) !important; }
+.than-giang-sinh.than-tet :is(h1, h3, h3 a) { color: #fff !important; }
+.than-giang-sinh.than-tet .line-through { color: rgb(255 255 255 / 0.85) !important; }
+.the-mau.the-gs.the-tet::before { display: none; }
+.the-tet .than-tet { padding-bottom: 0.75rem !important; }
+/* Hình bánh trái đặt trước mâm tròn đỏ (nền thẻ xanh vỏ dưa, mâm đỏ như ruột dưa); cỡ tính theo em, thẻ hẹp thì nhỏ lại cho khỏi đè giá */
+.than-tet .tt-gs { container-type: inline-size; }
+.than-tet .hinh-tet { position: absolute; right: 0.4em; bottom: 0.35em; width: 5.2em; font-size: 1rem; }
+.than-tet .hinh-tet::before { content: ''; position: absolute; right: -0.55em; bottom: -0.75em; width: 4.9em; height: 4.9em; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #d8242b, #a30d14); }
+.than-tet .hinh-tet img { position: relative; width: 100%; filter: drop-shadow(0 2px 2px rgb(60 0 0 / 0.35)); }
+@container (min-width: 21rem) { .the-tet .hinh-tet { font-size: 1.3rem; } }
+@container (max-width: 19rem) { .the-tet .hinh-tet { font-size: 0.8rem; } }
+.than-giang-sinh.than-tet span.rounded-lg.bg-white { background: #fff !important; color: #b3121a !important; }
+
+/* Đầu trang */
+.dau-tet.dau-tet #thanh-menu { background: linear-gradient(180deg, #c4161d, #a30d14) !important; box-shadow: 0 8px 14px -6px rgb(0 0 0 / 0.4) !important; }
+/* Máy tính: cụm hoa mai ở mép phải thanh menu */
+.dau-tet.dau-tet #thanh-menu::after { display: none; }
+@media (min-width: 1024px) { .dau-tet.dau-tet #thanh-menu::after { display: block; inset: 0 0 0 auto; width: 9rem; height: auto; background: var(--hoa-mai) right -0.6rem bottom -0.9rem / 3.6rem no-repeat, var(--hoa-mai) right 2.9rem top 0.3rem / 1.9rem no-repeat, var(--hoa-mai) right 5rem bottom 0.35rem / 1.3rem no-repeat, var(--hoa-mai) right 0.5rem top -0.35rem / 1.3rem no-repeat; } }
+/* Mục menu: rê chuột hoặc đang xem thì thành thẻ sáng chữ đỏ; mục đang xem đính thêm bông mai */
+.dau-tet.dau-tet #thanh-menu a[data-chu] { margin: 0 -0.6rem; padding: 0.3rem 0.6rem; border-radius: 0.6rem; border: 0; position: relative; color: #fff !important; transition: background-color 0.15s, color 0.15s; }
+@media (min-width: 1024px) { .dau-tet.dau-tet #thanh-menu a[data-chu] { margin: 0 -1rem; padding: 0.3rem 1rem; } }
+.dau-tet.dau-tet #thanh-menu a[data-chu]:is(:hover, :focus-visible) { background: #fff; color: #b3121a !important; outline: none; }
+.dau-tet.dau-tet #thanh-menu a[data-chu][aria-current="page"] { background: #fff3b0; color: #8f0a10 !important; }
+.dau-tet.dau-tet #thanh-menu a[data-chu][aria-current="page"]::before { content: ''; position: absolute; left: -0.55rem; top: -0.5rem; width: 1.45rem; height: 1.45rem; background: var(--hoa-mai) center / contain no-repeat; }
+.dau-tet.dau-tet header a[href="/"]::after { content: ''; width: 1.35rem; height: 1.35rem; background: var(--hoa-mai) center / contain no-repeat; }
+/* Nút Danh mục + khung xổ: trắng, chữ sậm cho dịu mắt, dễ đọc */
+.dau-tet.dau-tet #thanh-menu button[class*="from-[#1a8cf0]"] { background: #fff !important; color: #8f0a10 !important; box-shadow: none !important; }
+.dau-tet.dau-tet #thanh-menu button[class*="from-[#1a8cf0]"]:focus-visible { outline: 2px solid rgb(255 255 255 / 0.6); outline-offset: 2px; }
+.dau-tet.dau-tet header [role="search"] button[type="submit"] { background: #b3121a !important; }
+.dau-tet.dau-tet header [role="search"]::before { content: ''; width: 1.3rem; height: 1.3rem; background: var(--hoa-mai) center / contain no-repeat; }
+.dau-tet.dau-tet header [role="search"] input, .dau-tet.dau-tet header .khung-goi-y { background: #fffdf7 !important; box-shadow: 0 6px 18px -6px rgb(60 0 0 / 0.4) !important; }
+.dau-tet.dau-tet header [role="search"] input:is(:hover, :focus) { --tw-ring-color: transparent !important; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.3) !important; }
+.dau-tet.dau-tet header .khung-goi-y :is(.text-blue-700, .text-cyan-700, .text-blue-600) { color: #b3121a !important; }
+.dau-tet.dau-tet header .khung-goi-y [class*="bg-slate-100"], .dau-tet.dau-tet header .khung-goi-y [class*="bg-cyan-"]:not([class*="bg-cyan-50"]) { background-color: #ffefc4 !important; color: #7d070c !important; }
+.dau-tet.dau-tet .menu-danh-muc { background: #fff !important; border-top: 0; border-radius: 0 0 0.75rem 0.75rem; }
+.dau-tet.dau-tet .menu-danh-muc a { color: #1f2937 !important; }
+.dau-tet.dau-tet .menu-danh-muc a svg { color: #b3121a; }
+.dau-tet.dau-tet #thanh-menu .menu-danh-muc a:hover { background: #fdf0ee !important; color: #b3121a !important; }
+
+/* Trang chi tiết mẫu */
+.ct-giang-sinh.than-tet { box-shadow: 0 14px 30px -14px rgb(13 51 25 / 0.6); padding-bottom: 6.5rem !important; }
+.ct-giang-sinh.than-tet .hinh-tet { font-size: 1.4rem; }
+.ct-giang-sinh.than-tet p:not([class*="bg-"]):not(.line-through):not(.text-red-600) { color: #f3faf0 !important; }
+.ct-giang-sinh.than-tet p.text-red-600 { background: #fff; color: #b3121a !important; }
+.ct-giang-sinh.than-tet span.bg-red-500 { background: #b3121a !important; color: #fff !important; }
+.ct-giang-sinh.than-tet p.nhan-tet { background: #b3121a; color: #fff !important; --tw-ring-color: transparent; }
+.trang-tet.ct-trang-giang-sinh h2 { color: #8f0a10; }
+.trang-tet.ct-trang-giang-sinh aside a.border-blue-600, .trang-tet.ct-trang-giang-sinh aside a.border-blue-600:hover { background: linear-gradient(180deg, #fff6b0, #ffe766) !important; border-color: transparent !important; color: #7d070c !important; }
+.trang-tet .khung-xem-truoc.khung-xem-truoc { background: linear-gradient(135deg, #b3121a, #7d070c) border-box !important; }
+.trang-tet .khung-xem-truoc.khung-xem-truoc .overflow-y-auto { scrollbar-width: thin; scrollbar-color: #e8a9a5 #8f0a10; background: #8f0a10; }
+.trang-tet .khung-xem-truoc.khung-xem-truoc > div { border: 0 !important; background: #8f0a10 !important; box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.6) !important; }
+.trang-tet .khung-xem-truoc.khung-xem-truoc > div > div:first-child { background: linear-gradient(90deg, #8f0a10, #b3121a) !important; border-color: #8f0a10 !important; }
+.trang-tet .khung-xem-truoc.khung-xem-truoc::before, .trang-tet .khung-xem-truoc.khung-xem-truoc::after { content: ''; width: 5rem; height: 3.2rem; background: var(--hoa-mai) 0 0 / 3rem no-repeat, var(--hoa-mai) 2.7rem 1.2rem / 1.9rem no-repeat; }
+.trang-tet .khung-xem-truoc.khung-xem-truoc::after { rotate: 180deg; }
+.trang-tet .the-trang-mau.the-trang-mau { border-color: #f1d9d2 !important; }
+.trang-tet .the-trang-mau.the-trang-mau::before { display: none; }
+
+/* Giỏ hàng, hoàn tất đơn */
+/* Ảnh nền phóng rộng hơn màn hình để cành mai lùi sang phải, không đè chữ các bước thanh toán */
+.gio-giang-sinh.gio-tet { background: #8f0a10 url('./assets/tet/nen-tet.svg') 0 0 / auto max(100%, 78vw) no-repeat !important; }
+.gio-tet.gio-tet .grid.lg\:grid-cols-3 > *::before, .gio-tet.gio-tet .tc-hien::before { display: none; }

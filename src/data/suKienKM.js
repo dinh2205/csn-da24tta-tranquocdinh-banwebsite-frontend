@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { doc, ghi } from '../utils/luuTru';
 import { useDongBo } from '../utils/useDongBo';
 import { SU_KIEN_CO_SAN } from './suKienCoSan';
+import { BAT_TET } from '../utils/batTet';
 
 // Sự kiện khuyến mãi admin TỰ TẠO theo chủ đề (vd 20/11, Tết, Noel) ở trang /admin/khuyen-mai.
 // Hiện thành 1 tab trong khối Khuyến mãi ở Trang chủ (banner, màu nền, màu nhấn, đếm ngược, các mẫu áp dụng)
@@ -29,7 +30,7 @@ export const docSuKien = () => {
     const ds = Array.isArray(daLuu) ? daLuu : [];
     const daXoa = docDaXoa();
     const coSan = SU_KIEN_CO_SAN.filter((s) => !daXoa.includes(s.id) && !ds.some((x) => x.id === s.id));
-    return [...coSan, ...ds];
+    return [...coSan, ...ds].filter((s) => BAT_TET || s.id !== 'sk-tet');
 };
 // Trả về false khi không lưu được (thường do ảnh banner quá nặng, hết dung lượng trình duyệt)
 export const luuSuKien = (ds) => {

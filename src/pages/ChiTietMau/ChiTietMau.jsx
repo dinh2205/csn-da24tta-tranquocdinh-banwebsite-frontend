@@ -16,7 +16,7 @@ import MauLienQuan from './MauLienQuan';
 import { docDanhSach } from '../MauWeb/nhoDanhSach';
 import { ghiLuotXem } from '../../utils/flashSale';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
-import { useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
+import { leCuaMau, useCheDoLe, useDauLe } from '../../utils/cheDoNoel';
 import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 
 // Vào từ trang khác (vd giỏ hàng) thì link gửi kèm state.quayVe = { to, ten }: nút quay về đúng trang đó.
@@ -47,9 +47,10 @@ function ChiTietMau() {
     // Mẫu đang giảm giá trong sự kiện Giáng Sinh: cả trang theo phong cách Giáng Sinh như trang Mẫu website
     // (tuyết rơi, nền kem chấm đỏ xanh, đầu trang xanh thông + sọc kẹo gậy, thẻ giá đỏ nhung, nút đỏ)
     // Chỉ khi công tắc Noel (cạnh logo) đang BẬT: tắt công tắc thì trang về giao diện thường (giá ưu đãi Giáng Sinh vẫn giữ)
-    const noel = useCheDoNoel();
-    const giangSinh = noel && mau?.suKienTuTao?.id === 'sk-giang-sinh' && !mau.suKienTuTao.sapDienRa;
-    useDauGiangSinh(giangSinh);
+    // Tết tương tự: mẫu sự kiện Tết + công tắc Tết đang bật (lớp trang-tet đổi sang đỏ – vàng)
+    const cheDo = useCheDoLe();
+    const le = cheDo && leCuaMau(mau) === cheDo && !mau.suKienTuTao.sapDienRa ? cheDo : '';
+    useDauLe(le);
 
     // Mở mẫu khác thì cuộn lên đầu và tính 1 lượt xem (mỗi mẫu 1 lần / phiên, xem utils/flashSale.js)
     useEffect(() => {
@@ -70,9 +71,9 @@ function ChiTietMau() {
 
     return (
         // pb-28: chừa chỗ thanh mua ở đáy (điện thoại)
-        <div className={giangSinh ? 'giang-sinh ct-trang-giang-sinh' : ''}>
-        {giangSinh && <TuyetRoi />}
-        {giangSinh && <NutNhacGiangSinh />}
+        <div className={le ? `giang-sinh ct-trang-giang-sinh ${le === 'tet' ? 'trang-tet' : ''}` : ''}>
+        {le && <TuyetRoi />}
+        {le && <NutNhacGiangSinh />}
         <div className="mx-auto max-w-trang px-4 pb-16 pt-8 sm:px-6">
             <NutQuayLai />
 

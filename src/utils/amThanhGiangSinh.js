@@ -1,5 +1,6 @@
 import fileNhac from '../assets/am-thanh/nhac-giang-sinh.mp3';
-import { cheDoNoel } from './cheDoNoel';
+import fileNhacTet from '../assets/am-thanh/nhac-tet.mp3';
+import { cheDoLe } from './cheDoNoel';
 // ÂM THANH GIÁNG SINH: tự tạo bằng Web Audio (không dùng file ghi âm nên không lo bản quyền).
 //   hoHoHo()      : tiếng cười "Hô hô hô" trầm của ông già Noel (giọng tổng hợp: âm "o" + hơi thở "h")
 //   nhacGiangSinh(): "Jingle Bells" (1857, đã hết bản quyền): hộp nhạc + bè trầm + chuông nhỏ, lặp liên tục
@@ -191,16 +192,22 @@ export const datTatTieng = (tat) => {
 
 // Lời chào Giáng Sinh: phát Jingle Bells (lặp). Đang tắt tiếng thì không phát
 // NHẠC CHÍNH: file Jingle Bells bạn tải lên (assets/am-thanh/nhac-giang-sinh.mp3), phát lặp, tăng dần âm lượng khi bắt đầu
+// Chế độ Tết dùng chung bộ phát này, đổi sang nhac-tet.mp3 (bản nhạc xuân tự soạn: đàn tranh + sáo). Muốn đổi bài: thay file cùng tên
+const BAI_CUA_LE = { noel: fileNhac, tet: fileNhacTet };
 let baiHat = null;
+let leDangPhat = '';
 let henTang = null;
 let henDung = null;
-export const chaoGiangSinh = () => {
+export const chaoGiangSinh = (le = cheDoLe() || 'noel') => {
     clearTimeout(henDung);
     if (daTatTieng()) return dungAmThanh;
     clearInterval(henTang);
-    if (!baiHat) {
-        baiHat = new Audio(fileNhac);
+    // Chuyển Noel ↔ Tết: dừng bài cũ, phát bài mới
+    if (!baiHat || leDangPhat !== le) {
+        baiHat?.pause();
+        baiHat = new Audio(BAI_CUA_LE[le]);
         baiHat.loop = true;
+        leDangPhat = le;
     }
     // đang phát rồi (chuyển qua lại giữa các trang Giáng Sinh, hoặc đang nhỏ dần thì quay lại): không phát lại từ đầu, chỉ to dần lại
     if (baiHat.paused) {
@@ -217,8 +224,8 @@ export const chaoGiangSinh = () => {
 // Rời 1 trang Giáng Sinh: chờ 0,5 s (sang ngay trang Giáng Sinh khác thì hủy, nhạc chạy liền mạch)
 // Rời hẳn sự kiện: nhạc NHỎ DẦN trong khoảng 3 giây rồi mới tắt (không ngắt đột ngột)
 export const roiGiangSinh = () => {
-    // chế độ Noel chung đang bật: nhạc theo khắp các trang, rời trang không tắt
-    if (cheDoNoel()) return;
+    // chế độ lễ chung (Noel / Tết) đang bật: nhạc theo khắp các trang, rời trang không tắt
+    if (cheDoLe()) return;
     clearTimeout(henDung);
     henDung = setTimeout(() => {
         if (!baiHat || baiHat.paused) return dungAmThanh();

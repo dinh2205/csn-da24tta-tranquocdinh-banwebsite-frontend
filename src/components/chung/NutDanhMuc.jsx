@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { loaiList } from '../../data/danhmuc';
+import { cheDoLe, UU_DAI_CUA_LE } from '../../utils/cheDoNoel';
 
 // Icon từng loại mẫu trong khung xổ
 const ICON_MAC_DINH = 'M4 5h16v14H4zM4 9h16';
@@ -37,7 +38,7 @@ function NutDanhMuc() {
         onClick={() => setMo(!mo)}
         aria-expanded={mo}
         aria-haspopup="menu"
-        className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1a8cf0] to-[#0b5fd6] py-1 pl-1 pr-4 text-[15px] font-bold text-white shadow-md shadow-black/25 transition duration-200 hover:-translate-y-px hover:from-[#2a9df4] hover:to-[#0f6fe6] hover:shadow-[0_4px_16px_rgba(56,189,248,0.5)]"
+        className="flex items-center gap-2.5 rounded-full lg:whitespace-nowrap bg-gradient-to-r from-[#1a8cf0] to-[#0b5fd6] py-1 pl-1 pr-4 text-[15px] font-bold text-white shadow-md shadow-black/25 transition duration-200 hover:-translate-y-px hover:from-[#2a9df4] hover:to-[#0f6fe6] hover:shadow-[0_4px_16px_rgba(56,189,248,0.5)]"
       >
         {/* Icon trong ô tròn sáng */}
         <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-white/20">
@@ -60,8 +61,8 @@ function NutDanhMuc() {
           {loaiList.map((l) => (
             <Link
               key={l.id}
-              // Đang chế độ Giáng Sinh: giữ nguyên chế độ (kèm ?uudai=giangSinh), chỉ lọc thêm loại mẫu
-              to={`/mau-website?loai=${l.id}${typeof document !== 'undefined' && document.body.classList.contains('dau-giang-sinh') ? '&uudai=giangSinh' : ''}`}
+              // Đang chế độ Noel / Tết: giữ nguyên chế độ (kèm ?uudai=), chỉ lọc thêm loại mẫu
+              to={`/mau-website?loai=${l.id}${cheDoLe() ? `&uudai=${UU_DAI_CUA_LE[cheDoLe()]}` : ''}`}
               role="menuitem"
               onClick={() => {
                 setMo(false);

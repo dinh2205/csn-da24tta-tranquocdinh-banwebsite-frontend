@@ -8,7 +8,8 @@ import { taoThongSo } from '../../data/chiTietMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laKhuyenMai, phanTramGiam } from '../../utils/nhanMau';
 import TrangTriTheGiangSinh from '../../components/giangsinh/TrangTriTheGiangSinh';
-import { useCheDoNoel } from '../../utils/cheDoNoel';
+import TrangTriTheTet from '../../components/tet/TrangTriTheTet';
+import { leCuaMau, useCheDoLe } from '../../utils/cheDoNoel';
 
 function TraiTim({ dac }) {
     return (
@@ -37,19 +38,20 @@ function ThongTinMua({ mau }) {
 
     const tenLoai = loaiList.find((l) => l.id === mau.loai)?.ten;
     const coDemo = mau.demo && mau.demo !== '#';
-    // Mẫu đang ở sự kiện Giáng Sinh: luôn ghi nhãn ưu đãi; thẻ đỏ nhung + trang trí chỉ khi công tắc Noel đang bật
-    const suKienGS = mau.suKienTuTao?.id === 'sk-giang-sinh' && !mau.suKienTuTao.sapDienRa;
-    const noel = useCheDoNoel();
-    const giangSinh = suKienGS && noel;
+    // Mẫu đang ở sự kiện Giáng Sinh / Tết: luôn ghi nhãn ưu đãi; thẻ đỏ + trang trí chỉ khi công tắc của lễ đó đang bật
+    const suKienLe = mau.suKienTuTao?.sapDienRa ? '' : leCuaMau(mau);
+    const cheDo = useCheDoLe();
+    const le = suKienLe && suKienLe === cheDo ? cheDo : '';
+    const tet = le === 'tet';
 
     return (
         <aside className="lg:self-start">
             {/* Tên + giá. Mẫu sự kiện Giáng Sinh: cả khối thành thẻ đỏ nhung có góc thông + kẹo gậy (cùng kiểu thẻ ở trang Mẫu website) */}
-            <div className={giangSinh ? 'than-giang-sinh ct-giang-sinh rounded-2xl p-5 shadow-[0_0_0_2px_#dc2626,0_14px_30px_-12px_rgb(127_29_29/0.55)]' : ''}>
-                {giangSinh && <TrangTriTheGiangSinh />}
-                {suKienGS && (
-                    <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#15803d] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white ring-2 ring-white/60">
-                        🎄 Ưu đãi Giáng Sinh · đến 26/12
+            <div className={le ? `than-giang-sinh ct-giang-sinh ${tet ? 'than-tet' : ''} rounded-2xl p-5 shadow-[0_0_0_2px_#dc2626,0_14px_30px_-12px_rgb(127_29_29/0.55)]` : ''}>
+                {le && (tet ? <TrangTriTheTet /> : <TrangTriTheGiangSinh />)}
+                {suKienLe && (
+                    <p className={`mb-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider ring-2 ring-white/60 ${suKienLe === 'tet' ? 'nhan-tet bg-[#fff07a] text-[#8f0a10]' : 'bg-[#15803d] text-white'}`}>
+                        {suKienLe === 'tet' ? 'Ưu đãi Tết Đinh Mùi · đến 14/02' : '🎄 Ưu đãi Giáng Sinh · đến 26/12'}
                     </p>
                 )}
                 <div>

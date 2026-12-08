@@ -1,13 +1,15 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import DayThong from '../../components/giangsinh/DayThong';
+import DayMai from '../../components/tet/DayMai';
+import { LE_CUA_UU_DAI } from '../../utils/cheDoNoel';
 import { docSuKien } from '../../data/suKienKM';
 import TheMau from '../../components/sanpham/TheMau';
 import { sapXepList } from '../../data/danhmuc';
 import { MAU_CHON, MAU_THANH, MAU_THANH_UU_DAI } from './bannerDanhMuc';
 
 // Tên ưu đãi hiện trên nhãn ở thanh kết quả (bấm ✕ để bỏ lọc ưu đãi)
-const TEN_CO_DINH = { dacBiet: 'Siêu sale -50%', flashSale: 'Flash sale', blackFriday: 'Black Friday', giangSinh: 'Giáng Sinh' };
+const TEN_CO_DINH = { dacBiet: 'Siêu sale -50%', flashSale: 'Flash sale', blackFriday: 'Black Friday', giangSinh: 'Giáng Sinh', tet: 'Tết Đinh Mùi' };
 // Sự kiện tự tạo (id sk-...): lấy tên sự kiện
 const tenUuDai = (id) => TEN_CO_DINH[id] ?? docSuKien().find((k) => k.id === id)?.ten;
 
@@ -27,7 +29,7 @@ const thanhTran = (anLoc) => `relative isolate rounded-none lg:border-transparen
 // uuDai: ưu đãi đang lọc ('' = không), onBoUuDai: bỏ lọc ưu đãi
 function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, setSapXep, soLocDangBat, onBatTatBoLoc, onXoaTatCa, dsMau, soDaMua, trang, setTrang, anLoc, onHienLoc }) {
     const dauDanhSach = useRef(null);
-    const giangSinh = uuDai === 'giangSinh';
+    const le = LE_CUA_UU_DAI[uuDai]; // đang ở chế độ Noel / Tết
     const moiLan = anLoc ? SO_MAU_MOI_LAN_RONG : SO_MAU_MOI_LAN;
     // Ẩn bộ lọc: máy tính lớn 4 mẫu / hàng
     const luoi = `grid gap-x-8 gap-y-10 sm:grid-cols-2 ${anLoc ? 'lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6' : 'xl:grid-cols-3'}`;
@@ -43,8 +45,8 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, se
     return (
         <div ref={dauDanhSach} className="min-w-0 scroll-mt-24 pb-8">
             {/* 5.1 Thanh trên: khung ngang mỏng viền xanh, số kết quả bên trái, sắp xếp bên phải */}
-            <div className={`thanh-ket-qua mb-4 flex ${giangSinh ? 'mt-8 sm:mt-10' : ''} flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${thanhTran(anLoc)}`}>
-                {giangSinh && <DayThong />}
+            <div className={`thanh-ket-qua mb-4 flex ${le ? 'mt-8 sm:mt-10' : ''} flex-wrap items-center justify-between gap-x-3 gap-y-2 border px-3 py-2 ${mauThanh} ${thanhTran(anLoc)}`}>
+                {le && (le === 'tet' ? <DayMai /> : <DayThong />)}
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                     {/* Bộ lọc đang ẩn (máy tính): nút hiện lại, nằm bên trái đúng chỗ bộ lọc cũ */}
                     {anLoc && (

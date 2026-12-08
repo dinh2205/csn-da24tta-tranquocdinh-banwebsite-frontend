@@ -1,44 +1,58 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import logo from '../../assets/logo-website-design.webp';
+import bongMai from '../../assets/tet/bong-mai.svg';
 import { useGioHang } from '../../context/GioHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import OTimKiem from '../sanpham/OTimKiem';
 import AnhDaiDien from './AnhDaiDien';
 import { useSoMoi } from '../../utils/yeuCauDichVu';
 import NutDanhMuc from './NutDanhMuc';
-import { datCheDoNoel, useCheDoNoel, useDauGiangSinh } from '../../utils/cheDoNoel';
+import { datCheDoLe, useCheDoLe, useDauLe } from '../../utils/cheDoNoel';
+import { BAT_TET } from '../../utils/batTet';
 import { chaoGiangSinh, roiGiangSinh } from '../../utils/amThanhGiangSinh';
 import NutNhacGiangSinh from '../giangsinh/NutNhacGiangSinh';
 
-// CÔNG TẮC CHẾ ĐỘ NOEL cạnh logo: bật / tắt ở bất kỳ trang nào (nhớ trên máy). Bật: đầu trang tông Giáng Sinh ở mọi trang,
-// trang Mẫu website vào chế độ Giáng Sinh, giỏ hàng / thanh toán đổi tông Giáng Sinh, phát nhạc Jingle Bells (nút loa vẫn tắt được)
-function NutNoel() {
-  const noel = useCheDoNoel();
-  useDauGiangSinh(false);
-  const doi = () => {
-    datCheDoNoel(!noel);
-    if (!noel) chaoGiangSinh();
-    else roiGiangSinh();
+// 2 CÔNG TẮC LỄ cạnh logo (Noel, Tết): bật / tắt ở bất kỳ trang nào (nhớ trên máy), bật cái này thì cái kia tự tắt. Đang bật: đầu trang đổi tông
+// ở mọi trang, trang Mẫu website lọc ưu đãi của lễ đó, giỏ hàng / thanh toán đổi tông theo, phát nhạc (nút loa vẫn tắt được)
+const CONG_TAC_LE = [
+  { le: 'noel', ten: 'Noel', hinh: '🎄', nen: '#b91c1c', ranh: '#15803d' },
+  { le: 'tet', ten: 'Tết', hinh: <img src={bongMai} alt="" className="h-4 w-4" />, nen: '#b3121a', ranh: '#ffe766' },
+].filter((c) => BAT_TET || c.le !== 'tet');
+function NutLe() {
+  const dangBat = useCheDoLe();
+  useDauLe();
+  const doi = (le) => {
+    datCheDoLe(dangBat === le ? '' : le);
+    if (dangBat === le) roiGiangSinh();
+    else chaoGiangSinh(le);
   };
   return (
-    <>
-    <button
-      type="button"
-      role="switch"
-      aria-checked={noel}
-      onClick={doi}
-      title={noel ? 'Tắt chế độ Noel' : 'Bật chế độ Noel'}
-      className="flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-xs font-bold ring-1 transition hover:brightness-110"
-      style={noel ? { background: '#b91c1c', color: '#fff', '--tw-ring-color': '#fde68a' } : { background: 'rgb(255 255 255 / 0.08)', color: '#cbd5e1', '--tw-ring-color': 'rgb(255 255 255 / 0.2)' }}
-    >
-      <span className="relative flex h-5 w-9 flex-none items-center rounded-full transition" style={{ background: noel ? '#15803d' : 'rgb(255 255 255 / 0.2)' }} aria-hidden="true">
-        <span className="absolute flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] shadow transition-all" style={{ left: noel ? 16 : 0 }}>🎄</span>
-      </span>
-      <span className="hidden sm:inline">Noel</span>
-    </button>
-    {noel && <NutNhacGiangSinh chung />}
-    </>
+    // Máy tính bảng trở lên: 2 công tắc xếp dọc cho khỏi chạm ô tìm kiếm; điện thoại nằm ngang, bỏ chữ
+    <div className="flex items-center gap-1.5 md:flex-col md:items-stretch md:gap-1">
+      {CONG_TAC_LE.map(({ le, ten, hinh, nen, ranh }) => {
+        const bat = dangBat === le;
+        return (
+          <button
+            key={le}
+            type="button"
+            role="switch"
+            aria-checked={bat}
+            aria-label={`Chế độ ${ten}`}
+            onClick={() => doi(le)}
+            title={`${bat ? 'Tắt' : 'Bật'} chế độ ${ten}`}
+            className="flex items-center gap-1.5 rounded-full p-1 text-xs font-bold transition hover:brightness-110 md:p-0.5 md:pr-2.5"
+            style={bat ? { background: nen, color: '#fff' } : { background: 'rgb(255 255 255 / 0.08)', color: '#cbd5e1' }}
+          >
+            <span className="relative flex h-5 w-9 flex-none items-center rounded-full transition" style={{ background: bat ? ranh : 'rgb(255 255 255 / 0.2)' }} aria-hidden="true">
+              <span className="absolute flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] shadow transition-all" style={{ left: bat ? 16 : 0 }}>{hinh}</span>
+            </span>
+            <span className="hidden md:inline">{ten}</span>
+          </button>
+        );
+      })}
+      {dangBat && <NutNhacGiangSinh chung />}
+    </div>
   );
 }
 
@@ -129,7 +143,7 @@ function Header() {
             <Link to="/" className="flex-none">
               <img src={logo} alt="Website Design" width="480" height="199" className="h-10 w-auto sm:h-12 lg:h-14" />
             </Link>
-            <NutNoel />
+            <NutLe />
           </div>
 
           {/* Ô tìm kiếm (từ máy tính bảng; máy tính bảng lệch về phía giỏ hàng, máy tính ở giữa).

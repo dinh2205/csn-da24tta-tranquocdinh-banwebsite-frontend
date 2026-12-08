@@ -31,10 +31,10 @@ function ThanhCong({ don }) {
     }, [don.ma]);
 
     return (
-        // Đơn có mẫu Giáng Sinh: cùng tông Giáng Sinh với giỏ hàng (nền đỏ rượu → xanh thông, tuyết, nhạc + nút loa)
-        <div className={`relative bg-[#1c7fe8] bg-cover bg-center ${don.giangSinh ? 'gio-giang-sinh' : ''}`} style={don.giangSinh ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
-            {don.giangSinh && <TuyetRoi />}
-            {don.giangSinh && <NutNhacGiangSinh />}
+        // Đặt lúc đang bật Noel / Tết (don.le): cùng tông với giỏ hàng (nền, tuyết hoặc cánh hoa, nhạc + nút loa)
+        <div className={`relative bg-[#1c7fe8] bg-cover bg-center ${don.le ? 'gio-giang-sinh' : ''} ${don.le === 'tet' ? 'gio-tet' : ''}`} style={don.le ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
+            {don.le && <TuyetRoi />}
+            {don.le && <NutNhacGiangSinh />}
             <div className="relative mx-auto min-h-[calc(100vh-5rem)] max-w-trang px-4 py-10 sm:px-6">
                 <ThanhBuoc buoc={3} nenToi />
                 <div className="tc-hien mx-auto max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">

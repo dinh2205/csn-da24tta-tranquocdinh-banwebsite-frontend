@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import DayThong from '../../components/giangsinh/DayThong';
 import { docSuKien } from '../../data/suKienKM';
 import TheMau from '../../components/sanpham/TheMau';
@@ -27,8 +27,7 @@ const thanhTran = (anLoc) => `relative isolate rounded-none lg:border-transparen
 // uuDai: ưu đãi đang lọc ('' = không), onBoUuDai: bỏ lọc ưu đãi
 function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, setSapXep, soLocDangBat, onBatTatBoLoc, onXoaTatCa, dsMau, soDaMua, trang, setTrang, anLoc, onHienLoc }) {
     const dauDanhSach = useRef(null);
-    const [thamSo] = useSearchParams();
-    const giangSinh = thamSo.get('giang-sinh') === '1' || uuDai === 'giangSinh';
+    const giangSinh = uuDai === 'giangSinh';
     const moiLan = anLoc ? SO_MAU_MOI_LAN_RONG : SO_MAU_MOI_LAN;
     // Ẩn bộ lọc: máy tính lớn 4 mẫu / hàng
     const luoi = `grid gap-x-8 gap-y-10 sm:grid-cols-2 ${anLoc ? 'lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6' : 'xl:grid-cols-3'}`;

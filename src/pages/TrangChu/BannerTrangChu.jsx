@@ -70,7 +70,7 @@ function BannerTrangChu() {
                         {b.giangSinh ? (
                             <BannerGiangSinhChinh>
                                 <Link
-                                    to="/mau-website?giang-sinh=1"
+                                    to="/mau-website?uudai=giangSinh"
                                     onClick={() => chaoGiangSinh()}
                                     tabIndex={i === hienTai ? 0 : -1}
                                     className="mt-[4%] inline-flex items-center gap-2 rounded-full bg-[#dc2626] px-[1.4em] py-[0.6em] font-bold text-white ring-4 ring-[#fde68a]/60 transition hover:bg-[#b91c1c] active:scale-95 text-[clamp(0.7rem,1.4vw,1.25rem)]"

@@ -4,7 +4,10 @@ import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import mauWeb from '../../data/mauWeb';
-import { bungQua, chonQua, lacHop, moLaThu } from '../../utils/amThanhQua';
+import { chonQua, moHopQua, moLaThu } from '../../utils/amThanhQua';
+import { tungGiay } from '../../utils/tungGiay';
+import logo from '../../assets/logo-website-design.webp';
+import nenMoQua from '../../assets/nen-gio-hang.webp';
 import { batNhacThienNhien, tatNhacThienNhien } from '../../utils/nhacThienNhien';
 import { tamDungGiangSinh, tiepTucGiangSinh } from '../../utils/amThanhGiangSinh';
 
@@ -320,74 +323,85 @@ function XeQua({ className = '' }) {
     );
 }
 
-// MÀN MỞ QUÀ sau khi chọn mẫu. Màu nền theo loại quà: tri ân VIP = xanh dương → xanh lá, sinh nhật = hồng → tím.
-// Bước 0 (1,6 s): mỗi mẫu là 1 THẺ QUÀ ÚP (giấy gói kẻ sọc + ruy băng chéo + nơ) rung nhẹ, tiếng lạch cạch.
-// Bước 1: các thẻ LẬT 3D lần lượt sang mặt trước = ảnh mẫu + tên + giá gạch + "MIỄN PHÍ"; tia sáng + giấy màu bung, tiếng bụp + chuông.
+// MÀN MỞ QUÀ sau khi chọn mẫu, kiểu HỘP QUÀ: nền xanh (ảnh nền giỏ hàng), mỗi mẫu nằm trong 1 hộp có nắp + ruy băng mảnh + logo.
+// Ruy băng rút lên, logo mờ đi → nắp tách đôi trượt sang 2 bên để lộ mẫu (index.css .hop-qua), giấy + ruy băng bắn tung ra (utils/tungGiay.js) kèm tiếng bật nhẹ và chuông.
+// Màu theo loại quà: tri ân VIP = nắp xanh navy + ruy băng vàng, sinh nhật = nắp trắng + ruy băng hồng.
 // Nút "Xem trong Đơn hàng" → đóng thiệp, sang trang Đơn hàng; "Đóng" → đóng thiệp
 const MAU_MO_QUA = {
-    vip: { nen: 'from-[#1e3a8a] via-[#1d4ed8] to-[#16a34a]', giay: ['#dc2626', '#ef4444'], ruy: '#fde047', vien: 'ring-[#fde047]', chuNut: 'text-[#14532d]', nut: 'bg-[#facc15] shadow-[0_6px_0_#a16207]' },
-    sn: { nen: 'from-[#4a1d3f] via-[#6b2a5c] to-[#3b2a6b]', giay: ['#7c3aed', '#a855f7'], ruy: '#fbcfe8', vien: 'ring-[#fbcfe8]', chuNut: 'text-[#831843]', nut: 'bg-white shadow-[0_6px_0_#be185d]' },
+    vip: { nap: '#0f2a6b', ruy: '#fbc02d', chuNut: '#0b1735', giay: ['#fbc02d', '#ffe082', '#ffffff', '#ffffff', '#0f2a6b', '#ff8a3d'] },
+    sn: { nap: '#ffffff', ruy: '#db2777', chuNut: '#ffffff', giay: ['#db2777', '#f9a8d4', '#ffffff', '#ffffff', '#fbc02d', '#7c3aed'] },
 };
+const LUC_MO_NAP = 1300; // ms, khớp với độ trễ của .hop-qua-nap
 function ManMoQua({ mau, onXong, loai = 'vip' }) {
     const dsQua = Array.isArray(mau) ? mau : [mau];
     const t = MAU_MO_QUA[loai] ?? MAU_MO_QUA.vip;
-    const [buoc, setBuoc] = useState(0);
+    const [daMo, setDaMo] = useState(false);
+    const luoi = useRef(null);
+    const giay = useRef(null);
     useEffect(() => {
-        lacHop(1.6);
+        let dungGiay;
         const h = setTimeout(() => {
-            setBuoc(1);
-            bungQua();
-        }, 1650);
-        return () => clearTimeout(h);
-    }, []);
+            setDaMo(true);
+            moHopQua();
+            // Giấy bật ra từ giữa từng hộp, đúng lúc nắp hộp đó vừa hé
+            const cacHop = [...(luoi.current?.children ?? [])].map((o, i) => {
+                const k = o.getBoundingClientRect();
+                return { x: k.left + k.width / 2, y: k.top + k.height / 2, tre: 0.12 + i * 0.18 };
+            });
+            dungGiay = tungGiay(giay.current, cacHop, (MAU_MO_QUA[loai] ?? MAU_MO_QUA.vip).giay);
+        }, LUC_MO_NAP);
+        return () => {
+            clearTimeout(h);
+            dungGiay?.();
+        };
+    }, [loai]);
     // fixed inset-0 + createPortal ra thẳng <body>: phủ kín cả màn hình
     return createPortal(
-        <div className={`fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-linear-to-b ${t.nen} px-4 text-center`}>
-            {buoc === 1 && <GiayMau />}
-            {buoc === 1 && <span aria-hidden="true" className="qua-tia pointer-events-none absolute left-1/2 top-1/2 h-[140vmin] w-[140vmin] -translate-x-1/2 -translate-y-1/2 rounded-full" />}
-            <p className="font-su-kien relative text-[clamp(1.4rem,4vh,2.4rem)] tracking-wide text-white drop-shadow-[0_3px_0_rgb(0_0_0/0.25)]">
-                {buoc === 0 ? 'ĐANG MỞ QUÀ...' : loai === 'sn' ? 'QUÀ SINH NHẬT CỦA BẠN!' : 'QUÀ CỦA BẠN ĐÂY!'}
-            </p>
-            <div className={`relative z-10 mt-[4vh] grid w-full gap-5 ${dsQua.length > 1 ? 'max-w-4xl sm:grid-cols-2' : 'max-w-xl'}`}>
-                {dsQua.map((m, i) => (
-                    <div key={m.id} className={buoc === 0 ? 'qua-lac' : ''} style={{ perspective: '1400px', animationDelay: `${i * 0.12}s` }}>
-                        <div className={`lat-qua relative ${buoc === 1 ? 'da-lat' : ''}`} style={{ transitionDelay: `${i * 0.25}s` }}>
-                            {/* MẶT ÚP: giấy gói kẻ sọc chéo + ruy băng chữ thập + nơ */}
-                            <div className={`mat-qua absolute inset-0 overflow-hidden rounded-2xl ring-4 ${t.vien} shadow-[0_30px_60px_-15px_rgb(0_0_0/0.5)]`} style={{ background: `repeating-linear-gradient(135deg, ${t.giay[0]} 0 22px, ${t.giay[1]} 22px 44px)` }} aria-hidden="true">
-                                <span className="absolute inset-y-0 left-1/2 w-8 -translate-x-1/2" style={{ background: t.ruy }} />
-                                <span className="absolute inset-x-0 top-1/2 h-8 -translate-y-1/2" style={{ background: t.ruy }} />
-                                <svg viewBox="0 0 120 70" className="absolute left-1/2 top-1/2 h-24 w-auto -translate-x-1/2 -translate-y-[62%] drop-shadow-md">
-                                    <path d="M60 40C40 6 6 4 10 28c3 16 32 16 50 12Zm0 0c20-34 54-36 50-12-3 16-32 16-50 12Z" fill={t.ruy} stroke="rgb(0 0 0 / 0.15)" strokeWidth="2" />
-                                    <circle cx="60" cy="40" r="9" fill={t.ruy} stroke="rgb(0 0 0 / 0.15)" strokeWidth="2" />
-                                </svg>
+        <div className="fixed inset-0 z-[75] overflow-y-auto bg-[#0f7fe8] bg-cover bg-center" style={{ backgroundImage: `url(${nenMoQua})` }}>
+            <canvas ref={giay} className="pointer-events-none fixed inset-0 z-10 h-full w-full" aria-hidden="true" />
+            <div className="flex min-h-full flex-col items-center justify-center px-4 py-6 text-center">
+                <p aria-live="polite" className="text-[clamp(1.2rem,min(4.4vh,6.2vw),2.5rem)] font-extrabold text-white [text-shadow:0_2px_10px_rgb(3_40_110/0.55)]">
+                    {!daMo ? 'Đang mở quà của bạn' : loai === 'sn' ? 'Quà sinh nhật của bạn' : 'Quà tri ân dành cho bạn'}
+                </p>
+                <div ref={luoi} className={`mt-[3vh] grid w-full gap-4 sm:gap-6 ${dsQua.length > 1 ? 'max-w-4xl sm:grid-cols-2' : 'max-w-xl'}`}>
+                    {dsQua.map((m, i) => (
+                        <div key={m.id} className="hop-qua relative overflow-hidden rounded-xl bg-white shadow-[0_24px_50px_-16px_rgb(3_30_90/0.65)]" style={{ '--tre': `${i * 0.18}s` }}>
+                            {/* Mẫu nằm sẵn bên trong hộp */}
+                            <div className={`overflow-hidden ${dsQua.length > 1 ? 'max-h-[21vh] sm:max-h-[32vh]' : 'max-h-[42vh]'}`}>
+                                <img src={m.anh?.[0]} alt={m.ten} className="hop-qua-anh aspect-[16/9] w-full object-cover object-top" />
                             </div>
-                            {/* MẶT TRƯỚC (hiện sau khi lật): ảnh mẫu + tên + giá gạch + MIỄN PHÍ */}
-                            <div className={`mat-qua mat-truoc-qua overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-15px_rgb(0_0_0/0.5)] ring-4 ${t.vien}`}>
-                                <img src={m.anh?.[0]} alt={m.ten} className={`aspect-[16/9] w-full object-cover object-top ${dsQua.length > 1 ? 'max-h-[28vh]' : 'max-h-[38vh]'}`} />
-                                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-left">
-                                    <p className="min-w-0 truncate text-base font-extrabold text-[#0f1b45]">{m.ten}</p>
-                                    <p className="flex items-center gap-2">
-                                        <span className="text-sm text-slate-400 line-through">{m.gia.toLocaleString('vi-VN')} đ</span>
-                                        <span className="rounded-lg bg-[#16a34a] px-2.5 py-1 text-sm font-black text-white">MIỄN PHÍ</span>
-                                    </p>
-                                </div>
+                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 text-left">
+                                <p className="min-w-0 truncate text-base font-bold text-slate-900">{m.ten}</p>
+                                <p className="flex items-center gap-2 text-sm">
+                                    <span className="text-slate-500 line-through">{m.gia.toLocaleString('vi-VN')} đ</span>
+                                    <span className="font-bold text-emerald-700">Miễn phí</span>
+                                </p>
+                            </div>
+                            {/* Nắp hộp: 2 nửa, ruy băng dọc che khe giữa, logo */}
+                            <div className="hop-qua-vo pointer-events-none absolute inset-0" aria-hidden="true">
+                                <span className="hop-qua-nap hop-qua-trai absolute inset-y-0 left-0 w-1/2" style={{ background: t.nap }} />
+                                <span className="hop-qua-nap hop-qua-phai absolute inset-y-0 right-0 w-1/2" style={{ background: t.nap }} />
+                                <span className="hop-qua-ruy absolute inset-y-0 left-1/2 w-4 -translate-x-1/2" style={{ background: t.ruy }} />
+                                <span className="hop-qua-logo absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg px-5 py-3" style={{ background: t.nap }}>
+                                    <img src={logo} alt="" className="h-12 w-auto" />
+                                </span>
                             </div>
                         </div>
-                    </div>
-                ))}
-            </div>
-            {buoc === 1 && (
-                <div className="qua-nut relative z-10 mt-[4vh] flex flex-wrap items-center justify-center gap-3">
-                    <Link to="/tai-khoan/don-hang" onClick={onXong} className={`rounded-xl px-10 py-3 text-base font-extrabold transition hover:brightness-105 active:translate-y-0.5 active:shadow-none ${t.nut} ${t.chuNut}`}>
+                    ))}
+                </div>
+                {/* Chừa sẵn chỗ cho nút để lúc hiện ra khung quà không bị đẩy lên */}
+                <div className={`mt-[3vh] flex flex-wrap items-center justify-center gap-3 transition-opacity delay-700 duration-500 ${daMo ? '' : 'invisible opacity-0'}`}>
+                    <Link to="/tai-khoan/don-hang" onClick={onXong} className="rounded-lg px-7 py-3 text-base font-bold transition hover:brightness-110" style={{ background: t.ruy, color: t.chuNut }}>
                         Xem trong Đơn hàng
                     </Link>
-                    <button type="button" onClick={onXong} className="rounded-xl px-6 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10">
+                    <button type="button" onClick={onXong} className="rounded-lg bg-white px-7 py-3 text-base font-bold text-[#0f2a6b] transition hover:bg-slate-100">
                         Đóng
                     </button>
                 </div>
-            )}
-        </div>
-    , document.body);
+            </div>
+        </div>,
+        document.body
+    );
 }
 
 function ThiepTriAn({ ten, email, onDong }) {
@@ -399,7 +413,7 @@ function ThiepTriAn({ ten, email, onDong }) {
     const [daNhan, setDaNhan] = useState(null);
     // Chỉ 6 combo cố định (không đổi lượt)
     const ds = comboQua(mauWeb, donCuaToi, email).slice(0, 6);
-    // Bấm "Nhận": lưu quà ngay, rồi chạy màn MỞ QUÀ (hộp rung lắc + tiếng lạch cạch → nắp bung + tiếng ta-da → hiện mẫu đã chọn)
+    // Bấm "Nhận": lưu quà ngay, rồi chạy màn MỞ QUÀ (nắp hộp mở, giấy bắn tung + tiếng chuông → hiện mẫu đã chọn)
     const [moQua, setMoQua] = useState(null);
     const nhan = () => {
         const ma = tangMau(email, ten, chon);

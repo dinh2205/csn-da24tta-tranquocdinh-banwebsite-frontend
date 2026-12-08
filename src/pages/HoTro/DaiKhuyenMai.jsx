@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
-import { laFlashSale, phanTramGiam } from '../../utils/nhanMau';
+import { GIAM_FLASH_TOI_DA, laFlashSale } from '../../utils/nhanMau';
 import { DemNguocTrongNgay } from '../TrangChu/FlashSale';
 
 // DẢI FLASH SALE (trang Hỗ trợ, giữa Dịch vụ làm thêm và Góc mẹo hay): cùng màu và nội dung với khối Flash Sale 24h ở trang chủ
-// (xanh đậm + mảng vàng chéo, nhãn cam, mức giảm cao nhất, đồng hồ đếm tới hết ngày), tràn sát 2 mép màn hình, không bo góc.
+// (xanh đậm + mảng vàng chéo, nhãn cam, mức giảm tối đa cố định 29% như trang chủ, đồng hồ đếm tới hết ngày), tràn sát 2 mép màn hình, không bo góc.
 // Không có mẫu Flash Sale thì ẩn
 function DaiKhuyenMai() {
     const { mauCoLuotBan } = useDonHang();
-    const mauSale = mauCoLuotBan.filter((m) => !m.daAn && laFlashSale(m));
-    if (mauSale.length === 0) return null;
-    const giamNhieuNhat = Math.max(...mauSale.map(phanTramGiam));
+    if (!mauCoLuotBan.some((m) => !m.daAn && laFlashSale(m))) return null;
 
     return (
         // Kéo tràn ra hết bề ngang dù đang nằm trong khung nội dung có lề
@@ -26,7 +24,7 @@ function DaiKhuyenMai() {
                     <p className="flex items-center gap-2 whitespace-nowrap text-white">
                         <span className="text-sm font-extrabold uppercase leading-tight sm:text-base">Giảm<br />đến</span>
                         <span className="text-5xl font-black italic leading-none tracking-tight text-[#fbd43b] drop-shadow-[0_3px_0_rgba(0,0,0,0.3)] sm:text-6xl">
-                            {giamNhieuNhat}<span className="text-3xl sm:text-4xl">%</span>
+                            {GIAM_FLASH_TOI_DA}<span className="text-3xl sm:text-4xl">%</span>
                         </span>
                     </p>
                 </div>

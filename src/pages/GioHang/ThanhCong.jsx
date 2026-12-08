@@ -10,7 +10,7 @@ import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 
 // 5. THANH TOÁN THÀNH CÔNG (bước 3): hiện ngay trên trang Giỏ hàng sau khi tạo đơn.
 // Cùng ảnh nền xanh với trang Giỏ hàng, cao gần hết màn hình cho nền không bị cụt.
-// don: { ma, tong, maGiam, giamGia, choXacNhan } do GioHang.jsx gửi xuống.
+// don: { ma, email, tong, maGiam, giamGia, choXacNhan } do GioHang.jsx gửi xuống.
 // choXacNhan: khách vừa chuyển khoản, đơn chờ đội ngũ đối chiếu tiền về rồi mới chốt (tải mã nguồn)
 
 // Pháo giấy bung ra quanh biểu tượng: [hướng x, hướng y (px), màu]
@@ -65,7 +65,10 @@ function ThanhCong({ don }) {
                             Đã áp dụng mã {don.maGiam}, tiết kiệm {dinhDangGia(don.giamGia)}
                         </p>
                     )}
-                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                    <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900 ring-1 ring-amber-200">
+                        {don.choXacNhan ? 'Khi nhận được tiền, email xác nhận sẽ được gửi tới' : 'Email xác nhận được gửi tới'} <b className="wrap-anywhere">{don.email}</b>. Không thấy thư, bạn xem mục <b>Thư rác</b> nhé.
+                    </p>
+                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
                         <Link to="/tai-khoan/don-hang" className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-blue-950 shadow-md shadow-cyan-500/30 transition hover:bg-cyan-300">
                             Xem đơn hàng
                         </Link>

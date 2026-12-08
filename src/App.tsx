@@ -19,6 +19,7 @@ const ThongTinCaNhan = lazy(() => import('./pages/TaiKhoan/ThongTinCaNhan'))
 const YeuThich = lazy(() => import('./pages/TaiKhoan/YeuThich'))
 const YeuCauDichVu = lazy(() => import('./pages/TaiKhoan/YeuCauDichVu'))
 const GioHang = lazy(() => import('./pages/GioHang/GioHang'))
+const NhanMau = lazy(() => import('./pages/NhanMau/NhanMau'))
 import CanDangNhap from './components/chung/CanDangNhap'
 import DangXuat from './components/chung/DangXuat'
 const AdminLayout = lazy(() => import('./layout/AdminLayout'))
@@ -71,6 +72,8 @@ function App() {
         <Route path="mau-website/:id" element={T(ChiTietMau)} />
         {/* Giỏ hàng + thanh toán chung 1 trang (3 bước). Chưa đăng nhập vẫn xem giỏ được, bấm thanh toán mới cần đăng nhập */}
         <Route path="gio-hang" element={T(GioHang)} />
+        {/* Nút trong email xác nhận thanh toán dẫn tới đây: tải mã nguồn theo mã đơn, không cần đăng nhập */}
+        <Route path="nhan-mau/:ma" element={T(NhanMau)} />
         <Route path="thanh-toan" element={<Navigate to="/gio-hang" replace />} />
         {/* Khu tài khoản: phải đăng nhập (CanDangNhap). Menu bên trái dùng chung (TaiKhoanLayout), 5 trang con bên phải */}
         <Route path="tai-khoan" element={<CanDangNhap>{T(TaiKhoanLayout)}</CanDangNhap>}>

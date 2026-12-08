@@ -113,7 +113,7 @@ function AdminLayout() {
             onClick={doiThuGon}
             title={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
             aria-label={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
-            className="hidden w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-[#25272e] hover:text-white lg:flex"
+            className="hidden w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-[#25272e] hover:text-white lg:flex"
           >
             <Icon d={thuGon ? 'M13 6l6 6-6 6M5 6l6 6-6 6' : 'M11 18l-6-6 6-6M19 18l-6-6 6-6'} />
             <span className={`whitespace-nowrap ${anChu}`}>Thu gọn menu</span>
@@ -122,7 +122,7 @@ function AdminLayout() {
             type="button"
             onClick={() => setHoiDangXuat(true)}
             title="Đăng xuất"
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-red-500/10 hover:text-red-400"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-[#9ca0aa] transition hover:bg-red-500/10 hover:text-red-400"
           >
             <Icon d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" />
             <span className={`whitespace-nowrap ${anChu}`}>Đăng xuất</span>

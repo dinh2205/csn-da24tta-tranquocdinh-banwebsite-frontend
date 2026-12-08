@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import { lenh } from './_luuTru.js';
 
-// GỬI EMAIL CHO KHÁCH KHI ĐƠN ĐÃ THANH TOÁN: xác nhận đơn + link tải mã nguồn từng mẫu. Gửi bằng Gmail của shop.
+// GỬI EMAIL CHO KHÁCH KHI ĐƠN ĐÃ THANH TOÁN: xác nhận đơn + link tới trang nhận mẫu (/nhan-mau/<mã đơn>). Gửi bằng Gmail của shop.
 // Biến môi trường trên Vercel (không có tiền tố VITE_, chỉ ở máy chủ):
 //   GMAIL_USER          địa chỉ Gmail gửi đi
 //   GMAIL_APP_PASSWORD  mật khẩu ứng dụng 16 ký tự (KHÔNG phải mật khẩu Gmail)
@@ -37,42 +37,28 @@ export const guiThu = (thu) => {
         .sendMail({ from: { name: 'Website Design', address: GMAIL_USER }, ...thu });
 };
 
-// Link file mã nguồn của mẫu; mẫu không có file (vd admin tự thêm) thì trả về null
-async function linkTai(id) {
-    if (!/^[\w-]+$/.test(id)) return null;
-    const url = `${diaChiWeb()}/mau-web/${id}/nguon.zip`;
-    try {
-        const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(3000) });
-        return r.ok ? url : null;
-    } catch {
-        return null;
-    }
-}
-
-async function soanEmail(don) {
-    const mau = await Promise.all(don.items.map(async (it) => ({ ten: it.ten || it.id, gia: it.gia, link: await linkTai(it.id) })));
-    const trangDon = `${diaChiWeb()}/tai-khoan/don-hang`;
-    const dong = mau
-        .map(
-            (m) => `<tr>
-<td style="padding:12px 0;border-bottom:1px solid #e2e8f0"><b>${sach(m.ten)}</b><br>${m.link ? `<a href="${m.link}" style="color:#2563eb">Tải mã nguồn (.zip)</a>` : `<a href="${trangDon}" style="color:#2563eb">Xem trong Lịch sử mua hàng</a>`}</td>
-<td style="padding:12px 0;border-bottom:1px solid #e2e8f0;text-align:right;white-space:nowrap">${tien(m.gia)}</td></tr>`
-        )
-        .join('');
-    const html = khungThu(`<p>Chào ${sach(don.nguoiMua?.hoTen || 'bạn')},</p>
-<p>Đơn hàng <b>#${don.ma}</b> đã được thanh toán. Cảm ơn bạn đã mua mẫu website.</p>
+// Thư xác nhận đơn. Giữ cho khỏi vào Thư rác: chỉ 1 link về trang nhận mẫu (không gắn link .zip, không chèn ảnh),
+// tiêu đề và lời lẽ như thư giao dịch, bản chữ thường (text) cùng nội dung với bản HTML
+function soanEmail(don) {
+    const ten = don.nguoiMua?.hoTen || 'bạn';
+    const trang = `${diaChiWeb()}/nhan-mau/${don.ma}`;
+    const o = 'padding:10px 0;border-bottom:1px solid #e2e8f0';
+    const dong = don.items.map((it) => `<tr><td style="${o}">${sach(it.ten || it.id)}</td><td style="${o};text-align:right;white-space:nowrap">${tien(it.gia)}</td></tr>`).join('');
+    const html = khungThu(`<p style="margin-top:0">Chào ${sach(ten)},</p>
+<p>Website Design đã nhận được thanh toán cho đơn hàng <b>${don.ma}</b>. Cảm ơn bạn đã mua hàng.</p>
 <table style="width:100%;border-collapse:collapse">${dong}
-${don.giamGia ? `<tr><td style="padding:8px 0">Giảm giá</td><td style="text-align:right">-${tien(don.giamGia)}</td></tr>` : ''}
-<tr><td style="padding:8px 0"><b>Tổng cộng</b></td><td style="text-align:right"><b>${tien(tongDon(don))}</b></td></tr></table>
-<p>Bạn có thể tải lại mẫu ở <a href="${trangDon}" style="color:#2563eb">Lịch sử mua hàng</a>. Cần hỗ trợ, hãy trả lời email này kèm mã đơn.</p>`);
+${don.giamGia ? `<tr><td style="${o}">Giảm giá</td><td style="${o};text-align:right">-${tien(don.giamGia)}</td></tr>` : ''}
+<tr><td style="padding:10px 0"><b>Tổng cộng</b></td><td style="text-align:right"><b>${tien(tongDon(don))}</b></td></tr></table>
+<p><a href="${trang}" style="color:#2563eb;font-weight:bold">Xem đơn hàng và nhận mẫu</a></p>
+<p>Cần hỗ trợ, bạn trả lời thư này kèm mã đơn nhé.</p>`);
     const text = [
-        `Chào ${don.nguoiMua?.hoTen || 'bạn'},`,
-        `Đơn hàng #${don.ma} đã được thanh toán.`,
-        ...mau.map((m) => `- ${m.ten}: ${tien(m.gia)}\n  ${m.link ?? trangDon}`),
-        `Tổng cộng: ${tien(tongDon(don))}`,
-        `Tải lại mẫu: ${trangDon}`,
-    ].join('\n');
-    return { subject: `Đơn hàng #${don.ma} đã thanh toán – tải mã nguồn`, html, text };
+        `Chào ${ten},`,
+        `Website Design đã nhận được thanh toán cho đơn hàng ${don.ma}. Cảm ơn bạn đã mua hàng.`,
+        [...don.items.map((it) => `- ${it.ten || it.id}: ${tien(it.gia)}`), ...(don.giamGia ? [`Giảm giá: -${tien(don.giamGia)}`] : []), `Tổng cộng: ${tien(tongDon(don))}`].join('\n'),
+        `Xem đơn hàng và nhận mẫu: ${trang}`,
+        'Cần hỗ trợ, bạn trả lời thư này kèm mã đơn nhé.',
+    ].join('\n\n');
+    return { subject: `Xác nhận đơn hàng ${don.ma}`, html, text };
 }
 
 // Đơn đã trả chưa: admin chốt tay, hoặc SePay báo đủ tiền (chuTien: nội dung khóa tt:<mã>)
@@ -92,7 +78,7 @@ export async function guiEmailNeuDaTra(ma) {
 
         giuKhoa = (await lenh('SET', khoa, 'dang-gui', 'NX', 'EX', 60)) === 'OK';
         if (!giuKhoa) return 'da-gui';
-        await guiThu({ to: don.email, ...(await soanEmail(don)) });
+        await guiThu({ to: don.email, ...soanEmail(don) });
         giuKhoa = false; // đã gửi: từ đây không gỡ khóa nữa
         await lenh('SET', khoa, 'da-gui');
         return 'vua-gui';

@@ -736,9 +736,12 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
   content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 4px; border-radius: 9999px;
   background: #22d3ee; box-shadow: none;
 }
-/* Menu thu gọn (chỉ icon): mục vuông giữa cột */
+/* Khung viền khi chọn mục bằng bàn phím: xanh mảnh nằm gọn trong ô (không dùng viền đen mặc định của trình duyệt) */
+.khu-admin aside.thanh-ben nav a { outline: none; }
+.khu-admin aside.thanh-ben nav a:focus-visible { outline: 2px solid #60a5fa; outline-offset: -2px; }
+/* Menu thu gọn (chỉ icon): icon nằm giữa ô, cách vạch xanh; lề 0.5 + 1.25rem = đúng vị trí icon lúc mở rộng nên icon không xê dịch */
 @media (min-width: 1024px) {
-  .khu-admin.khu-admin aside.thanh-ben.lg\:w-\[4\.75rem\] :is(.muc-dang-chon, .muc-menu):not(.x) { margin: 0.25rem 0.5rem; padding-left: 0; padding-right: 0; }
+  .khu-admin.khu-admin aside.thanh-ben.lg\:w-\[4\.75rem\] :is(.muc-dang-chon, .muc-menu):not(.x) { margin: 0.25rem 0.5rem; padding-left: 1.25rem; padding-right: 0; overflow: hidden; }
 }
 /* Chế độ SÁNG: menu nền trắng, viền phải xám mảnh; mục thường chữ xanh đậm, đang chọn nền xanh nhạt + chữ / icon / vạch xanh dương */
 .khu-admin.khu-admin:not(.admin-toi) aside.thanh-ben.thanh-ben,
@@ -816,25 +819,25 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 @keyframes the-loang { 0% { left: -60%; } 35%, 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .the-loang::after { animation: none; display: none; } }
 
-/* Màn mở quà (ThiepQua.jsx – ManMoQua): hộp rung lắc mạnh dần, nắp bay lên, tia sáng xoay, ảnh mẫu phóng ra */
-.qua-lac { animation: qua-lac 1.6s ease-in both; transform-origin: 50% 90%; }
-@keyframes qua-lac {
-  0% { transform: scale(0.6); opacity: 0; }
-  12% { transform: scale(1); opacity: 1; }
-  20%, 40%, 60%, 80% { transform: rotate(-6deg) scale(1.02); }
-  30%, 50%, 70%, 90% { transform: rotate(6deg) scale(1.04); }
-  85% { transform: rotate(-10deg) scale(1.08); }
-  95% { transform: rotate(10deg) scale(1.12); }
-  100% { transform: rotate(0) scale(1.15); }
-}
-.qua-nap { animation: qua-nap 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
-@keyframes qua-nap { from { transform: translate(-50%, 0) rotate(0); opacity: 1; } to { transform: translate(-50%, -38vh) rotate(-35deg); opacity: 0; } }
+/* Màn mở quà (ThiepQua.jsx – ManMoQua): hộp hiện nhẹ → ruy băng rút lên, logo mờ → nắp tách đôi trượt sang 2 bên, ảnh mẫu lùi nhẹ về cỡ thật.
+   --tre: độ trễ của từng hộp */
+.hop-qua { animation: hop-qua-vao 0.6s ease-out both; }
+@keyframes hop-qua-vao { from { opacity: 0; translate: 0 12px; } }
+.hop-qua-ruy { animation: hop-qua-ruy 0.6s cubic-bezier(0.7, 0, 0.84, 0) calc(0.75s + var(--tre, 0s)) both; }
+@keyframes hop-qua-ruy { to { translate: -50% -101%; } }
+.hop-qua-logo { animation: hop-qua-logo 0.35s ease-out calc(0.75s + var(--tre, 0s)) both; }
+@keyframes hop-qua-logo { to { opacity: 0; } }
+.hop-qua-nap { animation: 0.8s cubic-bezier(0.65, 0, 0.2, 1) calc(1.3s + var(--tre, 0s)) both; }
+.hop-qua-trai { animation-name: hop-qua-trai; }
+.hop-qua-phai { animation-name: hop-qua-phai; }
+@keyframes hop-qua-trai { to { translate: -101% 0; } }
+@keyframes hop-qua-phai { to { translate: 101% 0; } }
+.hop-qua-anh { animation: hop-qua-anh 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(1.3s + var(--tre, 0s)) both; }
+@keyframes hop-qua-anh { from { scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .hop-qua, .hop-qua-anh { animation: none; } .hop-qua-vo { display: none; } }
 .qua-hien { animation: qua-hien 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.1s both; }
 @keyframes qua-hien { from { transform: scale(0.15) translateY(20vh); opacity: 0; } }
-.qua-tia { background: repeating-conic-gradient(rgb(253 224 71 / 0.28) 0 10deg, transparent 10deg 20deg); mask-image: radial-gradient(circle, black 10%, transparent 60%); animation: qua-tia 12s linear infinite, qua-hien 0.6s ease-out both; }
-@keyframes qua-tia { to { rotate: 360deg; } }
-.qua-nut { animation: qua-hien 0.5s ease-out 0.6s both; }
-@media (prefers-reduced-motion: reduce) { .qua-lac, .qua-nap, .qua-hien, .qua-tia, .qua-nut { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .qua-hien { animation: none; } }
 
 /* ===== CHẾ ĐỘ GIÁNG SINH (trang Mẫu website ?giang-sinh=1 – KhuLocMau.jsx) ===== */
 /* Tuyết rơi: rơi thẳng + lắc ngang (--lac) */
@@ -993,12 +996,6 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 .admin-toi .so-tong { background-image: linear-gradient(180deg, #ffffff 0%, #7cc4ff 100%); }
 .luot-tong { color: #2563eb; }
 .admin-toi .luot-tong { color: #7cc4ff; }
-/* Màn mở quà: thẻ quà úp lật 3D sang mặt mẫu (ThiepQua.jsx ManMoQua) */
-.lat-qua { transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }
-.lat-qua.da-lat { transform: rotateY(180deg); }
-.mat-qua { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.mat-truoc-qua { transform: rotateY(180deg); }
-@media (prefers-reduced-motion: reduce) { .lat-qua { transition: none; } }
 /* Bảng xếp hạng 3D (Tổng quan): chữ ánh kim bạc + khung tràn hết bề ngang vùng nội dung (kể cả lề trong của <main>) */
 .chu-kim { color: transparent; background-image: linear-gradient(180deg, #ffffff 0%, #e5e7eb 45%, #9ca3af 55%, #f3f4f6 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6)); }
 .vung-noi-dung { container-type: inline-size; }

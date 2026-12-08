@@ -1,5 +1,5 @@
 import { nganhList } from '../../data/danhmuc';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { GIA_TOI_DA } from '../../data/danhmuc';
@@ -7,6 +7,8 @@ import { locTheoTuKhoa } from './timKiemMau';
 import { daHetBlackFriday, laBlackFriday, laDacBiet, laFlashSale } from '../../utils/nhanMau';
 import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
 import { docSuKien } from '../../data/suKienKM';
+import { MAU_GIANG_SINH } from '../../data/suKienCoSan';
+import { cheDoNoel, datCheDoNoel, useCheDoNoel } from '../../utils/cheDoNoel';
 
 // uuDai: ưu đãi đang chọn, rỗng = Tất cả
 const boLocBanDau = { nganh: '', mau: '', giaToiThieu: 0, giaToiDa: GIA_TOI_DA, uuDai: '' };
@@ -64,6 +66,9 @@ const MAU_CUOI_NGANH = {
     'am-thuc': ['BHShantiVeggie'],
 };
 
+// Ưu đãi trên đường link: ?uudai=..., link cũ ?giang-sinh=1 = ưu đãi Giáng Sinh
+const uuDaiTrenLink = (thamSo) => thamSo.get('uudai') ?? (thamSo.get('giang-sinh') === '1' ? 'giangSinh' : '');
+
 // Hook lọc trang Mẫu website; ?loai= và ?tim= nằm trên URL
 function useLocMau() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -78,7 +83,9 @@ function useLocMau() {
 
     // Điều kiện từng loại ưu đãi; Black Friday hết hạn thì không còn lọc được (Bộ lọc hiện dòng xám "Đã kết thúc")
     // giangSinh: mẫu thuộc sự kiện Giáng Sinh (data/suKienCoSan.js), chọn ô này thì cả trang chuyển chế độ Giáng Sinh (KhuLocMau.jsx)
-    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale, ...(daHetBlackFriday() ? {} : { blackFriday: laBlackFriday }), giangSinh: (m) => m.suKienTuTao?.id === 'sk-giang-sinh',
+    // Hết sự kiện thì lấy 20 mẫu gốc, để công tắc Noel đang bật không ra trang trống
+    const conGiangSinh = mauCoLuotBan.some((m) => m.suKienTuTao?.id === 'sk-giang-sinh');
+    const kiemTraUuDai = { dacBiet: laDacBiet, flashSale: laFlashSale, ...(daHetBlackFriday() ? {} : { blackFriday: laBlackFriday }), giangSinh: (m) => (conGiangSinh ? m.suKienTuTao?.id === 'sk-giang-sinh' : MAU_GIANG_SINH.includes(m.id)),
         // Sự kiện có sẵn / admin tạo (vd sk-20-11): ?uudai=<id sự kiện> từ nút "Xem tất cả" ở khu Khuyến mãi trang chủ
         ...Object.fromEntries(docSuKien().filter((k) => k.id !== 'sk-giang-sinh').map((k) => [k.id, (m) => m.suKienTuTao?.id === k.id])) };
 
@@ -88,10 +95,12 @@ function useLocMau() {
 
     // ?uudai=dacBiet (vd bấm banner ưu đãi) thì chọn sẵn ưu đãi đó lúc mở trang
     const [boLoc, setBoLoc] = useState(() => {
+        // Quay lại trang: theo công tắc Noel hiện tại (có thể vừa bật / tắt ở trang khác).
         // Bộ lọc đã lưu: ưu đãi hết hạn hoặc lĩnh vực không còn (đã gộp / đổi tên) thì bỏ chọn
-        if (daLuu.boLoc) return { ...daLuu.boLoc, uuDai: kiemTraUuDai[daLuu.boLoc.uuDai] ? daLuu.boLoc.uuDai : '', nganh: nganhList.some((n) => n.id === daLuu.boLoc.nganh) ? daLuu.boLoc.nganh : '' };
-        const uuDai = searchParams.get('uudai') ?? '';
-        return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : '', nganh: nganhHopLe(searchParams.get('nganh')) };
+        if (daLuu.boLoc) return { ...daLuu.boLoc, uuDai: cheDoNoel() ? 'giangSinh' : daLuu.boLoc.uuDai !== 'giangSinh' && kiemTraUuDai[daLuu.boLoc.uuDai] ? daLuu.boLoc.uuDai : '', nganh: nganhList.some((n) => n.id === daLuu.boLoc.nganh) ? daLuu.boLoc.nganh : '' };
+        // Link không kèm ưu đãi mà đang bật Noel: vào thẳng Giáng Sinh
+        const uuDai = uuDaiTrenLink(searchParams);
+        return { ...boLocBanDau, uuDai: kiemTraUuDai[uuDai] ? uuDai : cheDoNoel() ? 'giangSinh' : '', nganh: nganhHopLe(searchParams.get('nganh')) };
     });
     // Đang ở trang này mà bấm link ?uudai= (vd "Săn sale ngay" trên dải chữ chạy): trang không mở lại nên phải tự chọn ưu đãi đó.
     // Theo key vì bấm lại đúng link cũ thì URL không đổi nhưng key đổi
@@ -99,12 +108,27 @@ function useLocMau() {
     const [khoaTrangCu, setKhoaTrangCu] = useState(khoaTrang);
     if (khoaTrang !== khoaTrangCu) {
         setKhoaTrangCu(khoaTrang);
-        const uuDaiMoi = searchParams.get('uudai');
+        const uuDaiMoi = uuDaiTrenLink(searchParams);
         if (kiemTraUuDai[uuDaiMoi]) setBoLoc({ ...boLocBanDau, uuDai: uuDaiMoi });
         // ?nganh= (vd bấm ô lĩnh vực ở Trang chủ): chọn sẵn tab lĩnh vực đó
         const nganhMoi = nganhHopLe(searchParams.get('nganh'));
-        if (nganhMoi) setBoLoc({ ...boLocBanDau, nganh: nganhMoi });
+        if (nganhMoi) setBoLoc({ ...boLocBanDau, nganh: nganhMoi, uuDai: cheDoNoel() ? 'giangSinh' : '' });
     }
+
+    // CÔNG TẮC NOEL (cạnh logo) VÀ ƯU ĐÃI GIÁNG SINH LUÔN ĐI CÙNG NHAU ở trang này:
+    //   bật Noel → lọc Giáng Sinh; tắt Noel → bỏ lọc Giáng Sinh
+    //   chọn Giáng Sinh → bật Noel; chọn sự kiện khác (Siêu sale, Flash sale, Black Friday...) hoặc bỏ chọn → tắt Noel
+    const noel = useCheDoNoel();
+    const uuDaiChon = boLoc.uuDai;
+    const uuDaiTruoc = useRef(null);
+    useEffect(() => {
+        const doiUuDai = uuDaiTruoc.current !== uuDaiChon; // người dùng vừa đổi ưu đãi (hoặc mới vào trang): công tắc chạy theo
+        uuDaiTruoc.current = uuDaiChon;
+        const bat = cheDoNoel(); // đọc thẳng giá trị mới nhất
+        if (bat === (uuDaiChon === 'giangSinh')) return;
+        if (doiUuDai) datCheDoNoel(!bat);
+        else setBoLoc((b) => ({ ...b, uuDai: bat ? 'giangSinh' : '' }));
+    }, [noel, uuDaiChon]);
     // Có từ khóa thì xếp "Phù hợp nhất", không thì "Mới nhất"
     // ?sapxep=ban-chay (vd link "Bán chạy" ở Danh mục chính, Trang chủ) thì chọn sẵn cách sắp xếp đó
     const sapXepUrl = searchParams.get('sapxep');
@@ -132,6 +156,7 @@ function useLocMau() {
         const moi = new URLSearchParams(searchParams);
         moi.delete('uudai'); // ?uudai= chỉ dùng lúc bấm link, bỏ đi để đổi danh mục / từ khóa không chọn lại ưu đãi
         moi.delete('nganh'); // ?nganh= cũng vậy
+        moi.delete('giang-sinh');
         if (giaTri) moi.set(khoa, giaTri);
         else moi.delete(khoa);
         setSearchParams(moi, { replace: true });

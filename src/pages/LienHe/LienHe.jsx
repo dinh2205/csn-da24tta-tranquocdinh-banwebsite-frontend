@@ -88,7 +88,7 @@ function CayTao({ className = '' }) {
 
 // Dịch vụ khách quan tâm (ô chọn trong khung liên hệ)
 const DICH_VU = ['Tư vấn chọn mẫu', 'Mua mẫu website', 'Chỉnh sửa / tùy biến theo yêu cầu', 'Cài đặt & đưa website lên mạng', 'Hỗ trợ sau mua (lỗi, tải mã nguồn)', 'Thanh toán, đơn hàng', 'Hợp tác', 'Khác'];
-const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm outline-none transition focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]';
+const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]';
 // Ô nội dung lời nhắn: bắt buộc, tối thiểu 20 từ
 const SO_TU_TOI_THIEU = 20;
 const demTu = (s) => s.trim().split(/\s+/).filter(Boolean).length;
@@ -127,7 +127,7 @@ function OTimMau({ chon, onChon, mauDaMua }) {
                 }}
                 onFocus={() => setMo(true)}
                 onBlur={() => setTimeout(() => setMo(false), 150)}
-                placeholder="Gõ tên mẫu hoặc lĩnh vực, vd: mỹ phẩm, nội thất..."
+                placeholder="Tìm tên mẫu hoặc lĩnh vực"
                 aria-label="Tìm mẫu website muốn hỏi"
                 className={`${O_NHAP} ${vienO()} pl-10`}
             />
@@ -254,18 +254,18 @@ function KhungLoiNhan() {
                     <input type="text" name="website" value={bay} onChange={(e) => setBay(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                     <label className="block text-sm font-bold text-slate-800">
                         Họ và tên *
-                        <input value={hoTen} onChange={doi(setHoTen, 'hoTen')} placeholder="Nguyễn Văn A" autoComplete="name" className={`${O_NHAP} ${vienO(loi.hoTen)}`} />
+                        <input value={hoTen} onChange={doi(setHoTen, 'hoTen')} autoComplete="name" className={`${O_NHAP} ${vienO(loi.hoTen)}`} />
                         {loi.hoTen && <span className="mt-1 block text-xs font-medium text-red-500">{loi.hoTen}</span>}
                     </label>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <label className="block text-sm font-bold text-slate-800">
                             Số điện thoại / Zalo *
-                            <input value={sdt} onChange={doi(setSdt, 'sdt')} type="tel" inputMode="numeric" placeholder="09xx xxx xxx" autoComplete="tel" className={`${O_NHAP} ${vienO(loi.sdt)}`} />
+                            <input value={sdt} onChange={doi(setSdt, 'sdt')} type="tel" inputMode="numeric" autoComplete="tel" className={`${O_NHAP} ${vienO(loi.sdt)}`} />
                             {loi.sdt && <span className="mt-1 block text-xs font-medium text-red-500">{loi.sdt}</span>}
                         </label>
                         <label className="block text-sm font-bold text-slate-800">
                             Email
-                            <input value={email} onChange={doi(setEmail, 'email')} type="email" placeholder="ban@email.com" autoComplete="email" className={`${O_NHAP} ${vienO(loi.email)}`} />
+                            <input value={email} onChange={doi(setEmail, 'email')} type="email" autoComplete="email" className={`${O_NHAP} ${vienO(loi.email)}`} />
                             {loi.email && <span className="mt-1 block text-xs font-medium text-red-500">{loi.email}</span>}
                         </label>
                     </div>
@@ -278,16 +278,18 @@ function KhungLoiNhan() {
                         </select>
                     </label>
                     <div className="text-sm font-bold text-slate-800">
-                        Mẫu website muốn hỏi <span className="font-medium text-slate-400">(không bắt buộc)</span>
+                        Mẫu website muốn hỏi
                         <OTimMau chon={mauChon} onChon={setMauChon} mauDaMua={mauDaMua} />
                     </div>
                     <label className="block text-sm font-bold text-slate-800">
-                        Nội dung * <span className="font-medium text-slate-400">(ngân sách, lĩnh vực, thời gian cần... tối thiểu {SO_TU_TOI_THIEU} từ)</span>
-                        <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={4} aria-invalid={!!loi.ghiChu} placeholder="Ví dụ: mình cần mẫu bán mỹ phẩm, ngân sách khoảng 500.000 đ, cần trong tuần này" className={`${O_NHAP} ${vienO(loi.ghiChu)} resize-y`} />
-                        <span className="mt-1 flex items-center justify-between gap-2 text-xs font-medium">
-                            <span className="text-red-500">{loi.ghiChu}</span>
-                            <span className={demTu(ghiChu) >= SO_TU_TOI_THIEU ? 'text-emerald-600' : 'text-slate-400'}>{demTu(ghiChu)}/{SO_TU_TOI_THIEU} từ</span>
-                        </span>
+                        Nội dung *
+                        <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={4} aria-invalid={!!loi.ghiChu} placeholder={`Bạn cần hỗ trợ gì? (ít nhất ${SO_TU_TOI_THIEU} từ)`} className={`${O_NHAP} ${vienO(loi.ghiChu)} resize-y`} />
+                        {/* Số từ chỉ hiện khi đang gõ mà chưa đủ, đủ rồi thì ẩn cho gọn */}
+                        {loi.ghiChu ? (
+                            <span className="mt-1 block text-xs font-medium text-red-500">{loi.ghiChu}</span>
+                        ) : (
+                            demTu(ghiChu) > 0 && demTu(ghiChu) < SO_TU_TOI_THIEU && <span className="mt-1 block text-right text-xs font-medium text-slate-400">{demTu(ghiChu)}/{SO_TU_TOI_THIEU} từ</span>
+                        )}
                     </label>
                     {loi.chung && <p role="alert" className="rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">{loi.chung}</p>}
                     <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -295,7 +297,6 @@ function KhungLoiNhan() {
                             Gửi yêu cầu
                             <Icon d="M4 12h15M13 6l6 6-6 6" className="h-4 w-4" />
                         </button>
-                        <span className="text-xs text-slate-500">Thông tin chỉ dùng để liên hệ lại bạn.</span>
                     </div>
                     {daGui && (
                         <p role="status" className="rounded-xl border-2 border-[#22c55e] bg-[#f0fdf4] px-4 py-3 text-sm text-slate-700">
@@ -329,7 +330,9 @@ function KhungEmail({ onDong }) {
         if (noiDung.trim().length < 5) return setLoi('Nội dung quá ngắn');
         themLienHe({ hoTen: user?.hoTen ?? nguoiGui.trim(), sdt: user?.sdt ?? '', email: nguoiGui.trim(), dichVu: 'Email', mau: null, ghiChu: `${tieuDe.trim()} – ${noiDung.trim()}`, emailTaiKhoan: user?.email ?? null });
         const thanThu = `${noiDung.trim()}\n\n—\nGửi từ trang Liên hệ Website Design\nNgười gửi: ${user?.hoTen ? `${user.hoTen} ` : ''}<${nguoiGui.trim()}>`;
-        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_NHAN}&su=${encodeURIComponent(tieuDe.trim())}&body=${encodeURIComponent(thanThu)}`, '_blank', 'noopener');
+        // authuser: trình duyệt đăng nhập nhiều Gmail thì mở đúng hộp thư ở ô "Từ", không lấy tài khoản mặc định (email khác Gmail thì bỏ qua)
+        const hopThu = /@gmail\.com$/i.test(nguoiGui.trim()) ? `authuser=${encodeURIComponent(nguoiGui.trim())}&` : '';
+        window.open(`https://mail.google.com/mail/?${hopThu}view=cm&fs=1&to=${EMAIL_NHAN}&su=${encodeURIComponent(tieuDe.trim())}&body=${encodeURIComponent(thanThu)}`, '_blank', 'noopener');
         setDaGui(true);
     };
     const o = 'w-full border-0 bg-transparent px-0 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400';

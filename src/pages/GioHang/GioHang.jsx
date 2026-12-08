@@ -140,7 +140,7 @@ function GioHang() {
         }
         xoaNhieu(don.items.map((m) => m.id));
         setCanXacNhan(null);
-        setDonDaTao({ ma, tong, maGiam: don.maGiam || null, giamGia: don.giamGia, choXacNhan: !daTra, giangSinh });
+        setDonDaTao({ ma, email: user.email, tong, maGiam: don.maGiam || null, giamGia: don.giamGia, choXacNhan: !daTra, giangSinh });
         setMaDung(null);
     };
 

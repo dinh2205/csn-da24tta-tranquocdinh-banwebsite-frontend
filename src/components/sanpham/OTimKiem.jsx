@@ -85,11 +85,12 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     }
   };
 
-  // Ghi ?tim= lên URL, giữ các tham số khác
+  // Ghi ?tim= lên URL, giữ ?loai=. Bỏ ưu đãi / lĩnh vực trên link (chỉ dùng lúc bấm link), để gõ tìm không chọn lại ưu đãi đã bỏ
   const ghiTuKhoa = (chu) =>
     setSearchParams(
       (cu) => {
         const moi = new URLSearchParams(cu);
+        ['uudai', 'nganh', 'giang-sinh'].forEach((k) => moi.delete(k));
         if (chu) moi.set('tim', chu);
         else moi.delete('tim');
         return moi;

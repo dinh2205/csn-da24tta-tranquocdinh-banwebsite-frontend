@@ -9,7 +9,7 @@ import bannerGiangSinh from '../assets/su-kien/banner-giang-sinh.webp';
 export const MAU_20_11 = ['KhoaHocIelt', 'BHElearn', 'LDHaneul', 'LDKohi', 'GTThanDong', 'GTTvuClub', 'TTBanTinClb', 'TTClbHocThuat'];
 
 // Giáng Sinh: 20 mẫu KHÔNG thuộc sự kiện nào khác (không Siêu sale / Flash sale / Black Friday / 20-11, chưa giảm giá),
-// mỗi mẫu 1 mức giảm 20–50%. Trang Mẫu website ở chế độ Giáng Sinh (?giang-sinh=1) chỉ hiện đúng 20 mẫu này
+// mỗi mẫu 1 mức giảm 20–50%. Trang Mẫu website ở chế độ Giáng Sinh (bật Noel) chỉ hiện đúng 20 mẫu này
 export const GIAM_GIANG_SINH = {
     BHLunaFashion: 50, BHLocoFashion: 50, BHNestora: 50, BHTableHome: 50,
     GTAquaVista: 45, BHMocVan: 45, BHShantiVeggie: 40, BHCowboySeafoods: 40,

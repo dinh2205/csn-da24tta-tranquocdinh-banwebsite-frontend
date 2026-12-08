@@ -151,6 +151,12 @@ function useLocMau() {
         luuDanhSach({ boLoc, sapXep, trang });
     }, [boLoc, sapXep, trang]);
     const [moBoLoc, setMoBoLoc] = useState(false); // điện thoại: mở / đóng cột lọc
+    // Vừa vào Giáng Sinh: cột lọc đang mở trên điện thoại cũng thu lại (máy tính: KhuLocMau.jsx)
+    const [uuDaiCu, setUuDaiCu] = useState(uuDaiChon);
+    if (uuDaiChon !== uuDaiCu) {
+        setUuDaiCu(uuDaiChon);
+        if (uuDaiChon === 'giangSinh') setMoBoLoc(false);
+    }
 
     const doiThamSo = (khoa, giaTri) => {
         const moi = new URLSearchParams(searchParams);

@@ -47,14 +47,24 @@ function KhuLocMau({ loc }) {
     // Chọn bộ lọc thì trang đứng yên, không bị kéo lên đầu.
     // Đổi danh mục / bật tắt ưu đãi có banner làm banner phía trên đổi chiều cao → bù lại độ cuộn để khung lọc giữ nguyên chỗ trên màn hình
     // Ẩn bộ lọc (máy tính): danh sách rộng ra 4 mẫu / hàng. Nhớ lựa chọn trên trình duyệt này
-    const [anLoc, setAnLoc] = useState(() => {
+    const [anLocThuong, setAnLoc] = useState(() => {
         try {
             return localStorage.getItem('wd_an_bo_loc') === '1';
         } catch {
             return false;
         }
     });
+    // Bật Noel: bộ lọc tự thu lại (4 mẫu / hàng), khách vẫn mở ra được. Không ghi đè lựa chọn đã nhớ,
+    // tắt Noel thì bộ lọc trở về như trước; bật lại thì thu lại từ đầu
+    const [moLocNoel, setMoLocNoel] = useState(false);
+    const [giangSinhCu, setGiangSinhCu] = useState(giangSinh);
+    if (giangSinh !== giangSinhCu) {
+        setGiangSinhCu(giangSinh);
+        setMoLocNoel(false);
+    }
+    const anLoc = giangSinh ? !moLocNoel : anLocThuong;
     const doiAnLoc = (an) => {
+        if (giangSinh) return setMoLocNoel(!an);
         setAnLoc(an);
         try {
             localStorage.setItem('wd_an_bo_loc', an ? '1' : '0');

@@ -97,7 +97,7 @@ function ViecCanLam({ donChoXacNhan }) {
                             Đã chờ {daCho(x.luc)}
                         </p>
                     </div>
-                    <div className="flex flex-none items-center gap-2">
+                    <div className="flex max-w-full flex-wrap items-center gap-2">
                         <a href={`https://zalo.me/${String(x.sdt).replace(/\D/g, '')}`} target="_blank" rel="noreferrer" title={`Nhắn Zalo ${x.sdt}`} aria-label={`Nhắn Zalo cho ${x.hoTen}`} className="grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-slate-200 transition hover:scale-105">
                             <img src={logoZalo} alt="" className="h-full w-full object-cover" />
                         </a>

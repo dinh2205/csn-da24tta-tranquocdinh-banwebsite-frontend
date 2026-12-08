@@ -67,6 +67,19 @@ const taoDonMau = () => {
 
 const MAU = taoDonMau();
 
+// Tiền thực thu của từng mẫu trong đơn (thu): chia tiền giảm của đơn theo tỉ lệ giá, mẫu cuối nhận phần lẻ
+// → cộng thu của mọi mẫu luôn bằng đúng tổng tiền các đơn
+const chiaTienThu = (d) => {
+    const { tamTinh } = tinhTienDon(d);
+    const giam = d.giamGia ?? 0;
+    let con = giam;
+    return d.items.map((it, i) => {
+        const phan = i === d.items.length - 1 ? con : Math.round(tamTinh ? (giam * it.gia) / tamTinh : 0);
+        con -= phan;
+        return { ...it, thu: it.gia - phan };
+    });
+};
+
 const trong = (ngay, tu, den) => {
     const t = docNgay(ngay);
     return t >= tu && t <= den;
@@ -84,7 +97,7 @@ export const layDonHang = (donThat, taiKhoan) => {
             ...d,
             ...tinhTienDon(d),
             giamGia: d.giamGia ?? 0,
-            items: d.items.map((it) => ({ ...it, ten: timMau(it.id)?.ten ?? it.id })),
+            items: chiaTienThu(d).map((it) => ({ ...it, ten: timMau(it.id)?.ten ?? it.id })),
             tenKhach: ten.get(d.email) ?? d.nguoiMua?.hoTen ?? d.email.split('@')[0],
         }))
         .sort((a, b) => b.ngay.localeCompare(a.ngay)); // sort giữ thứ tự cũ khi cùng ngày: đơn thật mới nhất lên đầu
@@ -95,7 +108,8 @@ export const tinhThongKe = (soNgay, donThat) => {
     const den = new Date();
     den.setHours(23, 59, 59, 999);
     const tu = new Date(den - soNgay * NGAY + 1);
-    const tatCaDon = [...donThat, ...MAU.don];
+    // Đơn quà tặng 0 đ không phải đơn bán → không tính vào số đơn, khách mới
+    const tatCaDon = [...donThat, ...MAU.don].filter((d) => !d.quaTang);
     const donKy = tatCaDon.filter((d) => trong(d.ngay, tu, den));
     // Khách mới = có đơn đầu tiên trong khoảng này
     const muaDauTien = new Map();
@@ -128,21 +142,17 @@ export const layKhachHang = (donThat, taiKhoan) => {
     return [...theoEmail.values()].sort((a, b) => (b.ganNhat ?? '').localeCompare(a.ganNhat ?? ''));
 };
 
-// Mỗi mẫu kèm số lượt mua và doanh số thực tế (từ toàn bộ đơn). caAn = true: tính cả mẫu đã ẩn (trang quản trị Mẫu website)
+// Mỗi mẫu kèm số lượt bán và doanh số thực thu (sau giảm giá), CHỈ tính từ đơn đã thanh toán. Mọi chỗ hiện lượt bán / doanh thu của mẫu
+// ở trang Quản trị (Mẫu hot nhất, Bảng xếp hạng, Tỷ lệ xem → mua, Quản lý mẫu) dùng hàm này nên số liệu khớp nhau.
+// Lượt bán có sẵn (luotBanCoSan) chỉ dùng ở trang bán hàng.
+// caAn = true: tính cả mẫu đã ẩn (trang quản trị Mẫu website)
 export const layThongKeMau = (donThat, taiKhoan, { caAn = false } = {}) => {
     // Đơn quà tặng (0 đ, mã QT…) không phải lượt bán → không tính
     const dong = layDonHang(donThat, taiKhoan).filter((d) => !d.quaTang).flatMap((d) => d.items);
     return (caAn ? tatCaMau : mauWeb).map((mau) => {
         const cuaMau = dong.filter((it) => it.id === mau.id);
-        return { mau, luot: cuaMau.length, doanhSo: cuaMau.reduce((t, it) => t + it.gia, 0) };
+        return { mau, luot: cuaMau.length, doanhSo: cuaMau.reduce((t, it) => t + it.thu, 0) };
     });
-};
-
-// Gộp lượt bán có sẵn (luotBanCoSan) vào số liệu từ đơn thật: lượt = có sẵn + đơn thật, doanh số = có sẵn × giá + đơn thật.
-// Mọi chỗ hiện "lượt bán" ở trang Quản trị (thẻ Mẫu hot nhất, Bảng xếp hạng, Quản lý mẫu) dùng hàm này để số liệu khớp nhau
-export const gopLuotCoSan = (m) => {
-    const coSan = m.mau.luotBanCoSan ?? 0;
-    return { ...m, luot: coSan + m.luot, doanhSo: coSan * m.mau.gia + m.doanhSo };
 };
 
 // ===== Bảng doanh thu ở trang Tổng quan: chọn năm (và tháng) để xem =====

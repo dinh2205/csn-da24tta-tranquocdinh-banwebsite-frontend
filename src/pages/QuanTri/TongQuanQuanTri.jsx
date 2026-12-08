@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { loaiList, nganhList } from '../../data/danhmuc';
-import { gopLuotCoSan, layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data/thongKe';
+import { layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data/thongKe';
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
 import { useDongBo } from '../../utils/useDongBo';
@@ -11,14 +11,13 @@ import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils
 import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, doiTrangThaiLienHe, laGapLienHe, xoaLienHe, xoaNhieuLienHe } from '../../utils/lienHe';
 import { anhKhachMau } from '../../data/khachMau';
 import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
-import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
+import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
 import TheKhuyenMai from '../../components/quantri/TheKhuyenMai';
 import { layBannerDanhMuc } from '../MauWeb/bannerDanhMuc';
 import mauWeb from '../../data/mauWeb';
 import { chuongTrinhNoiBat } from '../../utils/chuongTrinhKM';
 import { THE } from './mauQuanTri';
 import HopXacNhan from '../../components/chung/HopXacNhan';
-import HeroTongQuan from '../../components/quantri/HeroTongQuan';
 import BangXepHang3D from '../../components/quantri/BangXepHang3D';
 import ViecCanLam from '../../components/quantri/ViecCanLam';
 import SucKhoeBanHang from '../../components/quantri/SucKhoeBanHang';
@@ -451,13 +450,13 @@ function TheViec({ icon, ten, so, chuSo, mau, to, chuXem, trong, rong, children 
         </div>
     );
 }
-// THẺ MẪU HOT NHẤT: ảnh mẫu nhiều lượt bán nhất từ trước tới giờ (gồm lượt bán có sẵn, cùng cách tính với Bảng xếp hạng → khớp TOP 1 Bán chạy;
+// THẺ MẪU HOT NHẤT: ảnh mẫu nhiều lượt bán nhất từ trước tới giờ (tính từ đơn đã thanh toán, cùng cách tính với Bảng xếp hạng → khớp TOP 1 Bán chạy;
 // bằng nhau thì mẫu nhiều doanh số rồi nhiều lượt xem hơn), tràn thẻ, phủ tối dần xuống;
 // nhãn lửa góc trái, đáy là tên + 3 chip: lượt bán, lượt xem, doanh số. Bấm vào mở trang mẫu
 function TheMauHot({ thongKeMau }) {
     const xemThat = docLuotXem();
     const hot = thongKeMau
-        .map((m) => ({ ...gopLuotCoSan(m), xem: tinhLuotXem(m.mau, xemThat) }))
+        .map((m) => ({ ...m, xem: luotXemQuanTri(m.mau, xemThat) }))
         .sort((x, y) => y.luot - x.luot || y.doanhSo - x.doanhSo || y.xem - x.xem)[0];
     if (!hot) return null;
     const xemGon = hot.xem >= 1000 ? `${(hot.xem / 1000).toFixed(1).replace('.', ',')}k` : hot.xem;
@@ -780,13 +779,14 @@ function TongQuanQuanTri() {
         if (!ctNoiBat || ctNoiBat.trangThai === 'sap-dien-ra') return null;
         const idCT = new Set(ctNoiBat.dsMau.map((m) => m.id));
         const trongKy = donDaTra.filter((d) => {
+            if (d.quaTang) return false;
             const t = new Date(d.lucDat ?? d.ngay).getTime();
             return t >= ctNoiBat.batDau && t <= ctNoiBat.ketThuc;
         });
         const coMau = trongKy.filter((d) => d.items.some((it) => idCT.has(it.id)));
         return {
             soDon: coMau.length,
-            doanhThu: coMau.reduce((t, d) => t + d.items.filter((it) => idCT.has(it.id)).reduce((s, it) => s + it.gia, 0), 0),
+            doanhThu: coMau.reduce((t, d) => t + d.items.filter((it) => idCT.has(it.id)).reduce((s, it) => s + it.thu, 0), 0),
             dungMa: trongKy.filter((d) => d.maGiam || d.giamGia > 0).length,
         };
     })();
@@ -797,12 +797,8 @@ function TongQuanQuanTri() {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            {/* 1. BANNER "DASHBOARD": các dải sóng xanh dương / xanh ngọc uốn cong cắt ngang,
-                phải là nền navy đậm với chữ "Dashboard" xanh ngọc to + lời chào. Màu viết thẳng để giao diện tối không đổi */}
             <h1 className="sr-only">Tổng quan</h1>
-            <HeroTongQuan soDonCho={donChoXacNhan.length} tongLuotBan={thongKeMau.reduce((t, m) => t + gopLuotCoSan(m).luot, 0)} soDonWeb={donDaTra.filter((d) => !d.quaTang).length} />
-
-            {/* VIỆC CẦN LÀM: việc gấp lên đầu tô đỏ, ghi đã chờ bao lâu */}
+            {/* 1. VIỆC CẦN LÀM (đầu trang, thay banner giới thiệu cũ): việc gấp lên trước, ghi đã chờ bao lâu */}
             <ViecCanLam donChoXacNhan={donChoXacNhan} />
 
             {/* 2. BỐ CỤC KIỂU LEGION ZONE: trái = khung biểu đồ doanh thu lớn + hàng 4 thẻ nhỏ; phải = cột 3 thẻ dọc
@@ -826,7 +822,7 @@ function TongQuanQuanTri() {
                             </p>
                         </TheNho>
                     </div>
-                    <BieuDoDoanhThu donDaTra={donDaTra} />
+                    <BieuDoDoanhThu donDaTra={donDaTra.filter((d) => !d.quaTang)} />
                 </div>
                 <div className="flex min-h-[36rem] flex-col gap-5 xl:min-h-0">
                     {/* Thẻ khuyến mãi: nền tối, tên chương trình + thời gian còn lại */}

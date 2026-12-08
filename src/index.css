@@ -649,12 +649,6 @@
 .khu-admin:not(.admin-toi) main [class*="bg-[#1b2a5c]"] { background: #fff; }
 .khu-admin:not(.admin-toi) main [class*="bg-[#16214a]"] { background: #f8fafc; }
 
-/* Khối giới thiệu Tổng quan – giao diện sáng: nền trắng, chữ tối, icon xám đậm */
-.khu-admin:not(.admin-toi) .hero-tq { background: #fff; box-shadow: 0 1px 0 #e2e8f0; }
-.khu-admin:not(.admin-toi) .hero-tq .hero-ten { color: #0f172a !important; }
-.khu-admin:not(.admin-toi) .hero-tq .hero-mota { color: #64748b !important; }
-.khu-admin:not(.admin-toi) .hero-tq ul svg { stroke: #334155; }
-.khu-admin:not(.admin-toi) .hero-tq > svg { opacity: 0.05; }
 /* Ô nút xem / sửa / ẩn trên ảnh thẻ mẫu: luôn nền tối chữ sáng (cả giao diện sáng) */
 .nut-noi, .nut-noi :is(a, button, span) { color: #f1f5f9 !important; }
 .nut-noi :is(a, button):hover { background-color: rgb(255 255 255 / 0.15) !important; }

@@ -16,13 +16,21 @@ export const docLuotXem = () => {
     }
 };
 
-// Lượt xem hiển thị (trang quản trị): lượt xem có sẵn cố định theo mẫu (như luotBanCoSan, tính từ mã mẫu và lượt bán)
+// Lượt xem dùng để xếp Mẫu nổi bật ở trang chủ: lượt xem có sẵn cố định theo mẫu (như luotBanCoSan, tính từ mã mẫu và lượt bán)
 // cộng lượt xem thật trên trình duyệt này. Mẫu quản trị tự thêm (không có tuThuMuc) chỉ tính lượt xem thật, bắt đầu từ 0
 export const tinhLuotXem = (mau, luotXemThat = docLuotXem()) => {
     const that = luotXemThat[mau.id] ?? 0;
     if (!mau.tuThuMuc) return that;
     const bam = [...mau.id].reduce((t, c) => (t * 31 + c.charCodeAt(0)) % 1000, 7);
     return 120 + (bam % 380) + (mau.luotBanCoSan ?? 0) * 18 + that;
+};
+
+// Lượt xem ở trang quản trị: lượt xem mẫu 50–159 (cố định theo mã mẫu, cùng cỡ với số đơn để tỷ lệ xem → mua hợp lý) + lượt xem thật.
+// Không cộng theo luotBanCoSan vì quản trị chỉ tính lượt bán từ đơn hàng
+export const luotXemQuanTri = (mau, luotXemThat = docLuotXem()) => {
+    const that = luotXemThat[mau.id] ?? 0;
+    if (!mau.tuThuMuc) return that;
+    return 50 + ([...mau.id].reduce((t, c) => (t * 31 + c.charCodeAt(0)) % 1000, 7) % 110) + that;
 };
 
 // Ghi 1 lượt xem khi mở trang chi tiết hoặc trang Xem demo.

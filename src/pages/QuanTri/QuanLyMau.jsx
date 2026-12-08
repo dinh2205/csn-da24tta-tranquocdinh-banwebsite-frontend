@@ -7,7 +7,7 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { tongHopDanhGia } from '../../data/chiTietMau';
 import { loaiList, nganhList } from '../../data/danhmuc';
 import { anMau, banLaiMau } from '../../data/quanLyMau';
-import { gopLuotCoSan, layDonHang, layThongKeMau } from '../../data/thongKe';
+import { layDonHang, layThongKeMau } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
 import { O_NHAP, THE } from './mauQuanTri';
@@ -22,7 +22,7 @@ const NEN_LOAI = {
     portfolio: 'bg-[#0f6b2c]/90',
     'admin-dashboard': 'bg-[#1c1a78]/90',
 };
-import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
+import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 // Quản trị – Mẫu website (/admin/mau-website): lưới thẻ mẫu có ảnh bìa, lượt bán, đánh giá, giá; tìm tên, lọc theo loại, trạng thái, sắp xếp.
@@ -45,7 +45,7 @@ const TIEU_CHI = [
     ['moi', 'Ngày đăng', 'Xếp theo ngày đăng mẫu'],
     ['tat', 'Mặc định', 'Không xếp hạng, mẫu mới đăng lên trước'],
 ];
-// Khoảng thời gian tính lượt bán / doanh số: 'tat' = từ trước tới giờ (gồm lượt bán có sẵn); còn lại chỉ tính đơn có ngày trong khoảng đó
+// Khoảng thời gian tính lượt bán / doanh số: 'tat' = mọi đơn từ trước tới giờ; còn lại chỉ tính đơn có ngày trong khoảng đó
 const KHOANG = [['tat', 'Từ trước tới giờ'], ['7', '7 ngày qua'], ['30', '30 ngày qua'], ['90', 'Quý này (90 ngày)']];
 // Tuổi mẫu: ẩn mẫu mới đăng để thấy đúng mẫu ế (mẫu mới chưa bán vì mới lên kệ)
 const TUOI = [['tat', 'Mọi mẫu'], ['30', 'Đăng hơn 30 ngày'], ['60', 'Đăng hơn 60 ngày']];
@@ -127,30 +127,28 @@ function QuanLyMau() {
 
     const xemThat = docLuotXem(); // lượt mở trang chi tiết thật (đếm trên trình duyệt)
     const danhGia = (mau) => tongHopDanhGia(mau, danhGiaCuaMau(mau.id));
-    // Tính sẵn điểm sao + lượt xem mỗi mẫu. Lượt bán / doanh số = lượt bán có sẵn (luotBanCoSan, giống số trang bán hàng hiện) + đơn thật
-    // Doanh số lượt có sẵn = lượt × giá bán đang hiện trên thẻ. Mẫu đang để giá THỬ thanh toán QR (1.000 đ) thì tính theo giá gốc,
-    // không thì 74 lượt chỉ ra 74k (mâu thuẫn với lượt bán)
-    // Chọn khoảng thời gian: chỉ đếm đơn có ngày trong khoảng (lượt bán có sẵn không có ngày nên không tính)
+    // Tính sẵn điểm sao + lượt xem mỗi mẫu. Lượt bán / doanh số chỉ tính từ đơn đã thanh toán (khớp trang Tổng quan)
+    // Chọn khoảng thời gian: chỉ đếm đơn có ngày trong khoảng
     const bayGio = Date.now();
     const donKy = khoang === 'tat' ? null : layDonHang(donHang, taiKhoan).filter((d) => !d.quaTang && new Date(d.lucDat ?? d.ngay).getTime() >= bayGio - Number(khoang) * NGAY);
     const tatCa = layThongKeMau(donHang, taiKhoan, { caAn: true }).map((m) => {
         const so = donKy
             ? (() => {
                   const it = donKy.flatMap((d) => d.items).filter((x) => x.id === m.mau.id);
-                  return { ...m, luot: it.length, doanhSo: it.reduce((t, x) => t + x.gia, 0) };
+                  return { ...m, luot: it.length, doanhSo: it.reduce((t, x) => t + x.thu, 0) };
               })()
-            : gopLuotCoSan(m);
+            : m;
         const soThang = Math.max(1, (bayGio - new Date(m.mau.ngayTao).getTime()) / (30 * NGAY));
         return {
             ...so,
             // Lượt bán TỪ TRƯỚC TỚI GIỜ (không theo khoảng thời gian): đi kèm đánh giá, vì đánh giá cũng cộng dồn từ trước tới giờ
-            luotTong: gopLuotCoSan(m).luot,
+            luotTong: m.luot,
             soThang,
             luotThang: so.luot / soThang,
             giaLuot: so.luot ? so.doanhSo / so.luot : 0,
             diem: danhGia(m.mau).diem,
             soDG: danhGia(m.mau).luot,
-            xem: tinhLuotXem(m.mau, xemThat),
+            xem: luotXemQuanTri(m.mau, xemThat),
         };
     });
     const duTuoi = (m) => tuoi === 'tat' || bayGio - new Date(m.mau.ngayTao).getTime() >= Number(tuoi) * NGAY;
@@ -203,7 +201,7 @@ function QuanLyMau() {
         : tieuChi === 'doanhSo' ? `${m.luot} lượt bán`
         : tieuChi === 'luotThang' ? `${m.luot} lượt trong ${Math.round(m.soThang)} tháng`
         : tieuChi === 'giaLuot' && m.luot ? (m.giaLuot >= tbLuot ? `trên TB ${Math.round((m.giaLuot / tbLuot - 1) * 100)}%` : `dưới TB ${Math.round((1 - m.giaLuot / tbLuot) * 100)}%`)
-        : tieuChi === 'danhGia' ? `${m.luotTong} lượt bán (tổng)`
+        : tieuChi === 'danhGia' ? dinhDangGia(m.mau.gia)
         : '';
 
     // KHU NỔI BẬT: trong các mẫu đang lọc (loại / trạng thái / ô tìm), mẫu doanh thu cao nhất và mẫu bán nhiều nhất + % đóng góp
@@ -368,7 +366,7 @@ function QuanLyMau() {
                     {[
                         tongDS > 0 && { id: 'doanhSo', ten: 'Doanh thu cao nhất', m: dauDS, so: dinhDangGia(dauDS.doanhSo), phan: tongDS ? Math.round((dauDS.doanhSo / tongDS) * 100) : 0, phu: `${dauDS.luot} lượt bán`, mau: '#22c55e' },
                         tongLuot > 0 && { id: 'luot', ten: 'Bán nhiều nhất', m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff' },
-                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá · ${dauDG.luotTong} lượt bán từ trước tới giờ`, mau: '#facc15' },
+                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá`, mau: '#facc15' },
                     ].filter(Boolean).map((o) => (
                         // Khung xám đen như các khung khác; nội dung theo màu nhấn: nhãn chữ hoa + số to nghiêng + viền ảnh + thanh mép dưới (xanh lá / xanh dương / vàng)
                         <button

@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../chung/Icon';
 import { THE } from '../../pages/QuanTri/mauQuanTri';
-import { gopLuotCoSan } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { docLuotXem, tinhLuotXem } from '../../utils/flashSale';
+import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
 
 // SỨC KHỎE BÁN HÀNG (Tổng quan quản trị): 4 chỉ số giúp biết chỗ nào cần chú ý
 //   - Giá trị trung bình mỗi đơn (không tính đơn quà tặng 0 đ)
@@ -57,27 +56,24 @@ function SucKhoeBanHang({ donDaTra, donChoXacNhan, donDaHuy, thongKeMau }) {
     const [moDsKhongBan, setMoDsKhongBan] = useState(false);
     // Lần bán gần nhất của từng mẫu (đơn trên web)
     const banGanNhat = {};
-    donDaTra.forEach((d) => {
+    donBan.forEach((d) => {
         const t = new Date(d.lucDat ?? d.ngay).getTime();
         d.items.forEach((it) => (banGanNhat[it.id] = Math.max(banGanNhat[it.id] ?? 0, t)));
     });
 
-    // Mẫu không có ĐƠN MỚI trên web trong 30 ngày qua. Lượt bán có sẵn (luotBanCoSan, bán trước khi có web) không có ngày nên không xét ở đây:
-    // 1 mẫu có thể từng bán nhiều (đứng cao ở Bảng xếp hạng) mà 30 ngày nay chưa có đơn mới. Mẫu tổng lượt bán ít nhất xếp trước
+    // Mẫu không có đơn trong 30 ngày qua, mẫu tổng lượt bán ít nhất xếp trước
     const moc = Date.now() - 30 * NGAY;
-    const daBan30 = new Set(donDaTra.filter((d) => new Date(d.lucDat ?? d.ngay).getTime() >= moc).flatMap((d) => d.items.map((it) => it.id)));
+    const daBan30 = new Set(donBan.filter((d) => new Date(d.lucDat ?? d.ngay).getTime() >= moc).flatMap((d) => d.items.map((it) => it.id)));
     const khongBan = thongKeMau
         .filter((m) => !daBan30.has(m.mau.id))
-        .map(gopLuotCoSan)
         .sort((a, b) => a.luot - b.luot);
 
     // Tỷ lệ chuyển đổi: lượt bán / lượt xem (cùng cách tính lượt bán với thẻ Mẫu hot và Bảng xếp hạng)
     const xemThat = docLuotXem();
     const chuyenDoi = thongKeMau
         .map((m) => {
-            const g = gopLuotCoSan(m);
-            const xem = tinhLuotXem(m.mau, xemThat);
-            return { mau: m.mau, luot: g.luot, xem, tyLe: xem ? (g.luot / xem) * 100 : 0 };
+            const xem = luotXemQuanTri(m.mau, xemThat);
+            return { mau: m.mau, luot: m.luot, xem, tyLe: xem ? (m.luot / xem) * 100 : 0 };
         })
         .filter((m) => m.xem > 0);
     const [xep, setXep] = useState('thap'); // thap: tỷ lệ thấp nhất trước (cần chỉnh) | xem: nhiều lượt xem nhất

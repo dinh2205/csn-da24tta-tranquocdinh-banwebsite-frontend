@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
 import { tongHopDanhGia } from '../../data/chiTietMau';
 import { loaiList } from '../../data/danhmuc';
-import { gopLuotCoSan } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
 // BẢNG XẾP HẠNG 3D (Quản trị → Tổng quan). Nền đen kéo dài cả trên lẫn dưới (py-56) rồi lùi vào (-my-48) để phai dần tới tận
@@ -12,7 +11,7 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 // 3 mẫu đứng đầu xếp thành VÒNG QUAY 3D: 1 thẻ thẳng ở giữa trong KHUNG CÔNG NGHỆ (viền xanh nhạt, tai lõm trên, góc vát,
 // gờ 2 bên, vạch sáng dưới, 2 đường nối xuống nhãn), 2 thẻ nghiêng hai bên. Bấm thẻ bên cạnh → thẻ đó XOAY vào giữa
 // (không mở trang mẫu). Dưới thẻ giữa: "TOP n" + tên + con số to; dưới 2 thẻ bên: TOP n, tên, con số nhỏ.
-// Số liệu giống trang Quản trị → Mẫu website: lượt bán có sẵn + đơn thật; doanh số = lượt có sẵn × giá + đơn thật.
+// Số liệu giống trang Quản trị → Mẫu website: chỉ tính từ đơn đã thanh toán (data/thongKe.js layThongKeMau).
 
 const TAB = [
     // sang: quầng sáng trên nền tối; sangNhat: quầng màu pastel nhẹ khi trang quản trị ở giao diện sáng
@@ -49,7 +48,7 @@ function BangXepHang3D({ thongKeMau }) {
         .filter((m) => !loai || m.mau.loai === loai)
         .map((m) => {
             const dg = tongHopDanhGia(m.mau, danhGiaCuaMau(m.mau.id));
-            return { ...gopLuotCoSan(m), diem: dg.diem, soDG: dg.luot };
+            return { ...m, diem: dg.diem, soDG: dg.luot };
         })
         .filter((m) => tab !== 'danhGia' || m.soDG > 0)
         .sort(
@@ -62,7 +61,7 @@ function BangXepHang3D({ thongKeMau }) {
         .slice(0, 5);
 
     const so = (m) => (tab === 'luot' ? `${m.luot.toLocaleString('vi-VN')} lượt bán` : tab === 'doanhSo' ? dinhDangGia(m.doanhSo) : `★ ${m.diem.toFixed(1)} · ${m.soDG} đánh giá`);
-    const phu = (m) => (tab === 'luot' ? `Doanh thu: ${dinhDangGia(m.doanhSo)}` : `${m.luot.toLocaleString('vi-VN')} lượt bán`);
+    const phu = (m) => (tab === 'luot' ? `Doanh thu: ${dinhDangGia(m.doanhSo)}` : tab === 'danhGia' ? `Giá bán: ${dinhDangGia(m.mau.gia)}` : `${m.luot.toLocaleString('vi-VN')} lượt bán`);
     const tenNgan = (m) => m.mau.ten.split(' – ')[0];
     const n = ds.length;
     // vai trò của thẻ i: giữa / trái (thẻ kế tiếp) / phải (thẻ sau nữa)
@@ -77,10 +76,13 @@ function BangXepHang3D({ thongKeMau }) {
     const mGiua = ds[giua];
 
     return (
-        <section className="bxh tran-ngang relative -my-48 flex flex-col justify-center overflow-hidden px-4 py-56 text-center sm:px-8" style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)' }}>
-            <span aria-hidden="true" className="bxh-nen pointer-events-none absolute inset-0" style={{ background: "#0a0c12" }} />
-            {/* quầng sáng màu tab + lưới phối cảnh (trần + sàn) */}
-            <span aria-hidden="true" className="bxh-quang pointer-events-none absolute inset-0" style={{ '--q-toi': t.sang, '--q-sang': t.sangNhat, transition: 'background 0.5s' }} />
+        <section className="bxh tran-ngang relative -my-48 flex flex-col justify-center overflow-hidden px-4 py-56 text-center sm:px-8">
+            {/* NỀN: nền đen + quầng sáng màu tab, mép trên / dưới phai dần. Lớp phai (mask) chỉ bọc phần nền này, KHÔNG đặt lên cả khung:
+                mask chung với các thẻ xoay 3D làm Chrome thỉnh thoảng vẽ sót, lòi mảng xanh của nền trang ở mép trái */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)' }}>
+                <span className="bxh-nen absolute inset-0" style={{ background: '#0a0c12' }} />
+                <span className="bxh-quang absolute inset-0" style={{ '--q-toi': t.sang, '--q-sang': t.sangNhat, transition: 'background 0.5s' }} />
+            </span>
             {/* Màu chữ tab đang chọn ở giao diện sáng (đậm hơn màu tab cho dễ đọc trên nền sáng) */}
             <style>{`.khu-admin:not(.admin-toi) .bxh .bxh-tab-chon.bxh-tab-chon { color: ${t.mauSang} !important; }`}</style>
             {['top-0 origin-top rotate-x-[-62deg]', 'bottom-0 origin-bottom'].map((v, k) => (
@@ -108,7 +110,8 @@ function BangXepHang3D({ thongKeMau }) {
                         type="button"
                         onClick={() => setTab(x.id)}
                         aria-pressed={tab === x.id}
-                        className={`font-black italic outline-none transition focus-visible:underline ${tab === x.id ? 'text-2xl bxh-tab-chon !text-[#ffffff] sm:text-[1.7rem]' : 'text-base text-[#7c818c] hover:text-[#d1d5db] sm:text-lg'}`}
+                        style={tab === x.id ? { color: '#ffffff' } : undefined}
+                        className={`font-black italic outline-none transition focus-visible:underline ${tab === x.id ? 'text-2xl bxh-tab-chon sm:text-[1.7rem]' : 'text-base text-[#7c818c] hover:text-[#d1d5db] sm:text-lg'}`}
                     >
                         {x.ten}
                     </button>
@@ -157,7 +160,7 @@ function BangXepHang3D({ thongKeMau }) {
                                         <span className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-black via-black/90 to-transparent px-[6%] pb-[5%] pt-[14%] text-left transition-opacity duration-500 ${laGiua ? 'opacity-100' : 'opacity-0'}`}>
                                             <span className="line-clamp-1 text-xs text-[#a1a1aa] sm:text-sm">{m.mau.moTa}</span>
                                             <span className="mt-2 inline-flex items-center gap-1.5 bg-white/[0.07] px-2 py-0.5 text-xs font-bold sm:text-sm" style={{ color: '#5eead4' }}>
-                                                ★ {loaiList.find((l) => l.id === m.mau.loai)?.ten} · giá {dinhDangGia(m.mau.gia)}
+                                                ★ {loaiList.find((l) => l.id === m.mau.loai)?.ten}
                                             </span>
                                         </span>
                                     </span>
@@ -203,6 +206,8 @@ function BangXepHang3D({ thongKeMau }) {
                                 </p>
                                 <p className="mt-1 inline-block h-8 bg-clip-text pr-1 text-xl font-black italic leading-8 tracking-tight text-transparent sm:h-9 sm:text-2xl sm:leading-9" style={{ backgroundImage: t.chuyen }}>{so(mGiua)}</p>
                                 <p className="h-5 text-xs leading-5 text-[#8b8f98]">{phu(mGiua)}</p>
+                                {/* Giá thu được trung bình mỗi lượt (× lượt bán = doanh thu). Không ghi giá đang bán hôm nay: đơn cũ mua lúc giá khác nên nhân không khớp */}
+                                <p className="h-5 whitespace-nowrap text-xs leading-5 text-[#8b8f98]">{tab !== 'danhGia' && mGiua.luot > 0 && `TB ${dinhDangGia(Math.round(mGiua.doanhSo / mGiua.luot))} / lượt`}</p>
                             </div>
                         </div>
                         <NhanBen m={iPhai >= 0 ? ds[iPhai] : null} hang={iPhai + 1} so={so} ten={tenNgan} t={t} canh="right" onChon={() => setGiua(iPhai)} />

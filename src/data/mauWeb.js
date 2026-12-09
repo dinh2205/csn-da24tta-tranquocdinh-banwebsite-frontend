@@ -2465,7 +2465,7 @@ export const mauGoc = [
     loai: 'ban-hang',
     nganh: 'noi-that',
     mau: 'vang',
-    gia: 940000,
+    gia: 500000,
     moTa: 'Website bán nệm, chăn, ga và gối cao cấp tông kem vàng sang trọng: danh mục sản phẩm có lọc, chi tiết sản phẩm, bộ sưu tập phòng ngủ, ưu đãi, giỏ hàng, thanh toán, theo dõi đơn hàng và tin tức.',
     danhGia: { diem: 0.0, luot: 0 }, // sao trung bình, số lượt đánh giá
     ngayTao: '2026-11-23',

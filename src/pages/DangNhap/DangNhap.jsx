@@ -65,10 +65,10 @@ function DangNhap() {
     return (
         <KhungXacThuc>
             {/* 1. TIÊU ĐỀ */}
-            <h1 className="text-center text-3xl font-extrabold text-slate-900">Đăng nhập</h1>
+            <h1 className="text-2xl font-extrabold leading-tight text-slate-900">Chào mừng bạn quay lại</h1>
 
-            {/* 2. FORM (noValidate: dùng báo lỗi riêng) */}
-            <form onSubmit={gui} className="mt-7 space-y-4" noValidate>
+            {/* 2. FORM (noValidate: dùng báo lỗi riêng). Nhãn ẩn, chữ gợi ý nằm trong ô cho gọn */}
+            <form onSubmit={gui} className="mt-5 space-y-3.5" noValidate>
                 {state?.thongBao && (
                     <p className="rounded-lg bg-emerald-500 px-3.5 py-2.5 text-sm font-medium text-white shadow-md shadow-emerald-900/20">{state.thongBao}</p>
                 )}
@@ -76,6 +76,7 @@ function DangNhap() {
                 <TruongNhap
                     id="email"
                     nhan="Email *"
+                    anNhan
                     type="email"
                     value={email}
                     onChange={(e) => {
@@ -83,19 +84,20 @@ function DangNhap() {
                         setLoi({ ...loi, email: '' });
                     }}
                     loi={loi.email}
-                    placeholder="Nhập email của bạn"
+                    placeholder="Email"
                     autoComplete="email"
                 />
                 <TruongMatKhau
                     id="matKhau"
                     nhan="Mật khẩu *"
+                    anNhan
                     value={matKhau}
                     onChange={(e) => {
                         setMatKhau(e.target.value);
                         setLoi({ ...loi, matKhau: '' });
                     }}
                     loi={loi.matKhau}
-                    placeholder="••••••••"
+                    placeholder="Mật khẩu"
                     autoComplete="current-password"
                 />
 
@@ -108,6 +110,7 @@ function DangNhap() {
                     }}
                     loi={loi.captcha}
                     onDoiMa={doiCaptcha}
+                    anNhan
                 />
 
                 {/* 2.1 Ghi nhớ + quên mật khẩu (chưa có trang Quên mật khẩu) */}
@@ -140,26 +143,13 @@ function DangNhap() {
             {/* 3. ĐĂNG NHẬP BẰNG GOOGLE */}
             <NutGoogle />
 
-            {/* 4. CHUYỂN SANG ĐĂNG KÝ */}
-            <p className="mt-6 text-center text-sm text-slate-500">
-                Chưa có tài khoản?{' '}
-                {/* Truyền tiếp from để đăng ký → đăng nhập xong vẫn quay về đúng trang ban đầu */}
-                <Link to="/dang-ky" state={{ from: state?.from }} className="font-semibold text-blue-600 hover:underline">
-                    Đăng ký ngay
+            {/* 4. LỐI VÀO QUẢN TRỊ: sang trang đăng nhập quản trị riêng */}
+            <p className="mt-5 text-center text-xs text-slate-500">
+                Bạn là quản trị viên?{' '}
+                <Link to="/admin/dang-nhap" className="font-semibold text-blue-600 hover:underline">
+                    Đăng nhập quản trị
                 </Link>
             </p>
-
-            {/* 5. LỐI VÀO QUẢN TRỊ: sang trang đăng nhập quản trị riêng */}
-            <Link
-                to="/admin/dang-nhap"
-                className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
-            >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z" />
-                    <path d="M9.5 12l1.8 1.8L15 10" />
-                </svg>
-                Đăng nhập quản trị
-            </Link>
         </KhungXacThuc>
     );
 }

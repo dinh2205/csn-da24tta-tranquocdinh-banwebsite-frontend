@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import KhungXacThuc from '../../components/bieumau/KhungXacThuc';
 import TruongNhap from '../../components/bieumau/TruongNhap';
@@ -52,40 +52,43 @@ function DangKy() {
     return (
         <KhungXacThuc>
             {/* 1. TIÊU ĐỀ */}
-            <h1 className="text-center text-3xl font-extrabold text-slate-900">Đăng ký</h1>
+            <h1 className="text-2xl font-extrabold leading-tight text-slate-900">Tạo tài khoản mới</h1>
 
-            {/* 2. FORM */}
-            <form onSubmit={gui} className="mt-6 space-y-4" noValidate>
+            {/* 2. FORM: nhãn ẩn, chữ gợi ý nằm trong ô cho gọn */}
+            <form onSubmit={gui} className="mt-5 space-y-3.5" noValidate>
                 <TruongNhap
                     id="hoTen"
                     nhan="Họ và tên *"
+                    anNhan
                     value={f.hoTen}
                     onChange={doi('hoTen')}
                     loi={loi.hoTen}
-                    placeholder="Nguyễn Văn A"
+                    placeholder="Họ và tên"
                     autoComplete="name"
                 />
 
                 {/* Email + số điện thoại: chung 1 hàng trên máy tính, ô email rộng hơn (số điện thoại chỉ 10 số) */}
-                <div className="grid gap-4 sm:grid-cols-[3fr_2fr]">
+                <div className="grid gap-3.5 sm:grid-cols-[3fr_2fr]">
                     <TruongNhap
                         id="email"
                         nhan="Email *"
+                        anNhan
                         type="email"
                         value={f.email}
                         onChange={doi('email')}
                         loi={loi.email}
-                        placeholder="email@gmail.com"
+                        placeholder="Email"
                         autoComplete="email"
                     />
                     <TruongNhap
                         id="sdt"
                         nhan="Số điện thoại *"
+                        anNhan
                         type="tel"
                         value={f.sdt}
                         onChange={doi('sdt')}
                         loi={loi.sdt}
-                        placeholder="09xx xxx xxx"
+                        placeholder="Số điện thoại"
                         autoComplete="tel"
                     />
                 </div>
@@ -95,10 +98,11 @@ function DangKy() {
                     <TruongMatKhau
                         id="matKhau"
                         nhan="Mật khẩu *"
+                        anNhan
                         value={f.matKhau}
                         onChange={doi('matKhau')}
                         loi={loi.matKhau}
-                        placeholder="Tối thiểu 8 ký tự"
+                        placeholder="Mật khẩu (từ 8 ký tự)"
                         autoComplete="new-password"
                     />
                     <DoManhMatKhau matKhau={f.matKhau} />
@@ -106,6 +110,7 @@ function DangKy() {
                 <TruongMatKhau
                     id="xacNhan"
                     nhan="Xác nhận mật khẩu *"
+                    anNhan
                     value={f.xacNhan}
                     onChange={doi('xacNhan')}
                     loi={loi.xacNhan}
@@ -143,13 +148,6 @@ function DangKy() {
             {/* 3. ĐĂNG KÝ BẰNG GOOGLE */}
             <NutGoogle />
 
-            {/* 4. CHUYỂN SANG ĐĂNG NHẬP */}
-            <p className="mt-5 text-center text-sm text-slate-500">
-                Đã có tài khoản?{' '}
-                <Link to="/dang-nhap" state={{ from: state?.from }} className="font-semibold text-blue-600 hover:underline">
-                    Đăng nhập
-                </Link>
-            </p>
         </KhungXacThuc>
     );
 }

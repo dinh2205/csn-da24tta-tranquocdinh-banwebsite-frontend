@@ -1,8 +1,8 @@
-// Ô nhập có nhãn và dòng báo lỗi; phai: nội dung ở mép phải ô
-function TruongNhap({ nhan, loi, id, phai, ...props }) {
+// Ô nhập có nhãn và dòng báo lỗi. phai: nội dung ở mép phải ô. anNhan: ẩn nhãn (chỉ trình đọc màn hình nghe), dùng chữ gợi ý trong ô
+function TruongNhap({ nhan, loi, id, phai, anNhan, ...props }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-slate-700">
+      <label htmlFor={id} className={anNhan ? 'sr-only' : 'mb-1.5 block text-sm font-medium text-slate-700'}>
         {nhan}
       </label>
       <div className="relative">

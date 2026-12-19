@@ -16,8 +16,8 @@ import NutNhacGiangSinh from '../giangsinh/NutNhacGiangSinh';
 // 2 CÔNG TẮC LỄ cạnh logo (Noel, Tết): bật / tắt ở bất kỳ trang nào (nhớ trên máy), bật cái này thì cái kia tự tắt. Đang bật: đầu trang đổi tông
 // ở mọi trang, trang Mẫu website lọc ưu đãi của lễ đó, giỏ hàng / thanh toán đổi tông theo, phát nhạc (nút loa vẫn tắt được)
 const CONG_TAC_LE = [
-  { le: 'noel', ten: 'Noel', hinh: '🎄', nen: '#b91c1c', ranh: '#15803d' },
-  { le: 'tet', ten: 'Tết', hinh: <img src={bongMai} alt="" className="h-4 w-4" />, nen: '#b3121a', ranh: '#ffe766' },
+  { le: 'noel', ten: 'Noel', hinh: <span className="text-[11px] leading-none">🎄</span>, nen: '#b91c1c', ranh: '#15803d' },
+  { le: 'tet', ten: 'Tết', hinh: <img src={bongMai} alt="" className="h-3.5 w-3.5" />, nen: '#b3121a', ranh: '#ffe766' },
 ].filter((c) => BAT_TET || c.le !== 'tet');
 function NutLe() {
   const dangBat = useCheDoLe();
@@ -41,11 +41,12 @@ function NutLe() {
             aria-label={`Chế độ ${ten}`}
             onClick={() => doi(le)}
             title={`${bat ? 'Tắt' : 'Bật'} chế độ ${ten}`}
-            className="flex items-center gap-1.5 rounded-full p-1 text-xs font-bold transition hover:brightness-110 md:p-0.5 md:pr-2.5"
-            style={bat ? { background: nen, color: '#fff' } : { background: 'rgb(255 255 255 / 0.08)', color: '#cbd5e1' }}
+            className="flex items-center gap-2 rounded-full p-[3px] text-[13px] font-bold leading-none ring-1 ring-white/10 transition hover:brightness-110 md:pr-3.5"
+            style={bat ? { background: nen, color: '#fff' } : { background: 'rgb(255 255 255 / 0.08)', color: '#e2e8f0' }}
           >
-            <span className="relative flex h-5 w-9 flex-none items-center rounded-full transition" style={{ background: bat ? ranh : 'rgb(255 255 255 / 0.2)' }} aria-hidden="true">
-              <span className="absolute flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] shadow transition-all" style={{ left: bat ? 16 : 0 }}>{hinh}</span>
+            {/* Rãnh công tắc: núm trắng thụt vào 2px đều 4 phía, biểu tượng 2 lễ cùng cỡ */}
+            <span className="relative flex h-5 w-9 flex-none items-center rounded-full transition" style={{ background: bat ? ranh : 'rgb(255 255 255 / 0.18)' }} aria-hidden="true">
+              <span className="absolute top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white shadow transition-all" style={{ left: bat ? 18 : 2 }}>{hinh}</span>
             </span>
             <span className="hidden md:inline">{ten}</span>
           </button>

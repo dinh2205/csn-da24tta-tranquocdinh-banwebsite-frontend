@@ -52,6 +52,9 @@ function App() {
       {/* Trang quản trị: khung riêng (AdminLayout), chỉ tài khoản admin vào được */}
       {/* Đăng nhập quản trị: trang riêng nền tối giống màn hình khởi động */}
       <Route path="admin/dang-nhap" element={T(DangNhapQuanTri)} />
+      {/* Đăng nhập / Đăng ký: trang riêng toàn màn hình, không có header / menu / footer */}
+      <Route path="dang-nhap" element={T(DangNhap)} />
+      <Route path="dang-ky" element={T(DangKy)} />
       <Route path="admin" element={T(AdminLayout)}>
         <Route index element={T(TongQuanQuanTri)} />
         <Route path="mau-website" element={T(QuanLyMau)} />
@@ -85,8 +88,6 @@ function App() {
         </Route>
         {/* Đường dẫn cũ của trang Đơn hàng: chuyển sang trang mới */}
         <Route path="khach-hang" element={<Navigate to="/tai-khoan/don-hang" replace />} />
-        <Route path="dang-nhap" element={T(DangNhap)} />
-        <Route path="dang-ky" element={T(DangKy)} />
         <Route path="dang-xuat" element={<DangXuat />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

@@ -11,12 +11,6 @@ import { KHOA_YEU_CAU, SU_KIEN_DOI, docYeuCau } from '../../utils/yeuCauDichVu';
 import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../utils/lienHe';
 import AnhDaiDien from '../chung/AnhDaiDien';
 
-// Thanh trên khu quản trị (bên phải): ô tìm kiếm chung, chuông thông báo, tin nhắn, khung tài khoản.
-//  - Tìm: gợi ý mẫu / đơn hàng / khách hàng; bấm 1 dòng mở trang tương ứng với ?tim= điền sẵn vào ô tìm của trang đó
-//  - Chuông: đơn chờ xác nhận thanh toán + yêu cầu dịch vụ khách mới gửi (số đỏ = tổng)
-//  - Tin nhắn: 5 cuộc chat gần nhất, số đỏ = số cuộc khách vừa nhắn chưa xem
-//  - Tài khoản: ảnh, tên, "Quản trị viên", mũi tên mở menu (Về trang bán hàng, Đăng xuất)
-
 function Icon({ d, className = 'h-5 w-5' }) {
     return (
         <svg viewBox="0 0 24 24" className={`flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -32,7 +26,6 @@ const gioNgan = (iso) => {
         : d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
 };
 
-// Bấm ra ngoài / Esc / đổi trang thì đóng hộp xổ xuống
 function useHopXo() {
     const [mo, setMo] = useState(false);
     const vung = useRef(null);
@@ -56,7 +49,6 @@ const HOP = 'tb-truot absolute right-0 top-full z-50 mt-2 overflow-hidden rounde
 const SO_DO = 'absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white';
 const NUT_ICON = 'nut-tren relative rounded-md p-2.5 text-[#c9ccd3] transition hover:bg-white/10 hover:text-white';
 
-// 1. Ô TÌM KIẾM CHUNG
 function OTimAdmin() {
     const { donHang, donChoXacNhan } = useDonHang();
     const { taiKhoan } = useTaiKhoan();
@@ -98,7 +90,6 @@ function OTimAdmin() {
             >
                 <label className="relative block">
                     <span className="sr-only">Tìm sản phẩm, đơn hàng, khách hàng</span>
-                    {/* Cùng kiểu ô tìm kiếm trên menu trang bán hàng (OTimKiem gon): rê chuột / bấm vào thì viền xanh ngọc phát sáng */}
                     <input
                         type="search"
                         value={tu}
@@ -108,7 +99,6 @@ function OTimAdmin() {
                         className="h-12 w-full rounded-sm border border-[#3a3d46] bg-[#1c1e24] pl-5 pr-14 text-sm font-semibold text-white outline-none placeholder:text-[#c9ccd3] ring-0 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300 sm:text-base"
                     />
                 </label>
-                {/* Nút kính lúp tròn xanh ngọc bên phải */}
                 <button
                     type="submit"
                     aria-label="Tìm kiếm"
@@ -117,10 +107,8 @@ function OTimAdmin() {
                     <Icon d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" className="h-5 w-5" />
                 </button>
             </form>
-            {/* Ô trống mà đang bấm vào: bung khung gợi ý nhanh (như ô tìm kiếm trang bán hàng) */}
             {mo && !k && (
                 <div className={`${HOP} left-0 w-full border-2 border-cyan-400 px-4 py-3`}>
-                    {/* Đi nhanh tới các mục hay xem */}
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Truy cập nhanh</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                         {[
@@ -142,7 +130,6 @@ function OTimAdmin() {
                             </button>
                         ))}
                     </div>
-                    {/* 4 đơn mới nhất: bấm là mở trang Đơn hàng tìm sẵn mã đơn đó */}
                     {donHang.length > 0 && (
                         <>
                             <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-slate-400">Đơn gần đây</p>
@@ -189,12 +176,10 @@ function OTimAdmin() {
     );
 }
 
-// 2. CHUÔNG THÔNG BÁO
 function ChuongThongBao() {
     const { donChoXacNhan } = useDonHang();
     const [yeuCau, setYeuCau] = useState(docYeuCau);
     useDongBo(KHOA_YEU_CAU, SU_KIEN_DOI, () => setYeuCau(docYeuCau()));
-    // Yêu cầu liên hệ khách gửi (trang Liên hệ) mà chưa gọi lại
     const [lienHe, setLienHe] = useState(docLienHe);
     useDongBo(KHOA_LIEN_HE, SU_KIEN_LIEN_HE, () => setLienHe(docLienHe()));
     const { mo, setMo, vung } = useHopXo();
@@ -202,7 +187,6 @@ function ChuongThongBao() {
     const ds = [
         ...donChoXacNhan.map((d) => ({ khoa: d.ma, to: '/admin/don-hang', chu: `Đơn ${d.ma} chờ xác nhận thanh toán`, phu: `${d.nguoiMua?.hoTen ?? d.email ?? ''}`, luc: d.ngay, mau: 'bg-amber-400' })),
         ...yeuCau.filter((y) => y.moiChoAdmin).map((y) => ({ khoa: y.ma, to: '/admin/yeu-cau-dich-vu', chu: `Yêu cầu mới: ${y.dichVu}`, phu: `${y.hoTen} · ${y.ma}`, luc: y.ngay, mau: 'bg-violet-400' })),
-        // Khách liên hệ chưa gọi lại → về Tổng quan, cuộn tới bảng Yêu cầu liên hệ; cần xử lý trước (khách đã mua gặp lỗi) chấm cam
         ...lienHe
             .filter((x) => x.trangThai !== 'da-lien-he')
             .map((x) => ({ khoa: x.ma, to: '/admin#yeu-cau-lien-he', chu: `${x.hoTen} cần liên hệ: ${x.dichVu}`, phu: `${x.sdt} · ${x.ma}`, luc: x.luc, mau: laGapLienHe(x) ? 'bg-orange-500' : 'bg-sky-400' })),
@@ -235,7 +219,6 @@ function ChuongThongBao() {
     );
 }
 
-// 3. TIN NHẮN
 function NutTinNhan() {
     const [phieu, setPhieu] = useState(docPhieu);
     useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setPhieu(docPhieu()));
@@ -282,7 +265,6 @@ function NutTinNhan() {
     );
 }
 
-// 4. KHUNG TÀI KHOẢN
 function MenuTaiKhoan({ user, onDangXuat }) {
     const { mo, setMo, vung } = useHopXo();
     return (
@@ -296,7 +278,6 @@ function MenuTaiKhoan({ user, onDangXuat }) {
                 <Icon d="m6 9 6 6 6-6" className={`hidden h-4 w-4 text-[#9ca0aa] transition sm:block ${mo ? 'rotate-180' : ''}`} />
             </button>
             {mo && (
-                // Cùng kiểu menu tài khoản trang bán hàng (Header.jsx): nền navy, vạch xanh ngọc trên, mục rê chuột nền xanh dương
                 <div className="menu-tk tb-truot absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl border-t-2 border-cyan-400 bg-[#0b1f4d] py-1.5 shadow-xl shadow-black/30">
                     <div className="border-b border-white/10 px-4 pb-2.5 pt-1.5">
                         <p className="truncate text-sm font-bold text-white">{user.hoTen}</p>
@@ -324,7 +305,6 @@ function ThanhTrenAdmin({ user, onDangXuat, toi = true, onDoiGiaoDien }) {
     return (
         <div className="relative ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
             <OTimAdmin />
-            {/* Công tắc giao diện tối / sáng: núm tròn trượt, tối = mặt trăng, sáng = mặt trời */}
             <button
                 type="button"
                 role="switch"

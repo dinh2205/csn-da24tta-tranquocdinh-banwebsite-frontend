@@ -3,20 +3,16 @@ import mauWeb from '../../data/mauWeb';
 import { boDau } from '../../utils/chuyenDoi';
 import Icon from '../chung/Icon';
 
-const SO_GOI_Y = 6; // hiện tối đa 6 mẫu khớp, gõ thêm để thu hẹp
+const SO_GOI_Y = 6;
 const ICON_TIM = 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3';
 
-// Ô CHỌN MẪU CÓ TÌM KIẾM (dùng ở hộp Đặt dịch vụ, form Báo lỗi): gõ tên / mã mẫu để lọc, không phải cuộn danh sách dài.
-// Chưa gõ gì: gợi ý các mẫu trong uuTien (vd mẫu đã mua). Phím ↑ ↓ để chọn, Enter chọn, Esc đóng.
-// value: id mẫu đã chọn ('' = chưa có / website khác), onChange(id)
 function ChonMau({ id, nhan, value, onChange, uuTien = [] }) {
     const [chu, setChu] = useState('');
     const [mo, setMo] = useState(false);
-    const [dong, setDong] = useState(0); // dòng đang sáng khi dùng phím
+    const [dong, setDong] = useState(0);
     const khung = useRef(null);
     const daChon = mauWeb.find((m) => m.id === value);
 
-    // Bấm ra ngoài thì đóng danh sách
     useEffect(() => {
         if (!mo) return;
         const ngoai = (e) => !khung.current?.contains(e.target) && setMo(false);
@@ -43,7 +39,7 @@ function ChonMau({ id, nhan, value, onChange, uuTien = [] }) {
             e.preventDefault();
             chon(ketQua[dong]);
         } else if (e.key === 'Escape' && mo) {
-            e.stopPropagation(); // chỉ đóng danh sách, không đóng cả hộp đang mở
+            e.stopPropagation();
             setMo(false);
         }
     };
@@ -55,7 +51,6 @@ function ChonMau({ id, nhan, value, onChange, uuTien = [] }) {
             </label>
 
             {daChon ? (
-                // Đã chọn: hiện thẻ mẫu + nút đổi
                 <div className="flex items-center gap-3 rounded-lg border border-blue-300 bg-blue-50/50 p-2 pr-3">
                     <img src={daChon.anh[0]} alt="" className="h-10 w-16 flex-none rounded object-cover object-top" />
                     <div className="min-w-0 flex-1">

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import TruongNhap from './TruongNhap';
 
-// Ô mật khẩu có nút Hiện / Ẩn
 function TruongMatKhau(props) {
   const [hien, setHien] = useState(false);
 

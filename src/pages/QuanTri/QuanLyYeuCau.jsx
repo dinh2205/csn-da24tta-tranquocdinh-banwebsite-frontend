@@ -11,11 +11,6 @@ import ChiTietYeuCau from './ChiTietYeuCau';
 import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
-// Quản trị – Yêu cầu dịch vụ (/admin/yeu-cau-dich-vu): 4 ô số liệu + bảng yêu cầu khách đặt ở trang Hỗ trợ,
-// tab Chờ chốt giá / Đang xử lý / Đã hoàn thành, ô tìm. Bấm 1 dòng mở khung chi tiết (ghi giá, ghi chú, hoàn thành).
-// Dòng có chấm đỏ: yêu cầu mới. Mở trang là tính đã xem (tắt số đỏ trên menu)
-
-// 3 giai đoạn của 1 yêu cầu: chưa chốt giá → đang làm (đã chốt giá) → đã hoàn thành
 const giaiDoan = (y) => (daXong(y) ? 'xong' : daChotGia(y) ? 'dang' : 'cho');
 const NHAN = {
     cho: { ten: 'Chờ chốt giá', mau: 'bg-amber-100 text-amber-700' },
@@ -30,18 +25,14 @@ function QuanLyYeuCau() {
     const [tab, setTab] = useState('');
     const [tim, setTim] = useState('');
     const [trang, setTrang] = useState(1);
-    // Tin nhắn hỗ trợ: tìm cuộc trò chuyện của từng yêu cầu (nút "Xem tin nhắn")
     const [dsPhieu, setDsPhieu] = useState(docPhieu);
     useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setDsPhieu(docPhieu()));
-    // Khách đặt ở tab khác thì danh sách tự cập nhật
     useDongBo(KHOA_YEU_CAU, SU_KIEN_DOI, () => setDs(docYeuCau()));
-    // Giữ chấm đỏ của các yêu cầu mới lúc mở trang, rồi tắt số đỏ trên menu
     const [moiLucMo] = useState(() => docYeuCau().filter((y) => y.moiChoAdmin).map((y) => y.ma));
     useEffect(() => {
         danhDauDaXem();
     }, [ds.length]);
 
-    // Yêu cầu đang mở khung chi tiết (lưu mã để luôn lấy bản mới nhất)
     const [dangMo, setDangMo] = useState(null);
     const yeuCauMo = ds.find((y) => y.ma === dangMo);
 
@@ -60,7 +51,6 @@ function QuanLyYeuCau() {
         <div className="mx-auto max-w-7xl space-y-5">
             <BannerQuanTri tieuDe="Yêu cầu dịch vụ" />
 
-            {/* 1. 4 Ô SỐ LIỆU */}
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <OThongKe ten="Chờ chốt giá" so={dem('cho')} mauSo="text-amber-500" mauVach="bg-amber-400" />
                 <OThongKe ten="Đang xử lý" so={dem('dang')} mauSo="text-violet-600" mauVach="bg-violet-500" />
@@ -68,7 +58,6 @@ function QuanLyYeuCau() {
                 <OThongKe ten="Doanh thu dịch vụ" so={dinhDangGia(tien.daThu)} mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
             </div>
 
-            {/* 2. BẢNG YÊU CẦU: tab giai đoạn + ô tìm */}
             <section className={`min-w-0 ${THE}`}>
                 <div className="flex flex-col gap-3 p-5 sm:p-6 xl:flex-row xl:items-center xl:justify-between">
                     <TabLoc
@@ -156,7 +145,6 @@ function QuanLyYeuCau() {
                                             <td className="hidden whitespace-nowrap px-4 py-4 text-slate-500 lg:table-cell">{ngayVN(y.ngay)}</td>
                                             <td className="px-4 py-4">
                                                 <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${nhan.mau}`}>{nhan.ten}</span>
-                                                {/* Mở đúng cuộc trò chuyện của yêu cầu này (không mở khung chi tiết) */}
                                                 {phieuCuaYC && (
                                                     <Link
                                                         to={`/admin/phieu-ho-tro?ma=${phieuCuaYC.ma}`}

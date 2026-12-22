@@ -10,23 +10,19 @@ import nenDiem from '../../assets/nen-diem-thuong.webp';
 
 const ngayVN = (iso) => iso.split('-').reverse().join('/');
 
-// Tổng quan → THẺ ĐIỂM THƯỞNG (nền ảnh hộp quà xanh).
-// 1.000 đ đã chi = 1 điểm, đủ MOC_DOI_QUA điểm thì đổi 1 voucher (dùng ở ô mã giảm giá trong giỏ hàng, 1 lần)
 function TheDiemThuong() {
     const { user } = useTaiKhoan();
     const { donCuaToi } = useDonHang();
     const [lanDaDoi, setLanDaDoi] = useState(() => voucherCuaToi(user.email));
     const [hoiDoi, setHoiDoi] = useState(false);
-    const [voucherMoi, setVoucherMoi] = useState(null); // mã vừa đổi xong: hiện hộp báo thành công
+    const [voucherMoi, setVoucherMoi] = useState(null);
     const [moLichSu, setMoLichSu] = useState(false);
     const [daChep, setDaChep] = useState(null);
 
-    // Điểm còn lại = điểm tích lũy từ các đơn - điểm đã dùng đổi quà
     const diemTichLuy = Math.floor(donCuaToi.reduce((tong, d) => tong + tinhTienDon(d).tong, 0) / 1000);
     const diem = diemTichLuy - lanDaDoi.reduce((tong, l) => tong + l.diem, 0);
     const duDiem = diem >= MOC_DOI_QUA;
 
-    // Xác nhận đổi: ghi thêm 1 lần đổi (trừ MOC_DOI_QUA điểm, kèm mã voucher) vào localStorage
     const xacNhanDoi = () => {
         const ma = doiVoucher(user.email);
         setLanDaDoi(voucherCuaToi(user.email));
@@ -43,20 +39,16 @@ function TheDiemThuong() {
     return (
         <div className="flex flex-col gap-6 self-start xl:self-stretch">
             <section className="relative overflow-hidden bg-[#1c6cf0] xl:flex-1 text-center text-white shadow-lg shadow-blue-900/20 sm:mx-auto sm:w-80 xl:w-auto">
-                {/* Ảnh nền nằm trong khung để giữ đúng tỉ lệ 736 x 760 (chữ + nút đặt đè lên). Máy tính lớn: thẻ kéo cao lấp chỗ trống để poster bên dưới thẳng đáy với banner bên trái */}
                 <img src={nenDiem} alt="" width={736} height={760} loading="lazy" className="block h-auto w-full xl:h-full xl:object-cover" />
 
-                {/* Phần chữ nằm ở nửa trên (dưới dây đèn) */}
                 <div className="absolute inset-x-0 top-[10%] px-4">
                     <p className="mx-auto w-fit rounded-full bg-[#0b1220]/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300 ring-1 ring-cyan-300/40">
                         Điểm thưởng
                     </p>
                     <p className="mt-2 text-[2.6rem] font-black leading-none drop-shadow-[0_3px_8px_rgba(0,20,80,0.55)]">
-                        {/* Số điểm chữ vàng chuyển màu cho nổi trên nền xanh */}
                         <span className="bg-gradient-to-b from-yellow-200 via-amber-300 to-amber-500 bg-clip-text text-transparent">{diem}</span>
                         <span className="ml-1.5 text-base font-bold text-white">điểm</span>
                     </p>
-                    {/* Thanh tiến độ tới mốc đổi quà (xanh ngọc), đầy tối đa 100% */}
                     <div className="mx-auto mt-3 h-2.5 w-4/5 overflow-hidden rounded-full bg-[#0b1220]/45 ring-1 ring-white/20">
                         <div
                             className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-sky-300 shadow-[0_0_10px_rgba(34,211,238,0.8)]"
@@ -70,7 +62,6 @@ function TheDiemThuong() {
                     </p>
                 </div>
 
-                {/* Nút đổi quà nằm trên thân hộp quà, sát đáy thẻ */}
                 <div className="absolute inset-x-0 bottom-[5%] px-4">
                     <button
                         type="button"
@@ -92,7 +83,6 @@ function TheDiemThuong() {
                     )}
                 </div>
 
-                {/* Hộp LỊCH SỬ ĐỔI QUÀ: các voucher đã đổi (mới nhất trước), trạng thái chưa dùng / đã dùng cho đơn nào */}
                 {moLichSu && (
                     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={(e) => e.target === e.currentTarget && setMoLichSu(false)}>
                         <div role="dialog" aria-modal="true" aria-label="Lịch sử đổi quà" className="tb-truot flex max-h-[85vh] w-full max-w-md flex-col rounded-2xl bg-white text-left text-slate-800 shadow-2xl">
@@ -105,7 +95,6 @@ function TheDiemThuong() {
                                     <Icon d="M6 6l12 12M18 6L6 18" className="h-5 w-5" />
                                 </button>
                             </div>
-                            {/* Mỗi voucher 1 dòng gọn: tem giá trị | mã + ngày | nút chép (đã dùng thì mờ đi) */}
                             <ul className="space-y-2 overflow-y-auto p-4">
                                 {[...lanDaDoi].reverse().map((v) => (
                                     <li key={v.ma} className={`flex items-center gap-3 rounded-xl border p-2.5 ${v.daDung ? 'border-slate-100 bg-slate-50 opacity-60' : 'border-blue-100 bg-blue-50/40'}`}>
@@ -132,7 +121,6 @@ function TheDiemThuong() {
                     </div>
                 )}
 
-                {/* Hộp hỏi lại khi bấm Đổi quà */}
                 {hoiDoi && (
                     <HopXacNhan
                         tieuDe="Đổi điểm lấy voucher?"
@@ -143,7 +131,6 @@ function TheDiemThuong() {
                     />
                 )}
 
-                {/* Hộp báo đổi thành công: dấu tích xanh, mã voucher, số điểm đã trừ */}
                 {voucherMoi && (
                     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={(e) => e.target === e.currentTarget && setVoucherMoi(null)}>
                         <div role="dialog" aria-modal="true" className="tb-truot w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-2xl">

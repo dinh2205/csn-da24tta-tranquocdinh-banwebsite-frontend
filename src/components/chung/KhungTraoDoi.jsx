@@ -2,28 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 
 const ngayGio = (iso) => new Date(iso).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const gio = (iso) => new Date(iso).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-const KHOANG_MOC = 15 * 60 * 1000; // cách tin trước hơn 15 phút thì hiện mốc giờ giữa khung
-const SOAN_TIN = 1800; // ms hiện "đang soạn tin" (3 chấm nhảy) trước khi câu chào tự động hiện ra
+const KHOANG_MOC = 15 * 60 * 1000;
+const SOAN_TIN = 1800;
 
-// Mốc giờ kiểu Messenger: hôm nay chỉ giờ, ngày khác kèm ngày
 function mocGio(iso) {
     const d = new Date(iso);
     const homNay = new Date().toDateString() === d.toDateString();
     return homNay ? gio(iso) : `${gio(iso)} · ${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}`;
 }
 
-// Khung trao đổi kiểu Messenger: khách bên trái, admin bên phải.
-// Tin liền nhau cùng 1 người gộp thành cụm (tên chỉ hiện ở đầu cụm, bo góc nối liền), giờ từng tin xem khi rê chuột;
-// mốc giờ giữa khung chỉ hiện ở đầu cuộc hoặc khi cách nhau > 15 phút; dòng hệ thống là nhãn nhỏ.
-// Dùng ở Quản trị → Tin nhắn hỗ trợ (nền tối) và khung chat của khách (sang = nền sáng)
-//   toi: bên đang xem (tin của mình bên phải, nền xanh)
-//   tuCuon: mở lên là cuộn xuống tin mới nhất. Có tin mới thì luôn cuộn tới
-//   onThuHoi(chiSo): có thì tin của mình hiện nút "Thu hồi" khi rê chuột / chạm (hỏi lại trước khi thu hồi)
 function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, onThuHoi, zalo = false, messenger = false, avtKhach = null }) {
     const cuoi = useRef(null);
     const lanDau = useRef(true);
     const [dangHoi, setDangHoi] = useState(null);
-    // Câu chào tự động vừa gửi: phía khách thấy 3 chấm "đang soạn tin" trước, hết SOAN_TIN mới hiện chữ
     const [bayGio, setBayGio] = useState(() => Date.now());
     const dangSoan = (t) => sang && t.tuDong && bayGio - new Date(t.luc) < SOAN_TIN;
     const conSoan = traoDoi.some(dangSoan);
@@ -32,7 +23,6 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
         const h = setTimeout(() => setBayGio(Date.now()), 200);
         return () => clearTimeout(h);
     }, [conSoan, bayGio]);
-    // Tin mới thêm vào thì lấy lại giờ hiện tại để xét có đang soạn không
     useEffect(() => setBayGio(Date.now()), [traoDoi.length]);
     useEffect(() => {
         if (lanDau.current) {
@@ -58,7 +48,6 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                 );
 
                 if (t.heThong) {
-                    // Nhiều dòng hệ thống liền nhau (giải quyết / mở lại bấm qua lại) chỉ giữ dòng cuối
                     if (sau?.heThong) return null;
                     return [
                         moc,
@@ -75,7 +64,6 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                 const dauCum = coMoc || !cungNguoi(truoc);
                 const sauMoc = sau && new Date(sau.luc) - new Date(t.luc) > KHOANG_MOC;
                 const cuoiCum = !cungNguoi(sau) || sauMoc;
-                // Bo góc nối liền trong cụm, giống Messenger
                 const goc = cuaToi
                     ? `rounded-2xl ${dauCum ? '' : 'rounded-tr-md'} ${cuoiCum ? '' : 'rounded-br-md'}`
                     : `rounded-2xl ${dauCum ? '' : 'rounded-tl-md'} ${cuoiCum ? '' : 'rounded-bl-md'}`;
@@ -87,7 +75,6 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                         <div className="max-w-[85%]">
                             {dauCum && !cuaToi && !messenger && <p className={`mb-1 px-1 text-[11px] ${mo}`}>{ten(t)}</p>}
                             <div className={`flex items-center gap-2 ${cuaToi ? 'flex-row-reverse' : ''}`}>
-                                {/* Messenger: ảnh khách nhỏ cạnh tin cuối của cụm */}
                                 {messenger && !cuaToi && <span className="flex h-7 w-7 flex-none self-end">{cuoiCum && avtKhach}</span>}
                                 {dangSoan(t) ? (
                                     <p className={`flex items-center gap-1 px-4 py-3 ${goc} bg-slate-200/70`} role="status" aria-label="Đội ngũ đang soạn tin">
@@ -100,7 +87,6 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                                         Tin nhắn đã được thu hồi
                                     </p>
                                 ) : t.noiDung?.trim() === '👍' ? (
-                                    // Tin chỉ có 👍: hiện ngón tay cái xanh cỡ lớn, không có bong bóng (kiểu nút like Messenger)
                                     <span title={ngayGio(t.luc)} className="px-1 text-[#0866ff]" role="img" aria-label="Thích">
                                         <svg viewBox="0 0 24 24" className="h-9 w-9" fill="currentColor" aria-hidden="true"><path d="M2 10h4v11H2V10Zm6 11V10l4.6-7.4c.4-.6 1.2-.8 1.8-.4.6.3.9 1 .7 1.7L14 9h6a2 2 0 0 1 2 2.3l-1.3 7.9A2.2 2.2 0 0 1 18.5 21H8Z" /></svg>
                                     </span>
@@ -114,7 +100,6 @@ function KhungTraoDoi({ traoDoi, toi, tenKhach, sang = false, tuCuon = false, on
                                         {t.noiDung}
                                     </p>
                                 )}
-                                {/* Giờ gửi: hiện cạnh tin khi rê chuột */}
                                 {!dangSoan(t) && <span className={`flex-none text-[10px] opacity-0 transition group-hover:opacity-100 ${mo}`}>{gio(t.luc)}</span>}
                                 {thuHoiDuoc &&
                                     (dangHoi === i ? (

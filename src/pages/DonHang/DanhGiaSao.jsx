@@ -11,15 +11,12 @@ function Sao({ to, className = 'h-5 w-5' }) {
     );
 }
 
-// Đánh giá cho 1 mẫu đã mua (trong thẻ đơn hàng).
-// Chưa đánh giá: 5 ngôi sao, rê chuột thấy trước số sao, bấm sao nào thì mở hộp feedback (HopDanhGia.jsx) với số sao đó.
-// Đã đánh giá: sao đứng yên + "Đã đánh giá · Sửa" (Sửa mở lại hộp, điền sẵn nội dung cũ)
 function DanhGiaSao({ mau }) {
     const { danhGiaCuaToi, guiDanhGia } = useDonHang();
     const { baoThongBao } = useGioHang();
     const daGui = danhGiaCuaToi(mau.id);
     const [reChuot, setReChuot] = useState(0);
-    const [moHop, setMoHop] = useState(null); // số sao chọn sẵn khi mở hộp, null = hộp đóng
+    const [moHop, setMoHop] = useState(null);
 
     return (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">

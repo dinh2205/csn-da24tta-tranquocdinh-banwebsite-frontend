@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
+import { MAU_NUT } from '../../data/mauNut';
 
 export const NHAN_SAO = ['', 'Tệ', 'Chưa tốt', 'Bình thường', 'Tốt', 'Tuyệt vời'];
 export const ICON_SAO = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z';
 
-// Gợi ý bấm nhanh: bấm là thêm câu đó vào ô nhận xét
 const GOI_Y = ['Giao diện đẹp', 'Dễ chỉnh sửa', 'Chạy mượt trên điện thoại', 'Code gọn gàng', 'Hỗ trợ nhanh', 'Đáng tiền'];
-const TOI_DA = 500; // số ký tự nhận xét tối đa
+const TOI_DA = 500;
 
-// Hộp feedback khi đánh giá 1 mẫu đã mua: ảnh + tên mẫu, chọn sao, gợi ý nhanh, ô nhận xét.
-// saoBanDau / nhanXetBanDau: điền sẵn (bấm sao lần đầu, hoặc bấm Sửa). Bấm ra ngoài / Esc = Hủy
 function HopDanhGia({ mau, saoBanDau, nhanXetBanDau = '', onGui, onHuy }) {
     const [sao, setSao] = useState(saoBanDau);
     const [reChuot, setReChuot] = useState(0);
@@ -21,7 +19,6 @@ function HopDanhGia({ mau, saoBanDau, nhanXetBanDau = '', onGui, onHuy }) {
         return () => document.removeEventListener('keydown', nhanPhim);
     }, [onHuy]);
 
-    // Bấm gợi ý: chưa có thì thêm vào nhận xét, có rồi thì gỡ ra (không phân biệt hoa / thường)
     const themGoiY = (c) => {
         const viTri = nhanXet.toLowerCase().indexOf(c.toLowerCase());
         if (viTri >= 0) {
@@ -52,13 +49,11 @@ function HopDanhGia({ mau, saoBanDau, nhanXetBanDau = '', onGui, onHuy }) {
                     Đánh giá mẫu website
                 </h2>
 
-                {/* Mẫu đang đánh giá */}
                 <div className="mt-4 flex items-center gap-3 rounded-xl bg-slate-50 p-2.5">
                     <img src={mau.anh[0]} alt="" className="aspect-16/10 w-20 flex-none rounded-lg object-cover object-top ring-1 ring-slate-200" />
                     <p className="min-w-0 font-semibold text-slate-900">{mau.ten}</p>
                 </div>
 
-                {/* Chọn sao */}
                 <div className="mt-5 text-center">
                     <div className="inline-flex" onMouseLeave={() => setReChuot(0)}>
                         {[1, 2, 3, 4, 5].map((i) => (
@@ -80,7 +75,6 @@ function HopDanhGia({ mau, saoBanDau, nhanXetBanDau = '', onGui, onHuy }) {
                     <p className="mt-1 h-5 text-sm font-semibold text-amber-600">{NHAN_SAO[hien]}</p>
                 </div>
 
-                {/* Gợi ý nhanh: lưới 2 cột đều nhau, chọn rồi thì nền xanh + dấu tích, bấm lại để bỏ */}
                 <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Gợi ý nhanh</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                     {GOI_Y.map((c) => {
@@ -111,7 +105,6 @@ function HopDanhGia({ mau, saoBanDau, nhanXetBanDau = '', onGui, onHuy }) {
                     })}
                 </div>
 
-                {/* Nhận xét */}
                 <label htmlFor="nhan-xet" className="mt-4 block text-sm font-medium text-slate-700">
                     Nhận xét của bạn <span className="font-normal text-slate-400">(tùy chọn)</span>
                 </label>
@@ -139,7 +132,7 @@ function HopDanhGia({ mau, saoBanDau, nhanXetBanDau = '', onGui, onHuy }) {
                     <button
                         type="submit"
                         disabled={!sao}
-                        className="rounded-lg bg-cyan-400 px-5 py-2 text-sm font-bold text-blue-950 shadow-sm transition hover:bg-cyan-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                        className={`rounded-lg ${MAU_NUT.nutChinh} px-5 py-2 text-sm font-bold shadow-sm transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50`}
                     >
                         Gửi đánh giá
                     </button>

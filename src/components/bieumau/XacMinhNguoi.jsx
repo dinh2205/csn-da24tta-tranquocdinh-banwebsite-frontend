@@ -1,9 +1,5 @@
 import { useState } from 'react';
 
-// Ô XÁC MINH "Tôi không phải là người máy" (tự vẽ, không dùng logo / dịch vụ reCAPTCHA của Google).
-// Bấm ô vuông: vòng xoay ~0,9 giây rồi hiện dấu tích xanh (daXacMinh = true). Bấm khi đã tích thì bỏ tích.
-// Chỉ là bước xác nhận trên giao diện (chạy thử, không có máy chủ chấm điểm bot như reCAPTCHA thật)
-// daXacMinh / onDoi: trạng thái do trang cha giữ; loi: chuỗi lỗi (vd chưa tích mà bấm đăng nhập)
 function XacMinhNguoi({ daXacMinh, onDoi, loi }) {
     const [dangXet, setDangXet] = useState(false);
     const bam = () => {
@@ -35,7 +31,6 @@ function XacMinhNguoi({ daXacMinh, onDoi, loi }) {
                     </span>
                     <span className="text-sm font-medium text-slate-200">{dangXet ? 'Đang xác minh...' : 'Tôi không phải là người máy'}</span>
                 </button>
-                {/* Biểu tượng khiên bảo vệ (tự vẽ) + chữ nhỏ */}
                 <span className="flex flex-none flex-col items-center text-[9px] leading-tight text-slate-400">
                     <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
                         <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z" fill="#1d4ed8" />

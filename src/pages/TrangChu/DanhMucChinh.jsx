@@ -3,7 +3,6 @@ import { useDonHang } from '../../context/DonHangContext';
 import { loaiList } from '../../data/danhmuc';
 import { moTaDanhMuc } from '../../data/trangChu';
 
-// Mỗi danh mục: mô tả ngắn 1 dòng, màu nền vòng tròn biểu tượng, biểu tượng nét (path SVG 24x24)
 const THE_DM = {
     'landing-page': { ngan: 'Một trang, chốt khách nhanh', nen: '#ede9fe', mau: '#7c3aed', icon: 'M4 4h16v16H4zM4 9h16M8 13h8M8 16h5' },
     'gioi-thieu': { ngan: 'Giới thiệu công ty, cửa hàng', nen: '#dbeafe', mau: '#2563eb', icon: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01' },
@@ -13,19 +12,14 @@ const THE_DM = {
     'admin-dashboard': { ngan: 'Quản trị, biểu đồ, bảng dữ liệu', nen: '#e0e7ff', mau: '#4f46e5', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
 };
 
-// 3. DANH MỤC WEBSITE: lưới 3 x 2 thẻ (máy tính bảng 2 cột, điện thoại 1 cột).
-// Mỗi thẻ: tên danh mục đậm ở giữa, mô tả ngắn + số mẫu, 2 link "Mới nhất" · "Bán chạy" (trang Mẫu website lọc sẵn loại + cách sắp xếp),
-// dưới cùng là ảnh danh mục bị cắt ở mép thẻ, vòng tròn biểu tượng đè lên mép trên ảnh. Rê chuột: thẻ trắng, ảnh nhích lên
 function DanhMucChinh() {
     const { mauCoLuotBan } = useDonHang();
     const soMau = (id) => mauCoLuotBan.filter((m) => m.loai === id && !m.daAn).length;
 
     return (
-        // Đệm dưới nhỏ vì ngay sau là mục Khám phá theo lĩnh vực (cùng nền trắng)
         <section className="bg-white pb-14 pt-16 sm:pb-20 sm:pt-20">
             <div className="mx-auto max-w-trang px-trang">
                 <div className="text-center">
-                    {/* Tiêu đề chữ đậm xanh dương (cùng phông các tiêu đề khác) */}
                     <h2 className="text-3xl font-extrabold tracking-tight text-[#1863ff] sm:text-4xl">Danh mục chính</h2>
                 </div>
 
@@ -47,7 +41,6 @@ function DanhMucChinh() {
                                     </Link>
                                 </p>
 
-                                {/* Ảnh danh mục bị cắt ở đáy thẻ + vòng tròn biểu tượng đè lên mép trên ảnh */}
                                 <Link to={`/mau-website?loai=${l.id}#khu-loc`} aria-label={`Xem mẫu ${l.ten}`} className="relative mx-auto mt-auto block w-[88%] translate-y-6 transition duration-500 group-hover:translate-y-2">
                                     <span
                                         aria-hidden="true"
@@ -71,7 +64,6 @@ function DanhMucChinh() {
                 </div>
 
                 <div className="mt-12 text-center">
-                    {/* #khu-loc: cuộn thẳng tới khung lọc + danh sách mẫu */}
                     <Link
                         to="/mau-website#khu-loc"
                         className="inline-block rounded-md bg-[#1863ff] px-7 py-3 text-base font-semibold text-white transition hover:bg-[#0f57f0] active:scale-95"

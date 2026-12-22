@@ -5,8 +5,6 @@ import anhTinTuc from '../assets/danh-muc/tin-tuc.webp';
 import anhPortfolio from '../assets/danh-muc/portfolio.webp';
 import anhAdminDashboard from '../assets/danh-muc/admin-dashboard.webp';
 
-
-// Ảnh + mô tả từng danh mục
 export const moTaDanhMuc = {
     'landing-page': {
         anh: anhLandingPage,

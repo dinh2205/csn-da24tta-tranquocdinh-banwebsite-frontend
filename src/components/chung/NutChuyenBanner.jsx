@@ -1,4 +1,3 @@
-// Nút mũi tên 2 bên slider banner, nằm giữa chiều cao banner. huong: 'trai' | 'phai'
 function NutChuyenBanner({ huong, onClick }) {
     return (
         <button

@@ -4,7 +4,6 @@ import Icon from '../components/chung/Icon';
 import { useTaiKhoan } from '../context/TaiKhoanContext';
 import { useSoMoi } from '../utils/yeuCauDichVu';
 
-// Các mục menu bên trái khu Tài khoản: thêm trang mới chỉ cần thêm 1 dòng
 const MENU = [
     { to: '/tai-khoan', ten: 'Tổng quan', end: true, icon: 'M3.5 10.5 12 4l8.5 6.5M5.5 9v10a1 1 0 0 0 1 1H10v-5.5h4V20h3.5a1 1 0 0 0 1-1V9' },
     { to: '/tai-khoan/thong-tin', ten: 'Thông tin cá nhân', icon: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0' },
@@ -19,42 +18,34 @@ const MENU = [
 
 const ICON_DANG_XUAT = 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4';
 
-// Kiểu 1 mục menu (thanh bên nền navy đậm). Mục đang mở: nền sáng mờ + chữ và vạch xanh ngọc bên trái
 const kieuMuc = ({ isActive }) =>
     `relative flex flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-[15px] font-semibold transition ${isActive
         ? 'bg-white/10 text-cyan-300 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-cyan-400'
         : 'text-blue-100/75 hover:bg-white/5 hover:text-white'
     }`;
 
-// Khung chung của khu Tài khoản: thanh menu nền trắng sát mép trái (máy tính), trang con (Outlet) bên phải.
-// Máy tính: thanh menu nằm yên ở đầu trang, cuộn trang thì cuộn theo (không dính màn hình như thanh menu trên cùng), cao bằng phần nội dung, Đăng xuất ở đáy
 function TaiKhoanLayout() {
     const navigate = useNavigate();
     const { pathname } = useLocation();
     const { user } = useTaiKhoan();
-    // Số yêu cầu dịch vụ đội ngũ vừa cập nhật (báo giá, bắt đầu làm...) mà khách chưa xem: số đỏ ở mục menu
     const soMoi = { yeuCau: useSoMoi('khach', user?.email) };
     const tongMoi = soMoi.yeuCau;
     const [hoiDangXuat, setHoiDangXuat] = useState(false);
     const [khuRong, setKhuRong] = useState(null);
-    // Điện thoại: menu gập lại thành 1 thanh (nút ☰ + tên trang đang mở), bấm mới xổ xuống
     const [moMenu, setMoMenu] = useState(false);
     const [trangCu, setTrangCu] = useState(pathname);
     if (pathname !== trangCu) {
         setTrangCu(pathname);
-        setMoMenu(false); // chọn trang khác thì tự gập lại
+        setMoMenu(false);
     }
     const mucDangMo = MENU.find((m) => (m.end ? pathname === m.to : pathname.startsWith(m.to))) ?? MENU[0];
 
-    // Sang trang /dang-xuat (DangXuat.jsx): trang đó đăng xuất rồi về Trang chủ
     const thoat = () => navigate('/dang-xuat', { replace: true });
 
     return (
         <div className="bg-[#0f1b45] lg:flex">
-            {/* 1. THANH MENU BÊN TRÁI: nền trắng. Máy tính: cao bằng phần nội dung bên phải */}
             <aside className="border-b border-white/10 bg-[#0b163a] lg:w-64 lg:flex-none lg:border-b-0 lg:border-r">
                 <nav className="flex flex-col p-3 lg:h-full lg:p-4">
-                    {/* 1.1 Điện thoại: thanh ☰ + tên trang, bấm để xổ danh sách dọc. Máy tính: luôn hiện dọc */}
                     <button
                         type="button"
                         onClick={() => setMoMenu(!moMenu)}
@@ -84,7 +75,6 @@ function TaiKhoanLayout() {
                                 )}
                             </NavLink>
                         ))}
-                        {/* Đăng xuất: máy tính đẩy xuống đáy thanh (mt-auto), tách bằng đường kẻ, chữ đỏ */}
                         <div className="mt-1 border-t border-white/10 pt-1 lg:mt-auto lg:pt-3" />
                         <button
                             type="button"
@@ -98,20 +88,15 @@ function TaiKhoanLayout() {
                 </nav>
             </aside>
 
-            {/* 2. TRANG CON (Tổng quan / Thông tin cá nhân / Lịch sử mua hàng / Mẫu yêu thích) */}
-            {/* khuRong: trang con gửi nội dung vào ô trải hết bề ngang bên dưới (vd Mẫu web đã mua ở Tổng quan) */}
-            {/* Nền: Tổng quan giữ navy giống trang chủ, các trang con còn lại nền xám nhạt. Nội dung từng trang nằm trong thẻ trắng */}
             <div className={`khu-tai-khoan min-w-0 flex-1 ${pathname.replace(/\/+$/, '') === '/tai-khoan' ? 'bg-[#0f1b45]' : 'bg-[#eef1f5]'}`}>
                 <div className="mx-auto grid max-w-trang grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:px-8">
                     <div className="min-w-0">
                         <Outlet context={{ khuRong }} />
                     </div>
-                    {/* 3. Ô TRẢI HẾT BỀ NGANG (dưới trang con). Không có gì thì ẩn */}
                     <div ref={setKhuRong} className="min-w-0 empty:hidden" />
                 </div>
             </div>
 
-            {/* 4. HỘP HỎI LẠI KHI BẤM ĐĂNG XUẤT: bấm ra ngoài hộp thì đóng */}
             {hoiDangXuat && (
                 <div
                     className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/50 p-4"

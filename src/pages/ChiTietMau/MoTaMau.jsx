@@ -1,7 +1,6 @@
 import { nganhList } from '../../data/danhmuc';
 import { tinhNang } from '../../data/chiTietMau';
 
-// Mô tả tổng quan
 function MoTaMau({ mau }) {
     const tenNganh = nganhList.find((n) => n.id === mau.nganh)?.ten ?? 'Khác';
 

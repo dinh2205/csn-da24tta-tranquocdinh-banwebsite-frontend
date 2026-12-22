@@ -1,7 +1,3 @@
-// Tiêu đề chung các phần trang Hỗ trợ, kiểu thanh ngang căn trái:
-//  trái: ô vuông xanh có icon + nhãn nhỏ dạng viên + tên phần (phần nhanManh chữ xanh) + 1 câu mô tả
-//  dưới cùng là đường kẻ mảnh
-// icon: đường vẽ SVG 24x24 (nét) · icon đặc thì truyền iconDac · giua: cả cụm nằm giữa (icon trên, chữ căn giữa)
 function TieuDeHoTro({ nhan, truoc, nhanManh, moTa, icon, iconDac, giua }) {
     return (
         <div className={`flex gap-6 border-b border-slate-200 pb-6 ${giua ? 'justify-center text-center' : 'items-end justify-between'}`}>

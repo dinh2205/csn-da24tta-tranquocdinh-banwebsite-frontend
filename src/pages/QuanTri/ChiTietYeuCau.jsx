@@ -7,26 +7,20 @@ import IconDrive from '../../components/chung/IconDrive';
 const ngayGio = (iso) => (iso ? new Date(iso).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
 const phanNghin = (chuoi) => String(chuoi).replace(/\D/g, '').replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-// Khung chi tiết 1 yêu cầu dịch vụ (bấm vào dòng ở trang Quản trị → Yêu cầu dịch vụ).
-// Admin ghi lại: thông tin khách, giá thỏa thuận (sau khi trao đổi Zalo), ghi chú công việc.
-// Làm xong thì bấm "Hoàn thành đơn" kèm ghi chú đã bàn giao những gì. Đơn đã xong có thể mở lại
 function ChiTietYeuCau({ yeuCau: y, onDong }) {
     const xong = daXong(y);
     const [hoTen, setHoTen] = useState(y.hoTen ?? '');
     const [sdt, setSdt] = useState(y.sdt ?? '');
     const [email, setEmail] = useState(y.email ?? '');
-    // Giá gõ tới đâu chia dấu chấm hàng nghìn tới đó (300000 → 300.000), lưu kèm " đ"
     const [gia, setGia] = useState(phanNghin(y.giaThoaThuan ?? ''));
     const [ghiChu, setGhiChu] = useState(y.ghiChu ?? '');
     const [ghiChuXong, setGhiChuXong] = useState(y.ghiChuHoanThanh ?? '');
-    // Link Google Drive chứa dự án đã làm xong: lưu vào yêu cầu, khách thấy nút "Mở Drive dự án" ở Tài khoản → Yêu cầu dịch vụ
     const [linkDrive, setLinkDrive] = useState(y.linkDrive ?? '');
     const [loiDrive, setLoiDrive] = useState('');
-    // Link website đã đưa lên mạng (không bắt buộc): khách thấy nút "Xem website" ở Tài khoản → Yêu cầu dịch vụ
     const [linkWeb, setLinkWeb] = useState(y.linkWeb ?? '');
     const [loiWeb, setLoiWeb] = useState('');
     const linkHopLe = (s) => /^https?:\/\/\S+\.\S+/i.test(s.trim());
-    const [dangChot, setDangChot] = useState(false); // đang mở ô ghi chú hoàn thành
+    const [dangChot, setDangChot] = useState(false);
     const [loi, setLoi] = useState('');
     const [loiGia, setLoiGia] = useState('');
     const chot = daChotGia(y);
@@ -41,8 +35,6 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
     const thongTin = () => ({ hoTen: hoTen.trim(), sdt: sdt.trim(), email: email.trim(), giaThoaThuan: gia ? `${gia} đ` : '', ghiChu: ghiChu.trim(), linkDrive: linkDrive.trim(), linkWeb: linkWeb.trim() });
     const luu = () => {
         if (linkDrive.trim() && !linkHopLe(linkDrive)) return setLoiDrive('Link chưa đúng, dán đầy đủ dạng https://drive.google.com/...');
-        // Link website: không kiểm tra, nhập gì gửi nấy (kể cả localhost)
-        // Đổi link Drive / link website thì báo khách có cập nhật mới (chấm đỏ ở tài khoản khách)
         const doiLink = linkDrive.trim() !== (y.linkDrive ?? '') || linkWeb.trim() !== (y.linkWeb ?? '');
         doiYeuCau(y.ma, { ...thongTin(), ...(doiLink && { moiChoKhach: true }) });
         setDaLuu(true);
@@ -54,7 +46,6 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
         doiYeuCau(y.ma, { ...thongTin(), trangThai: 'hoan-thanh', moiChoKhach: true, ngayXong: new Date().toISOString(), ghiChuHoanThanh: ghiChuXong.trim() });
         onDong();
     };
-    // Chốt giá: bắt buộc có giá, chốt xong yêu cầu hiện trong tài khoản khách và mới được hoàn thành đơn
     const chotGia = () => {
         if (!gia) return setLoiGia('Nhập giá đã thỏa thuận với khách trước khi chốt');
         doiYeuCau(y.ma, { ...thongTin(), daChotGia: true, moiChoKhach: true, ngayChot: new Date().toISOString() });
@@ -123,7 +114,6 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
                             <span className={nhan}>Ghi chú công việc</span>
                             <textarea value={ghiChu} onChange={(e) => setGhiChu(e.target.value)} rows={3} placeholder="Khách cần làm gì, hạn giao, đã nhận cọc chưa..." className={`w-full resize-y ${O_NHAP}`} />
                         </label>
-                        {/* Link Drive bàn giao: bắt buộc khi hoàn thành đơn, khách mở được ngay trong tài khoản */}
                         <label className="block sm:col-span-2">
                             <span className={nhan}>Link Google Drive dự án (gửi cho khách){chot && !xong && dangChot && ' *'}</span>
                             <span className="relative block">
@@ -151,7 +141,6 @@ function ChiTietYeuCau({ yeuCau: y, onDong }) {
                                 </a>
                             )}
                         </label>
-                        {/* Link website đã chạy trên mạng (không bắt buộc) */}
                         <label className="block sm:col-span-2">
                             <span className={nhan}>Link website (gửi cho khách)</span>
                             <span className="relative block">

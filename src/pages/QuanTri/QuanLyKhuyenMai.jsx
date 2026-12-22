@@ -16,12 +16,6 @@ import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 import ONgayGio from '../../components/bieumau/ONgayGio';
 
-// Quản trị – Khuyến mãi (/admin/khuyen-mai):
-//  1. Số liệu: chương trình đang chạy, mã đang bật, lượt dùng mã, tiền đã giảm cho khách
-//  2. Sự kiện khuyến mãi (Siêu sale, Black Friday, Flash sale + sự kiện tự tạo theo chủ đề): mỗi sự kiện 1 thẻ banner nhỏ + đếm ngược + mẫu áp dụng.
-//     "Tạo sự kiện": tải banner, chọn ngày, màu nền / màu nhấn, mẫu áp dụng → hiện thành tab ở khối Khuyến mãi Trang chủ
-//  3. Mã giảm giá: thêm / sửa / bật tắt / xóa (lưu ở data/maGiam.js, giỏ hàng dùng ngay)
-
 function Icon({ d, className = 'h-5 w-5' }) {
     return (
         <svg viewBox="0 0 24 24" className={`flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -30,19 +24,12 @@ function Icon({ d, className = 'h-5 w-5' }) {
     );
 }
 
-const TT_CT = {
-    'dang-chay': { ten: 'Đang chạy', mau: 'bg-emerald-100 text-emerald-700' },
-    'sap-dien-ra': { ten: 'Sắp diễn ra', mau: 'bg-amber-100 text-amber-700' },
-    'da-ket-thuc': { ten: 'Đã kết thúc', mau: 'bg-slate-100 text-slate-500' },
-};
-const ngay = (ms) => new Date(ms).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const phanNghin = (chu) => {
     const so = String(chu ?? '').replace(/\D/g, '');
     return so ? Number(so).toLocaleString('vi-VN') : '';
 };
 const laySo = (chu) => Number(String(chu ?? '').replace(/\D/g, '')) || 0;
 
-// Hộp thêm / sửa mã giảm giá
 function HopMa({ ma, onDong, onXong }) {
     const [f, setF] = useState(() => ({
         ma: ma?.ma ?? '',
@@ -157,14 +144,13 @@ function QuanLyKhuyenMai() {
     const { taiKhoan } = useTaiKhoan();
     const [dsMa, setDsMa] = useState(docMaGiam);
     useDongBo(KHOA_MA_GIAM, SU_KIEN_DOI_MA, () => setDsMa(docMaGiam()));
-    const [dangSua, setDangSua] = useState(null); // 'moi' | mã đang sửa
+    const [dangSua, setDangSua] = useState(null);
     const [canXoa, setCanXoa] = useState(null);
     const [thongBao, setThongBao] = useState('');
-    // Sự kiện tự tạo: undefined = đóng hộp, null = tạo mới, object = đang sửa; skCanXoa: hỏi lại trước khi xóa
     const [suaSK, setSuaSK] = useState(undefined);
     const [skCanXoa, setSkCanXoa] = useState(null);
-    const [skKhoiPhuc, setSkKhoiPhuc] = useState(null); // sự kiện có sẵn đang hỏi "trả về như ban đầu"
-    useSuKienKM(); // vẽ lại khi sự kiện tự tạo đổi
+    const [skKhoiPhuc, setSkKhoiPhuc] = useState(null);
+    useSuKienKM();
     useEffect(() => {
         if (!thongBao) return undefined;
         const t = setTimeout(() => setThongBao(''), 2500);
@@ -172,7 +158,6 @@ function QuanLyKhuyenMai() {
     }, [thongBao]);
 
     const chuongTrinh = layChuongTrinh(mauWeb);
-    // Lượt dùng và tiền đã giảm của từng mã (tính trên mọi đơn đã thanh toán)
     const don = layDonHang(donHang, taiKhoan);
     const dung = {};
     for (const d of don) if (d.maGiam) dung[d.maGiam] = { luot: (dung[d.maGiam]?.luot ?? 0) + 1, tien: (dung[d.maGiam]?.tien ?? 0) + (d.giamGia ?? 0) };
@@ -180,7 +165,6 @@ function QuanLyKhuyenMai() {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            {/* 1. TIÊU ĐỀ */}
             <BannerQuanTri tieuDe="Khuyến mãi">
                 <button type="button" onClick={() => setDangSua('moi')} className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgb(37_99_235/0.8)] transition hover:bg-blue-700 active:scale-95">
                     <Icon d="M12 5v14M5 12h14" />
@@ -188,7 +172,6 @@ function QuanLyKhuyenMai() {
                 </button>
             </BannerQuanTri>
 
-            {/* 2. SỐ LIỆU */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
                 {[
                     ['Chương trình đang chạy', chuongTrinh.filter((c) => c.trangThai === 'dang-chay').length, 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z'],
@@ -208,7 +191,6 @@ function QuanLyKhuyenMai() {
                 ))}
             </div>
 
-            {/* 3. SỰ KIỆN KHUYẾN MÃI: mỗi sự kiện 1 thẻ có banner nhỏ, đếm ngược và các mẫu đang giảm giá */}
             <section>
                 <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                     <div>
@@ -227,7 +209,6 @@ function QuanLyKhuyenMai() {
                 </div>
             </section>
 
-            {/* 4. MÃ GIẢM GIÁ */}
             <section className={`min-w-0 p-5 ${THE}`}>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div>

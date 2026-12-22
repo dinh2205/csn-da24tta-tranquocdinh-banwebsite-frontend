@@ -3,13 +3,10 @@ import { useLocation } from 'react-router-dom';
 import { cauHoi, nhomCauHoi } from '../../data/hoTro';
 import TieuDeHoTro from './TieuDeHoTro';
 
-// 4. CÂU HỎI THƯỜNG GẶP: lọc theo nhóm, bấm câu hỏi để mở / đóng câu trả lời.
-// Link có #id câu hỏi (vd từ footer: /ho-tro#hoi-hoan-tien) thì mở sẵn câu đó (CuonTrang cuộn tới)
 function CauHoiThuongGap() {
     const [nhom, setNhom] = useState('');
     const { hash } = useLocation();
     const [dangMo, setDangMo] = useState(cauHoi[0].hoi);
-    // Đổi #hash (bấm link footer khi đang ở trang này) thì mở câu tương ứng, về nhóm Tất cả để chắc chắn thấy
     const [hashCu, setHashCu] = useState('');
     if (hash !== hashCu) {
         setHashCu(hash);
@@ -33,7 +30,6 @@ function CauHoiThuongGap() {
                 moTa="Chưa thấy câu trả lời? Bấm nút chat ở góc dưới để hỏi trực tiếp."
             />
 
-            {/* Nhóm câu hỏi */}
             <div className="mt-6 flex flex-wrap justify-center gap-2">
                 {[{ id: '', ten: 'Tất cả' }, ...nhomCauHoi].map((n) => (
                     <button

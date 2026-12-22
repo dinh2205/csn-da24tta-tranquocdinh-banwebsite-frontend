@@ -12,8 +12,8 @@ import TrangTriTheGiangSinh from '../giangsinh/TrangTriTheGiangSinh';
 import NhanTet from '../tet/NhanTet';
 import TrangTriTheTet from '../tet/TrangTriTheTet';
 import { leCuaMau } from '../../utils/cheDoNoel';
+import { MAU_NUT } from '../../data/mauNut';
 
-// Nhãn sự kiện góc phải ảnh: dáng mảng cọ hơi xéo, chữ kiểu banner, cùng 1 cỡ ở mọi thẻ; mau: màu nền + bóng chữ của từng sự kiện
 function NhanSuKien({ mau, children }) {
   return (
     <span className={`pointer-events-none absolute -rotate-3 right-2 top-2`}>
@@ -26,8 +26,6 @@ function NhanSuKien({ mau, children }) {
   );
 }
 
-// Rê chuột vào thẻ: ảnh toàn trang (anhToanTrang) cuộn chậm từ đầu tới cuối trang mẫu, rời chuột thì về lại đầu.
-// Ảnh chỉ tải khi rê chuột lần đầu để trang danh sách nhẹ. Tốc độ cố định (px/giây) nên trang dài chạy lâu hơn.
 const TOC_DO_CUON = 220;
 function AnhCuon({ src, dangRe }) {
   const khung = useRef(null);
@@ -52,22 +50,16 @@ function AnhCuon({ src, dangRe }) {
   );
 }
 
-// nho: thẻ nhỏ gọn (chữ, nhãn, giá nhỏ hơn) cho lưới nhiều cột, vd 5 mẫu / hàng ở Mẫu yêu thích
-// blackFriday: thẻ màu theo banner Black Friday (thân xanh đậm, chữ trắng, nhãn xanh ngọc)
 function TheMau({ mau, nho = false, blackFriday = false }) {
   const khuyenMai = laKhuyenMai(mau);
   const dacBiet = laDacBiet(mau);
-  // Mẫu Flash Sale: cùng khuôn thẻ Black Friday, màu theo banner (thân xanh đậm, nhãn vàng)
   const flash = laFlashSale(mau);
-  // Mẫu đang ở sự kiện admin tự tạo: thân thẻ màu mauThe; nền tối thì chữ trắng (như Black Friday), nền sáng thì chữ xanh đậm (như Siêu sale)
   const sk = mau.suKienTuTao;
   const coMauSK = !!sk?.mauThe;
   const skToi = coMauSK && chuTren(sk.mauThe) === '#ffffff';
   const nenToi = blackFriday || flash || skToi;
   const sangMau = dacBiet || (coMauSK && !skToi);
   const coNhanSK = !!sk;
-  // Mẫu sự kiện Giáng Sinh: thân thẻ đỏ nhung + góc thông xanh viền vàng + kẹo gậy (TrangTriTheGiangSinh, index.css .than-giang-sinh)
-  // Mẫu sự kiện Tết: cùng khung thẻ, đỏ – vàng + hoa mai (thêm lớp the-tet / than-tet)
   const le = leCuaMau(mau);
   const tet = le === 'tet';
   const navigate = useNavigate();
@@ -77,14 +69,12 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
   const { baoThongBao } = useGioHang();
   const yeuThich = laYeuThich(mau.id);
   const coDemo = mau.demo && mau.demo !== '#';
-  // Sao = điểm có sẵn gộp với đánh giá người dùng (giống trang chi tiết)
   const { danhGiaCuaMau } = useDonHang();
   const danhGia = tongHopDanhGia(mau, danhGiaCuaMau(mau.id));
   const anhToanTrang = mau.anhToanTrang?.['may-tinh'];
   const [dangRe, setDangRe] = useState(false);
-  const [daRe, setDaRe] = useState(false); // đã rê chuột ít nhất 1 lần thì mới tải ảnh toàn trang
+  const [daRe, setDaRe] = useState(false);
 
-  // Yêu thích lưu theo tài khoản: chưa đăng nhập thì sang Đăng nhập, xong quay lại đúng trang đang xem
   const bamYeuThich = () => {
     if (user) {
       batTatYeuThich(mau.id);
@@ -115,7 +105,6 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           />
           {anhToanTrang && daRe && <AnhCuon src={anhToanTrang} dangRe={dangRe} />}
 
-          {/* Nhãn góc trái: % giảm, Mới; cùng 1 cỡ ở mọi thẻ, thẻ hẹp có nhãn sự kiện thì xuống dưới nhãn đó để khỏi đè */}
           {(khuyenMai || laMoi(mau)) && (
             <div className={`absolute left-2.5 top-2.5 flex gap-1.5 ${dacBiet || blackFriday || flash || coNhanSK ? '@max-[15.5rem]:top-12' : ''}`}>
               {khuyenMai && (
@@ -129,16 +118,12 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
             </div>
           )}
 
-          {/* Nhãn sự kiện góc phải: màu và chữ theo banner từng sự kiện */}
           {dacBiet && (
-            // Như thẻ giá trên banner Siêu sale: nền trắng pha xanh trời, chữ xanh dương
             <NhanSuKien mau="bg-gradient-to-br from-white to-[#c9ecff]">
               <span className="text-[#0a6ce8]">SIÊU</span> <span className="text-[#0b3fa8]">SALE</span>
             </NhanSuKien>
           )}
 
-          {/* Sự kiện tự tạo: logo nhãn admin tải lên, chưa có logo thì ghi tên sự kiện trên nền màu nhấn */}
-          {/* Mẫu Tết: nhãn đầu dê + chữ; admin tải ảnh nhãn khác lên thì dùng ảnh đó */}
           {sk &&
             (tet && !/^data:image\/(?!svg)/.test(sk.anhNhan) ? (
               <NhanTet />
@@ -157,35 +142,31 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           )}
 
           {flash && (
-            // Xanh + vàng giống nút lọc Flash sale: chữ FLASH vàng trên phần xanh, chữ SALE xanh trên phần vàng
             <NhanSuKien mau="bg-[linear-gradient(100deg,#2440aa_0_56%,#fbd43b_56%_100%)]">
               <span className="text-[#fbd43b]">FLASH</span> <span className="text-[#1f277d]">SALE</span>
             </NhanSuKien>
           )}
         </Link>
 
-        {/* Rê chuột lên ảnh: lớp tối + 2 nút Xem demo / Chi tiết (máy cảm ứng không có hover nên không hiện) */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 opacity-0 transition duration-300 group-hover:opacity-100">
           {coDemo && (
             <Link
               to={`/mau-website/${mau.id}/demo`}
-              className={`translate-y-3 rounded-full bg-blue-600 font-semibold text-white ring-1 ring-white/40 transition duration-300 hover:bg-blue-500 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
+              className={`translate-y-3 rounded-full ${MAU_NUT.xemDemoTrenThe} font-semibold ring-1 ring-white/40 transition duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
             >
               Xem demo
             </Link>
           )}
           <Link
             to={`/mau-website/${mau.id}`}
-            className={`translate-y-3 rounded-full border border-white bg-white font-semibold text-slate-900 transition delay-75 duration-300 hover:bg-slate-100 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
+            className={`translate-y-3 rounded-full border ${MAU_NUT.chiTietTrenThe} font-semibold transition delay-75 duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 ${nho ? 'px-3 py-1.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
           >
             Chi tiết
           </Link>
         </div>
       </div>
-      {/* Mẫu Siêu sale: thân thẻ nền xanh ngọc */}
       <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${le ? 'than-giang-sinh' : ''} ${tet ? 'than-tet' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'bg-gradient-to-br from-cyan-300 to-cyan-400' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
         {le && (tet ? <TrangTriTheTet /> : <TrangTriTheGiangSinh />)}
-        {/* Tên mẫu + nút trái tim (yêu thích) */}
         <div className="flex items-start justify-between gap-2">
           <h3 className={`line-clamp-2 font-bold ${nho ? 'text-sm leading-snug' : 'min-h-[2lh]'} ${sangMau ? 'text-[#0b1f4d]' : nenToi ? 'text-white' : 'text-slate-900'}`}>
             <Link to={`/mau-website/${mau.id}`} className={sangMau ? 'hover:text-blue-700' : flash ? 'hover:text-[#fbd43b]' : blackFriday ? 'hover:text-cyan-300' : 'hover:text-blue-600'}>
@@ -207,7 +188,6 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           </button>
         </div>
 
-        {/* Giá bán + giá gốc gạch ngang, sao đánh giá bên phải (thẻ Tết: sao nằm dưới giá vì góc phải có hình bánh trái) */}
         <div className={`mt-auto flex gap-x-3 gap-y-1 ${tet ? 'flex-col items-start' : 'flex-wrap items-center justify-between'} ${nho ? 'pt-2' : 'pt-3'}`}>
           <p className={`flex flex-wrap items-center ${nho ? 'gap-x-1.5' : 'gap-x-2'}`}>
             <span

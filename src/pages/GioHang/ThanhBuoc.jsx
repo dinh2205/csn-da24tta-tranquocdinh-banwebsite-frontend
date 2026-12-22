@@ -1,9 +1,5 @@
 const cacBuoc = ['Giỏ hàng', 'Thông tin', 'Hoàn tất'];
 
-// 1. THANH BƯỚC: 3 cột rộng bằng nhau, mỗi cột 1 vòng tròn số + chữ bên dưới (luôn cân giữa trang).
-// Đường kẻ nối từ tâm vòng này sang tâm vòng kế tiếp, nằm dưới vòng tròn.
-// Bước đã xong: xanh lá có dấu ✓, bước hiện tại: xanh dương có vòng sáng, bước chưa tới: xám. buoc = 1, 2 hoặc 3
-// nenToi: đặt trên ảnh nền xanh (trang Giỏ hàng) thì chữ, đường kẻ, vòng chưa tới chuyển sang tông sáng
 function ThanhBuoc({ buoc, nenToi = false }) {
     return (
         <ol className="mx-auto mb-8 grid max-w-2xl grid-cols-3">

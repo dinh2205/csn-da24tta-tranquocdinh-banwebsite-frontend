@@ -8,30 +8,27 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 import { useDongBo } from '../../utils/useDongBo';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, ZALO, cuaKhach, daChotGia, daXong, docYeuCau, khachDaXem, layTrangThai, tienYeuCau } from '../../utils/yeuCauDichVu';
 import TieuDeTrang from './TieuDeTrang';
+import { MAU_NUT } from '../../data/mauNut';
 
 const ICON_PHIEU = 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 13l2 2 4-4';
 const dinhDangNgay = (iso) => new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
-const MOI_LAN = 5; // số yêu cầu hiện mỗi lần, bấm "Xem thêm" để hiện tiếp
+const MOI_LAN = 5;
 const LOC = [
     { id: 'chua', ten: 'Đang xử lý' },
     { id: 'xong', ten: 'Đã hoàn thành' },
     { id: '', ten: 'Tất cả' },
 ];
 
-// Tài khoản → Yêu cầu dịch vụ (/tai-khoan/yeu-cau-dich-vu): danh sách gọn các dịch vụ đã đặt và trạng thái
-// (Đang xử lý / Đã hoàn thành), lọc theo trạng thái, hiện 5 dòng mỗi lần. Trao đổi chi tiết qua Zalo
 function YeuCauDichVu() {
     const { user } = useTaiKhoan();
     const [ds, setDs] = useState(docYeuCau);
     const [loc, setLoc] = useState('chua');
     const [soHien, setSoHien] = useState(MOI_LAN);
     useDongBo(KHOA_YEU_CAU, SU_KIEN_DOI, () => setDs(docYeuCau()));
-    // Giữ chấm đỏ các dòng vừa có cập nhật lúc mở trang, rồi tắt số đỏ trên menu
     const [moiLucMo] = useState(() => docYeuCau().filter((y) => y.moiChoKhach).map((y) => y.ma));
     useEffect(() => {
         khachDaXem(user.email);
     }, [ds, user.email]);
-    // Chỉ hiện yêu cầu admin đã bấm "Chốt giá" hoặc đã hoàn thành. Yêu cầu mới đặt còn chờ chốt thì chỉ báo số lượng
     const tatCa = ds.filter((y) => cuaKhach(y, user.email)).reverse();
     const cuaToi = tatCa.filter(daChotGia);
     const soChoChot = tatCa.length - cuaToi.length;
@@ -51,7 +48,7 @@ function YeuCauDichVu() {
                     <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-500">
                         Cần chỉnh sửa nội dung, thiết kế logo, banner hay đưa website lên mạng? Đặt dịch vụ rồi trao đổi với đội ngũ qua Zalo.
                     </p>
-                    <Link to="/ho-tro#dich-vu" className="mt-7 inline-block rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-blue-950 shadow-md shadow-cyan-500/30 transition hover:bg-cyan-300">
+                    <Link to="/ho-tro#dich-vu" className={`mt-7 inline-block rounded-xl ${MAU_NUT.nutChinh} px-5 py-3 text-sm font-bold shadow-md ${MAU_NUT.bongNutChinh} transition`}>
                         Xem các dịch vụ
                     </Link>
                 </section>
@@ -63,7 +60,6 @@ function YeuCauDichVu() {
             <TieuDeTrang mau="xam" ten="Yêu cầu dịch vụ" />
 
             <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
-                {/* Lọc theo trạng thái, kèm số lượng */}
                 <div className="flex gap-1 border-b border-slate-100 p-2">
                     {LOC.map((t) => (
                         <button
@@ -111,7 +107,6 @@ function YeuCauDichVu() {
                                         </p>
                                     </div>
                                     <span className={`flex-none rounded-full px-2.5 py-1 text-xs font-bold ${tt.mau}`}>{tt.ten}</span>
-                                    {/* Đội ngũ đã gửi link Google Drive chứa dự án: nút mở Drive (tab mới) */}
                                     {y.linkDrive && (
                                         <a
                                             href={y.linkDrive}
@@ -124,7 +119,6 @@ function YeuCauDichVu() {
                                             Tải dự án
                                         </a>
                                     )}
-                                    {/* Đội ngũ đã gửi link website đang chạy: nút mở website (tab mới) */}
                                     {y.linkWeb && (
                                         <a
                                             href={y.linkWeb}
@@ -139,7 +133,6 @@ function YeuCauDichVu() {
                                     )}
                                     {!daXong(y) && (
                                         <a href={ZALO.link} target="_blank" rel="noreferrer" className="flex flex-none items-center gap-1.5 rounded-lg bg-[#0068ff] py-1.5 pl-1.5 pr-3 text-xs font-bold text-white transition hover:bg-[#0058d8]">
-                                            {/* Logo Zalo (ô trắng bo góc cho nổi trên nền xanh của nút) */}
                                             <img src={logoZalo} alt="" className="h-5 w-5 rounded-md ring-1 ring-white/80" />
                                             Zalo
                                         </a>

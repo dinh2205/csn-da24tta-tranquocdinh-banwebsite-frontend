@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
+import { MAU_NUT } from '../../data/mauNut';
 
 const LOI_ICH = ['Xem demo trước khi mua', 'Nhận mã nguồn ngay sau thanh toán', 'Hỗ trợ cài đặt 6 tháng'];
 
-// Khung khi chưa mua mẫu nào: nền navy (cùng màu thanh menu), nút xanh ngọc
 function ChuaCoDon() {
     return (
         <section className="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-10">
@@ -26,7 +26,7 @@ function ChuaCoDon() {
             <div className="mt-7">
                 <Link
                     to="/mau-website"
-                    className="inline-block rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-blue-950 shadow-md shadow-cyan-500/30 transition hover:bg-cyan-300"
+                    className={`inline-block rounded-xl ${MAU_NUT.nutChinh} px-5 py-3 text-sm font-bold shadow-md ${MAU_NUT.bongNutChinh} transition`}
                 >
                     Khám phá mẫu website
                 </Link>

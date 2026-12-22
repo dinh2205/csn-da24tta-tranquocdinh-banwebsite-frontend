@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import Icon from '../../components/chung/Icon';
 
-// Nút mũi tên trượt ảnh
 function NutMuiTen({ huong, onClick }) {
     return (
         <button
@@ -15,7 +14,6 @@ function NutMuiTen({ huong, onClick }) {
     );
 }
 
-// Các trang của mẫu: 1 hàng ảnh, vuốt ngang
 function CacTrangMau({ dsTrang }) {
     const hang = useRef(null);
 

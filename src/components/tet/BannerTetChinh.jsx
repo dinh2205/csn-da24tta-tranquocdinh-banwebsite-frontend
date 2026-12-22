@@ -2,9 +2,6 @@ import canhMai from '../../assets/tet/canh-mai.svg';
 import deVang from '../../assets/tet/de-vang.svg';
 import dayPhao from '../../assets/tet/day-phao.svg';
 
-// BANNER TẾT – BỐ CỤC CHÍNH (slider trang chủ), khác banner đỏ (BannerTet) để khỏi 2 banner giống nhau:
-// nền kem nắng xuân, cành mai vươn từ góc phải, chữ đỏ bên trái, dê vàng đứng trên vầng tròn đỏ bên phải.
-// children: nút đặt dưới dòng ưu đãi
 function BannerTetChinh({ children }) {
     return (
         <div className="relative aspect-255/100 w-full overflow-hidden bg-[radial-gradient(circle_at_72%_55%,#fffaf0,#ffeec9_55%,#fbd98f)]">

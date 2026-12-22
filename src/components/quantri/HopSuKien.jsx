@@ -5,8 +5,6 @@ import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import mauWeb from '../../data/mauWeb';
 import { chuTren, chuaKetThuc, docSuKien, luuSuaGoc, luuSuKien, nenAnh, nenKhoi } from '../../data/suKienKM';
 
-// Sự kiện CÓ SẴN (suKien.coSan): banner gốc khi chưa đổi, và phần nào sửa được
-//   thoiGian: chọn ngày giờ · mau: chọn mẫu + % giảm. Màu chủ đề / logo nhãn không áp cho sự kiện có sẵn (đã có giao diện riêng)
 const BANNER_GOC = { 'sieu-sale': bannerSieuSale, 'black-friday': bannerBlackFriday, 'flash-sale': bannerFlashSale };
 const SUA_DUOC = {
     'sieu-sale': { thoiGian: true, mau: false, ghiChu: 'Mẫu Siêu sale là các mẫu đang giảm đúng 50%. Muốn thêm / bớt mẫu thì sửa giá mẫu ở trang Mẫu website.' },
@@ -16,12 +14,6 @@ const SUA_DUOC = {
 import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
 import ONgayGio from '../bieumau/ONgayGio';
 
-// Hộp TẠO / SỬA SỰ KIỆN KHUYẾN MÃI theo chủ đề (trang /admin/khuyen-mai).
-// Admin đặt tên, tải banner + logo nhãn, chọn ngày, % giảm (áp thẳng vào giá mẫu trong thời gian sự kiện),
-// màu nền + màu nhấn của khối Khuyến mãi ở Trang chủ, màu khung thẻ mẫu, chọn các mẫu áp dụng. Có khung xem trước màu ngay trong hộp. Lưu xong Trang chủ đổi theo liền.
-//   suKien: sự kiện đang sửa (null = tạo mới); onDong(thongBao?)
-
-// Bộ màu gợi ý theo chủ đề: [tên, màu nền, màu nhấn, màu khung thẻ]
 const BO_MAU = [
     ['Xanh dương', '#1d6fe0', '#ffffff', '#38bdf8'],
     ['Đêm Black Friday', '#05247a', '#22e3ff', '#0b47c4'],
@@ -50,7 +42,6 @@ function HopSuKien({ suKien, onDong }) {
     const [mauThe, setMauThe] = useState(suKien?.mauThe ?? BO_MAU[0][3]);
     const [anhNhan, setAnhNhan] = useState(suKien?.anhNhan ?? '');
     const [dsMau, setDsMau] = useState(suKien?.dsMau ?? []);
-    // Mẫu đã thuộc sự kiện tự tạo khác (chưa kết thúc): không chọn được, mỗi mẫu chỉ ở 1 sự kiện
     const [mauSuKienKhac] = useState(() => {
         const bang = {};
         docSuKien()
@@ -69,7 +60,6 @@ function HopSuKien({ suKien, onDong }) {
         return () => document.removeEventListener('keydown', phim);
     }, [onDong]);
 
-    // Chọn ảnh: banner (rộng tối đa 2400px) hoặc logo nhãn (tối đa 600px, giữ nền trong suốt)
     const chonAnh = (datAnh, rong) => async (e) => {
         const tep = e.target.files?.[0];
         e.target.value = '';
@@ -87,7 +77,6 @@ function HopSuKien({ suKien, onDong }) {
     const luu = () => {
         if (!ten.trim()) return setLoi('Nhập tên sự kiện');
         if (!anh) return setLoi('Tải banner cho sự kiện');
-        // Sự kiện có sẵn: chỉ lưu phần sửa được, ghi đè lên bản gốc (banner gốc thì không lưu lại cho nhẹ bộ nhớ)
         if (coSan) {
             if (coSan.thoiGian && `${ketThuc}T${gioKetThuc}` <= `${batDau}T${gioBatDau}`) return setLoi('Thời gian kết thúc phải sau thời gian bắt đầu');
             if (coSan.mau && dsMau.length === 0) return setLoi('Chọn ít nhất 1 mẫu áp dụng');
@@ -112,12 +101,10 @@ function HopSuKien({ suKien, onDong }) {
     };
 
     const tu = boDau(tim.trim());
-    // Mẫu đã chọn (lúc mở hộp) xếp lên đầu danh sách cho dễ thấy; bấm chọn / bỏ chọn thì không nhảy chỗ
     const [daChonLucMo] = useState(() => new Set(suKien?.dsMau ?? []));
     const mauLoc = mauWeb.filter((m) => !tu || boDau(m.ten).includes(tu)).sort((a, b) => daChonLucMo.has(b.id) - daChonLucMo.has(a.id));
     const doiMau = (id) => setDsMau(dsMau.includes(id) ? dsMau.filter((x) => x !== id) : [...dsMau, id]);
     const chuNhan = chuTren(mauNhan);
-    // Mẫu đầu tiên đã chọn để xem trước thẻ (giá đã giảm theo %)
     const mauVD = mauWeb.find((m) => m.id === dsMau[0]) ?? mauWeb[0];
     const giaGocVD = mauVD ? mauVD.giaGoc || mauVD.gia : 0;
     const soGiam = Math.min(100, Number(giam) || 0);
@@ -140,7 +127,6 @@ function HopSuKien({ suKien, onDong }) {
                 </div>
 
                 <div className={`grid flex-1 gap-6 overflow-y-auto p-6 lg:grid-cols-2 ${coSan ? '' : 'xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.9fr)]'}`}>
-                    {/* CỘT TRÁI: thông tin + màu */}
                     <div className="space-y-4">
                         <label className="block">
                             <span className={nhan}>Tên sự kiện (hiện trên tab)</span>
@@ -156,7 +142,6 @@ function HopSuKien({ suKien, onDong }) {
                             </label>
                         </div>
 
-                        {/* Ngày + giờ bắt đầu / kết thúc (giờ theo máy người xem) */}
                         {(!coSan || coSan.thoiGian) && (
                         <div className="grid gap-3">
                             <div>
@@ -182,7 +167,6 @@ function HopSuKien({ suKien, onDong }) {
                             </label>
                         )}
 
-                        {/* Sự kiện có sẵn: ghi rõ phần nào tự động, không sửa ở đây */}
                         {coSan && <p className="rounded-lg bg-amber-50 px-3 py-2.5 text-sm text-amber-800">{coSan.ghiChu}</p>}
 
                         {!coSan && (
@@ -246,7 +230,6 @@ function HopSuKien({ suKien, onDong }) {
                         </>
                         )}
 
-                        {/* Sự kiện có sẵn: tạm ẩn đặt ngay cột trái (không có cột xem trước màu) */}
                         {coSan && (
                             <label className="flex items-center gap-2.5 text-sm text-slate-700">
                                 <input type="checkbox" checked={tat} onChange={(e) => setTat(e.target.checked)} className="h-4 w-4 rounded border-slate-300" />
@@ -255,7 +238,6 @@ function HopSuKien({ suKien, onDong }) {
                         )}
                     </div>
 
-                    {/* CỘT GIỮA: chọn mẫu áp dụng (sự kiện có sẵn mà mẫu tự động thì chỉ xem danh sách) */}
                     {coSan && !coSan.mau ? (
                         <div className="flex min-h-0 flex-col">
                             <span className={nhan}>Mẫu đang áp dụng ({dsMau.length})</span>
@@ -278,7 +260,7 @@ function HopSuKien({ suKien, onDong }) {
                         <ul className="mt-2 max-h-[26rem] flex-1 space-y-1 overflow-y-auto rounded-xl border border-slate-200 p-1.5 xl:max-h-[34rem]">
                             {mauLoc.map((m) => {
                                 const oSkKhac = mauSuKienKhac[m.id];
-                                const khoa = !!oSkKhac && !dsMau.includes(m.id); // đã chọn từ trước thì vẫn cho bỏ chọn
+                                const khoa = !!oSkKhac && !dsMau.includes(m.id);
                                 return (
                                 <li key={m.id}>
                                     <label className={`flex items-center gap-3 rounded-lg p-1.5 transition ${khoa ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'} ${dsMau.includes(m.id) ? 'bg-blue-50' : khoa ? '' : 'hover:bg-slate-50'}`}>
@@ -300,10 +282,8 @@ function HopSuKien({ suKien, onDong }) {
                     </div>
                     )}
 
-                    {/* CỘT XEM TRƯỚC (bên phải, máy tính lớn dính trên cùng khi cuộn). Sự kiện có sẵn có giao diện riêng nên không xem trước màu */}
                     {!coSan && (
                     <div className="space-y-4 lg:col-span-2 xl:sticky xl:top-0 xl:col-span-1 xl:self-start">
-                        {/* Xem trước khối Khuyến mãi ở Trang chủ */}
                         <div>
                             <span className={nhan}>Xem trước</span>
                             <div className="overflow-hidden rounded-xl" style={{ background: nenKhoi(mauNen) }}>

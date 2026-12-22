@@ -1,12 +1,9 @@
 import { useEffect } from 'react';
+import { MAU_NUT } from '../../data/mauNut';
 
-// Icon mặc định: thường = dấu hỏi, nguyHiem = tam giác cảnh báo
 const ICON_HOI = 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z';
 const ICON_CANH_BAO = 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z';
 
-// Hộp hỏi lại trước khi làm việc quan trọng (xóa, thanh toán, đăng xuất...): cùng phong cách thẻ "Giỏ hàng trống"
-// (icon trong ô vuông bo góc màu nhạt, tiêu đề đậm ở giữa, 2 nút chia đôi).
-// Bấm ra ngoài hộp hoặc phím Esc = Hủy. nguyHiem: tông đỏ (dùng cho xóa, đăng xuất). icon: đường vẽ SVG riêng (tùy chọn)
 function HopXacNhan({ tieuDe, noiDung, nutXacNhan = 'Xác nhận', nguyHiem = false, icon, onXacNhan, onHuy }) {
   useEffect(() => {
     const nhanPhim = (e) => e.key === 'Escape' && onHuy();
@@ -42,7 +39,7 @@ function HopXacNhan({ tieuDe, noiDung, nutXacNhan = 'Xác nhận', nguyHiem = fa
             type="button"
             onClick={onXacNhan}
             className={`rounded-xl px-4 py-3 text-sm font-bold shadow-md transition active:scale-95 ${
-              nguyHiem ? 'bg-red-600 text-white shadow-red-600/25 hover:bg-red-700' : 'bg-cyan-400 text-blue-950 shadow-cyan-500/30 hover:bg-cyan-300'
+              nguyHiem ? `${MAU_NUT.xacNhanXoa}` : `${MAU_NUT.nutChinh} ${MAU_NUT.bongNutChinh}`
             }`}
           >
             {nutXacNhan}

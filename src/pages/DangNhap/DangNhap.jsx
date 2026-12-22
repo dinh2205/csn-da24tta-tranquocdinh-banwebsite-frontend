@@ -7,24 +7,19 @@ import TruongMatKhau from '../../components/bieumau/TruongMatKhau';
 import TruongCaptcha from '../../components/bieumau/TruongCaptcha';
 import NutGoogle from '../../components/bieumau/NutGoogle';
 
-// Ký tự của mã captcha: bỏ các ký tự dễ nhầm (0/O, 1/I/L)
 const KY_TU_CAPTCHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const taoMaCaptcha = () => Array.from({ length: 5 }, () => KY_TU_CAPTCHA[Math.floor(Math.random() * KY_TU_CAPTCHA.length)]).join('');
 
-// Trang Đăng nhập (/dang-nhap)
 function DangNhap() {
     const navigate = useNavigate();
     const { user, laAdmin, dangNhap } = useTaiKhoan();
-    // state có thể có: email (vừa đăng ký xong thì điền sẵn), thongBao (câu báo xanh),
-    // from (trang bị chặn vì chưa đăng nhập, vd /gio-hang → đăng nhập xong quay lại đó)
     const { state } = useLocation();
-    // Tài khoản quản trị không có trang cần quay lại thì vào thẳng trang quản trị
     const veTrang = state?.from ?? (laAdmin ? '/admin' : '/tai-khoan');
 
     const [email, setEmail] = useState(state?.email ?? '');
     const [matKhau, setMatKhau] = useState('');
     const [ghiNho, setGhiNho] = useState(false);
-    const [loi, setLoi] = useState({}); // { email: '...', matKhau: '...' }, rỗng = không có lỗi
+    const [loi, setLoi] = useState({});
     const [baoQuenMatKhau, setBaoQuenMatKhau] = useState(false);
     const [maCaptcha, setMaCaptcha] = useState(taoMaCaptcha);
     const [nhapCaptcha, setNhapCaptcha] = useState('');
@@ -36,11 +31,9 @@ function DangNhap() {
     const gui = (e) => {
         e.preventDefault();
 
-        // 1. Kiểm tra từng ô
         const l = {};
         if (!/^\S+@\S+\.\S+$/.test(email)) l.email = 'Email không hợp lệ';
         if (!matKhau) l.matKhau = 'Vui lòng nhập mật khẩu';
-        // Mã không phân biệt hoa thường; nhập sai thì đổi mã mới
         if (!nhapCaptcha.trim()) l.captcha = 'Vui lòng nhập mã xác thực';
         else if (nhapCaptcha.trim().toUpperCase() !== maCaptcha) {
             l.captcha = 'Mã xác thực không đúng, vui lòng nhập mã mới';
@@ -49,7 +42,6 @@ function DangNhap() {
         setLoi(l);
         if (Object.keys(l).length > 0) return;
 
-        // 2. Đúng định dạng thì kiểm tra tài khoản đã đăng ký. Sai email / mật khẩu thì báo lỗi ở ô tương ứng
         const kq = dangNhap(email, matKhau, ghiNho);
         if (!kq.ok) {
             setLoi(kq.loi.startsWith('Email') ? { email: kq.loi } : { matKhau: kq.loi });
@@ -59,15 +51,12 @@ function DangNhap() {
         navigate(state?.from ?? (kq.laAdmin ? '/admin' : '/tai-khoan'), { replace: true });
     };
 
-    // Đã đăng nhập rồi mà vẫn mở trang này thì chuyển đi luôn
     if (user) return <Navigate to={veTrang} replace />;
 
     return (
         <KhungXacThuc>
-            {/* 1. TIÊU ĐỀ */}
             <h1 className="text-2xl font-extrabold leading-tight text-slate-900">Chào mừng bạn quay lại</h1>
 
-            {/* 2. FORM (noValidate: dùng báo lỗi riêng). Nhãn ẩn, chữ gợi ý nằm trong ô cho gọn */}
             <form onSubmit={gui} className="mt-5 space-y-3.5" noValidate>
                 {state?.thongBao && (
                     <p className="rounded-lg bg-emerald-500 px-3.5 py-2.5 text-sm font-medium text-white shadow-md shadow-emerald-900/20">{state.thongBao}</p>
@@ -113,7 +102,6 @@ function DangNhap() {
                     anNhan
                 />
 
-                {/* 2.1 Ghi nhớ + quên mật khẩu (chưa có trang Quên mật khẩu) */}
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
                     <label className="flex cursor-pointer items-center gap-2 text-slate-600">
                         <input
@@ -140,10 +128,8 @@ function DangNhap() {
                 </button>
             </form>
 
-            {/* 3. ĐĂNG NHẬP BẰNG GOOGLE */}
             <NutGoogle />
 
-            {/* 4. LỐI VÀO QUẢN TRỊ: sang trang đăng nhập quản trị riêng */}
             <p className="mt-5 text-center text-xs text-slate-500">
                 Bạn là quản trị viên?{' '}
                 <Link to="/admin/dang-nhap" className="font-semibold text-blue-600 hover:underline">

@@ -1,6 +1,3 @@
-// KHÁCH HÀNG MẪU để xem thử trang Quản trị → Tin nhắn hỗ trợ: tên, email, ảnh đại diện (ảnh chân dung mẫu từ randomuser.me, kho ảnh dùng cho dữ liệu demo;
-// tên và nội dung chat là giả, không phải của người trong ảnh)
-// và vài cuộc trò chuyện mẫu. Thêm 1 lần vào dữ liệu tin nhắn (localStorage) ở máy đang mở, sau đó admin trả lời / xóa như thật.
 import lanAnh from '../assets/khach-mau/lan-anh.webp';
 import minhTuan from '../assets/khach-mau/minh-tuan.webp';
 import thuTrang from '../assets/khach-mau/thu-trang.webp';
@@ -18,10 +15,8 @@ export const KHACH_MAU = [
     { email: 'hoaithu.vo@gmail.com', hoTen: 'Võ Hoài Thu', anh: hoaiThu },
 ];
 
-// Ảnh đại diện theo email (dùng ở danh sách + đầu khung chat)
 export const anhKhachMau = (email) => KHACH_MAU.find((k) => k.email === email)?.anh;
 
-// [email, trạng thái, mảng tin: [ai, nội dung, số phút trước]]
 const CUOC = [
     ['lananh.nguyen@gmail.com', 'cho-ho-tro', [['khach', 'Shop ơi mẫu Luna Fashion có chỉnh được màu chủ đạo không ạ?', 25]]],
     ['minhtuan.tran@gmail.com', 'da-tra-loi', [
@@ -45,7 +40,6 @@ const CUOC = [
 
 const KHOA_DA_THEM = 'wd_da_them_khach_mau';
 
-// Thêm cuộc trò chuyện mẫu 1 lần (bỏ qua khách đã có cuộc trò chuyện)
 export const themKhachMauMotLan = () => {
     if (doc(KHOA_DA_THEM, false)) return;
     const ds = doc(KHOA_PHIEU, []);
@@ -75,8 +69,6 @@ export const themKhachMauMotLan = () => {
     window.dispatchEvent(new Event(SU_KIEN_DOI_PHIEU));
 };
 
-// YÊU CẦU DỊCH VỤ MẪU của 5 khách trên (khớp nội dung họ chat) để trang Quản trị → Yêu cầu dịch vụ có dữ liệu khi chạy demo: đủ 3 giai đoạn.
-// Số điện thoại 0900 000 xxx là số giả. gio: gửi cách đây mấy giờ; gia: giá đã chốt; xong: hoàn thành cách đây mấy giờ
 const YEU_CAU = [
     { email: 'quocbao.pham@gmail.com', sdt: '0900000204', dichVu: 'Tối ưu SEO & tốc độ', giaTu: '350.000 đ', maMau: 'BHTechBazaar', tenMau: 'TechBazaar – Cửa hàng công nghệ', ghiChu: 'Trang chủ tải hơi chậm trên điện thoại, cần nén ảnh và thêm mô tả cho Google.', gio: 24 * 9, gia: '350.000 đ', xong: 24 * 6, ghiChuHoanThanh: 'Đã nén ảnh, thêm tiêu đề và mô tả cho từng trang, gửi khách kết quả đo tốc độ.' },
     { email: 'minhtuan.tran@gmail.com', sdt: '0900000202', dichVu: 'Thêm tính năng', giaTu: '400.000 đ', maMau: 'GTDaiKim', tenMau: 'Đại Kim – Đầu tư & Xây dựng', ghiChu: 'Thêm trang tuyển dụng có form nộp hồ sơ.', gio: 24 * 4, gia: '600.000 đ' },
@@ -86,7 +78,6 @@ const YEU_CAU = [
 ];
 const KHOA_DA_THEM_YC = 'wd_da_them_yeu_cau_mau';
 
-// Thêm 1 lần trên mỗi trình duyệt (gọi khi admin vào khu quản trị), giữ nguyên các yêu cầu thật đã có
 export const themYeuCauMauMotLan = () => {
     if (doc(KHOA_DA_THEM_YC, false)) return;
     const luc = (gio) => new Date(Date.now() - gio * 3600000).toISOString();

@@ -5,7 +5,6 @@ import TheMau from '../../components/sanpham/TheMau';
 
 const ICON_MA = 'M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14';
 
-// Nút ‹ › chuyển qua lại; hết đường thì mờ đi và không bấm được
 function NutChuyen({ huong, onClick, tat }) {
     return (
         <button
@@ -20,13 +19,11 @@ function NutChuyen({ huong, onClick, tat }) {
     );
 }
 
-// Tổng quan → MẪU WEB ĐÃ MUA: dải thẻ trượt ngang (kéo tay / vuốt hoặc bấm nút ‹ ›)
 function MauDaMua({ dsMau }) {
     const dai = useRef(null);
     const [coTrai, setCoTrai] = useState(false);
     const [coPhai, setCoPhai] = useState(false);
 
-    // Xem còn mẫu bị khuất bên trái / phải không để bật tắt 2 nút
     const kiemTra = () => {
         const el = dai.current;
         if (!el) return;
@@ -39,7 +36,6 @@ function MauDaMua({ dsMau }) {
         return () => window.removeEventListener('resize', kiemTra);
     }, [dsMau.length]);
 
-    // Mỗi lần bấm trượt gần 1 khung nhìn (chừa lại 1 phần thẻ cuối để biết đang nối tiếp)
     const truot = (chieu) => dai.current?.scrollBy({ left: chieu * dai.current.clientWidth * 0.9, behavior: 'smooth' });
 
     return (
@@ -55,7 +51,6 @@ function MauDaMua({ dsMau }) {
                         Xem tất cả
                         <Icon d="M5 12h14M13 6l6 6-6 6" />
                     </Link>
-                    {/* Chỉ hiện nút khi có mẫu bị khuất */}
                     {(coTrai || coPhai) && (
                         <div className="flex gap-2">
                             <NutChuyen huong="trai" onClick={() => truot(-1)} tat={!coTrai} />
@@ -65,7 +60,6 @@ function MauDaMua({ dsMau }) {
                 </div>
             </div>
 
-            {/* Dải thẻ: snap để dừng đúng mép thẻ; ẩn thanh cuộn. Điện thoại 1 thẻ, sm 2, lg 3, xl 4 thẻ / khung (thẻ gần vuông) */}
             <div
                 ref={dai}
                 onScroll={kiemTra}

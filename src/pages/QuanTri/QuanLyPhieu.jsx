@@ -8,13 +8,7 @@ import { anhKhachMau, themKhachMauMotLan } from '../../data/khachMau';
 import { dichVuThem } from '../../data/hoTro';
 import { themYeuCau } from '../../utils/yeuCauDichVu';
 
-// Phân loại cuộc trò chuyện: "Trò chuyện" (chung) + 6 dịch vụ ở trang Hỗ trợ
 const LOAI_DV = ['Trò chuyện', ...dichVuThem.map((d) => d.ten)];
-
-// Quản trị – Tin nhắn hỗ trợ (/admin/phieu-ho-tro): các cuộc chat khách gửi từ khung chat góc dưới phải trang bán hàng.
-// Giao diện kiểu ứng dụng nhắn tin: 2 khung trắng bo tròn (danh sách "Đoạn chat" bên trái, khung chat bên phải).
-// Dòng in đậm + chấm xanh: khách vừa nhắn. Bấm 1 cuộc: đọc tin, trả lời (khách thấy ngay trong khung chat),
-// kết thúc khi đã giải quyết hoặc mở lại. Màu viết bằng mã hex để không bị đổi theo nền tối của khu quản trị.
 
 const XANH = '#0866ff';
 
@@ -26,7 +20,6 @@ function Icon({ d, className = 'h-5 w-5', day = 1.8 }) {
     );
 }
 
-// Nhãn trạng thái màu nhạt (hex cố định)
 const MAU_NHAN = {
     'cho-ho-tro': ['#fef3c7', '#b45309'],
     'dang-xu-ly': ['#ede9fe', '#6d28d9'],
@@ -38,7 +31,6 @@ function NhanTT({ id }) {
     return <span className="inline-block flex-none whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: nen, color: chu }}>{layTrangThaiPhieu(id).ten}</span>;
 }
 
-// Ảnh đại diện chữ cái đầu tên khách, màu cố định theo tên
 const MAU_AVT = ['#06b6d4', '#8b5cf6', '#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#6366f1', '#14b8a6'];
 function Avt({ ten = '', anh, className = 'h-14 w-14 text-xl' }) {
     if (anh) return <img src={anh} alt="" className={`flex-none rounded-full object-cover ${className}`} />;
@@ -47,7 +39,6 @@ function Avt({ ten = '', anh, className = 'h-14 w-14 text-xl' }) {
     return <span className={`flex flex-none items-center justify-center rounded-full font-bold ${className}`} style={{ background: mau, color: '#fff' }} aria-hidden="true">{chu}</span>;
 }
 
-// Thời gian tin cuối kiểu "5 phút", "2 ngày", "3 tuần"
 const truoc = (iso) => {
     const phut = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
     if (phut < 1) return 'Vừa xong';
@@ -57,18 +48,15 @@ const truoc = (iso) => {
     return `${Math.floor(phut / 10080)} tuần`;
 };
 
-// Câu trả lời nhanh: bấm là gửi luôn
 const TRA_LOI_NHANH = ['Chào bạn, mình hỗ trợ ngay nhé!', 'Bạn gửi giúp mình mã đơn hàng nhé.', 'Mình đã kiểm tra, đơn đã được xác nhận.'];
 
-// Nút tròn icon xanh trên đầu khung chat
 const NUT_XANH = 'flex h-10 w-10 flex-none items-center justify-center rounded-full text-[#0866ff] transition hover:bg-[var(--ch,#f0f2f5)]';
 
-// KHUNG CHAT bên phải: đầu trắng (ảnh, tên, liên hệ, nút gọi / email / giải quyết / thông tin), tin nhắn, ô nhập bo tròn
 function KhungChatPhieu({ p, onDong, onDoi }) {
     const [traLoi, setTraLoi] = useState('');
-    const [hoiDong, setHoiDong] = useState(false); // đang hỏi lại trước khi đánh dấu đã giải quyết
-    const [moTT, setMoTT] = useState(false); // thanh thông tin: phân loại dịch vụ, chốt dịch vụ
-    const [nhanh, setNhanh] = useState(false); // hiện câu trả lời nhanh
+    const [hoiDong, setHoiDong] = useState(false);
+    const [moTT, setMoTT] = useState(false);
+    const [nhanh, setNhanh] = useState(false);
     const daDong = p.trangThai === 'da-dong';
     const anh = anhKhachMau(p.email);
     const gui = (noiDung) => {
@@ -81,7 +69,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
 
     return (
         <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl" style={{ background: 'var(--cn, #fff)' }}>
-            {/* Đầu khung */}
             <div className="flex items-center gap-3 px-3 py-2.5 shadow-[0_1px_3px_rgb(0_0_0/0.08)] sm:px-4">
                 <button type="button" onClick={onDong} aria-label="Quay lại danh sách" className={`${NUT_XANH} lg:hidden`}>
                     <Icon d="M19 12H5M12 19l-7-7 7-7" day={2.4} />
@@ -116,7 +103,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 </button>
             </div>
 
-            {/* Thanh thông tin: phân loại dịch vụ + CHỐT (tạo 1 yêu cầu mới ở Quản trị → Yêu cầu dịch vụ, ghi lại mã vào cuộc trò chuyện) */}
             {moTT && (
                 <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]" style={{ background: 'var(--cn2, #f7f8fa)', color: 'var(--cp, #65676b)' }}>
                     <span className="font-semibold">Phân loại:</span>
@@ -156,7 +142,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 </div>
             )}
 
-            {/* Hỏi lại trước khi đánh dấu đã giải quyết */}
             {hoiDong && (
                 <div className="flex flex-wrap items-center gap-2 px-4 py-2.5" style={{ background: '#ecfdf5' }}>
                     <p className="flex-1 text-sm" style={{ color: '#065f46' }}>Xác nhận vấn đề của khách đã được giải quyết?</p>
@@ -175,7 +160,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 </div>
             )}
 
-            {/* Tin nhắn */}
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:thin] sm:px-4" style={{ background: 'var(--cn, #fff)' }}>
                 <KhungTraoDoi
                     traoDoi={p.traoDoi}
@@ -187,7 +171,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                     tuCuon
                     onThuHoi={(i) => thuHoiTin(p.ma, i)}
                 />
-                {/* Đã giải quyết: thẻ xám giữa khung + nút mở lại */}
                 {daDong && (
                     <div className="mx-auto mt-6 max-w-md rounded-3xl px-6 py-7 text-center" style={{ background: 'var(--co, #f0f2f5)' }}>
                         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full" style={{ color: XANH }}>
@@ -202,7 +185,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                 )}
             </div>
 
-            {/* Ô nhập: nút trả lời nhanh bên trái, ô bo tròn "Aa", nút gửi (trống thì là nút like gửi 👍) */}
             {!daDong && (
                 <div className="px-3 pb-3 pt-1 sm:px-4">
                     {nhanh && (
@@ -222,7 +204,6 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
                             value={traLoi}
                             onChange={(e) => setTraLoi(e.target.value)}
                             onKeyDown={(e) => {
-                                // Enter: gửi luôn; Shift + Enter: xuống dòng
                                 if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                                     e.preventDefault();
                                     gui(traLoi);
@@ -251,28 +232,24 @@ function KhungChatPhieu({ p, onDong, onDoi }) {
 }
 
 function QuanLyPhieu() {
-    // Thêm vài khách + cuộc trò chuyện mẫu (1 lần) để xem thử
     const [ds, setDs] = useState(() => {
         themKhachMauMotLan();
         return docPhieu();
     });
-    // Khách nhắn (tab khác / cùng tab) thì danh sách và cuộc đang mở tự cập nhật
     useDongBo(KHOA_PHIEU, SU_KIEN_DOI_PHIEU, () => setDs(docPhieu()));
     const [loc, setLoc] = useState('');
     const [tim, setTim] = useState('');
-    const [thuGon, setThuGon] = useState(false); // máy tính: thu khung danh sách bên trái chỉ còn ảnh đại diện
+    const [thuGon, setThuGon] = useState(false);
     const [thamSo, setThamSo] = useSearchParams();
     const [thongBao, setThongBao] = useState('');
     const maMo = thamSo.get('ma');
     const dangMo = ds.find((p) => p.ma === maMo);
 
     const tu = boDau(tim.trim());
-    // Đoạn chat có tin nhắn mới nhất (của khách hoặc của mình) lên đầu, giống Messenger
     const lucCuoi = (p) => new Date(p.traoDoi?.at(-1)?.luc ?? p.ngay).getTime() || 0;
     const hien = [...ds].sort((a, b) => lucCuoi(b) - lucCuoi(a)).filter((p) => (!loc || p.trangThai === loc) && (!tu || boDau(`${p.ma} ${p.hoTen} ${p.email} ${p.sdt} ${p.loai} ${p.moTa}`).includes(tu)));
     const dem = (id) => (id ? ds.filter((p) => p.trangThai === id).length : ds.length);
 
-    // Đang mở 1 cuộc mà khách nhắn thêm: tính là đã xem luôn
     useEffect(() => {
         if (maMo && dangMo?.moiChoAdmin) danhDauDaXemPhieu([maMo], 'admin');
     }, [maMo, dangMo?.moiChoAdmin]);
@@ -295,11 +272,8 @@ function QuanLyPhieu() {
         <div className="-m-4 sm:-m-6">
             <h1 className="sr-only">Tin nhắn hỗ trợ</h1>
 
-            {/* HAI KHUNG TRẮNG BO TRÒN cách nhau: "Đoạn chat" bên trái, khung chat bên phải
-                (điện thoại: chưa chọn thì hiện danh sách, chọn rồi thì hiện khung chat) */}
             <div className={`grid h-[calc(100dvh-5rem)] min-h-[32rem] grid-cols-1 gap-3 p-3 transition-[grid-template-columns] duration-300 lg:h-dvh ${thuGon ? 'lg:grid-cols-[5.5rem_1fr]' : 'lg:grid-cols-[23rem_1fr]'}`}>
                 <section className={`min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl lg:flex ${dangMo ? 'hidden' : 'flex'}`} style={{ background: 'var(--cn, #fff)' }}>
-                    {/* Tiêu đề "Đoạn chat" + nút thu gọn, ô tìm bo tròn, lọc trạng thái dạng viên */}
                     {thuGon ? (
                         <div className="hidden justify-center py-4 lg:flex">
                             <button type="button" onClick={() => setThuGon(false)} aria-label="Mở rộng danh sách" title="Mở rộng danh sách" className={nutTron} style={{ background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)' }}>
@@ -328,7 +302,6 @@ function QuanLyPhieu() {
                                 style={{ background: 'var(--co, #f0f2f5)', color: 'var(--cc, #050505)', border: 0 }}
                             />
                         </label>
-                        {/* Viên lọc trạng thái: xuống dòng khi không đủ chỗ (không bị cắt mất "Đã trả lời", "Đã giải quyết") */}
                         <div className="flex flex-wrap gap-1.5 pb-1">
                             {[{ id: '', ten: 'Tất cả' }, ...TRANG_THAI_PHIEU].map((t) => (
                                 <button
@@ -345,7 +318,6 @@ function QuanLyPhieu() {
                         </div>
                     </div>
 
-                    {/* Danh sách đoạn chat */}
                     {hien.length === 0 ? (
                         <div className={`px-6 py-16 text-center ${thuGon ? 'lg:hidden' : ''}`}>
                             <p className="font-semibold" style={{ color: 'var(--cc, #050505)' }}>{ds.length === 0 ? 'Chưa có tin nhắn nào' : 'Không có đoạn chat phù hợp'}</p>
@@ -383,7 +355,6 @@ function QuanLyPhieu() {
                                                     <span className="flex-none whitespace-nowrap">&nbsp;· {truoc(cuoi.luc)}</span>
                                                 </span>
                                             </span>
-                                            {/* Chấm xanh: khách vừa nhắn, chưa đọc */}
                                             {moi && <span className={`h-3 w-3 flex-none rounded-full ${thuGon ? 'lg:absolute lg:hidden' : ''}`} style={{ background: XANH }} aria-label="Chưa đọc" />}
                                         </button>
                                     </li>

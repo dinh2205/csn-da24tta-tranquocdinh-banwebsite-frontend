@@ -1,7 +1,6 @@
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { anhKhachMau } from '../../data/khachMau';
 
-// Ảnh đại diện khách ở trang quản trị: ảnh trong tài khoản → ảnh khách mẫu → chữ cái đầu của tên
 function AnhKhach({ email, ten = '', className = 'h-9 w-9' }) {
     const { taiKhoan } = useTaiKhoan();
     const anh = (email && taiKhoan.find((t) => t.email === email)?.anh) || anhKhachMau(email);

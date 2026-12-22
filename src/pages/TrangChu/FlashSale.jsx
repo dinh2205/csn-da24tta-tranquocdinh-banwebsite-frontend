@@ -5,17 +5,14 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 import { GIAM_FLASH_TOI_DA, anGoc, laFlashSale, phanTramGiam } from '../../utils/nhanMau';
 import { docSuaGoc, useSuKienKM } from '../../data/suKienKM';
 
-// Bộ lọc "Flash sale" ở trang Mẫu website: tất cả mẫu đang Flash Sale
 const LINK_FLASH = '/mau-website?uudai=flashSale';
 
-// Mốc 0 giờ của ngày kế tiếp (giờ máy người xem): đồng hồ đếm trong ngày, qua ngày mới thì đếm lại
 const cuoiNgay = (luc) => {
     const d = new Date(luc);
     d.setHours(24, 0, 0, 0);
     return d.getTime();
 };
 
-// Tách riêng để mỗi giây chỉ vẽ lại đồng hồ, không vẽ lại cả dải thẻ
 export function DemNguocTrongNgay() {
     const [bayGio, setBayGio] = useState(() => Date.now());
     useEffect(() => {
@@ -50,7 +47,6 @@ export function DemNguocTrongNgay() {
     );
 }
 
-// Thẻ gọn trong Flash Sale. Thanh "Đã bán" dài theo lượt bán so với mẫu bán nhiều nhất trong khối
 function TheFlash({ mau, banNhieuNhat }) {
     const doDai = 55 + 45 * (mau.luotBan / (banNhieuNhat || 1));
     return (
@@ -90,39 +86,29 @@ function NutCuon({ huong, onClick, an }) {
     );
 }
 
-// FLASH SALE 24H: đồng hồ đếm tới hết ngày + 5 mẫu của đợt này (qua ngày đổi đợt mới, xem utils/flashSale.js), kéo ngang bằng mũi tên
 function FlashSale() {
     const { mauCoLuotBan } = useDonHang();
     const dai = useRef(null);
-    useSuKienKM(); // vẽ lại khi admin sửa sự kiện (cả tab khác)
+    useSuKienKM();
     const mauSale = mauCoLuotBan.filter((m) => !m.daAn && laFlashSale(m));
-    // Admin bấm "Tạm ẩn khỏi Trang chủ" ở /admin/khuyen-mai thì ẩn cả khối; đổi tên thì tiêu đề đổi theo
     if (mauSale.length === 0 || anGoc('flash-sale')) return null;
     const tieuDe = docSuaGoc('flash-sale')?.ten || 'Flash sale 24h';
 
     const banNhieuNhat = Math.max(...mauSale.map((m) => m.luotBan));
-    // Tiêu đề luôn ghi mức giảm tối đa của Flash Sale (29%), khớp banner "Giảm lên đến 29%"
     const giamNhieuNhat = GIAM_FLASH_TOI_DA;
-    // Cuộn đúng 1 thẻ (chiều rộng thẻ + khoảng cách 12px)
     const cuon = (huong) => dai.current?.scrollBy({ left: huong * ((dai.current.firstElementChild?.offsetWidth ?? 0) + 12), behavior: 'smooth' });
-    const itThe = mauSale.length <= 5; // máy tính vừa đủ 5 thẻ thì không cần mũi tên
+    const itThe = mauSale.length <= 5;
 
     return (
-        // scroll-mt-menu: bấm banner Flash Sale thì khung dừng ngay dưới thanh menu
-        // Tông xanh đậm + vàng giống ảnh banner Flash Sale, nền sát hai mép màn hình
         <section id="flash-sale" className="relative scroll-mt-menu overflow-hidden bg-gradient-to-br from-[#2440aa] to-[#1f277d]">
-            {/* Mảng vàng chéo góc phải (máy tính; màn nhỏ đồng hồ xuống hàng, vào mảng vàng sẽ khó đọc nên ẩn) */}
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-br from-[#fbd43b] to-[#f9ce16] [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)] lg:block" aria-hidden="true" />
 
-            {/* Nội dung giữ khung giữa như các khối khác */}
             <div className="relative mx-auto max-w-trang px-trang py-8 sm:py-12">
-                {/* Máy tính: tên bên trái, đồng hồ chính giữa, nút bên phải. Màn nhỏ hơn: tự xuống hàng */}
                 <div className="relative flex flex-wrap items-center gap-x-8 gap-y-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                         <h2 className="w-fit rounded-xl bg-gradient-to-b from-[#faaa04] to-orange-500 px-4 py-1 text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl">
                             {tieuDe}
                         </h2>
-                        {/* Mức giảm cao nhất trong đợt, số to cho dễ nhớ */}
                         <p className="flex items-center gap-2 whitespace-nowrap text-white">
                             <span className="text-sm font-extrabold uppercase leading-tight sm:text-base">Giảm<br />đến</span>
                             <span className="text-5xl font-black italic leading-none tracking-tight text-[#fbd43b] sm:text-6xl">
@@ -140,7 +126,6 @@ function FlashSale() {
                 </div>
 
                 <div className="relative mt-4">
-                    {/* Điện thoại 2 thẻ, máy tính bảng 3 thẻ, máy tính 5 thẻ một lần nhìn; còn lại kéo ngang */}
                     <div ref={dai} className="flex snap-x gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {mauSale.map((m) => (
                             <div key={m.id} className="w-[calc((100%-0.75rem)/2)] flex-none snap-start sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3rem)/5)]">

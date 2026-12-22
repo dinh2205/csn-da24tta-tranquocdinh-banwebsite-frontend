@@ -1,4 +1,3 @@
-// Logo Google Drive thu nhỏ (6 mảnh màu), dùng cho link bàn giao dự án của yêu cầu dịch vụ
 function IconDrive({ className = 'h-5 w-5' }) {
     return (
         <svg viewBox="0 0 87.3 78" className={className} aria-hidden="true">

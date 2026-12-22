@@ -1,6 +1,3 @@
-// CÔNG NGHỆ & CÔNG CỤ (cột phải trang chi tiết, đứng yên khi cuộn nên nằm cạnh phần đánh giá).
-// Bố cục kiểu poster: nền xanh nhạt, tiêu đề nghiêng đậm có vạch tốc độ, dải sáng uốn cong, logo công nghệ to nổi so le ở giữa,
-// 3 ô xanh có nút mũi tên tròn ở đáy. Logo màu gốc từ bộ Devicon (giấy phép MIT), chỉ để giới thiệu công nghệ mẫu dùng
 import icReact from '../../assets/cong-nghe/dv-react.svg';
 import icVite from '../../assets/cong-nghe/dv-vitejs.svg';
 import icTailwind from '../../assets/cong-nghe/dv-tailwindcss.svg';
@@ -11,7 +8,6 @@ import icNode from '../../assets/cong-nghe/dv-nodejs.svg';
 import icVscode from '../../assets/cong-nghe/dv-vscode.svg';
 import icGit from '../../assets/cong-nghe/dv-git.svg';
 
-// Logo nổi: vị trí, cỡ (%), độ nghiêng; logo chính to ở giữa
 const LOGO = [
     { ten: 'React', anh: icReact, vi: 'left-[30%] top-[30%] w-[40%] -rotate-6 z-20', chinh: true },
     { ten: 'Tailwind CSS', anh: icTailwind, vi: 'left-[4%] top-[10%] w-[30%] rotate-[-10deg] z-10' },
@@ -43,7 +39,6 @@ function VachToc({ className }) {
 function CacTrangDungSan() {
     return (
         <section className="relative overflow-hidden rounded-2xl bg-linear-to-b from-[#dbeafe] via-[#e8f1ff] to-[#f5f9ff] p-4 pb-7 ring-1 ring-[#cfe0ff] lg:sticky lg:top-24">
-            {/* Tiêu đề nghiêng đậm + vạch tốc độ */}
             <div className="relative px-2 pt-2 text-center">
                 <div className="flex items-center justify-center gap-2">
                     <VachToc />
@@ -55,7 +50,6 @@ function CacTrangDungSan() {
                 <span aria-hidden="true" className="absolute right-3 top-[3.3rem] h-2 w-16 bg-[repeating-linear-gradient(90deg,#1863ff_0_6px,transparent_6px_10px)] opacity-60" />
             </div>
 
-            {/* Khu logo nổi trên dải sáng uốn cong */}
             <div className="relative mt-3 aspect-[10/9]">
                 <svg viewBox="0 0 400 360" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
                     <defs>
@@ -68,7 +62,6 @@ function CacTrangDungSan() {
                     <path d="M-20 300C90 180 240 120 420 170" fill="none" stroke="url(#dai-sang)" strokeWidth="38" strokeLinecap="round" opacity="0.55" />
                     <path d="M-20 320C110 210 250 160 420 200" fill="none" stroke="#fff" strokeWidth="6" opacity="0.9" />
                     <path d="M-20 270C100 160 230 110 420 140" fill="none" stroke="#bfdbfe" strokeWidth="4" opacity="0.9" />
-                    {/* Mũi tên chevron */}
                     <path d="M300 250l14 14-14 14M318 250l14 14-14 14M336 250l14 14-14 14" fill="none" stroke="#3b82f6" strokeWidth="6" opacity="0.5" />
                 </svg>
                 {LOGO.map((l) => (
@@ -80,7 +73,6 @@ function CacTrangDungSan() {
                 ))}
             </div>
 
-            {/* 3 ô xanh có nút mũi tên tròn */}
             <div className="relative mt-2 grid grid-cols-3 gap-2">
                 {O_DAY.map((o) => (
                     <div

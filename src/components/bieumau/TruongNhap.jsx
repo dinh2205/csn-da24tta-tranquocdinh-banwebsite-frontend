@@ -1,4 +1,3 @@
-// Ô nhập có nhãn và dòng báo lỗi. phai: nội dung ở mép phải ô. anNhan: ẩn nhãn (chỉ trình đọc màn hình nghe), dùng chữ gợi ý trong ô
 function TruongNhap({ nhan, loi, id, phai, anNhan, ...props }) {
   return (
     <div>

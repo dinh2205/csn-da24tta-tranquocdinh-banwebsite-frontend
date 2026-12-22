@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { GOOGLE_CLIENT_ID, dangNhapGoogle, napSanSdk } from '../../utils/dangNhapNgoai';
 
-// Dòng "hoặc" + nút Google, dùng ở trang Đăng nhập và Đăng ký
 function NutGoogle() {
   const navigate = useNavigate();
   const { state } = useLocation();
@@ -19,7 +18,7 @@ function NutGoogle() {
     setDangChay(true);
     try {
       const hoSo = await dangNhapGoogle();
-      if (!hoSo) return; // người dùng đóng cửa sổ
+      if (!hoSo) return;
       const kq = dangNhapMangXaHoi({ ...hoSo, nguon: 'google' });
       if (!kq.ok) return setBaoLoi(kq.loi);
       navigate(state?.from ?? '/tai-khoan', { replace: true });

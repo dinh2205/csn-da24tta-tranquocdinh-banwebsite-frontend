@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
+import { MAU_NUT } from '../../data/mauNut';
 
-// 3. THÔNG TIN KHÁCH HÀNG khi chưa đăng nhập: thay form bằng lời mời đăng nhập
-// (giỏ hàng vẫn giữ nguyên, đăng nhập / đăng ký xong tự quay lại /gio-hang)
 function MoiDangNhap() {
     return (
         <section className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -19,7 +18,7 @@ function MoiDangNhap() {
                     <Link
                         to="/dang-nhap"
                         state={{ from: '/gio-hang', thongBao: 'Vui lòng đăng nhập để thanh toán đơn hàng.' }}
-                        className="rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-blue-950 shadow-md shadow-cyan-500/30 transition hover:bg-cyan-300"
+                        className={`rounded-xl ${MAU_NUT.nutChinh} px-4 py-3 text-sm font-bold shadow-md ${MAU_NUT.bongNutChinh} transition`}
                     >
                         Đăng nhập
                     </Link>

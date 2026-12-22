@@ -6,26 +6,21 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 import hoaBIDV from '../../assets/thanh-toan/hoa-bidv.png';
 import { useCheDoLe } from '../../utils/cheDoNoel';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
+import { MAU_NUT } from '../../data/mauNut';
 
 const MAU_LE = {
-    thuong: { nut: 'bg-[#1a7cf0] shadow-blue-500/30 hover:bg-blue-600', chu: 'text-blue-700', saoChep: 'text-blue-600 hover:bg-blue-50' },
+    thuong: { nut: MAU_NUT.hopThanhToanQR, chu: 'text-blue-700', saoChep: 'text-blue-600 hover:bg-blue-50' },
     noel: { nut: 'bg-green-700 shadow-green-700/30 hover:bg-green-800', chu: 'text-green-700', saoChep: 'text-green-700 hover:bg-green-50' },
     tet: { nut: 'bg-[#b3121a] shadow-red-900/30 hover:bg-[#8f0a10]', chu: 'text-[#b3121a]', saoChep: 'text-[#b3121a] hover:bg-red-50' },
 };
 
-// TRANG THANH TOÁN QR (thay cho trang giỏ hàng khi bấm "Thanh toán"): phủ trọn màn hình, ẩn thanh thông báo / menu / chân trang.
-// Bố cục: nền trắng có vạt chéo xanh, mã QR khung góc xanh lá bên trái, khung thông tin chuyển khoản bên phải (điện thoại xếp dọc).
-// Mã VietQR đã điền sẵn số tiền + nội dung (mã đơn). Tiền về số VA → SePay báo máy chủ → trang tự hoàn tất (onXong(true)).
-// Bấm "Tôi đã chuyển khoản" khi tiền chưa về → đơn chờ, web vẫn tự hỏi lại; admin chốt tay được ở Quản trị → Đơn hàng
 function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
     const noiDung = noiDungCK(maDon);
     const [daChep, setDaChep] = useState('');
     const [loiAnh, setLoiAnh] = useState(false);
-    // Bật chế độ lễ (công tắc cạnh logo): vạt chéo đỏ; nút + chữ nhấn Noel xanh lá, Tết đỏ
     const le = useCheDoLe();
     const mauLe = MAU_LE[le] ?? MAU_LE.thuong;
 
-    // Phủ trọn màn hình: khóa cuộn trang giỏ hàng phía sau, Esc để quay lại giỏ
     useEffect(() => {
         const nhanPhim = (e) => e.key === 'Escape' && onHuy();
         document.addEventListener('keydown', nhanPhim);
@@ -37,7 +32,6 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
         };
     }, [onHuy]);
 
-    // Cứ 3 giây hỏi máy chủ 1 lần: SePay báo đã nhận đủ tiền thì tự hoàn tất, khách không phải bấm gì
     const xongRef = useRef(onXong);
     xongRef.current = onXong;
     useEffect(() => {
@@ -77,11 +71,9 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
         <section aria-labelledby="qr-tieu-de" className="fixed inset-0 z-65 overflow-y-auto bg-white">
             {le && <TuyetRoi chung />}
             <div className="relative flex min-h-full items-center overflow-hidden">
-                {/* Vạt chéo xanh dương: cao bên trái (sau mã QR), thấp bên phải (điện thoại: chéo nhẹ vì xếp dọc) */}
                 <div className={`pointer-events-none absolute inset-0 ${le ? 'bg-linear-to-br from-[#c62828] to-[#8e1414]' : 'bg-[#1a7cf0]'} [clip-path:polygon(0_62%,100%_55%,100%_100%,0_100%)] md:[clip-path:polygon(0_74%,100%_40%,100%_100%,0_100%)]`} aria-hidden="true" />
 
                 <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-10 sm:px-8 md:grid-cols-[1fr_auto] md:py-18 md:gap-14">
-                    {/* BÊN PHẢI (máy tính) / DƯỚI khung nội dung (điện thoại): mã QR cỡ lớn với 4 góc khung xanh lá, co theo chiều cao màn hình */}
                     <div className="mx-auto w-[min(26rem,85vw,62vh)] min-w-64 text-center order-2">
                         <div className="relative p-4">
                             {['left-0 top-0 border-l-[3px] border-t-[3px]', 'right-0 top-0 border-r-[3px] border-t-[3px]', 'left-0 bottom-0 border-l-[3px] border-b-[3px]', 'right-0 bottom-0 border-r-[3px] border-b-[3px]'].map((g) => (
@@ -91,7 +83,6 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                                 {loiAnh ? (
                                     <p className="flex aspect-square items-center justify-center p-4 text-sm text-slate-500">Không tải được mã QR. Bạn chuyển khoản theo thông tin bên cạnh nhé.</p>
                                 ) : (
-                                    // Giữa mã là ô trống (VietQR để sẵn chỗ logo) nên che bằng bông hoa BIDV, không làm hỏng mã
                                     <div className="relative">
                                         <img src={linkQR(soTien, noiDung)} alt={`Mã QR chuyển khoản ${dinhDangGia(soTien)} cho đơn ${maDon}`} onError={() => setLoiAnh(true)} className="aspect-square w-full object-contain" />
                                         <span className="absolute left-1/2 top-1/2 flex h-[17%] w-[17%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-white p-0.5" aria-hidden="true">
@@ -108,8 +99,6 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                         <p className="mt-0.5 text-xs text-white/75">Quét bằng ZaloPay, MoMo hoặc app ngân hàng bất kỳ</p>
                     </div>
 
-                    {/* BÊN TRÁI (máy tính): nút quay lại nằm ngoài, phía trên khung thông tin chuyển khoản.
-                        Máy tính: nút không chiếm chỗ (absolute) để khung cân giữa, đối xứng với mã QR bên phải */}
                     <div className="relative min-w-0">
                         <button
                             type="button"

@@ -1,8 +1,6 @@
 import bongMai from '../../assets/tet/bong-mai.svg';
 import longDen from '../../assets/tet/long-den.svg';
 
-// DÂY HOA MAI trang trí mép trên thanh "Tìm thấy N mẫu" (chế độ Tết), cùng chỗ với dây thông Giáng Sinh (DayThong.jsx):
-// dây vàng kết hoa mai + lá xanh, lồng đèn treo ở khoảng giữa (2 bên là chữ và ô sắp xếp nên không treo). Không chặn chuột
 const HOA = Array.from({ length: 41 }, (_, i) => ({ trai: i * 2.5, cao: [0, 7, 2, 9, 4][i % 5], co: [30, 22, 27, 20, 25][i % 5], xoay: (i * 47) % 72 }));
 const DEN = [['48%', 60], ['54%', 76], ['60%', 76], ['66%', 60]];
 

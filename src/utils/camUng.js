@@ -1,4 +1,3 @@
-// Giả lập cảm ứng cho iframe: ẩn thanh cuộn, kéo chuột để cuộn. Trả về hàm bật / tắt
 const KIEU = `
 html.wm-cam-ung{scrollbar-width:none!important;-ms-overflow-style:none!important}
 html.wm-cam-ung::-webkit-scrollbar,html.wm-cam-ung body::-webkit-scrollbar,html.wm-cam-ung *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
@@ -61,7 +60,6 @@ export const giaLapCamUng = (iframe) => {
   doc.addEventListener('mouseup', ketThuc);
   goc.addEventListener('mouseleave', ketThuc);
   win.addEventListener('blur', ketThuc);
-  // Kéo xong thì chặn click để không bấm nhầm
   doc.addEventListener(
     'click',
     (e) => {

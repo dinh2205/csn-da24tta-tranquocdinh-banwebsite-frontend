@@ -6,8 +6,8 @@ import { tuKhoaTimNhieu } from '../../data/timKiem';
 import { MUC_LIEN_QUAN, locTheoTuKhoa } from '../../pages/MauWeb/timKiemMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { useGiongNoi } from '../../utils/useGiongNoi';
+import { MAU_NUT } from '../../data/mauNut';
 
-// Nút micro tìm bằng giọng nói: đang nghe thì đỏ + sóng lan (index.css .mic-nghe), bấm lần nữa để dừng
 function NutMic({ dangNghe, onBam, className = '' }) {
   return (
     <button
@@ -26,32 +26,22 @@ function NutMic({ dangNghe, onBam, className = '' }) {
   );
 }
 
-// Chờ ngừng gõ (ms) rồi mới lọc
 const CHO_GO = 300;
-// Số mẫu gợi ý tối đa trong khung xổ xuống
 const SO_GOI_Y = 5;
-// Màu khung gợi ý mặc định (xanh ngọc, giống nút Tìm kiếm mặc định)
 const GOI_Y_MAC_DINH = { vien: 'border-cyan-400', nen: 'bg-cyan-50' };
 
-// Ô tìm kiếm dùng chung, trang nào cũng có khung gợi ý. Trang Mẫu website: gõ tới đâu lọc tới đó; trang khác: bấm Tìm kiếm để chuyển trang
-// className: thêm lớp cho khung ngoài (vd khoảng cách, vị trí)
-// mauGoiY: { vien, nen } màu viền khung gợi ý + nền dòng đang chọn, cùng tông nút Tìm kiếm
-// gon: kiểu đặt trên đầu trang (header): ô trắng bo góc, nút tròn kính lúp; bấm vào ô trống thì hiện từ khóa tìm nhiều
 function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGoiY = GOI_Y_MAC_DINH, gon = false }) {
   const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const oTrangMau = pathname === '/mau-website';
 
-  // Điền sẵn từ khóa đang có trên URL
   const tuKhoaUrl = searchParams.get('tim') ?? '';
   const [dangGo, setDangGo] = useState(tuKhoaUrl);
 
-  // GỢI Ý (mọi trang): gõ tới đâu hiện tối đa 5 mẫu khớp nhất
-  // (cùng cách chấm điểm với danh sách), bỏ mẫu đã mua
   const { daMua, mauCoLuotBan } = useDonHang();
   const [moGoiY, setMoGoiY] = useState(false);
-  const [dongChon, setDongChon] = useState(-1); // dòng đang chọn bằng phím lên / xuống
+  const [dongChon, setDongChon] = useState(-1);
   const chuGo = dangGo.trim();
   const ketQuaGoiY = useMemo(
     () => (chuGo ? locTheoTuKhoa(mauCoLuotBan.filter((m) => !daMua(m.id)), chuGo) : []),
@@ -59,7 +49,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
   );
   const goiY = ketQuaGoiY.slice(0, SO_GOI_Y);
   const hienGoiY = moGoiY && chuGo !== '';
-  // Ô gọn còn trống mà đang bấm vào: hiện từ khóa tìm nhiều
   const hienTimNhieu = gon && moGoiY && chuGo === '';
 
   const dongGoiY = () => {
@@ -71,7 +60,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     navigate(`/mau-website/${m.id}`);
   };
 
-  // Phím lên / xuống chọn dòng (quay vòng), Enter mở mẫu đang chọn, Esc đóng
   const xuLyPhim = (e) => {
     if (e.key === 'Escape') return dongGoiY();
     if (!hienGoiY || goiY.length === 0) return;
@@ -85,7 +73,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     }
   };
 
-  // Ghi ?tim= lên URL, giữ ?loai=. Bỏ ưu đãi / lĩnh vực trên link (chỉ dùng lúc bấm link), để gõ tìm không chọn lại ưu đãi đã bỏ
   const ghiTuKhoa = (chu) =>
     setSearchParams(
       (cu) => {
@@ -98,12 +85,10 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
       { replace: true },
     );
 
-  // URL đổi từ chỗ khác thì điền lại ô
   useEffect(() => {
     setDangGo((cu) => (cu.trim() === tuKhoaUrl ? cu : tuKhoaUrl));
   }, [tuKhoaUrl]);
 
-  // Trang Mẫu website: ngừng gõ thì lọc, ô trống thì bỏ từ khóa ngay
   useEffect(() => {
     if (!oTrangMau) return;
     const chu = dangGo.trim();
@@ -125,7 +110,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
     navigate(`/mau-website?tim=${encodeURIComponent(chu)}`);
   };
 
-  // TÌM BẰNG GIỌNG NÓI: chữ đang nghe hiện ngay vào ô; nói xong thì tìm luôn (trang Mẫu website lọc tại chỗ, trang khác chuyển sang)
   const timNgay = (chu) => {
     dongGoiY();
     if (oTrangMau) {
@@ -143,7 +127,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
   });
   const bamMic = () => (giongNoi.dangNghe ? giongNoi.dung() : giongNoi.batDau());
 
-  // Đang ở trang Mẫu website mà bấm tìm (Enter / nút / giọng nói): cuộn xuống thanh kết quả "Tìm thấy N mẫu"
   const cuonKetQua = () =>
     setTimeout(() => {
       const thanh = document.querySelector('.thanh-ket-qua');
@@ -152,7 +135,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
       window.scrollTo({ top: thanh.getBoundingClientRect().top + window.scrollY - caoMenu - 44, behavior: 'smooth' });
     }, 120);
 
-  // Thuộc tính chung của ô nhập (2 kiểu chỉ khác lớp CSS)
   const oNhap = {
     type: 'text',
     value: dangGo,
@@ -173,7 +155,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
   return (
     <form
       onSubmit={xuLyTim}
-      // Bấm ra ngoài ô + khung gợi ý thì đóng gợi ý
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && dongGoiY()}
       role="search"
       className={`relative ${gon ? 'w-full' : 'mx-auto max-w-2xl'} ${className}`}
@@ -184,7 +165,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
             {...oNhap}
             className="w-full rounded-full border-0 bg-white py-3 pl-6 pr-32 text-base text-slate-800 outline-none ring-1 ring-white/30 transition placeholder:text-slate-400 hover:shadow-[0_0_16px_rgba(34,211,238,0.6)] hover:ring-2 hover:ring-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.6)] focus:ring-2 focus:ring-cyan-300"
           />
-          {/* Nút ✕ xóa chữ */}
           {dangGo && (
             <button
               type="button"
@@ -196,11 +176,10 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
             </button>
           )}
           {giongNoi.coDuoc && <NutMic dangNghe={giongNoi.dangNghe} onBam={bamMic} className="absolute right-12 top-1/2 h-9 w-9 -translate-y-1/2" />}
-          {/* Kiểu gọn: nút tròn kính lúp nằm trong ô */}
           <button
             type="submit"
             aria-label="Tìm kiếm"
-            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cyan-400 text-blue-950 transition hover:scale-105 hover:bg-cyan-300 active:scale-95"
+            className={`absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full ${MAU_NUT.nutChinh} transition hover:scale-105 active:scale-95`}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -214,7 +193,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
             {...oNhap}
             className="w-full rounded-2xl border-0 bg-white py-[1.1rem] pl-14 pr-52 text-base text-slate-800 shadow-xl shadow-blue-950/30 outline-none ring-1 ring-white/60 transition placeholder:text-slate-400 hover:ring-2 hover:ring-cyan-300 focus:ring-4 focus:ring-cyan-300/60"
           />
-          {/* Nút ✕ xóa chữ */}
           {dangGo && (
             <button
               type="button"
@@ -228,21 +206,19 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
           {giongNoi.coDuoc && <NutMic dangNghe={giongNoi.dangNghe} onBam={bamMic} className="absolute right-[7.5rem] top-1/2 h-10 w-10 -translate-y-1/2" />}
           <button
             type="submit"
-            className="absolute right-2 top-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-blue-950 shadow-md transition hover:bg-cyan-300 active:scale-95"
+            className={`absolute right-2 top-2 rounded-xl ${MAU_NUT.nutChinh} px-5 py-2.5 text-sm font-bold shadow-md transition active:scale-95`}
           >
             Tìm kiếm
           </button>
         </>
       )}
 
-      {/* Lỗi giọng nói (chưa cho phép micro, không nghe thấy...): bấm để tắt */}
       {giongNoi.loi && (
         <button type="button" onClick={giongNoi.xoaLoi} className="absolute inset-x-0 top-full z-40 mt-2 rounded-xl bg-amber-50 px-4 py-2.5 text-left text-sm font-medium text-amber-800 shadow-lg ring-1 ring-amber-200">
           🎙️ {giongNoi.loi} <span className="text-amber-500">✕</span>
         </button>
       )}
 
-      {/* Ô trống: từ khóa tìm nhiều (bấm là tìm luôn) */}
       {hienTimNhieu && (
         <div className={`khung-goi-y absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border-2 bg-white px-4 py-3 text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Tìm nhiều</p>
@@ -264,7 +240,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
         </div>
       )}
 
-      {/* Khung gợi ý xổ xuống dưới ô, viền cùng màu nút Tìm kiếm */}
       {hienGoiY && (
         <div className={`khung-goi-y absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border-2 bg-white text-left shadow-2xl shadow-blue-950/25 ${mauGoiY.vien}`}>
           {goiY.length === 0 ? (
@@ -287,7 +262,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-slate-800">{m.ten}</span>
                         <span className="flex items-center gap-1.5 text-xs text-slate-500">
-                          {/* Mức liên quan: khớp đúng chữ / cùng chủ đề */}
                           {MUC_LIEN_QUAN.get(m) === 'lien-quan' ? (
                             <span className="flex-none rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-bold text-slate-500">Liên quan</span>
                           ) : (
@@ -301,7 +275,6 @@ function OTimKiem({ placeholder = 'Tìm mẫu website...', className = '', mauGo
                   </li>
                 ))}
               </ul>
-              {/* Xem hết kết quả = bấm Tìm kiếm */}
               <button type="submit" className="block w-full border-t border-slate-100 px-5 py-3 text-left text-sm font-semibold text-blue-700 transition hover:bg-slate-50">
                 Xem tất cả {ketQuaGoiY.length} kết quả cho "{chuGo}"
               </button>

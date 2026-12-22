@@ -1,8 +1,3 @@
-// NHẠC DẠO THIÊN NHIÊN (thiệp tri ân VIP – bãi cỏ dưới trời đêm): tự tạo bằng Web Audio, không dùng file ghi âm.
-//   - nền: hợp âm đệm rất nhẹ (sóng sine, lọc thấp) đổi chậm 4 hợp âm, vang mềm
-//   - giai điệu: vài nốt đàn hạc / chuông gió thưa thớt, ngẫu nhiên trong âm giai ngũ cung
-//   - tiếng chim hót líu lo lâu lâu + tiếng gió thoảng (nhiễu lọc dải, lên xuống chậm)
-// batNhacThienNhien() trả về hàm tắt (nhỏ dần rồi dừng)
 let ctx = null;
 let tong = null;
 let henGio = [];
@@ -46,7 +41,6 @@ const hac = (c, t, f) => {
     });
 };
 
-// 1 tiếng chim: vài tiếng "chíp" lướt cao độ nhanh
 const chim = (c, t) => {
     const so = 2 + Math.floor(Math.random() * 3);
     for (let i = 0; i < so; i++) {
@@ -67,7 +61,6 @@ const chim = (c, t) => {
     }
 };
 
-// Gió thoảng: nhiễu trắng lọc dải, âm lượng lên xuống chậm
 const gio = (c) => {
     const dai = 8;
     const n = c.createBuffer(1, c.sampleRate * dai, c.sampleRate);

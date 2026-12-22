@@ -3,10 +3,6 @@ import { createPortal } from 'react-dom';
 import { useCheDoLe } from '../../utils/cheDoNoel';
 import { chaoGiangSinh, daTatTieng, datTatTieng, dungAmThanh, roiGiangSinh } from '../../utils/amThanhGiangSinh';
 
-// NÚT LOA GIÁNG SINH nổi góc dưới trái (trang chi tiết mẫu Giáng Sinh, giỏ hàng có mẫu Giáng Sinh):
-// mở trang là phát nhạc Jingle Bells (nếu chưa tắt tiếng), rời trang thì dừng. Bấm để tắt / bật, nhớ lựa chọn trên máy.
-// Trình duyệt có thể chặn tự phát khi khách chưa bấm gì trên web: khi đó bấm nút loa là nghe.
-// chung: nút đặt ở đầu trang (hiện khi bật chế độ Noel / Tết chung). Nút riêng của trang tự ẩn khi chế độ chung đang bật (tránh 2 nút)
 function NutNhacGiangSinh({ chung = false }) {
     const le = useCheDoLe();
     const tenNhac = le === 'tet' ? 'nhạc Tết' : 'nhạc Giáng Sinh';
@@ -15,7 +11,6 @@ function NutNhacGiangSinh({ chung = false }) {
         chaoGiangSinh();
         return () => roiGiangSinh();
     }, [le]);
-    // Nút loa CHỈ tắt / bật nhạc, không đụng tới chế độ Noel (chặn sự kiện bấm lan ra công tắc Noel)
     const doiTieng = (e) => {
         e.stopPropagation();
         const moi = !tatTieng;
@@ -25,7 +20,6 @@ function NutNhacGiangSinh({ chung = false }) {
         else chaoGiangSinh();
     };
     if (!chung && le) return null;
-    // Gắn thẳng vào <body> để luôn nằm góc dưới trái màn hình (không bị kẹt trong đầu trang)
     return createPortal(
         <button
             type="button"

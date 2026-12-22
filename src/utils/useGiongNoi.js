@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-// TÌM KIẾM BẰNG GIỌNG NÓI: dùng Web Speech API có sẵn trong trình duyệt (Chrome, Edge, Safari mới), nghe tiếng Việt (vi-VN).
-// Trình duyệt không hỗ trợ (vd Firefox) thì coDuoc = false → ô tìm kiếm ẩn nút micro.
-// Lưu ý: Chrome / Edge gửi âm thanh lên máy chủ nhận dạng giọng nói của hãng trình duyệt để chuyển thành chữ.
-//   batDau(): bật micro (trình duyệt hỏi quyền lần đầu)   dung(): tắt
-//   onXong(chu): gọi khi nghe xong 1 câu (chữ cuối cùng)   onTamThoi(chu): chữ đang nghe dở, để hiện ngay vào ô
 const LayLop = () => (typeof window === 'undefined' ? null : window.SpeechRecognition || window.webkitSpeechRecognition || null);
 
 export function useGiongNoi({ onXong, onTamThoi }) {
@@ -37,7 +32,6 @@ export function useGiongNoi({ onXong, onTamThoi }) {
                 chu += e.results[i][0].transcript;
                 if (e.results[i].isFinal) xong = true;
             }
-            // Bỏ dấu chấm câu cuối mà máy tự thêm
             chu = chu.trim().replace(/[.。!?]+$/, '');
             if (xong) goiLai.current.onXong?.(chu);
             else goiLai.current.onTamThoi?.(chu);

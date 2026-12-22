@@ -1,12 +1,9 @@
-
-
 export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '';
 
 const SDK_GOOGLE = 'https://accounts.google.com/gsi/client';
 
 let dangNap = null;
 
-// Nạp script 1 lần; nạp lỗi thì xóa để lần sau thử lại
 const napScript = () => {
   dangNap ??= new Promise((xong, loi) => {
     const the = document.createElement('script');
@@ -23,7 +20,6 @@ const napScript = () => {
   return dangNap;
 };
 
-// Nạp sẵn khi mở trang: bấm nút là mở cửa sổ ngay, tránh trình duyệt chặn cửa sổ bật lên
 export const napSanSdk = () => {
   if (GOOGLE_CLIENT_ID) napScript().catch(() => {});
 };
@@ -47,7 +43,6 @@ export const dangNhapGoogle = async () => {
             baoLoi();
           }
         },
-        // Đóng cửa sổ giữa chừng thì không báo lỗi
         error_callback: (e) => (e.type === 'popup_closed' ? xong(null) : e.type === 'popup_failed_to_open' ? loi(new Error('Trình duyệt đang chặn cửa sổ đăng nhập, bạn cho phép bật cửa sổ rồi thử lại.')) : baoLoi()),
       })
       .requestAccessToken();

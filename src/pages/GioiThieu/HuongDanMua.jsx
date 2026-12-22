@@ -1,40 +1,14 @@
 import mauWeb from '../../data/mauWeb';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
-// HƯỚNG DẪN MUA MẪU: 4 bước, mỗi bước 1 điện thoại vẽ bằng HTML (giao diện thu nhỏ của web), số thứ tự mờ to phía sau.
-// Ảnh mẫu trong điện thoại lấy từ danh sách mẫu đang bán nên luôn đúng mẫu thật. id="huong-dan-mua" để footer link tới
-// Ưu tiên vài mẫu đẹp đã chọn sẵn; mẫu nào bị ẩn / xóa thì lấy mẫu khác có giá thật (bỏ mẫu giá thử dưới 100.000 đ)
 const MAU_UU_TIEN = ['GTLauAnVien', 'BHNextech', 'LDMediCare'];
 const hopLe = (m) => m && m.loai !== 'admin-dashboard' && m.anh?.[0] && m.gia >= 100000;
 const mauVi = [...MAU_UU_TIEN.map((id) => mauWeb.find((m) => m.id === id)), ...mauWeb].filter(hopLe).filter((m, i, ds) => ds.indexOf(m) === i).slice(0, 3);
 
-// Tin nhắn kiểu Messenger hiện khi rê chuột vào điện thoại: ảnh đại diện tròn (logo web + chấm xanh đang hoạt động),
-// 2 bong bóng chat xanh tím chuyển màu nảy lên từ chỗ ảnh đại diện, dòng "Đã xem" bên dưới
-function ThongBao({ tb }) {
-    const bong = 'rounded-2xl rounded-bl-md bg-linear-to-br from-[#0a7cff] via-[#7a4dff] to-[#c13bff] px-2.5 py-1.5 text-[11px] leading-snug text-white';
-    return (
-        <div className="pointer-events-none absolute inset-x-3 top-11 z-20 flex origin-top-left translate-y-2 scale-75 items-end gap-1.5 rounded-2xl bg-white/85 p-2 text-left opacity-0 ring-1 ring-slate-200 backdrop-blur-md transition duration-500 ease-[cubic-bezier(.2,1.5,.4,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100">
-            {/* Ảnh đại diện */}
-            <span className="relative flex h-8 w-8 flex-none items-center justify-center rounded-full ring-2 ring-white" style={{ background: tb.mau }}>
-                <Icon d={tb.icon} className="h-4 w-4 text-white" />
-                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#31a24c] ring-2 ring-white" />
-            </span>
-            <span className="flex min-w-0 flex-col items-start gap-0.5">
-                <span className="ml-1 text-[9px] font-semibold text-slate-500">Website Design</span>
-                <span className={`${bong} rounded-bl-md font-semibold`}>{tb.tieuDe}</span>
-                <span className={`${bong} [transition-delay:150ms]`}>{tb.noiDung}</span>
-                <span className="ml-1 text-[8px] text-slate-400">Đã xem · vừa xong</span>
-            </span>
-        </div>
-    );
-}
-
-// Khung điện thoại: viền xanh than, thanh trạng thái navy có tên web + giờ. Rê chuột: điện thoại nhích lên + thông báo trượt xuống
-function DienThoai({ children, tb }) {
+function DienThoai({ children }) {
     return (
         <div className="relative mx-auto w-[15.5rem] rounded-[2.4rem] bg-[#0b1530] p-2.5 shadow-[0_30px_60px_rgba(2,12,50,0.45)] ring-1 ring-white/15 transition duration-300 group-hover:-translate-y-2 group-hover:shadow-[0_36px_70px_rgba(2,12,50,0.55)]">
             <div className="mx-auto mb-2 mt-1 h-1.5 w-12 rounded-full bg-white/25" aria-hidden="true" />
-            {/* Đã bỏ tin nhắn hiện khi rê chuột (hàm ThongBao vẫn giữ ở trên nếu muốn gắn lại) */}
             <div className="overflow-hidden rounded-[1.8rem] bg-white">
                 <div className="flex items-center justify-between bg-[#0f1b45] px-4 py-2 text-[10px] font-bold">
                     <span className="flex items-center gap-1 tracking-wide text-[#4fd8ff]">
@@ -56,7 +30,6 @@ const Icon = ({ d, className = 'h-3.5 w-3.5' }) => (
     </svg>
 );
 
-// Bước 1: tìm & chọn mẫu
 function ManChonMau() {
     return (
         <>
@@ -84,7 +57,6 @@ function ManChonMau() {
     );
 }
 
-// Bước 2: xem demo & chi tiết
 function ManXemDemo() {
     const m = mauVi[0];
     return (
@@ -110,7 +82,6 @@ function ManXemDemo() {
     );
 }
 
-// Bước 3: giỏ hàng & thanh toán
 function ManThanhToan() {
     const tong = mauVi.slice(0, 2).reduce((a, m) => a + m.gia, 0);
     return (
@@ -146,7 +117,6 @@ function ManThanhToan() {
     );
 }
 
-// Bước 4: nhận mẫu & hỗ trợ
 function ManNhanMau() {
     return (
         <>
@@ -212,18 +182,16 @@ function HuongDanMua() {
                 </div>
 
                 <ol className="mt-24 grid gap-x-6 gap-y-24 sm:grid-cols-2 lg:grid-cols-4">
-                    {BUOC.map(({ so, ten, moTa, man: Man, tb }, i) => (
+                    {BUOC.map(({ so, ten, moTa, man: Man }, i) => (
                         <li key={so} data-hien style={{ transitionDelay: `${i * 90}ms` }} className="group relative">
-                            {/* Số thứ tự mờ to phía sau điện thoại */}
                             <span className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 select-none text-[7rem] font-black leading-none text-white/15" aria-hidden="true">
                                 {so}
                             </span>
                             <div className="relative">
-                                <DienThoai tb={tb}>
+                                <DienThoai>
                                     <Man />
                                 </DienThoai>
                             </div>
-                            {/* relative: nằm trên bóng đổ của khung điện thoại (bóng đè lên làm chữ xám) */}
                             <h3 className="relative mt-6 text-xl font-extrabold" style={{ color: '#fff' }}>
                                 {so}. {ten}
                             </h3>

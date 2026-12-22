@@ -3,8 +3,6 @@ import mauWeb from '../../data/mauWeb';
 import { useDonHang } from '../../context/DonHangContext';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
-// 2. KHUNG SỐ LIỆU: khung bo tròn xanh dương #2563EB → #3B82F6 nằm giữa nền xanh nhạt (nối "Hình thành" với "Sứ mệnh"),
-// 5 con số lấy từ dữ liệu thật, vòng tròn xanh nhạt trang trí hai góc
 function SoLieu() {
     const { mauCoLuotBan } = useDonHang();
     const tongLuotMua = mauCoLuotBan.reduce((tong, m) => tong + m.luotBan, 0);

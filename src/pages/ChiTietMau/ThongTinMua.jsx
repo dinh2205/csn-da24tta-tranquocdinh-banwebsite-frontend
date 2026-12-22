@@ -10,6 +10,7 @@ import { laKhuyenMai, phanTramGiam } from '../../utils/nhanMau';
 import TrangTriTheGiangSinh from '../../components/giangsinh/TrangTriTheGiangSinh';
 import TrangTriTheTet from '../../components/tet/TrangTriTheTet';
 import { leCuaMau, useCheDoLe } from '../../utils/cheDoNoel';
+import { MAU_NUT } from '../../data/mauNut';
 
 function TraiTim({ dac }) {
     return (
@@ -19,7 +20,6 @@ function TraiTim({ dac }) {
     );
 }
 
-// Thông tin mua
 function ThongTinMua({ mau }) {
     const navigate = useNavigate();
     const { state } = useLocation();
@@ -28,7 +28,6 @@ function ThongTinMua({ mau }) {
     const { baoThongBao } = useGioHang();
     const yeuThich = laYeuThich(mau.id);
 
-    // Yêu thích lưu theo tài khoản: chưa đăng nhập thì sang Đăng nhập, xong quay lại đúng trang mẫu này
     const bamYeuThich = () => {
         if (user) {
             batTatYeuThich(mau.id);
@@ -38,7 +37,6 @@ function ThongTinMua({ mau }) {
 
     const tenLoai = loaiList.find((l) => l.id === mau.loai)?.ten;
     const coDemo = mau.demo && mau.demo !== '#';
-    // Mẫu đang ở sự kiện Giáng Sinh / Tết: luôn ghi nhãn ưu đãi; thẻ đỏ + trang trí chỉ khi công tắc của lễ đó đang bật
     const suKienLe = mau.suKienTuTao?.sapDienRa ? '' : leCuaMau(mau);
     const cheDo = useCheDoLe();
     const le = suKienLe && suKienLe === cheDo ? cheDo : '';
@@ -46,7 +44,6 @@ function ThongTinMua({ mau }) {
 
     return (
         <aside className="lg:self-start">
-            {/* Tên + giá. Mẫu sự kiện Giáng Sinh: cả khối thành thẻ đỏ nhung có góc thông + kẹo gậy (cùng kiểu thẻ ở trang Mẫu website) */}
             <div className={le ? `than-giang-sinh ct-giang-sinh ${tet ? 'than-tet' : ''} rounded-2xl p-5 shadow-[0_0_0_2px_#dc2626,0_14px_30px_-12px_rgb(127_29_29/0.55)]` : ''}>
                 {le && (tet ? <TrangTriTheTet /> : <TrangTriTheGiangSinh />)}
                 {suKienLe && (
@@ -70,16 +67,14 @@ function ThongTinMua({ mau }) {
                 </div>
             </div>
 
-            {/* Nút mua (đã mua / đã trong giỏ / thêm vào giỏ), xem NutThemGio.jsx */}
             <div className="mt-5 space-y-3">
                 <NutThemGio mau={mau} kieu="w-full py-3" />
 
-                {/* Chưa có link demo thì nút mờ */}
                 {coDemo ? (
                     <Link
                         to={`/mau-website/${mau.id}/demo`}
-                        state={state} // giữ state.quayVe để từ demo quay ra, nút "Quay lại" vẫn đúng trang
-                        className="block w-full rounded-xl border border-blue-600 py-3 text-center text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
+                        state={state}
+                        className={`block w-full rounded-xl border ${MAU_NUT.xemDemoTrangChiTiet} py-3 text-center text-sm font-semibold transition`}
                     >
                         Xem demo
                     </Link>
@@ -97,8 +92,8 @@ function ThongTinMua({ mau }) {
                     type="button"
                     onClick={bamYeuThich}
                     className={`flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-sm font-semibold transition ${yeuThich
-                        ? 'border-red-200 bg-red-50 text-red-600'
-                        : 'border-slate-300 text-slate-700 hover:border-red-300 hover:text-red-600'
+                        ? MAU_NUT.yeuThichDaBam
+                        : MAU_NUT.yeuThichChuaBam
                         }`}
                 >
                     <TraiTim dac={yeuThich} />
@@ -106,7 +101,6 @@ function ThongTinMua({ mau }) {
                 </button>
             </div>
 
-            {/* Bảng thông số kỹ thuật */}
             <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <h2 className="border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-900">
                     Thông số kỹ thuật

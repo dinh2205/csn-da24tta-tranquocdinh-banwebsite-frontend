@@ -7,8 +7,6 @@ export const loaiList = [
   { id: 'admin-dashboard', ten: 'Admin dashboard' },
 ];
 
-// Lĩnh vực (trường nganh): tên 1 chủ đề đứng trước, tên ghép "A – B" đứng sau, Khác luôn cuối
-// Lĩnh vực cũ đã gộp / đổi tên: xem DOI_NGANH_CU bên dưới
 export const nganhList = [
   { id: 'giao-duc', ten: 'Giáo dục' },
   { id: 'y-te', ten: 'Y tế' },
@@ -19,16 +17,11 @@ export const nganhList = [
   { id: 'am-thuc', ten: 'Ẩm thực' },
   { id: 'cong-nghe', ten: 'Công nghệ – Điện tử' },
   { id: 'du-lich', ten: 'Du lịch – Văn hóa' },
-  // Mẫu không thuộc lĩnh vực nào ở trên (portfolio, báo điện tử...), luôn để cuối
   { id: 'khac', ten: 'Khác' },
 ];
 
-// Mã lĩnh vực cũ (dữ liệu quản trị đã lưu trên trình duyệt) → mã mới.
-// Nhà hàng (nha-hang), Thực phẩm (thuc-pham), Nước giải khát (do-uong) gộp vào Ẩm thực (am-thuc).
-// Ô tô – Xe (o-to), Cửa hàng – Bán lẻ (ban-le) đã bỏ: mẫu của các lĩnh vực này chuyển sang Khác
 export const DOI_NGANH_CU = { 'thuc-pham': 'am-thuc', 'nha-hang': 'am-thuc', 'do-uong': 'am-thuc', 'o-to': 'khac', 'ban-le': 'khac', 'spa-my-pham': 'lam-dep', 'doanh-nghiep': 'khac', 'truyen-thong': 'khac', 'ca-nhan': 'khac' };
 
-// Màu chủ đạo (trường mau)
 export const mauList = [
   { id: 'xanh-duong', ten: 'Xanh dương', swatch: 'bg-blue-600' },
   { id: 'xanh-dam', ten: 'Xanh đậm', swatch: 'bg-blue-900' },
@@ -43,11 +36,9 @@ export const mauList = [
   { id: 'toi', ten: 'Tối', swatch: 'bg-slate-900' },
 ];
 
-// Giá cao nhất của thanh "Khoảng giá"
 export const GIA_TOI_DA = 2000000;
 
 export const sapXepList = [
-  // Chỉ hiện khi có từ khóa
   { id: 'phu-hop', ten: 'Phù hợp nhất' },
   { id: 'moi-nhat', ten: 'Mới nhất' },
   { id: 'ban-chay', ten: 'Bán chạy' },

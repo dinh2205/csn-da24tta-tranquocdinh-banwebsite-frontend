@@ -11,8 +11,8 @@ import { thietBiList } from '../../data/xemDemo';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { ghiLuotXem } from '../../utils/flashSale';
 import ManHinhDemo from './ManHinhDemo';
+import { MAU_NUT } from '../../data/mauNut';
 
-// Trang Xem demo: toàn màn hình, không header / footer
 function XemDemo() {
     const { id } = useParams();
     const { state } = useLocation();
@@ -21,7 +21,6 @@ function XemDemo() {
     const timThay = timMau(id);
     const mau = timThay && (!timThay.daAn || daMua(id)) ? timThay : null;
     const [thietBiId, setThietBiId] = useState('may-tinh');
-    // Mở demo cũng tính 1 lượt xem (đã xem trang chi tiết mẫu này trong phiên thì không cộng nữa, xem utils/flashSale.js)
     useEffect(() => {
         ghiLuotXem(id);
     }, [id]);
@@ -32,7 +31,7 @@ function XemDemo() {
                 <h1 className="text-2xl font-bold text-slate-900">{mau ? 'Mẫu này chưa có bản demo' : 'Không tìm thấy mẫu website'}</h1>
                 <Link
                     to={mau ? `/mau-website/${mau.id}` : '/mau-website'}
-                    className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-bold text-blue-950 transition hover:bg-cyan-300"
+                    className={`rounded-lg ${MAU_NUT.nutChinh} px-4 py-2 text-sm font-bold transition`}
                 >
                     {mau ? 'Quay lại trang mẫu' : 'Quay lại danh sách'}
                 </Link>
@@ -41,14 +40,11 @@ function XemDemo() {
     }
 
     return (
-        // h-dvh: cao bằng màn hình, chỉ trang demo được cuộn
         <div className="flex h-dvh flex-col overflow-hidden bg-slate-100">
-            {/* 1. THANH CÔNG CỤ */}
             <header className="z-20 flex flex-none flex-wrap items-center gap-x-3 gap-y-2 bg-[#0b1f4d] px-3 py-2 shadow-md sm:px-5">
-                {/* 1.1 Quay lại + logo */}
                 <Link
                     to={`/mau-website/${mau.id}`}
-                    state={state} // trả lại state.quayVe cho trang chi tiết
+                    state={state}
                     aria-label="Quay lại trang chi tiết mẫu"
                     className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-blue-100 transition hover:bg-white/10 hover:text-cyan-300"
                 >
@@ -59,8 +55,6 @@ function XemDemo() {
                     <img src={logo} alt="Website Design" width="480" height="199" className="h-9 w-auto" />
                 </Link>
 
-                {/* Menu ngắn (chỉ máy tính) */}
-                {/* Cùng hiệu ứng menu chính (Header.jsx): rê chuột chữ xanh ngọc + gạch chân xanh ngọc hiện ra */}
                 <nav className="ml-2 hidden items-center gap-6 lg:flex">
                     {[
                         ['/mau-website', 'Mẫu website'],
@@ -76,7 +70,6 @@ function XemDemo() {
                     ))}
                 </nav>
 
-                {/* 1.2 Chọn thiết bị */}
                 <div className="order-last flex w-full justify-center sm:order-none sm:w-auto sm:flex-1">
                     <div className="flex rounded-xl bg-white/10 p-1">
                         {thietBiList.map((t) => (
@@ -93,7 +86,6 @@ function XemDemo() {
                     </div>
                 </div>
 
-                {/* 1.3 Tên mẫu + giỏ hàng + nút mua (chưa làm) */}
                 <div className="ml-auto flex items-center gap-2 sm:ml-0 sm:gap-3">
                     <span className="hidden truncate text-sm font-semibold text-white xl:block">{mau.ten}</span>
                     <Link
@@ -114,10 +106,8 @@ function XemDemo() {
                 </div>
             </header>
 
-            {/* 2. MÀN HÌNH DEMO */}
             <ManHinhDemo src={mau.demo} ten={mau.ten} thietBiId={thietBiId} />
 
-            {/* Trang này không dùng MainLayout nên tự gắn thông báo giỏ hàng */}
             <ThongBaoGioHang />
         </div>
     );

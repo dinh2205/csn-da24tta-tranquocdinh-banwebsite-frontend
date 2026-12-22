@@ -1,10 +1,8 @@
 import TruongNhap from './TruongNhap';
 
-// Độ nghiêng và lệch của từng ký tự (cố định theo vị trí để mã không nhảy khi gõ)
 const NGHIENG = [-12, 8, -6, 12, -9];
 const LECH = [-2, 2, -1, 3, -3];
 
-// Ô nhập mã captcha + khung hiện mã + nút đổi mã. mt-[26px]: khung mã thẳng hàng với ô nhập (bỏ qua chiều cao nhãn), anNhan thì không cần
 function TruongCaptcha({ ma, value, onChange, loi, onDoiMa, anNhan }) {
   const lech = anNhan ? '' : 'mt-[26px]';
   return (

@@ -3,13 +3,8 @@ import { Link } from 'react-router-dom';
 import { chuDeMeo, meoHay } from '../../data/hoTro';
 import { AnhBia, HopXemVideo, NGUON, NUT_PLAY, chuDeTheoId, dinhDangNgay } from '../HoTro/MeoHay';
 
-// GÓC MẸO LÀM WEB (trang Hỗ trợ, id="meo-hay"; ảnh chụp khối này làm 1 slide banner Trang chủ): khối poster nền trời xanh + đồi cỏ (vẽ bằng SVG), tiêu đề chữ to tông xanh lá / trắng,
-// kệ video mẹo trượt ngang ở giữa (dùng chung dữ liệu meoHay + hộp xem video với trang Hỗ trợ). Thêm video: data/hoTro.js
-
-// Đám mây trắng
 export function May({ className }) {
     return (
-        // Mây ghép từ các hình tròn + thân bo tròn, nằm gọn trong khung vẽ nên không bị cắt; lớp dưới xanh nhạt làm bóng đáy mây
         <svg viewBox="0 0 200 100" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
             <g fill="#dbeefc" transform="translate(0 4)">
                 <circle cx="58" cy="60" r="28" />
@@ -27,7 +22,6 @@ export function May({ className }) {
     );
 }
 
-// Bông hoa trắng nhỏ (5 cánh + nhụy vàng)
 export function Hoa({ className, mau = '#fff' }) {
     return (
         <svg viewBox="0 0 40 40" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
@@ -39,7 +33,6 @@ export function Hoa({ className, mau = '#fff' }) {
     );
 }
 
-// Chồi lá non
 export function Choi({ className }) {
     return (
         <svg viewBox="0 0 80 80" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
@@ -51,7 +44,6 @@ export function Choi({ className }) {
     );
 }
 
-// chonChuDe: hiện hàng nút lọc theo chủ đề (trang Hỗ trợ)
 function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
     const ke = useRef(null);
     const [dangXem, setDangXem] = useState(null);
@@ -61,12 +53,10 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
 
     return (
         <section id={id} className="relative scroll-mt-menu overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#7cc8f8] to-[#d9f1ff] pb-28 pt-14 sm:pb-36 sm:pt-16">
-            {/* Mây */}
             <May className="left-[-3%] top-8 w-44 opacity-90 sm:w-60" />
             <May className="right-[6%] top-4 w-36 opacity-80 sm:w-52" />
             <May className="right-[-4%] top-[42%] w-48 opacity-70 sm:w-72" />
             <May className="left-[8%] top-[48%] w-32 opacity-60" />
-            {/* Đồi cỏ 3 lớp + ánh nắng */}
             <span aria-hidden="true" className="pointer-events-none absolute -top-24 right-[20%] h-72 w-72 rounded-full bg-white/50 blur-3xl" />
             <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full" aria-hidden="true">
                 <path d="M0 150C220 70 420 80 640 140s420 70 800-40V360H0Z" fill="#86efac" />
@@ -74,7 +64,6 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                 <path d="M0 270C300 220 560 270 860 250s400-50 580-40V360H0Z" fill="#22c55e" />
                 <path d="M0 320C320 290 700 330 1000 310s320-20 440-10V360H0Z" fill="#16a34a" />
             </svg>
-            {/* Hoa + chồi lá */}
             <Hoa className="bottom-10 left-[6%] h-6 w-6" />
             <Hoa className="bottom-16 left-[14%] h-4 w-4" />
             <Hoa className="bottom-6 left-[42%] h-5 w-5" mau="#fef9c3" />
@@ -84,7 +73,6 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
             <Choi className="bottom-0 left-[26%] hidden h-16 w-16 -scale-x-100 sm:block" />
 
             <div className="relative mx-auto max-w-trang px-trang">
-                {/* Tiêu đề */}
                 <div className="text-center">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#15803d] ring-2 ring-[#bbf7d0] sm:px-4 sm:text-sm sm:tracking-[0.18em]">
                         <svg viewBox="0 0 24 24" className="h-4 w-4 fill-[#ff0033]" aria-hidden="true">
@@ -94,17 +82,14 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                     </span>
                     <h2 className="mt-4 font-sticker text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight">
                         <span className="block text-white [-webkit-text-stroke:2px_#15803d] [paint-order:stroke_fill] drop-shadow-[0_4px_0_#15803d]">Góc mẹo làm web</span>
-                        {/* Điện thoại: "Học nhanh" 1 dòng, khung trắng xuống dòng dưới cho khỏi tràn */}
                         <span className="mt-2 flex flex-col items-center gap-1 text-[0.5em] text-[#14532d] sm:mt-1 sm:block sm:text-[0.55em]">
                             Học nhanh <span className="rounded-lg bg-white px-2 text-[#16a34a]">màu sắc · hình ảnh · chữ · tốc độ</span>
                         </span>
                     </h2>
                 </div>
 
-                {/* Nút chọn chủ đề (xanh lá), chỉ ở trang Hỗ trợ */}
                 {chonChuDe && (
                     <div className="mt-7 flex justify-center">
-                        {/* Điện thoại: nút xuống dòng, canh giữa (không bị cắt); máy tính: 1 hàng */}
                         <div className="-m-2 flex max-w-full flex-wrap justify-center gap-2 p-2 sm:flex-nowrap sm:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                             {tabs.map((t) => (
                                 <button
@@ -124,14 +109,12 @@ function GocMeoVideo({ id, nutXemTatCa = true, chonChuDe = false }) {
                     </div>
                 )}
 
-                {/* Kệ video trong khung kính trắng */}
                 <div className={`relative rounded-[2rem] bg-white/70 p-3 ring-1 ring-white backdrop-blur-md sm:p-5 ${chonChuDe ? 'mt-5' : 'mt-8 sm:mt-10'}`}>
                     <ul ref={ke} className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-1 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden">
                         {ds.map((v) => {
                             const cd = chuDeTheoId[v.chuDe];
                             const ng = NGUON[v.nguon] ?? NGUON.youtube;
                             return (
-                                // Điện thoại: mỗi lần 1 thẻ vừa khít khung (vuốt ngang xem tiếp); máy tính: 4 thẻ
                                 <li key={v.ten} className="w-full flex-none snap-center sm:w-[calc((100%-3.75rem)/4)] sm:snap-start">
                                     <button type="button" onClick={() => setDangXem(v)} className="group flex h-full w-full flex-col rounded-3xl bg-white p-2.5 text-left ring-1 ring-slate-100 transition hover:-translate-y-1 hover:ring-[#22c55e]/50">
                                         <span className="block overflow-hidden rounded-2xl">

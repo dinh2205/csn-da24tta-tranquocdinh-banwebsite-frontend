@@ -4,19 +4,6 @@ import { loaiList, mauList, nganhList } from '../../data/danhmuc';
 import { suaMau, themMau } from '../../data/quanLyMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
-// Hộp form Thêm / Sửa mẫu website ở trang Quản trị → Mẫu website.
-//   mau    : mẫu đang sửa (null = thêm mẫu mới)
-//   onDong : đóng hộp; onXong(cau): lưu xong, cau là câu thông báo
-// Bố cục: cột trái là các nhóm nhập (Thông tin, Giá, Phân loại, Hình ảnh, Các trang trên menu),
-// cột phải là thẻ xem trước cập nhật theo từng ô nhập.
-// Hình ảnh:
-//   - Ảnh đại diện (anh[0]) : ảnh thẻ mẫu, khổ ngang
-//   - Ảnh toàn trang        : anhToanTrang['may-tinh'], rê chuột vào thẻ thì cuộn từ đầu tới cuối trang
-//   - Các trang trên menu   : anhTrang [{ ten, anh }], hiện ở trang chi tiết mẫu. Bắt đầu với khung "Trang chủ",
-//                             bấm "Thêm trang" để nhập tiếp Giới thiệu, Liên hệ...
-// Ảnh chọn từ máy được thu nhỏ (định dạng webp) trước khi lưu vào trình duyệt.
-
-// Thu nhỏ ảnh: rộng tối đa `rong` px; ảnh toàn trang rất dài nên giới hạn thêm chiều cao canvas
 const thuNhoAnh = (file, rong = 1200, chatLuong = 0.8) =>
   new Promise((xong, loi) => {
     const url = URL.createObjectURL(file);
@@ -37,7 +24,6 @@ const thuNhoAnh = (file, rong = 1200, chatLuong = 0.8) =>
     img.src = url;
   });
 
-// 300000 → "300.000" khi gõ
 const phanNghin = (chuoi) => String(chuoi).replace(/\D/g, '').replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const raSo = (chuoi) => (chuoi === '' ? null : Number(String(chuoi).replace(/\D/g, '')));
 
@@ -61,7 +47,6 @@ const IC = {
   xoa: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
 };
 
-// Nhóm nhập có tiêu đề + icon
 function Nhom({ icon, ten, moTa, children, phai }) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -80,7 +65,6 @@ function Nhom({ icon, ten, moTa, children, phai }) {
   );
 }
 
-// Ô tải ảnh: bấm hoặc kéo thả; có ảnh thì hiện ảnh + nút Đổi / Xóa
 function OAnh({ anh, onChon, onXoa, dangXuLy, tiLe = 'aspect-[16/10]', goiY, cuon = false, loi }) {
   const [keo, setKeo] = useState(false);
   const nhan = (file) => file && onChon(file);
@@ -137,7 +121,6 @@ function OAnh({ anh, onChon, onXoa, dangXuLy, tiLe = 'aspect-[16/10]', goiY, cuo
 
 function HopSuaMau({ mau, onDong, onXong }) {
   const laThem = !mau;
-  // Mẫu đang nghỉ Flash Sale tạm về giá gốc: form vẫn hiện giá đã khai báo
   const giaKhaiBao = mau?.giaDaNghi ?? mau;
   const [du, setDu] = useState({
     ten: mau?.ten ?? '',
@@ -152,10 +135,9 @@ function HopSuaMau({ mau, onDong, onXong }) {
   });
   const [anhDaiDien, setAnhDaiDien] = useState(mau?.anh?.[0] && mau.anh[0] !== '#' ? mau.anh[0] : '');
   const [anhToanTrang, setAnhToanTrang] = useState(mau?.anhToanTrang?.['may-tinh'] && mau.anhToanTrang['may-tinh'] !== '#' ? mau.anhToanTrang['may-tinh'] : '');
-  // Các trang trên menu: mỗi khung 1 trang (tên + ảnh); mẫu mới bắt đầu với khung "Trang chủ"
   const [cacTrang, setCacTrang] = useState(() => (mau?.anhTrang?.length ? mau.anhTrang.map((t, i) => ({ khoa: i, ...t })) : [{ khoa: 0, ten: 'Trang chủ', anh: '' }]));
   const [loi, setLoi] = useState({});
-  const [dangXuLy, setDangXuLy] = useState(''); // khóa ô ảnh đang xử lý
+  const [dangXuLy, setDangXuLy] = useState('');
 
   useEffect(() => {
     const nhanPhim = (e) => e.key === 'Escape' && onDong();
@@ -163,14 +145,12 @@ function HopSuaMau({ mau, onDong, onXong }) {
     return () => document.removeEventListener('keydown', nhanPhim);
   }, [onDong]);
 
-  // Gõ lại vào ô nào thì bỏ báo lỗi của ô đó
   const doi = (truong, dinhDang) => (e) => {
     const v = dinhDang ? dinhDang(e.target.value) : e.target.value;
     setDu((p) => ({ ...p, [truong]: v }));
     setLoi((l) => ({ ...l, [truong]: undefined }));
   };
 
-  // Đọc + thu nhỏ ảnh rồi gọi datAnh; khoa để hiện "Đang xử lý" đúng ô
   const docAnh = (khoa, datAnh, rong, chatLuong) => async (file) => {
     if (!file.type.startsWith('image/')) return setLoi((l) => ({ ...l, [khoa]: 'Vui lòng chọn file ảnh (png, jpg, webp)' }));
     setDangXuLy(khoa);
@@ -186,7 +166,6 @@ function HopSuaMau({ mau, onDong, onXong }) {
   const doiTrang = (khoa, thayDoi) => setCacTrang((ds) => ds.map((t) => (t.khoa === khoa ? { ...t, ...thayDoi } : t)));
   const themTrang = () => setCacTrang((ds) => [...ds, { khoa: Date.now(), ten: '', anh: '' }]);
   const boTrang = (khoa) => setCacTrang((ds) => ds.filter((t) => t.khoa !== khoa));
-  // Hỏi lại trước khi xóa 1 trang trong danh sách trang của mẫu
   const [canBoTrang, setCanBoTrang] = useState(null);
   const doiCho = (i, huong) =>
     setCacTrang((ds) => {
@@ -221,9 +200,7 @@ function HopSuaMau({ mau, onDong, onXong }) {
       nganh: du.nganh,
       mau: du.mau,
       boCuc: du.boCuc.trim(),
-      // Mẫu gốc (có thư mục public/mau-web) đã có bản demo riêng nên không đổi link demo
       ...(!mau?.tuThuMuc && { demo: du.demo.trim() || null }),
-      // Ảnh đại diện là ảnh đầu; các ảnh khác của mẫu giữ nguyên
       anh: [anhDaiDien, ...(mau?.anh?.slice(1) ?? [])],
       anhToanTrang: anhToanTrang ? { ...mau?.anhToanTrang, 'may-tinh': anhToanTrang } : null,
       anhTrang: trangCoAnh.map((t) => ({ ten: t.ten.trim(), anh: t.anh })),
@@ -236,7 +213,6 @@ function HopSuaMau({ mau, onDong, onXong }) {
     onXong(laThem ? `Đã thêm mẫu "${ket.ten}"` : `Đã cập nhật mẫu "${ket.ten}"`);
   };
 
-  // Xem trước thẻ
   const giaSo = raSo(du.gia) ?? 0;
   const giaGocSo = raSo(du.giaGoc);
   const giam = giaGocSo && giaGocSo > giaSo ? Math.round((1 - giaSo / giaGocSo) * 100) : 0;
@@ -263,7 +239,6 @@ function HopSuaMau({ mau, onDong, onXong }) {
         />
       )}
       <form role="dialog" aria-modal="true" aria-labelledby="tieu-de-sua-mau" onSubmit={luu} noValidate className="tb-truot flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-slate-50 shadow-2xl">
-        {/* ĐẦU HỘP */}
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
           <div className="min-w-0">
             <h2 id="tieu-de-sua-mau" className="truncate text-xl font-extrabold text-slate-900">
@@ -277,7 +252,6 @@ function HopSuaMau({ mau, onDong, onXong }) {
         </div>
 
         <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          {/* CỘT TRÁI: CÁC NHÓM NHẬP */}
           <div className="min-w-0 space-y-5">
             <Nhom icon={IC.thongTin} ten="Thông tin mẫu">
               <div className="space-y-4">
@@ -417,7 +391,6 @@ function HopSuaMau({ mau, onDong, onXong }) {
             </Nhom>
           </div>
 
-          {/* CỘT PHẢI: XEM TRƯỚC THẺ + VIỆC CẦN LÀM */}
           <aside className="space-y-4 lg:sticky lg:top-0 lg:self-start">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Xem trước thẻ mẫu</p>
             <article className="overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200">
@@ -456,7 +429,6 @@ function HopSuaMau({ mau, onDong, onXong }) {
           </aside>
         </div>
 
-        {/* CHÂN HỘP */}
         <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-white px-6 py-4">
           {loi.chung && <p className="mr-auto text-sm font-semibold text-red-600">{loi.chung}</p>}
           {!loi.chung && Object.values(loi).some(Boolean) && <p className="mr-auto text-sm font-semibold text-red-600">Còn ô chưa điền đúng, xem chữ đỏ phía trên.</p>}

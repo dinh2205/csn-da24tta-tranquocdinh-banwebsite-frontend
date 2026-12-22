@@ -3,13 +3,11 @@ import { Link } from 'react-router-dom';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { MA_GOI_Y } from '../../data/maGiam';
 import { dinhDangGia } from '../../utils/chuyenDoi';
+import { MAU_NUT } from '../../data/mauNut';
 
-// 4. TÓM TẮT ĐƠN HÀNG (cột phải): tạm tính, mã giảm giá, tổng cộng, nút thanh toán.
-// Trạng thái mã giảm giá nằm ở trang cha (GioHang.jsx) vì lúc tạo đơn cũng cần; file này chỉ hiển thị + gửi lên.
-//   maDung: mã đang áp dụng (null = chưa có), kqMa: kết quả kiểm tra mã đó, baoMa: { loi, chu } câu báo dưới ô
 function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onApDungMa, onGoMa, onXoaBao, onThanhToan }) {
     const { user } = useTaiKhoan();
-    const [oMa, setOMa] = useState(''); // chữ đang gõ trong ô mã
+    const [oMa, setOMa] = useState('');
 
     const guiMa = (e) => {
         e.preventDefault();
@@ -20,7 +18,6 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900">Tóm tắt đơn hàng</h2>
 
-            {/* 4.1 Tạm tính */}
             <dl className="mt-4 space-y-2 border-b border-slate-200 pb-4 text-sm">
                 <div className="flex justify-between">
                     <dt className="text-slate-500">Tạm tính ({soMau} sản phẩm)</dt>
@@ -32,11 +29,9 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                 </div>
             </dl>
 
-            {/* 4.2 Mã giảm giá: đặt ngay trên Tổng cộng để thấy liền số tiền được giảm */}
             <div className="border-b border-slate-200 py-4">
                 <p className="mb-2 text-sm font-medium text-slate-700">Mã giảm giá</p>
                 {maDung ? (
-                    // Đã áp dụng: khung xanh có tên mã + mô tả, nút ✕ để gỡ
                     <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
                         <span className="min-w-0 text-sm">
                             <span className="font-bold text-emerald-700">✓ {maDung}</span>
@@ -66,14 +61,13 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                         />
                         <button
                             type="submit"
-                            className="flex-none rounded-lg border border-cyan-400 px-3.5 py-2 text-sm font-bold text-cyan-700 transition hover:bg-cyan-50"
+                            className={`flex-none rounded-lg border ${MAU_NUT.apDungMaGiam} px-3.5 py-2 text-sm font-bold transition`}
                         >
                             Áp dụng
                         </button>
                     </form>
                 )}
                 {baoMa && <p className={`mt-1.5 text-xs ${baoMa.loi ? 'text-red-600' : 'text-emerald-600'}`}>{baoMa.chu}</p>}
-                {/* Gợi ý mã: bấm vào chữ mã là điền sẵn vào ô */}
                 {!maDung && !baoMa && (
                     <p className="mt-1.5 text-xs text-slate-400">
                         Thử mã{' '}
@@ -91,7 +85,6 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                 )}
             </div>
 
-            {/* 4.3 Tổng cộng: có giảm giá thì hiện thêm tạm tính gạch ngang phía trên */}
             <div className="mt-4 flex items-baseline justify-between">
                 <span className="text-lg font-bold text-slate-900">Tổng cộng</span>
                 <span className="text-right">
@@ -100,13 +93,12 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                 </span>
             </div>
 
-            {/* 4.4 Nút: đã đăng nhập thì thanh toán; chưa thì mời đăng nhập / đăng ký (xong tự quay lại giỏ hàng) */}
             {user ? (
                 <button
                     type="button"
                     onClick={onThanhToan}
                     disabled={soMau === 0}
-                    className="mt-5 w-full rounded-xl bg-cyan-400 py-3 text-sm font-bold text-blue-950 shadow-md transition hover:bg-cyan-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+                    className={`mt-5 w-full rounded-xl ${MAU_NUT.nutChinh} py-3 text-sm font-bold shadow-md transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none`}
                 >
                     {soMau === 0 ? 'Chọn mẫu để thanh toán' : 'Thanh toán bằng QR'}
                 </button>
@@ -115,7 +107,7 @@ function TomTatDon({ soMau, tamTinh, giamGia, tongCong, maDung, kqMa, baoMa, onA
                     <Link
                         to="/dang-nhap"
                         state={{ from: '/gio-hang', thongBao: 'Vui lòng đăng nhập để thanh toán đơn hàng.' }}
-                        className="block w-full rounded-xl bg-cyan-400 py-3.5 text-center text-base font-bold text-blue-950 shadow-md shadow-cyan-500/30 transition hover:bg-cyan-300"
+                        className={`block w-full rounded-xl ${MAU_NUT.nutChinh} py-3.5 text-center text-base font-bold shadow-md ${MAU_NUT.bongNutChinh} transition`}
                     >
                         Đăng nhập để thanh toán
                     </Link>

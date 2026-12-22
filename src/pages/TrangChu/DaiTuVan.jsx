@@ -3,23 +3,18 @@ import nhanVien from '../../assets/nhan-vien-tu-van.webp';
 import { IconChatLa } from '../../components/chung/KhungChat';
 import { moChat } from '../../utils/phieuHoTro';
 
-// 5. DẢI TƯ VẤN: dải tràn hết bề ngang màn hình, cùng phong cách "Góc mẹo làm web" (trời xanh, mây trắng, đồi cỏ, hoa lá vẽ SVG),
-// tiêu đề chữ trắng viền xanh lá. Chỉ có chữ, khách muốn chat thì bấm nút chat tròn góc dưới phải (components/chung/KhungChat.jsx)
 function DaiTuVan() {
     return (
         <section className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff]">
-            {/* Mây */}
             <May className="right-[4%] top-4 w-36 opacity-90 sm:w-48" />
             <May className="right-[38%] top-[30%] hidden w-28 opacity-70 lg:block" />
             <May className="-left-6 top-[55%] w-28 opacity-60 sm:w-36" />
-            {/* 2 nhân viên tư vấn (ảnh đã tách nền, cắt ngang gối) đứng sau đồi cỏ bên phải; đồi vẽ sau nên phủ lên chỗ cắt. Ẩn trên màn hẹp */}
             <img
                 src={nhanVien}
                 alt="Nhân viên tư vấn Website Design"
                 loading="lazy"
                 className="nv-nhun pointer-events-none absolute bottom-4 right-[6%] hidden h-[80%] max-h-[30rem] w-auto object-contain object-bottom md:block lg:right-[9%]"
             />
-            {/* Bong bóng chat cạnh 2 nhân viên: lời chào + nút "Chat ngay" mở khung chat (moChat). Lơ lửng nhẹ, lệch nhịp với ảnh */}
             <div className="bong-noi absolute right-[calc(6%+22rem)] top-[26%] z-10 hidden xl:block">
                 <div className="relative rounded-2xl rounded-br-sm bg-white px-4 py-3 ring-2 ring-[#bbf7d0]">
                     <p className="whitespace-nowrap text-sm font-bold text-[#14532d]">Hỏi tụi mình nhé! 👋</p>
@@ -34,11 +29,9 @@ function DaiTuVan() {
                         </span>
                         Chat ngay
                     </button>
-                    {/* Đuôi bong bóng chỉ về phía 2 nhân viên */}
                     <span aria-hidden="true" className="absolute -right-2 bottom-3 h-4 w-4 rotate-45 bg-white ring-2 ring-[#bbf7d0] [clip-path:polygon(0_0,100%_0,100%_100%)]" />
                 </div>
             </div>
-            {/* Đồi cỏ thấp ở đáy */}
             <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full sm:h-20" aria-hidden="true">
                 <path d="M0 60C260 20 520 40 760 60s440 10 680-30V120H0Z" fill="#86efac" />
                 <path d="M0 85C300 55 600 90 900 78s360-20 540-10V120H0Z" fill="#4ade80" />

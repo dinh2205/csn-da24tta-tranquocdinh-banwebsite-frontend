@@ -1,10 +1,3 @@
-// BANNER GIÁNG SINH: nền đỏ nhung + bông tuyết + dây thông vẽ bằng SVG; ông già Noel là ẢNH (assets/giang-sinh/ong-noel.webp, nền trong suốt)
-// do chủ web cung cấp, đứng bên trái đưa tay mời về phía chữ, dây thông + quả thông + quả mọng bên phải,
-// giữa là chữ "Merry Christmas" (Lobster) + nhãn trắng. Dùng ở slider trang chủ và đầu trang Mẫu website.
-// tiLe: class tỉ lệ khung (vd 'aspect-255/100' trang chủ, 'aspect-2560/705' trang Mẫu website); hình vẽ tự cắt vừa khung (slice)
-// nhan: chữ trong nhãn trắng; children: nút / nội dung thêm dưới nhãn
-
-// Bông tuyết 6 cánh
 function BongTuyet({ x, y, r = 14, o = 0.9 }) {
     return (
         <g transform={`translate(${x} ${y})`} stroke="#fff" strokeWidth={r / 7} strokeLinecap="round" opacity={o}>
@@ -18,7 +11,6 @@ function BongTuyet({ x, y, r = 14, o = 0.9 }) {
     );
 }
 
-// Quả thông: hình giọt nâu + các vảy
 function QuaThong({ x, y, s = 1, xoay = 0 }) {
     return (
         <g transform={`translate(${x} ${y}) rotate(${xoay}) scale(${s})`}>
@@ -30,7 +22,6 @@ function QuaThong({ x, y, s = 1, xoay = 0 }) {
     );
 }
 
-// Chùm lá thông xù: lá kim tỏa tròn quanh 1 tâm, lớp dưới xanh đậm dài, lớp trên ngắn sáng (đầu lá), lệch góc theo hạt giống
 function ChumThong({ x, y, r = 30, hat = 0 }) {
     const la = (n, dai, mau, rong, lech) =>
         Array.from({ length: n }, (_, i) => {
@@ -49,7 +40,6 @@ function ChumThong({ x, y, r = 30, hat = 0 }) {
 }
 
 function HinhGiangSinh() {
-    // Bông tuyết rải cố định
     const tuyet = [[330, 60, 16], [420, 300, 12], [560, 40, 10], [640, 330, 16], [470, 140, 8], [700, 90, 9], [380, 200, 7], [600, 250, 9], [520, 360, 11], [300, 340, 9]];
     return (
         <svg viewBox="0 0 1000 392" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -64,16 +54,13 @@ function HinhGiangSinh() {
                 </linearGradient>
             </defs>
             <rect width="1000" height="392" fill="url(#gsNen)" />
-            {/* Tấm vách đỏ đậm bên trái (sau lưng ông Noel) */}
             <rect x="0" y="0" width="292" height="392" fill="#a5121e" />
             <rect x="286" y="0" width="8" height="392" fill="#7a0b14" opacity="0.6" />
             {tuyet.map(([x, y, r], i) => (
                 <BongTuyet key={i} x={x} y={y} r={r} o={0.55 + (i % 3) * 0.15} />
             ))}
 
-            {/* DÂY THÔNG bên phải: cành kim xanh dày, quả thông nâu, quả mọng đỏ, vài bông tuyết trắng */}
             <g>
-                {/* nền dải thông xanh tối để không lộ nền đỏ giữa các chùm */}
                 <path d="M880 0C860 80 870 160 858 240S866 360 872 392H1000V0Z" fill="#0f3d24" />
                 {Array.from({ length: 13 }, (_, h) =>
                     [0, 1, 2].map((c) => (
@@ -95,21 +82,17 @@ function HinhGiangSinh() {
 
 import anhOngNoel from '../../assets/giang-sinh/ong-noel.webp';
 
-// Nhãn tròn răng cưa vàng "GIẢM ĐẾN x%" (đỉnh sao 32 cánh)
 const RANG_CUA = Array.from({ length: 32 }, (_, i) => {
     const g = (i * Math.PI) / 16;
     const r = i % 2 ? 42 : 50;
     return `${i ? 'L' : 'M'}${(50 + r * Math.cos(g)).toFixed(1)} ${(50 + r * Math.sin(g)).toFixed(1)}`;
 }).join('') + 'Z';
 
-// giam: hiện nhãn "GIẢM ĐẾN x%" nổi bật cạnh chữ (banner khuyến mãi / trang sự kiện)
 function BannerGiangSinh({ tiLe = 'aspect-255/100', nhan = 'Mùa lễ hội · Mẫu web Giáng Sinh', giam, children, className = '' }) {
     return (
         <div className={`relative w-full overflow-hidden ${tiLe} ${className}`}>
             <HinhGiangSinh />
-            {/* Ông già Noel: cao hơn khung một chút (cắt bớt phần chân), không bóng đổ */}
             <img src={anhOngNoel} alt="Ông già Noel vác túi quà" loading="lazy" className="pointer-events-none absolute left-[1%] top-[4%] h-[125%] w-auto select-none" />
-            {/* Chữ ở giữa (giữa vùng đỏ, lệch phải một chút so với ông Noel) */}
             <div className={`absolute inset-y-0 flex ${tiLe.includes('2560') ? 'left-[22%] right-[15%]' : 'left-[34%] right-[16%]'} flex-col items-center justify-center text-center`}>
                 <p className="font-co-chu leading-[0.95] text-white drop-shadow-[0_4px_0_rgb(127_29_29/0.5)] text-[clamp(1.6rem,6.2vw,5.6rem)]">
                     Merry

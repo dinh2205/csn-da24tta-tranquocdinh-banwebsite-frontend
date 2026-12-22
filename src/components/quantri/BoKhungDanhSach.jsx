@@ -1,9 +1,3 @@
-// Mảnh dùng chung cho các trang danh sách quản trị (Đơn hàng, Yêu cầu dịch vụ):
-//  - OThongKe: ô số liệu (nhãn chữ hoa, số to, dòng phụ, vạch màu dưới đáy)
-//  - AnhChuCai: ảnh tròn chữ cái cuối của tên, màu theo tên
-//  - TabLoc: dãy tab lọc kèm số đếm, tab đang chọn nổi lên
-//  - PhanTrangGon: "1–10 trong 152" + nút Trước / Sau
-
 export function OThongKe({ ten, so, phu, mauSo = 'text-slate-900', mauVach = 'bg-blue-500' }) {
     return (
         <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_10px_28px_-16px_rgb(15_23_42/0.18)] sm:p-6">
@@ -26,7 +20,6 @@ export function AnhChuCai({ ten = '' }) {
     );
 }
 
-// ds: [{ id, ten, so }]
 export function TabLoc({ ds, chon, onChon, nhan = 'Lọc' }) {
     return (
         <div role="group" aria-label={nhan} className="flex max-w-full gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 text-sm font-semibold [scrollbar-width:none]">

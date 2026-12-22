@@ -15,21 +15,17 @@ const SO_DON_MOI_TRANG = 5;
 
 const layTen = (list, id) => list.find((x) => x.id === id)?.ten ?? '';
 
-// Tài khoản → Lịch sử mua hàng (/tai-khoan/don-hang): mẫu đã mua, gom theo đơn
 function DonHang() {
-    // Đơn của tài khoản đang đăng nhập (lưu ở localStorage, xem DonHangContext), mới nhất trước
     const { donCuaToi, donChoCuaToi } = useDonHang();
     const [tuKhoa, setTuKhoa] = useState('');
-    const [loaiLoc, setLoaiLoc] = useState(''); // '' = tất cả danh mục
+    const [loaiLoc, setLoaiLoc] = useState('');
     const [trang, setTrang] = useState(1);
 
-    // Đổi trang: cuộn mượt lên đầu trang (thấy tiêu đề, khung tìm kiếm và các đơn của trang mới)
     const doiTrang = (so) => {
         setTrang(so);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Đổi bộ lọc thì về trang 1
     const doiTuKhoa = (chu) => {
         setTuKhoa(chu);
         setTrang(1);
@@ -39,19 +35,17 @@ function DonHang() {
         setTrang(1);
     };
 
-    // 1. Ghép thông tin mẫu vào từng mẫu trong đơn
     const tatCaDon = donCuaToi.map((don) => ({
         ...don,
         items: don.items.map((it) => ({ ...it, mau: timMau(it.id) })),
     }));
 
-    // 2. Lọc theo danh mục + từ khóa, bỏ đơn không còn mẫu nào
     const tim = boDau(tuKhoa.trim());
     const donLoc = tatCaDon
         .map((don) => ({
             ...don,
             itemsHien: don.items.filter(({ mau }) => {
-                if (!mau) return false; // mẫu đã bị xóa
+                if (!mau) return false;
                 if (loaiLoc && mau.loai !== loaiLoc) return false;
                 if (!tim) return true;
                 const chu = [mau.ten, layTen(loaiList, mau.loai), layTen(nganhList, mau.nganh), don.ma].join(' ');
@@ -60,20 +54,16 @@ function DonHang() {
         }))
         .filter((don) => don.itemsHien.length > 0);
 
-    // 3. Phân trang
     const soTrang = Math.max(1, Math.ceil(donLoc.length / SO_DON_MOI_TRANG));
     const trangHienTai = Math.min(trang, soTrang);
     const batDau = (trangHienTai - 1) * SO_DON_MOI_TRANG;
     const donHienThi = donLoc.slice(batDau, batDau + SO_DON_MOI_TRANG);
 
     return (
-        // Nằm trong khung TaiKhoanLayout (đã có nền, lề và menu bên trái) nên không cần bọc thêm
         <div>
             <div>
-                {/* 1. TIÊU ĐỀ */}
                 <TieuDeTrang mau="ngoc-xam" ten="Lịch sử mua hàng" />
 
-                {/* Đơn đã chuyển khoản, đang chờ đội ngũ xác nhận tiền về (xác nhận xong mới vào danh sách bên dưới) */}
                 {donChoCuaToi.length > 0 && (
                     <ul className="mt-6 space-y-2">
                         {donChoCuaToi.map((d) => (
@@ -95,10 +85,8 @@ function DonHang() {
                     </div>
                 ) : (
                     <>
-                        {/* 2. TÌM KIẾM + LỌC DANH MỤC */}
                         <TimLocDon tuKhoa={tuKhoa} onDoiTuKhoa={doiTuKhoa} loaiLoc={loaiLoc} onDoiLoai={doiLoai} />
 
-                        {/* 3. DANH SÁCH ĐƠN */}
                         <div className="mt-4 space-y-4">
                             {donLoc.length === 0 ? (
                                 <div className="rounded-2xl border border-dashed border-blue-200 bg-blue-50 py-12 text-center">
@@ -119,7 +107,6 @@ function DonHang() {
                             )}
                         </div>
 
-                        {/* 4. PHÂN TRANG */}
                         {donLoc.length > 0 && (
                             <PhanTrang
                                 khung="rounded-xl border-2 border-cyan-300 bg-cyan-50"

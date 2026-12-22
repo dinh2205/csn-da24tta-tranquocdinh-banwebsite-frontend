@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GIAM_DAC_BIET, soNgayConSale } from '../../utils/nhanMau';
 
-// Ngôi sao lấp lánh trang trí (vị trí theo % chiều ngang)
 const SAO = [
   { trai: '9%', tren: '20%', co: 'h-1 w-1' },
   { trai: '13%', tren: '65%', co: 'h-0.5 w-0.5' },
@@ -12,7 +11,6 @@ const SAO = [
   { trai: '94%', tren: '18%', co: 'h-0.5 w-0.5' },
 ];
 
-// Số cụm chữ nối đuôi (số chẵn, đủ dài để phủ kín màn hình rất rộng)
 const SO_CUM = 8;
 
 function NutSan({ den, banSao }) {
@@ -30,7 +28,6 @@ function NutSan({ den, banSao }) {
   );
 }
 
-// Một cụm chữ chạy: Siêu sale rồi Flash Sale. Bản sao thì ẩn với trình đọc màn hình và phím Tab, tránh đọc lặp
 function CumChu({ soNgay, banSao }) {
   return (
     <div className="flex flex-none items-center gap-6 pr-16" aria-hidden={banSao || undefined}>
@@ -48,14 +45,12 @@ function CumChu({ soNgay, banSao }) {
   );
 }
 
-// DẢI THÔNG BÁO trên cùng mọi trang: sự kiện Siêu sale (ẩn khi sự kiện đã kết thúc)
 function DaiThongBao() {
   const soNgay = soNgayConSale();
   if (soNgay === 0) return null;
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-r from-[#1a6fe0] via-[#0f63d6] to-[#0b57c7] text-white">
-      {/* Nền: vệt sáng chéo + vùng sáng nhẹ + vài sao lấp lánh */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -top-4 bottom-[-1rem] left-[34%] w-[3px] rotate-[24deg] bg-sky-300/80 shadow-[0_0_10px_2px_rgba(125,211,252,0.7)]" />
         <div className="absolute -top-4 bottom-[-1rem] left-[36%] w-24 rotate-[24deg] bg-gradient-to-r from-white/10 to-transparent" />
@@ -65,14 +60,12 @@ function DaiThongBao() {
         ))}
       </div>
 
-      {/* Chữ chạy: các cụm giống hệt nhau nối đuôi, chạy hết nửa dải (-50%) rồi lặp lại nên không bị giật */}
       <div className="chu-chay relative flex w-max py-2">
         {Array.from({ length: SO_CUM }, (_, i) => (
           <CumChu key={i} soNgay={soNgay} banSao={i > 0} />
         ))}
       </div>
 
-      {/* Khối "THÔNG BÁO" cố định góc trái (nền navy như chân trang) + 2 mũi tên cam / xanh; chữ chạy lướt vào phía sau */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex" aria-hidden="true">
         <span className="flex items-center gap-2 bg-[#08245e] pl-3 pr-3 sm:pl-6 sm:pr-5">
           <svg viewBox="0 0 24 24" className="loa-rung h-[18px] w-[18px] text-[#f7b733] sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -81,7 +74,6 @@ function DaiThongBao() {
           </svg>
           <span className="hidden whitespace-nowrap text-sm font-black uppercase tracking-wider text-white sm:inline">Thông báo</span>
         </span>
-        {/* 2 mũi tên chồng nhau: cam rồi xanh sáng */}
         <span className="relative -ml-px w-7 sm:w-9">
           <span className="absolute inset-y-0 left-0 w-4 bg-[#08245e] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%)] sm:w-5" />
           <span className="absolute inset-y-0 left-1.5 w-4 bg-[#f7b733] [clip-path:polygon(0_0,40%_0,100%_50%,40%_100%,0_100%,60%_50%)] sm:left-2 sm:w-5" />

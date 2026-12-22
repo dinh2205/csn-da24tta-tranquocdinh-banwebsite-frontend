@@ -10,25 +10,17 @@ import { boDau, dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
-// Quản trị – Khách hàng (/admin/khach-hang), cùng bố cục với Đơn hàng / Yêu cầu dịch vụ:
-//  - 3 ô số liệu: tổng khách đã mua, khách mới tháng này (đơn đầu tiên trong tháng), chi tiêu trung bình mỗi khách
-//  - Ô tìm (tên, email, sđt) + tab sắp xếp: Chi tiêu nhiều / Nhiều đơn / Mới nhất
-//  - Bảng: khách (ảnh, tên, nhãn VIP, email), số điện thoại, khách từ (ngày mua đầu), số đơn, tổng chi tiêu
-// Chỉ tính khách đã có ít nhất 1 đơn. VIP: tổng chi tiêu từ NGUONG_VIP trở lên
-const NGUONG_VIP = MOC_CHI_TIEU; // khách chi từ 3,5 triệu trở lên là VIP (cùng mốc quà tri ân, data/quaTang.js)
+const NGUONG_VIP = MOC_CHI_TIEU;
 const SO_DONG = 10;
 const mocMoi = (k) => k.ngayTao ?? k.dauTien ?? (k.soDon === 0 ? '9999' : '');
 const XEP = {
     chiTieu: (a, b) => b.tongChi - a.tongChi,
     soDon: (a, b) => b.soDon - a.soDon || b.tongChi - a.tongChi,
-    // Mới nhất: theo ngày tạo tài khoản (khách chưa đăng ký thì theo ngày mua đầu)
-    // (tài khoản cũ chưa ghi ngày tạo mà 0 đơn thì coi là mới, đưa lên đầu)
     moiNhat: (a, b) => mocMoi(b).localeCompare(mocMoi(a)),
 };
 
 function QuanLyKhach() {
     const { taiKhoan, duyetNgaySinh, datTestSinhNhat } = useTaiKhoan();
-    // Yêu cầu xác minh ngày sinh đang chờ (lấy từ tài khoản, kể cả khách chưa mua) + yêu cầu đang mở để xem ảnh
     const choDuyet = taiKhoan.filter((t) => t.xacMinhNgaySinh === 'cho-duyet' && t.minhChung?.anh);
     const [dangDuyet, setDangDuyet] = useState(null);
     const [moXacMinh, setMoXacMinh] = useState(false);
@@ -38,7 +30,6 @@ function QuanLyKhach() {
     const [tim, setTim] = useState('');
     const [trang, setTrang] = useState(1);
 
-    // Khách hàng = người đã mua ít nhất 1 đơn (tài khoản 0 đơn không hiện ở bảng; yêu cầu xác minh ngày sinh vẫn xem ở nút "Duyệt ngày sinh")
     const tatCaKhach = layKhachHang(donHang, taiKhoan);
     const daMua = tatCaKhach.filter((k) => k.soDon > 0);
     const thangNay = new Date().toISOString().slice(0, 7);
@@ -47,7 +38,6 @@ function QuanLyKhach() {
     const trungBinh = daMua.length ? Math.round(tongChi / daMua.length / 1000) * 1000 : 0;
 
     const tu = boDau(tim.trim());
-    // Bảng: khách đã mua + tài khoản đang bật test sinh nhật. Gõ tìm thì ra cả tài khoản chưa mua (để bật test / tra cứu)
     const loc = (tu ? tatCaKhach : tatCaKhach.filter((k) => k.soDon > 0 || k.testSinhNhat)).filter((k) => !tu || boDau(`${k.hoTen} ${k.email} ${k.sdt ?? ''}`).includes(tu)).sort(XEP[xep]);
     const soTrang = Math.max(1, Math.ceil(loc.length / SO_DONG));
     const trangHien = Math.min(trang, soTrang);
@@ -57,14 +47,12 @@ function QuanLyKhach() {
         <div className="mx-auto max-w-7xl space-y-5">
             <BannerQuanTri tieuDe="Khách hàng" />
 
-            {/* 1. 3 Ô SỐ LIỆU */}
             <div className="grid gap-4 sm:grid-cols-3">
                 <OThongKe ten="Tổng khách hàng" so={daMua.length} mauVach="bg-blue-500" />
                 <OThongKe ten="Khách mới tháng này" so={khachMoi} mauSo="text-emerald-600" mauVach="bg-emerald-500" />
                 <OThongKe ten="Chi tiêu trung bình" so={dinhDangGia(trungBinh)} mauSo="so-tien text-red-600" mauVach="bg-sky-500" />
             </div>
 
-            {/* 2. BẢNG KHÁCH: ô tìm + tab sắp xếp */}
             <section className={`min-w-0 ${THE}`}>
                 <div className="flex flex-col gap-3 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
                     <label className="relative block lg:w-96">
@@ -85,7 +73,6 @@ function QuanLyKhach() {
                         />
                     </label>
                     <div className="flex flex-wrap items-center gap-3 lg:flex-nowrap">
-                        {/* Nút nhỏ XÁC MINH NGÀY SINH: số yêu cầu chờ duyệt, bấm mở danh sách nhỏ → "Xem" mở ảnh giấy tờ để Duyệt / Từ chối */}
                         <div className="relative">
                             <button
                                 type="button"
@@ -168,7 +155,6 @@ function QuanLyKhach() {
                                     <tr key={k.email} className="group/kh transition hover:bg-slate-50">
                                         <td className="px-5 py-3.5 sm:pl-6">
                                             <span className="flex items-center gap-3">
-                                                {/* VIP: viền vàng quanh avatar + vương miện nhỏ (không dùng nhãn chữ) */}
                                                 <span className={`relative flex-none rounded-full ${k.tongChi >= NGUONG_VIP ? 'bg-linear-to-br from-amber-300 via-yellow-400 to-amber-600 p-0.5 shadow-[0_0_10px_rgb(251_191_36/0.55)]' : ''}`} title={k.tongChi >= NGUONG_VIP ? `Khách VIP (chi tiêu từ ${dinhDangGia(NGUONG_VIP)})` : undefined}>
                                                     {k.anh ? <AnhDaiDien user={k} className="h-10 w-10 flex-none text-sm" /> : <AnhChuCai ten={k.hoTen} />}
                                                     {k.tongChi >= NGUONG_VIP && <span className="absolute -right-1.5 -top-2 text-sm drop-shadow" aria-label="VIP">👑</span>}
@@ -177,7 +163,6 @@ function QuanLyKhach() {
                                                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                                                         <span className="truncate font-semibold text-slate-900">{k.hoTen}</span>
                                                         {k.soDon === 0 && <span title="Đã đăng ký tài khoản nhưng chưa mua mẫu nào" className="flex-none rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500">Chưa mua</span>}
-                                                        {/* Nhãn nhỏ trạng thái xác minh ngày sinh (chờ duyệt: bấm để xem ảnh) */}
                                                         {k.xacMinhNgaySinh === 'da-duyet' && <span title="Ngày sinh đã xác minh bằng giấy tờ" className="flex-none rounded-md bg-sky-100 px-1.5 py-0.5 text-[11px] font-bold text-sky-700">✓ Ngày sinh</span>}
                                                         {k.xacMinhNgaySinh === 'cho-duyet' && k.minhChung?.anh && (
                                                             <button type="button" onClick={() => setDangDuyet(taiKhoan.find((t) => t.email === k.email) ?? k)} className="flex-none rounded-md bg-pink-500 px-1.5 py-0.5 text-[11px] font-bold text-white transition hover:bg-pink-400">
@@ -185,7 +170,6 @@ function QuanLyKhach() {
                                                             </button>
                                                         )}
                                                     </span>
-                                                    {/* QUÀ TRI ÂN: nút nhỏ, bấm mở danh sách (các mẫu đã nhận + quà đang chờ khách chọn) */}
                                                     {k.coTaiKhoan && (quaConNo(donHang, k.email) > 0 || quaDaNhan(donHang, k.email).length > 0) && (
                                                         <details className="group/qua mt-1 w-fit">
                                                             <summary className="inline-flex cursor-pointer list-none select-none items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-100 [&::-webkit-details-marker]:hidden">
@@ -208,7 +192,6 @@ function QuanLyKhach() {
                                                         </details>
                                                     )}
                                                 </span>
-                                                {/* BÊN PHẢI Ô: sinh nhật + nút test sinh nhật */}
                                                 <span className="ml-auto flex flex-none flex-col items-end gap-1">
                                                         {(k.testSinhNhat || trongTuanSinhNhat(k.ngaySinh)) &&
                                                             (duQuaSinhNhat(k) ? (
@@ -232,7 +215,6 @@ function QuanLyKhach() {
                                                                     </span>
                                                                 )
                                                             ))}
-                                                        {/* CHẾ ĐỘ TEST SINH NHẬT (chạy thử): đang bật thì hiện chip có nút tắt; chưa bật thì nút nhỏ chỉ hiện khi rê chuột vào dòng */}
                                                         {k.coTaiKhoan &&
                                                             (k.testSinhNhat ? (
                                                                 <button type="button" onClick={() => datTestSinhNhat(k.email, false)} title="Đang test: tài khoản này lúc nào vào web cũng là tuần sinh nhật. Bấm để tắt" className="flex-none rounded-md border border-dashed border-pink-400 px-1.5 py-0.5 text-[11px] font-bold text-pink-500 transition hover:bg-pink-500/10">
@@ -277,7 +259,6 @@ function QuanLyKhach() {
     );
 }
 
-// Hộp xem ảnh giấy tờ: so họ tên + ngày sinh khai với ảnh, cảnh báo trùng tài khoản khác, rồi Duyệt hoặc Từ chối (chọn lý do)
 const LY_DO = ['Ảnh mờ, không đọc được họ tên / ngày sinh', 'Ngày sinh trên giấy tờ không khớp', 'Họ tên trên giấy tờ không khớp tài khoản', 'Giấy tờ đã dùng cho tài khoản khác', 'Ảnh không phải giấy tờ hợp lệ'];
 function HopDuyetNgaySinh({ tk, trung, onDong, onKetQua }) {
     const [tuChoi, setTuChoi] = useState(false);

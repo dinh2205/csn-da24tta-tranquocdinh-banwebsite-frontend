@@ -4,10 +4,6 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { GIAM_SINH_NHAT } from '../../data/quaTang';
 import { datEmailSinhNhat } from '../../data/thanhToan';
 
-// XÁC MINH NGÀY SINH (trang Thông tin cá nhân): muốn nhận quà sinh nhật (tặng 1 mẫu + giảm 30%) thì gửi ảnh giấy tờ có họ tên + ngày sinh.
-// Admin xem ở Quản trị → Khách hàng rồi Duyệt / Từ chối; duyệt xong ảnh bị xóa khỏi hệ thống.
-// Trạng thái (user.xacMinhNgaySinh): chưa gửi | 'cho-duyet' | 'da-duyet' | 'tu-choi' (kèm lyDoTuChoi)
-// Ảnh được thu nhỏ (cạnh dài tối đa 1200px, JPEG) trước khi lưu cho nhẹ
 const CANH_TOI_DA = 1200;
 
 const thuNhoAnh = (file) =>
@@ -43,14 +39,12 @@ function XacMinhNgaySinh() {
     const [loi, setLoi] = useState('');
     const { donCuaToi } = useDonHang();
     const tt = TRANG_THAI[user.xacMinhNgaySinh];
-    // Điều kiện nhận quà sinh nhật (hiện thành 3 dòng có dấu tích / chưa đạt)
     const coDon = donCuaToi.some((d) => !d.quaTang);
     const dieuKien = [
         { dat: coDon, chu: 'Đã mua ít nhất 1 đơn hàng (đã thanh toán)' },
         { dat: !!user.ngaySinh, chu: 'Đã nhập ngày sinh (chỉ đặt được 1 lần)' },
         { dat: user.xacMinhNgaySinh === 'da-duyet', chu: 'Ngày sinh được xác minh bằng giấy tờ' },
     ];
-    // Chỉ khách đã mua mới được gửi giấy tờ (chặn tài khoản ảo)
     const duocGui = coDon && !!user.ngaySinh && (!user.xacMinhNgaySinh || user.xacMinhNgaySinh === 'tu-choi');
 
     const chon = async (e) => {
@@ -65,7 +59,6 @@ function XacMinhNgaySinh() {
             setLoi('Không đọc được ảnh này, vui lòng chọn ảnh khác');
         }
     };
-    // Nhận email chúc mừng sinh nhật: máy chủ xác nhận bằng mã đơn đã mua rồi mới lưu ngày + tháng sinh (api/sinh-nhat.js)
     const [dangLuuEmail, setDangLuuEmail] = useState(false);
     const [loiEmail, setLoiEmail] = useState('');
     const doiEmailSN = async (bat) => {
@@ -87,8 +80,6 @@ function XacMinhNgaySinh() {
 
     return (
         <div className="overflow-hidden rounded-2xl border border-pink-100 bg-linear-to-br from-[#fdf2f8] to-white">
-            {/* BANNER POSTER tông hồng: nền hồng đậm → hồng tím, giấy màu + bóng bay + sao, chữ trắng to viền hồng;
-                bên phải là "phiếu" GIẢM 30% nghiêng; trạng thái xác minh là nhãn trắng góc trên */}
             <div className="relative overflow-hidden bg-linear-to-br from-[#ec4899] via-[#f472b6] to-[#c026d3] px-5 py-5 text-white sm:px-6">
                 <span className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-white/20 blur-2xl" aria-hidden="true" />
                 <span className="pointer-events-none absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-[#fde68a]/25 blur-2xl" aria-hidden="true" />
@@ -115,7 +106,6 @@ function XacMinhNgaySinh() {
                             Nhận quà trong <b className="text-[#fde047]">tuần sinh nhật</b> (7 ngày kể từ ngày sinh). Mỗi người chỉ xác minh cho 1 tài khoản.
                         </p>
                     </div>
-                    {/* Phiếu GIẢM 30% nghiêng, nền trắng chữ hồng */}
                     <div className="relative flex-none -rotate-6 rounded-2xl bg-white px-5 py-2.5 text-center shadow-[0_12px_24px_-10px_rgb(131_24_67/0.7)] ring-4 ring-white/40 [mask-image:radial-gradient(circle_at_0_50%,transparent_8px,black_9px),radial-gradient(circle_at_100%_50%,transparent_8px,black_9px)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
                         <p className="font-sticker text-xs font-extrabold uppercase leading-none text-pink-500">Voucher giảm</p>
                         <p className="font-sticker text-5xl font-extrabold leading-none text-[#ec4899] drop-shadow-[0_2px_0_#fbcfe8]">{GIAM_SINH_NHAT}%</p>
@@ -125,7 +115,6 @@ function XacMinhNgaySinh() {
             </div>
             <div className="p-4 sm:p-5">
 
-            {/* ĐIỀU KIỆN NHẬN QUÀ: khung nổi bật, mỗi điều kiện 1 dòng có dấu tích xanh (đạt) / vòng xám (chưa đạt) */}
             <div className="rounded-xl bg-white p-3 ring-2 ring-pink-200">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-pink-600">Điều kiện nhận quà sinh nhật</p>
                 <ul className="mt-2 space-y-1.5">
@@ -166,7 +155,6 @@ function XacMinhNgaySinh() {
 
             {duocGui && (
                 <div className="mt-4 grid gap-4 sm:grid-cols-[10rem_minmax(0,1fr)]">
-                    {/* Ô chọn ảnh / xem trước */}
                     <label className="relative flex aspect-[4/3] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-pink-200 bg-white text-center text-xs font-semibold text-pink-600 transition hover:border-pink-400">
                         {anh ? (
                             <img src={anh} alt="Ảnh giấy tờ đã chọn" className="absolute inset-0 h-full w-full object-cover" />

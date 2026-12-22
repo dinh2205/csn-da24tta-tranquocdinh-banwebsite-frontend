@@ -1,8 +1,6 @@
 import banhTraiTet from '../../assets/tet/banh-trai-tet.webp';
 import bongMai from '../../assets/tet/bong-mai.svg';
 
-// CỤM CHỮ "XUÂN Đinh Mùi" trên banner Tết: chữ XUÂN trắng khối to, chữ Đinh Mùi viết tay đè lên, bảng đỏ bên phải.
-// Vẽ bằng SVG nên phóng to / thu nhỏ theo banner mà các lớp chữ không lệch nhau
 const HOA = [[16, 186, 38], [24, 219, 24], [452, 224, 40], [484, 236, 24], [420, 242, 20]];
 
 function ChuXuan({ className = '' }) {
@@ -18,7 +16,6 @@ function ChuXuan({ className = '' }) {
                 </filter>
             </defs>
             <g filter="url(#cx-bong)">
-                {/* Tấm nền đỏ góc khuyết + bảng bên phải cao hơn */}
                 <path d="M26 84H440V222H26A16 16 0 0 0 10 206V100A16 16 0 0 0 26 84Z" fill="url(#cx-do)" />
                 <path d="M452 34H632A18 18 0 0 0 650 52V204A18 18 0 0 0 632 222H452A18 18 0 0 0 434 204V52A18 18 0 0 0 452 34Z" fill="url(#cx-do)" />
             </g>

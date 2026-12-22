@@ -7,14 +7,11 @@ const ICON_DIEN_THOAI = 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 
 const ICON_THU = 'M4 6h16v12H4V6Zm0 0 8 6 8-6';
 const ICON_WEB = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z';
 
-// Tổng quan → POSTER KHO MẪU (cột phải, dưới Điểm thưởng): ảnh trang trí, không bấm được.
-// Đáy ảnh có thanh liên hệ trắng: gọi hotline, gửi email, về trang chủ. Luôn giữ đúng tỉ lệ ảnh, không cắt
 function PosterLienHe() {
     return (
         <section className="relative self-start overflow-hidden bg-[#0b3ab8] shadow-lg shadow-blue-900/20 sm:mx-auto sm:w-80 xl:w-auto">
             <img src={poster} alt="Website Design - Kho mẫu website đẹp, sẵn sàng sử dụng" width={941} height={1672} loading="lazy" className="block h-auto w-full" />
 
-            {/* Thanh liên hệ đè lên đáy ảnh */}
             <div className="absolute inset-x-2.5 bottom-2.5 flex items-center gap-2.5 rounded-2xl bg-white/95 p-2.5 shadow-lg shadow-blue-950/30 backdrop-blur-sm">
                 <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-md shadow-blue-600/40">
                     <Icon d={ICON_TAI_NGHE} className="h-5 w-5" strokeWidth={2} />

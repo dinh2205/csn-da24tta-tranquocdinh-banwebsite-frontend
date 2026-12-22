@@ -1,7 +1,6 @@
 import NutThemGio from '../../components/sanpham/NutThemGio';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
-// Thanh mua dính đáy màn hình (ẩn từ lg)
 function ThanhMuaDienThoai({ mau }) {
     return (
         <div className="thanh-mua-dt fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">

@@ -6,8 +6,6 @@ import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { phanTramGiam } from '../../utils/nhanMau';
 
-// Thẻ 1 sự kiện khuyến mãi (trang quản trị Khuyến mãi): banner sự kiện thu nhỏ (cùng ảnh banner ngoài trang bán hàng)
-// + nhãn trạng thái, thời gian, đồng hồ đếm ngược gọn, và danh sách mẫu đang áp dụng (ảnh, tên, giá giảm). ct: từ utils/chuongTrinhKM.js
 const BANNER = { 'sieu-sale': bannerSieuSale, 'black-friday': bannerBlackFriday, 'flash-sale': bannerFlashSale };
 const TT = {
     'dang-chay': ['Đang chạy', 'bg-emerald-500 text-white'],
@@ -15,8 +13,6 @@ const TT = {
     'da-ket-thuc': ['Đã kết thúc', 'bg-slate-500 text-white'],
 };
 const SO_HIEN = 4;
-// Màu dải "Hạn hết sự kiện" theo banner từng sự kiện: [nền dải, màu số trong ô trắng]
-// Siêu sale xanh trời, Black Friday xanh navy, Flash sale xanh hoàng gia; sự kiện tự tạo theo màu thẻ / màu nhãn admin chọn (vd Giáng Sinh đỏ)
 const MAU_DEM = {
     'sieu-sale': ['linear-gradient(90deg, #22b8f0, #0a6ce8)', '#0a6ce8'],
     'black-friday': ['linear-gradient(90deg, #0b47c4, #04206b)', '#04206b'],
@@ -30,7 +26,6 @@ const mauDem = (ct) => {
 const ngay = (ms) => new Date(ms).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
 const hai = (n) => String(n).padStart(2, '0');
 
-// Đếm ngược dạng 4 ô (Ngày : Giờ : Phút : Giây) giống khung "Hạn hết sự kiện" ở banner Trang chủ
 function DemNguoc({ den, mauSo = '#0b57c7' }) {
     const [bayGio, setBayGio] = useState(() => Date.now());
     useEffect(() => {
@@ -61,18 +56,15 @@ function DemNguoc({ den, mauSo = '#0b57c7' }) {
     );
 }
 
-// ct.tuTao (sự kiện admin tự tạo): có nút Sửa / Xóa (onSua, onXoa), nhãn "Đang ẩn" khi tạm ẩn khỏi Trang chủ
-// ct.coSan (Siêu sale, Black Friday, Flash sale): nút Sửa, đã sửa thì thêm nút Khôi phục (onKhoiPhuc)
 function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
     const [moHet, setMoHet] = useState(false);
-    const [moMau, setMoMau] = useState(false); // danh sách mẫu áp dụng: ẩn, bấm nút mới hiện
+    const [moMau, setMoMau] = useState(false);
     const [ten, mau] = TT[ct.trangThai];
     const ds = [...ct.dsMau].sort((a, b) => phanTramGiam(b) - phanTramGiam(a));
     const hien = moHet ? ds : ds.slice(0, SO_HIEN);
 
     return (
         <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_10px_28px_-16px_rgb(15_23_42/0.18)]">
-            {/* Banner nhỏ + nhãn trạng thái */}
             <div className="relative aspect-[3.6/1] overflow-hidden bg-slate-100">
                 {(ct.anh ?? BANNER[ct.id]) ? (
                     <img src={ct.anh ?? BANNER[ct.id]} alt={`Banner ${ct.ten}`} className="h-full w-full object-cover object-left" loading="lazy" />
@@ -84,7 +76,6 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                     {ct.tat && <span className="rounded-full bg-slate-800/80 px-2.5 py-0.5 text-xs font-bold text-white shadow">Đang ẩn</span>}
                 </span>
             </div>
-            {/* Khung thời gian ngay dưới banner (giống banner Khuyến mãi ở Trang chủ) */}
             {ct.trangThai !== 'da-ket-thuc' && (
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3" style={{ background: mauDem(ct)[0] }}>
                     <span className="flex items-center gap-1.5 text-sm font-extrabold" style={{ color: '#fff' }}>
@@ -110,7 +101,6 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                     <span className="flex-none rounded-lg bg-red-50 px-2 py-1 text-sm font-extrabold text-red-600">-{ct.giam}</span>
                 </div>
 
-                {/* Mẫu trong sự kiện: bấm nút mới hiện */}
                 <button
                     type="button"
                     onClick={() => setMoMau(!moMau)}
@@ -134,7 +124,6 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                 {ds.length === 0 ? (
                     <p className="rounded-lg bg-slate-50 px-3 py-4 text-center text-sm text-slate-400">Chưa có mẫu nào</p>
                 ) : (
-                    /* Lưới thẻ nhỏ 2 cột: ảnh mẫu tràn thẻ + nhãn % giảm góc ảnh, dưới là tên (1 dòng) và giá */
                     <ul className="grid grid-cols-2 gap-2">
                         {hien.map((m) => (
                             <li key={m.id}>
@@ -164,7 +153,6 @@ function TheSuKien({ ct, onSua, onXoa, onKhoiPhuc }) {
                 )}
                     </div>
                 )}
-                {/* Sự kiện tự tạo: Sửa + Xóa. Sự kiện có sẵn: Sửa + Khôi phục (chỉ hiện khi đã sửa; không xóa được, muốn tắt thì Tạm ẩn) */}
                 {(ct.tuTao || ct.coSan) && (
                     <div className="mt-auto flex gap-2 pt-4">
                         <button type="button" onClick={() => onSua?.(ct.goc)} className="flex-1 rounded-lg border border-slate-200 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700">

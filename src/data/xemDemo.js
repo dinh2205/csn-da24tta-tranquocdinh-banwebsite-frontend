@@ -1,4 +1,3 @@
-// Kích thước màn hình giả lập của từng thiết bị (px)
 export const thietBiList = [
     { id: 'may-tinh', ten: 'Máy tính', rong: 1280, cao: 800 },
     { id: 'may-tinh-bang', ten: 'Máy tính bảng', rong: 768, cao: 1024 },

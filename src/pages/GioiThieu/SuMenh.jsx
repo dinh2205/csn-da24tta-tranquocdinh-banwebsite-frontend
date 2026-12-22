@@ -4,8 +4,6 @@ import mayTinhBang from '../../assets/gioi-thieu/thiet-bi-may-tinh-bang.webp';
 import dienThoai from '../../assets/gioi-thieu/thiet-bi-dien-thoai.webp';
 import { MangXanh, SongDuoi } from './HoaVanNen';
 
-// 3. SỨ MỆNH & ƯỚC MƠ: tiêu đề giữa + gạch nhấn; máy tính: trái là cụm 3 thiết bị, phải là câu dẫn xanh dương, 4 đoạn, 3 tiêu chí (điện thoại: chữ trước) bay lơ lửng
-// (.troi-noi trong index.css) trên vòng tròn xanh nhạt. Cùng bảng 3 tông màu với HinhThanh.jsx
 const thietBi = [
     { anh: laptop, ten: 'Mẫu website trên máy tính', rong: 1200, cao: 850, viTri: 'left-[9%] top-[6%] w-[80%] z-0', tre: '0s', nghieng: '0deg' },
     { anh: mayTinhBang, ten: 'Mẫu website trên máy tính bảng', rong: 760, cao: 971, viTri: 'left-0 bottom-[2%] w-[36%] z-10', tre: '-1s', nghieng: '-3deg' },
@@ -19,17 +17,13 @@ const tieuChi = [
 ];
 
 function SuMenh() {
-    // -mb-0.5: phần "Chúng tôi là ai" đè lên 2px mép dưới, che lằn trắng mảnh do làm tròn điểm ảnh ở chỗ nối sóng
     return (
         <section className="relative -mb-0.5 overflow-hidden bg-white">
-            {/* Trang trí SVG (HoaVanNen.jsx): mảng giọt nước sau cụm thiết bị (trái), chùm sóng mảnh bên phải,
-                sóng navy ở mép dưới nối liền xuống phần "Chúng tôi là ai" */}
             <MangXanh lat className="-left-48 top-24 h-[44rem] w-[44rem]" />
             <SongDuoi mau="#0f2b66" />
             <div className="relative mx-auto max-w-trang px-trang pb-28 pt-16 sm:pb-36 sm:pt-20">
                 <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
                     <div data-hien="phai" className="lg:order-2">
-                        {/* Tiêu đề nằm trên cột chữ bên phải, canh giữa cột */}
                         <div className="mb-8 text-center">
                             <h2 className="text-3xl font-black uppercase tracking-tight text-[#2563EB] sm:text-4xl">
                                 Sứ mệnh và ước mơ
@@ -75,7 +69,6 @@ function SuMenh() {
                         </Link>
                     </div>
 
-                    {/* Cụm 3 thiết bị trên vòng tròn xanh nhạt */}
                     <div data-hien="trai" style={{ '--tre': '150ms' }} className="relative mx-auto aspect-[10/8] w-full max-w-2xl lg:order-1">
                         <div className="pointer-events-none absolute inset-[6%] rounded-full bg-linear-to-br from-[#93C5FD] via-[#3B82F6] to-[#2563EB] shadow-[0_30px_60px_-28px_rgb(37_99_235/0.6)]" aria-hidden="true" />
                         <div className="pointer-events-none absolute inset-[2%] rounded-full border-2 border-dashed border-[#2563EB]/50" aria-hidden="true" />

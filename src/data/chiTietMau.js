@@ -1,6 +1,3 @@
-// Dữ liệu trang chi tiết mẫu
-
-// Tính năng chung của mọi mẫu
 export const tinhNang = [
     'Giao diện hiện đại, tương thích mọi kích thước màn hình.',
     'Cấu trúc component rõ ràng, dễ chỉnh sửa nội dung.',
@@ -8,7 +5,6 @@ export const tinhNang = [
     'Kèm tài liệu hướng dẫn cài đặt và video minh họa.',
 ];
 
-// Font + bộ icon thật của từng mẫu (lấy từ bản build trong public/mau-web)
 const fontIconTheoMau = {
     BanCayXanh: 'Plus Jakarta Sans, Inter, Playfair Display, Merriweather, Dancing Script, Caveat · Material Symbols',
     BHElearn: 'Be Vietnam Pro, Montserrat · Lucide Icons',
@@ -94,7 +90,6 @@ const fontIconTheoMau = {
     WSVanHoa: 'Be Vietnam Pro, Montserrat · Lucide Icons',
 };
 
-// Bảng thông số kỹ thuật, mỗi dòng [tên, giá trị]
 export const taoThongSo = (mau) => [
     {
         nhom: 'Tổng quan',
@@ -134,15 +129,12 @@ export const taoThongSo = (mau) => [
     },
 ];
 
-// Đánh giá mẫu (dữ liệu giả)
 export const danhGiaMau = [
     { id: 1, hoTen: 'Phạm Quốc Bảo', sao: 4, ngay: '2026-10-30', noiDung: 'Mẫu đẹp, bố cục hợp lý. Mong có thêm vài biến thể màu để chọn.' },
     { id: 2, hoTen: 'Bùi Thanh Tâm', sao: 5, ngay: '2026-10-26', noiDung: 'Mẫu chạy mượt trên điện thoại, khách hàng của mình khen giao diện chuyên nghiệp.' },
     { id: 3, hoTen: 'Trần Minh Khoa', sao: 5, ngay: '2026-10-22', noiDung: 'Tài liệu hướng dẫn rõ ràng, hỗ trợ trả lời nhanh. Rất đáng tiền.' },
 ];
 
-// Gộp điểm đánh giá có sẵn của mẫu (mau.danhGia) với đánh giá thật người dùng gửi ở trang Đơn hàng.
-// dsNguoiDung: kết quả danhGiaCuaMau(id) trong DonHangContext. Trả về { diem, luot }
 export const tongHopDanhGia = (mau, dsNguoiDung = []) => {
     const goc = mau.danhGia ?? { diem: danhGiaMau.reduce((tong, d) => tong + d.sao, 0) / danhGiaMau.length, luot: danhGiaMau.length };
     const luot = goc.luot + dsNguoiDung.length;
@@ -150,8 +142,6 @@ export const tongHopDanhGia = (mau, dsNguoiDung = []) => {
     return { diem: luot ? tongSao / luot : 0, luot };
 };
 
-// Đánh giá ở trang QUẢN TRỊ: mua rồi mới đánh giá được nên số lượt không vượt quá số lượt bán tính từ đơn hàng.
-// Phần đánh giá có sẵn (dữ liệu mẫu) chỉ lấy tối đa bằng số lượt bán còn lại; điểm làm tròn về mức chấm được với số lượt đó (1 lượt thì phải là số sao chẵn)
 export const danhGiaQuanTri = (mau, dsNguoiDung = [], luotBan = 0) => {
     const goc = mau.danhGia ?? { diem: 0, luot: 0 };
     const luot = Math.min(goc.luot, Math.max(0, luotBan - dsNguoiDung.length));

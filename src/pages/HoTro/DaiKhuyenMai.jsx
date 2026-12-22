@@ -3,17 +3,12 @@ import { useDonHang } from '../../context/DonHangContext';
 import { GIAM_FLASH_TOI_DA, laFlashSale } from '../../utils/nhanMau';
 import { DemNguocTrongNgay } from '../TrangChu/FlashSale';
 
-// DẢI FLASH SALE (trang Hỗ trợ, giữa Dịch vụ làm thêm và Góc mẹo hay): cùng màu và nội dung với khối Flash Sale 24h ở trang chủ
-// (xanh đậm + mảng vàng chéo, nhãn cam, mức giảm tối đa cố định 29% như trang chủ, đồng hồ đếm tới hết ngày), tràn sát 2 mép màn hình, không bo góc.
-// Không có mẫu Flash Sale thì ẩn
 function DaiKhuyenMai() {
     const { mauCoLuotBan } = useDonHang();
     if (!mauCoLuotBan.some((m) => !m.daAn && laFlashSale(m))) return null;
 
     return (
-        // Kéo tràn ra hết bề ngang dù đang nằm trong khung nội dung có lề
         <section aria-label="Flash sale 24h" className="relative left-1/2 mt-16 w-screen sm:mt-20 -translate-x-1/2 overflow-hidden bg-gradient-to-br from-[#2440aa] to-[#1f277d]">
-            {/* Mảng vàng chéo góc phải như khối Flash Sale trang chủ (màn nhỏ ẩn cho dễ đọc) */}
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-br from-[#fbd43b] to-[#f9ce16] [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)] lg:block" aria-hidden="true" />
 
             <div className="relative mx-auto flex max-w-trang flex-wrap items-center gap-x-8 gap-y-4 px-4 py-8 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">

@@ -10,12 +10,9 @@ import XacMinhNgaySinh from './XacMinhNgaySinh';
 const ICON_NGUOI = 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20a7.5 7.5 0 0 1 15 0';
 const ICON_MAY_ANH = 'M4 8h3l2-3h6l2 3h3v11H4V8ZM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z';
 
-// Ảnh đại diện lưu vào localStorage (giới hạn ~5MB cho cả trang): nhận mọi loại, mọi cỡ ảnh,
-// sau đó thu nhỏ còn tối đa 400px và nén WebP (~20-40KB) rồi mới lưu
 const CANH_TOI_DA = 400;
 const matKhauBanDau = { cu: '', moi: '', xacNhan: '' };
 
-// Điều kiện mật khẩu mới: [nội dung, đã đạt chưa]
 const dieuKienMatKhau = ({ cu, moi }) => [
     ['Ít nhất 8 ký tự', moi.length >= 8],
     ['Có chữ hoa và chữ thường', /[a-z]/.test(moi) && /[A-Z]/.test(moi)],
@@ -23,10 +20,8 @@ const dieuKienMatKhau = ({ cu, moi }) => [
     ['Không trùng mật khẩu hiện tại', moi !== '' && moi !== cu],
 ];
 
-// Hai khung Hồ sơ và Đổi mật khẩu: nền trắng
 const KHUNG = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10';
 
-// Dòng báo xanh sau khi bấm lưu: có dấu tích và hiệu ứng trượt xuống (tb-truot trong index.css)
 function BaoThanhCong({ chu }) {
     if (!chu) return null;
     return (
@@ -39,11 +34,8 @@ function BaoThanhCong({ chu }) {
     );
 }
 
-// Tài khoản → Thông tin cá nhân (/tai-khoan/thong-tin): ảnh đại diện, hồ sơ, đổi mật khẩu
 function ThongTinCaNhan() {
-    // đổi tên doiMatKhau → luuMatKhauMoi vì trang này đã có hàm doiMatKhau (sửa ô nhập) bên dưới
     const { user, capNhatHoSo, doiMatKhau: luuMatKhauMoi } = useTaiKhoan();
-    // Điền sẵn thông tin hiện có của tài khoản
     const [hoSo, setHoSo] = useState({
         hoTen: user.hoTen,
         sdt: user.sdt ?? '',
@@ -52,15 +44,13 @@ function ThongTinCaNhan() {
     });
     const [loiHoSo, setLoiHoSo] = useState({});
     const [baoHoSo, setBaoHoSo] = useState('');
-    const [anh, setAnh] = useState(user.anh ?? ''); // ảnh dạng chuỗi data:image/... để lưu được vào localStorage
+    const [anh, setAnh] = useState(user.anh ?? '');
 
     const [matKhau, setMatKhau] = useState(matKhauBanDau);
     const [loiMatKhau, setLoiMatKhau] = useState({});
     const [baoMatKhau, setBaoMatKhau] = useState('');
-    // Tài khoản đăng nhập bằng Google (không có mật khẩu): khóa các ô đổi mật khẩu, không cho điền
     const khoaMatKhau = !user.coMatKhau;
 
-    // Sửa 1 ô: cập nhật giá trị, xóa lỗi của ô đó và ẩn dòng báo cũ
     const doiHoSo = (truong) => (e) => {
         setHoSo({ ...hoSo, [truong]: e.target.value });
         setLoiHoSo({ ...loiHoSo, [truong]: '' });
@@ -72,11 +62,9 @@ function ThongTinCaNhan() {
         setBaoMatKhau('');
     };
 
-    // Chọn ảnh: vẽ ảnh lên canvas thu nhỏ rồi xuất chuỗi data:image/... để vừa xem trước vừa lưu được.
-    // Bấm "Lưu thay đổi" mới lưu thật
     const chonAnh = (e) => {
         const file = e.target.files[0];
-        e.target.value = ''; // chọn lại đúng ảnh cũ vẫn chạy onChange
+        e.target.value = '';
         if (!file) return;
         const url = URL.createObjectURL(file);
         const hinh = new Image();
@@ -120,7 +108,6 @@ function ThongTinCaNhan() {
         if (matKhau.xacNhan !== matKhau.moi) l.xacNhan = 'Mật khẩu xác nhận không khớp';
         setLoiMatKhau(l);
         if (Object.keys(l).length > 0) return;
-        // Kiểm tra mật khẩu hiện tại có đúng với tài khoản không
         const kq = luuMatKhauMoi(matKhau.cu, matKhau.moi);
         if (!kq.ok) {
             setLoiMatKhau({ cu: kq.loi });
@@ -134,14 +121,11 @@ function ThongTinCaNhan() {
         <div className="space-y-6">
             <TieuDeTrang mau="xam" ten="Thông tin cá nhân" />
 
-            {/* 1. HỒ SƠ: máy tính chia 2 cột (ảnh đại diện | form), điện thoại xếp dọc */}
             <form onSubmit={luuHoSo} noValidate className={`grid gap-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10 ${KHUNG}`}>
-                {/* 1.1 Ảnh đại diện */}
                 <div className="flex flex-col items-center gap-3 text-center">
                     <span className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 text-white ring-4 ring-blue-100 shadow-lg shadow-blue-500/20">
                         {anh ? <img src={anh} alt="Ảnh đại diện" className="h-full w-full object-cover" /> : <Icon d={ICON_NGUOI} className="h-12 w-12" strokeWidth={1.6} />}
                     </span>
-                    {/* label bọc input file ẩn: bấm chữ "Chọn ảnh" là mở hộp chọn file */}
                     <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                         <Icon d={ICON_MAY_ANH} />
                         Chọn ảnh
@@ -150,15 +134,12 @@ function ThongTinCaNhan() {
                     {loiHoSo.anh && <p className="text-xs text-red-500">{loiHoSo.anh}</p>}
                 </div>
 
-                {/* 1.2 Form hồ sơ */}
                 <div className="space-y-4">
                     <BaoThanhCong chu={baoHoSo} />
                     <TruongNhap id="hoTen" nhan="Họ và tên *" value={hoSo.hoTen} onChange={doiHoSo('hoTen')} loi={loiHoSo.hoTen} placeholder="Nguyễn Văn A" autoComplete="name" />
                     <div className="grid gap-4 sm:grid-cols-2">
-                        {/* Email là tên đăng nhập nên không cho sửa */}
                         <TruongNhap id="email" nhan="Email (tên đăng nhập)" type="email" value={user.email} disabled />
                         <TruongNhap id="sdt" nhan="Số điện thoại" type="tel" value={hoSo.sdt} onChange={doiHoSo('sdt')} loi={loiHoSo.sdt} placeholder="09xx xxx xxx" autoComplete="tel" />
-                        {/* Ngày sinh chỉ đặt 1 lần: đã có thì khóa (chống đổi ngày sinh để lấy voucher sinh nhật) */}
                         <div>
                             {user.ngaySinh && user.xacMinhNgaySinh !== 'tu-choi' ? (
                                 <TruongNhap id="ngaySinh" nhan="Ngày sinh" value={user.ngaySinh.split('-').reverse().join('/')} disabled />
@@ -193,14 +174,11 @@ function ThongTinCaNhan() {
                 </div>
             </form>
 
-            {/* 2. ĐỔI MẬT KHẨU */}
-            {/* Máy tính: tiêu đề + lời khuyên bên trái, 3 ô xếp dọc bên phải. Điện thoại: xếp dọc hết */}
             <form onSubmit={luuMatKhau} noValidate className={KHUNG}>
                 <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-10">
                     <div>
                         <h2 className="text-lg font-bold text-slate-900">Đổi mật khẩu</h2>
                         <p className="mt-1 text-sm text-slate-500">Mật khẩu mạnh giúp bảo vệ tài khoản của bạn.</p>
-                        {/* Điều kiện mật khẩu: mỗi dòng 1 vòng tròn, đạt thì chuyển dấu tích xanh */}
                         <ul className="mt-5 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
                             {dieuKienMatKhau(matKhau).map(([chu, dat]) => (
                                 <li key={chu} className={`flex items-center gap-3 font-medium ${dat ? 'text-emerald-700' : 'text-slate-600'}`}>

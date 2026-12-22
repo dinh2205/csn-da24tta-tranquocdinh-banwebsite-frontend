@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 
-// 7. SẴN SÀNG BẮT ĐẦU: cùng kiểu nền banner "Chào mừng bạn đến!" đầu trang (LoiChao.jsx):
-// xanh dương chuyển màu, lưới ô vuông mờ, quầng sáng, nét cong trắng 2 bên, vài hình nhỏ lơ lửng
 function BatDau() {
     return (
         <section className="relative overflow-hidden bg-linear-to-b from-[#1f6bff] to-[#0b4fd6]">

@@ -1,14 +1,12 @@
 import { useRef } from 'react';
 
-// Ảnh xem trước toàn trang, cuộn hoặc kéo chuột để xem
 function KhungXemTruoc({ mau }) {
     const khungCuon = useRef(null);
-    const keo = useRef(null); // vị trí lúc bắt đầu kéo
+    const keo = useRef(null);
 
     const anhToanTrang = mau.anhToanTrang?.['may-tinh'];
     const anh = anhToanTrang && anhToanTrang !== '#' ? anhToanTrang : mau.anh[0];
 
-    // Kéo chuột để cuộn
     const batDauKeo = (e) => {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         keo.current = { y: e.clientY, top: khungCuon.current.scrollTop };

@@ -1,11 +1,7 @@
-// HIỆU ỨNG TUNG GIẤY lúc hộp quà mở: giấy vụn + dải ruy băng xoăn bật tung từ giữa hộp ra mọi phía rồi chao nhẹ rơi xuống.
-// Vẽ bằng canvas, không dùng thư viện. Máy bật "giảm chuyển động" thì bỏ qua.
-//   const dung = tungGiay(canvas, [{ x, y, tre }], mangMau)   // x, y: tâm mỗi hộp trên màn hình (px); tre: giây; dung() để dừng
 const ngauNhien = (a, b) => a + Math.random() * (b - a);
 
 const taoManh = (goc, mauSac, rong) => {
     const ruyBang = Math.random() < 0.22;
-    // Bung đủ mọi hướng, hơi nghiêng lên trên cho có lực bật; màn hình nhỏ thì bắn gần hơn
     const huong = ngauNhien(0, Math.PI * 2);
     const luc = ngauNhien(350, 1500) * Math.min(1, 0.55 + rong / 2800);
     return {
@@ -39,7 +35,6 @@ const veManh = (c, m, t) => {
         for (let k = 0; k <= 24; k++) c.lineTo((k / 24 - 0.5) * m.dai, Math.sin(k * 0.62 + m.lat * 0.5) * 8);
         c.stroke();
     } else {
-        // Giấy lật qua lật lại khi rơi
         c.scale(1, Math.cos(m.lat));
         c.fillStyle = m.mau;
         c.fillRect(-m.dai / 2, -m.day / 2, m.dai, m.day);
@@ -70,7 +65,6 @@ export const tungGiay = (canvas, cacGoc, mauSac) => {
         ds.forEach((m) => {
             const t = daQua - m.tre;
             if (t < 0) return;
-            // Bật mạnh lúc đầu, bị không khí cản chậm lại rồi rơi từ từ
             const can = Math.exp(-2.3 * dt);
             m.vx *= can;
             m.vy = m.vy * can + 560 * dt;

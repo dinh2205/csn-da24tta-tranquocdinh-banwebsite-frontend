@@ -1,4 +1,3 @@
-// Dữ liệu trang Hỗ trợ (/ho-tro)
 import logoGmail from '../assets/ho-tro/logo-gmail.webp';
 import logoZalo from '../assets/ho-tro/logo-zalo.svg';
 import iconHotline from '../assets/ho-tro/icon-hotline.svg';
@@ -8,7 +7,6 @@ import nenLogo from '../assets/ho-tro/nen-thiet-ke-logo.svg';
 import nenTenMien from '../assets/ho-tro/nen-ten-mien-hosting.svg';
 import nenTinhNang from '../assets/ho-tro/nen-them-tinh-nang.svg';
 import nenSeo from '../assets/ho-tro/nen-toi-uu-seo.svg';
-// Video hướng dẫn quay sẵn (assets/ho-tro/bai-*.mp4), phát ngay trên trang
 import videoBai1 from '../assets/ho-tro/bai-1-tai-ve-va-mo-website.mp4';
 import videoBai2 from '../assets/ho-tro/bai-2-dang-nhap-quan-tri.mp4';
 import videoBai3 from '../assets/ho-tro/bai-3-che-do-chinh-sua.mp4';
@@ -16,7 +14,6 @@ import videoBai4 from '../assets/ho-tro/bai-4-thay-chu-hinh-anh.mp4';
 import videoBai5 from '../assets/ho-tro/bai-5-sao-luu-chuyen-may.mp4';
 import videoBai6 from '../assets/ho-tro/bai-6-dua-len-mang-vercel.mp4';
 
-// Icon (đường vẽ SVG 24x24, dùng với components/chung/Icon)
 export const ICON_HT = {
     dienThoai: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z',
     thu: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM22 6l-10 7L2 6',
@@ -25,16 +22,12 @@ export const ICON_HT = {
     muiTen: 'M5 12h14M13 6l6 6-6 6',
 };
 
-// Kênh liên hệ (bên trái form ở cuối trang). logo: ảnh logo thương hiệu thay cho ô icon màu, logoDay: logo tự có nền nên lấp kín ô
 export const kenhNhanh = [
     { icon: ICON_HT.dienThoai, logo: iconHotline, logoDay: true, ten: 'Hotline 0989 264 583', moTa: '8:00 – 22:00 mỗi ngày', href: 'tel:0989264583', mau: 'bg-blue-600' },
     { icon: ICON_HT.chat, logo: logoZalo, logoDay: true, ten: 'Zalo 0989 264 583', moTa: 'Phản hồi trong vài phút', href: 'https://zalo.me/0989264583', ngoai: true, mau: 'bg-sky-500' },
     { icon: ICON_HT.thu, logo: logoGmail, ten: 'quocdinhvta@gmail.com', moTa: 'Trả lời trong 24 giờ', href: 'mailto:quocdinhvta@gmail.com', mau: 'bg-cyan-600' },
 ];
 
-// Video hướng dẫn đi kèm mọi mẫu đã mua.
-// video: file mp4 trong assets/ho-tro (ưu tiên hơn youtube), thoiLuong lấy đúng theo độ dài file
-// youtube: mã video YouTube (phần sau "v=" trong link, vd 'dQw4w9WgXcQ'); để trống = khung video báo "đang cập nhật"
 export const videoHuongDan = [
     { ten: 'Tải về & mở website trên máy', thoiLuong: '01:14', moTa: 'Tải file zip ở Lịch sử mua hàng, giải nén, bấm đúp index.html. Nên dùng Chrome hoặc Edge. Không cần cài gì thêm.', video: videoBai1 },
     { ten: 'Đăng nhập quản trị & đổi mật khẩu', thoiLuong: '01:28', moTa: 'Nút "Đăng nhập" trên menu hoặc ở chân trang. Tài khoản admin / admin123. Đổi tên đăng nhập và mật khẩu ngay từ thanh quản trị.', video: videoBai2 },
@@ -44,12 +37,6 @@ export const videoHuongDan = [
     { ten: 'Đưa website lên mạng miễn phí với Vercel', thoiLuong: '01:57', moTa: 'Tạo tài khoản Vercel, tải thư mục website lên để có đường link miễn phí cho mọi người xem. Lưu ý: nội dung đã sửa nằm trong trình duyệt của bạn, nên Sao lưu rồi Khôi phục lại trên trang vừa đưa lên.', video: videoBai6 },
 ];
 
-// GÓC MẸO HAY: video mẹo thiết kế, xem miễn phí (không cần mua mẫu). Mới nhất tự xếp lên đầu.
-// Có video mới thì THÊM 1 DÒNG vào cuối danh sách:
-//   ten: tên video · chuDe: 1 trong các id ở chuDeMeo · ngay: ngày đăng 'năm-tháng-ngày' (đăng trong 14 ngày gần nhất hiện nhãn "Mới")
-//   thoiLuong: độ dài · moTa: 1-2 câu · youtube: mã video YouTube (phần sau "v=" trong link); để trống = "Video đang cập nhật"
-//   kenh: tên kênh YouTube gốc · kenhLink: link kênh · kenhDangKy: số người đăng ký (vd "4,68 N")
-//   ảnh kênh: public/kenh-yt/<mã video>.webp (không có thì hiện chữ cái đầu tên kênh)
 export const chuDeMeo = [
     { id: 'mau-sac', ten: 'Màu sắc', mau: 'from-fuchsia-500 to-violet-600', icon: 'M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1 0-.8.7-1.4 1.5-1.4H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8ZM7.5 11h.01M10 7.5h.01M14.5 7.5h.01M17 11h.01' },
     { id: 'hinh-anh', ten: 'Hình ảnh', mau: 'from-sky-500 to-blue-600', icon: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM21 15l-5-5L5 20' },
@@ -69,8 +56,6 @@ export const meoHay = [
     { ten: 'Mẹo chọn font chữ tiếng Việt cho website', chuDe: 'chu-noi-dung', ngay: '2026-11-15', thoiLuong: '03:22', moTa: 'Font nào hiển thị đủ dấu tiếng Việt, gợi ý font đẹp và dễ đọc cho tiêu đề và nội dung website.', youtube: 'gidPIzJeU_8', kenh: 'Phan Văn Cương Official', kenhLink: 'https://www.youtube.com/@cuongpv', kenhDangKy: '1,61 N' },
 ];
 
-// Dịch vụ làm thêm: khách không tự làm được thì đặt đội ngũ làm giúp. gia: giá khởi điểm
-// nen: ảnh nền thẻ (assets/ho-tro/nen-*.svg, cùng màu icon), chuNut: màu chữ nút trắng "Đặt dịch vụ"
 export const dichVuThem = [
     {
         ten: 'Chỉnh sửa nội dung',
@@ -122,14 +107,12 @@ export const dichVuThem = [
     },
 ];
 
-// Câu hỏi thường gặp theo nhóm
 export const nhomCauHoi = [
     { id: 'mua-hang', ten: 'Mua hàng & thanh toán' },
     { id: 'su-dung', ten: 'Cài đặt & sử dụng' },
     { id: 'ky-thuat', ten: 'Kỹ thuật & lỗi' },
 ];
 
-// id: mã để link thẳng tới câu hỏi (vd /ho-tro#hoi-hoan-tien mở sẵn câu đó, dùng ở footer)
 export const cauHoi = [
     { id: 'hoi-thanh-toan', nhom: 'mua-hang', hoi: 'Thanh toán như thế nào?', dap: 'Thêm mẫu vào giỏ hàng, đăng nhập rồi bấm thanh toán. Web hiện mã QR đã điền sẵn số tiền và nội dung chuyển khoản, bạn quét bằng app ngân hàng, ZaloPay hoặc MoMo. Tiền về là đơn tự chuyển sang "Đã thanh toán", thường chỉ mất vài giây.' },
     { id: 'hoi-cho-xac-nhan', nhom: 'mua-hang', hoi: 'Đã chuyển khoản mà đơn vẫn báo "Chờ xác nhận thanh toán"?', dap: 'Thường do tiền chưa về kịp. Web sẽ tự kiểm tra lại, hoặc đội ngũ đối chiếu và xác nhận giúp bạn. Nếu chờ quá lâu, gọi hotline 0989 264 583 kèm mã đơn (dạng DH + 6 ký tự).' },

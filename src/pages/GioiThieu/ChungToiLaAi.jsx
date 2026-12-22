@@ -1,15 +1,12 @@
 import { useState } from 'react';
 import Icon from '../../components/chung/Icon';
 import VideoGioiThieu from './VideoGioiThieu';
-// Ảnh 5 nhân vật (nền trong suốt): hiện đang là bóng người tạm (nam, nữ xen kẽ).
-// Có ảnh thật thì ghi đè đúng tên file nhan-vat-1.webp ... nhan-vat-5.webp trong assets/gioi-thieu
 import nv1 from '../../assets/gioi-thieu/nhan-vat-1.webp';
 import nv2 from '../../assets/gioi-thieu/nhan-vat-2.webp';
 import nv3 from '../../assets/gioi-thieu/nhan-vat-3.webp';
 import nv4 from '../../assets/gioi-thieu/nhan-vat-4.webp';
 import nv5 from '../../assets/gioi-thieu/nhan-vat-5.webp';
 
-// Đội ngũ (tên đặt tạm)
 const doiNgu = [
     { anh: nv1, ten: 'Anh Quân', vaiTro: 'Trưởng nhóm', cauNoi: 'Mỗi mẫu website là một cam kết về chất lượng.' },
     { anh: nv2, ten: 'Chị Vy', vaiTro: 'Tư vấn', cauNoi: 'Gợi ý mẫu đúng nhu cầu và ngân sách.' },
@@ -18,8 +15,6 @@ const doiNgu = [
     { anh: nv5, ten: 'Anh Huy', vaiTro: 'Hỗ trợ khách hàng', cauNoi: 'Có thắc mắc cứ gọi, mình luôn sẵn sàng.' },
 ];
 
-// Thẻ thông tin bay lơ lửng 2 góc trên (chỉ màn rộng từ xl, màn nhỏ không đủ chỗ hai bên).
-// viTri: chỗ đặt thẻ; tre: lệch nhịp nhấp nhô; nghieng: hơi xoay cho tự nhiên; mau: màu ô biểu tượng
 const theBay = [
     { tieuDe: 'Nhận mã nguồn ngay', phu: 'Ngay sau khi thanh toán', icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z', mau: 'from-amber-300 to-orange-500', viTri: 'left-6 top-10', tre: '0s', nghieng: '-4deg' },
     { tieuDe: 'Xem demo thật', phu: 'Trên máy tính và điện thoại', icon: 'M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zM11 18h2', mau: 'from-cyan-300 to-sky-500', viTri: 'left-24 top-48', tre: '-1.2s', nghieng: '3deg' },
@@ -27,7 +22,6 @@ const theBay = [
     { tieuDe: 'Chỉnh sửa theo yêu cầu', phu: 'Đội ngũ làm giúp bạn', icon: 'M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z', mau: 'from-fuchsia-300 to-indigo-500', viTri: 'right-28 top-52', tre: '-1.9s', nghieng: '-3deg' },
 ];
 
-// Vị trí của nhân vật thứ k so với người đang chọn: 0 giữa, 1 phải, -1 trái, còn lại ẩn phía sau
 const viTri = (k, chon, n) => {
     const d = (k - chon + n) % n;
     if (d === 0) return 0;
@@ -36,7 +30,6 @@ const viTri = (k, chon, n) => {
     return null;
 };
 
-// Kiểu theo vị trí: giữa to + sáng rõ; hai bên nhỏ + xám tối, mờ (không đổi màu da); còn lại ẩn
 const KHOANG = 'min(240px, 30vw)';
 const kieuViTri = (vt) => {
     if (vt === 0) return { transform: 'translateX(-50%) scale(1)', filter: 'none', opacity: 1, zIndex: 20 };
@@ -45,8 +38,6 @@ const kieuViTri = (vt) => {
     return { transform: 'translateX(-50%) scale(0.4)', filter: 'brightness(0.3)', opacity: 0, zIndex: 0 };
 };
 
-// 2. CHÚNG TÔI LÀ AI: nền navy, tiêu đề + băng chuyền nhân vật.
-// Người đang chọn đứng giữa, to và sáng; 2 người hai bên nhỏ và tối. Bấm người bên cạnh hoặc nút mũi tên để đổi
 function ChungToiLaAi() {
     const [chon, setChon] = useState(0);
     const n = doiNgu.length;
@@ -54,14 +45,12 @@ function ChungToiLaAi() {
     const doi = (buoc) => setChon((c) => (c + buoc + n) % n);
 
     return (
-        // Nền navy cùng tông khối Quy trình mua mẫu: lưới chấm mờ dần, 2 quầng sáng hai bên
         <section id="ve-chung-toi" className="relative scroll-mt-menu overflow-hidden bg-gradient-to-b from-[#0f2b66] via-[#0a1d47] to-[#02123a] ">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#3f62b8_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
             <div className="pointer-events-none absolute -left-24 top-32 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
             <div className="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
 
             <div className="relative mx-auto max-w-trang px-4 pt-14 sm:px-6 sm:pt-20">
-                {/* Thẻ thông tin bay 2 góc trên (trang trí, máy tính) */}
                 <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
                     {theBay.map((t) => (
                         <div
@@ -86,14 +75,11 @@ function ChungToiLaAi() {
                     ))}
                 </div>
 
-                {/* Tiêu đề; khoảng trống bên dưới chừa rộng cho thoáng */}
                 <div data-hien className="mx-auto max-w-3xl text-center">
                     <h2 className="text-3xl font-black uppercase leading-snug tracking-[0.06em] text-white drop-shadow-[0_4px_18px_rgba(34,211,238,0.25)] sm:text-4xl">Chúng tôi <span className="text-cyan-300">là ai?</span></h2>
                 </div>
 
-                {/* Sân khấu nhân vật */}
                 <div className="relative mx-auto mt-40 h-72 max-w-4xl sm:mt-36 sm:h-80 lg:mt-32">
-                    {/* Vầng sáng xanh sau sân khấu để bóng người màu tối vẫn nổi trên nền tối */}
                     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[min(60rem,100vw)] -translate-x-1/2 -translate-y-[42%] bg-[radial-gradient(ellipse_at_center,rgb(125_211_252/0.85),rgb(56_189_248/0.45)_35%,rgb(37_99_235/0.2)_55%,transparent_72%)]" />
                     {doiNgu.map((nv, k) => {
                         const vt = viTri(k, chon, n);
@@ -115,7 +101,6 @@ function ChungToiLaAi() {
                         );
                     })}
 
-                    {/* Nút mũi tên hai bên */}
                     {[
                         { buoc: -1, nhan: 'Người trước', d: 'M15 6l-6 6 6 6', viTri: 'left-0' },
                         { buoc: 1, nhan: 'Người sau', d: 'M9 6l6 6-6 6', viTri: 'right-0' },
@@ -135,14 +120,12 @@ function ChungToiLaAi() {
                 </div>
             </div>
 
-            {/* Thẻ tên người đang chọn: rộng hơn và đè lên chân nhân vật (giữa + hai bên) để che đường cắt của ảnh */}
             <div className="relative z-30 mx-auto -mt-12 max-w-3xl px-4 pb-10 text-center sm:pb-14">
                 <div key={chon} className="rounded-2xl bg-white px-6 py-5 shadow-xl shadow-black/30">
                     <p className="text-xs font-bold uppercase tracking-wider text-blue-600">{dangChon.vaiTro}</p>
                     <p className="mt-0.5 text-xl font-extrabold text-slate-900">{dangChon.ten}</p>
                     <p className="mt-1 text-sm text-slate-500">"{dangChon.cauNoi}"</p>
                 </div>
-                {/* Chấm chỉ số */}
                 <div className="mt-4 flex justify-center gap-2">
                     {doiNgu.map((nv, k) => (
                         <button
@@ -156,7 +139,6 @@ function ChungToiLaAi() {
                 </div>
             </div>
 
-            {/* Khung video giới thiệu (nền xanh kéo dài xuống chứa khung này) */}
             <VideoGioiThieu />
         </section>
     );

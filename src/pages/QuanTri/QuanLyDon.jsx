@@ -10,13 +10,8 @@ import { noiDungCK } from '../../data/thanhToan';
 import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
-// Quản trị – Đơn hàng (/admin/don-hang): 4 ô số liệu, bảng mọi đơn (thật + mẫu) có tab trạng thái
-// (Chờ xác nhận / Đã thanh toán / Đã hủy), tìm theo mã đơn / khách / mẫu, lọc thời gian, xuất CSV.
-// Bấm 1 dòng xem chi tiết; đơn chờ xác nhận thì chốt "Đã nhận tiền" hoặc "Hủy đơn" ngay trong hộp chi tiết.
-
-// Hộp chi tiết 1 đơn. Bấm ra ngoài hoặc Esc để đóng
 function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
-    const [hoi, setHoi] = useState(null); // 'nhan' | 'huy'
+    const [hoi, setHoi] = useState(null);
     useEffect(() => {
         const nhanPhim = (e) => e.key === 'Escape' && onDong();
         document.addEventListener('keydown', nhanPhim);
@@ -26,7 +21,6 @@ function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" onMouseDown={(e) => e.target === e.currentTarget && onDong()}>
             <div role="dialog" aria-modal="true" aria-labelledby="tieu-de-don" className="tb-truot flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
-                {/* Đầu hộp: mã đơn + ngày + trạng thái */}
                 <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5">
                     <div>
                         <h2 id="tieu-de-don" className="text-xl font-extrabold tracking-tight text-slate-900">
@@ -45,7 +39,6 @@ function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
                 </div>
 
                 <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
-                    {/* Khách hàng */}
                     <section>
                         <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Khách hàng</h3>
                         <dl className="divide-y divide-slate-100 rounded-xl bg-slate-50 px-4 text-sm">
@@ -65,7 +58,6 @@ function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
                         </dl>
                     </section>
 
-                    {/* Mẫu đã mua */}
                     <section>
                         <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Mẫu website ({don.items.length})</h3>
                         <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 text-sm">
@@ -78,7 +70,6 @@ function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
                         </ul>
                     </section>
 
-                    {/* Tiền */}
                     <dl className="space-y-2 text-sm">
                         <div className="flex justify-between gap-4">
                             <dt className="text-slate-500">Tạm tính</dt>
@@ -109,7 +100,6 @@ function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
                     )}
                 </div>
 
-                {/* Chân hộp: nút chốt đơn */}
                 {onNhanTien && (
                     <div className="flex gap-3 border-t border-slate-100 bg-slate-50/60 px-6 py-4">
                         <button type="button" onClick={() => setHoi('huy')} className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700">
@@ -138,15 +128,12 @@ function ChiTietDon({ don, tt, onDong, onNhanTien, onHuy }) {
     );
 }
 
-// KẾT NỐI ĐƠN HÀNG THẬT: nhập 1 lần khóa quản trị (giống biến ADMIN_API_KEY trên Vercel) để lấy đơn của mọi khách từ máy chủ.
-// Khóa lưu trên máy admin; nhập sai / đổi khóa thì nhập lại
 const BAO_KET_NOI = {
     ok: ['bg-emerald-400', 'Đã kết nối đơn hàng thật'],
     'dang-tai': ['bg-amber-400 animate-pulse', 'Đang tải đơn từ máy chủ...'],
     'sai-khoa': ['bg-red-500', 'Sai khóa quản trị, nhập lại giúp mình'],
     loi: ['bg-red-500', 'Chưa kết nối được máy chủ (chưa cài kho lưu trữ hoặc đang chạy thử trên máy)'],
 };
-// mo / setMo do trang Đơn hàng giữ: khung nhập khóa chỉ hiện khi bấm nút "Kết nối máy chủ" ở hàng tiêu đề
 function KetNoiMayChu({ mo, setMo }) {
     const { ketNoi, khoaQT, datKhoaQuanTri } = useDonHang();
     const [chu, setChu] = useState('');
@@ -197,13 +184,11 @@ function KetNoiMayChu({ mo, setMo }) {
     );
 }
 
-// Trạng thái đơn: nhãn + màu viên nhãn
 const TT_DON = {
     'cho-xac-nhan': { ten: 'Chờ xác nhận', mau: 'bg-amber-100 text-amber-700' },
     'da-thanh-toan': { ten: 'Đã thanh toán', mau: 'bg-emerald-100 text-emerald-700' },
     'da-huy': { ten: 'Đã hủy', mau: 'bg-rose-100 text-rose-700' },
 };
-// Đơn quà tặng (mã QT…, 0 đ: quà sinh nhật / quà tri ân VIP, data/quaTang.js): nhãn riêng thay cho "Đã thanh toán" (vẫn tính là đơn hoàn tất)
 const NHAN_QUA = { ten: 'Quà tặng · 0 đ', mau: 'bg-fuchsia-100 text-fuchsia-700' };
 const ttDon = (d) => (d.trangThai === 'cho-xac-nhan' || d.trangThai === 'da-huy' ? d.trangThai : 'da-thanh-toan');
 
@@ -223,7 +208,6 @@ function trongKy(ngay, ky) {
     const tu = new Date(nay.getFullYear(), nay.getMonth(), nay.getDate() - Number(ky) + 1);
     return ngay.slice(0, 10) >= khoaNgay(tu);
 }
-// "11:30 · 13/11/2026" khi có giờ đặt, không thì chỉ ngày
 const thoiGianDon = (d) => {
     const luc = d.lucDat || d.ngayXacNhan;
     if (!luc) return dinhDangNgay(d.ngay);
@@ -231,7 +215,6 @@ const thoiGianDon = (d) => {
     return `${hai(t.getHours())}:${hai(t.getMinutes())} · ${dinhDangNgay(d.ngay)}`;
 };
 
-// Xuất danh sách đang lọc ra tệp CSV (mở bằng Excel, có BOM để giữ dấu tiếng Việt)
 // eslint-disable-next-line no-unused-vars -- nút Xuất CSV đã bỏ, giữ hàm để bật lại khi cần
 function xuatCSV(ds) {
     const o = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -251,8 +234,8 @@ const SO_DONG = 10;
 
 function QuanLyDon() {
     const { taiKhoan } = useTaiKhoan();
-    const { donHang, donChoXacNhan, donDaHuy, xacNhanDon, huyDon, khoaQT } = useDonHang();
-    const [moKetNoi, setMoKetNoi] = useState(false); // khung nhập khóa quản trị (mở bằng nút "Kết nối máy chủ")
+    const { donHang, donChoXacNhan, donDaHuy, xacNhanDon, huyDon } = useDonHang();
+    const [moKetNoi, setMoKetNoi] = useState(false);
     const [thamSo] = useSearchParams();
     const timUrl = thamSo.get('tim') ?? '';
     const [tim, setTim] = useState(timUrl);
@@ -264,7 +247,6 @@ function QuanLyDon() {
     const [trang, setTrang] = useState(1);
     const [maXem, setMaXem] = useState(null);
 
-    // Mọi đơn (đã thanh toán + chờ xác nhận + đã hủy + đơn mẫu), mới nhất trước
     const tatCa = layDonHang([...donHang, ...donChoXacNhan, ...donDaHuy], taiKhoan);
     const dem = (id) => tatCa.filter((d) => ttDon(d) === id).length;
     const daTra = tatCa.filter((d) => ttDon(d) === 'da-thanh-toan');
@@ -285,10 +267,8 @@ function QuanLyDon() {
 
     return (
         <div className="mx-auto max-w-7xl space-y-5">
-            {/* 1. TIÊU ĐỀ */}
             <BannerQuanTri tieuDe="Đơn hàng" />
 
-            {/* 2. 4 Ô SỐ LIỆU */}
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <OThongKe ten="Tổng đơn" so={tatCa.length} mauVach="bg-blue-500" />
                 <OThongKe ten="Chờ xác nhận" so={dem('cho-xac-nhan')} mauSo="text-amber-500" mauVach="bg-amber-400" />
@@ -298,7 +278,6 @@ function QuanLyDon() {
 
             <KetNoiMayChu mo={moKetNoi} setMo={setMoKetNoi} />
 
-            {/* 3. BẢNG ĐƠN: tab trạng thái, ô tìm, chọn thời gian */}
             <section className={`min-w-0 ${THE}`}>
                 <div className="flex flex-col gap-3 p-5 sm:p-6 xl:flex-row xl:items-center xl:justify-between">
                     <TabLoc
@@ -370,7 +349,6 @@ function QuanLyDon() {
                                             <td className="px-4 py-4">
                                                 <span className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${tt.mau}`}>{tt.ten}</span>
                                             </td>
-                                            {/* Chừa lề phải rộng: số tiền in nghiêng không bị dính / cắt ở mép khung */}
                                             <td className="so-tien whitespace-nowrap py-4 pl-5 pr-8 text-right font-bold text-red-600 sm:pr-10">{dinhDangGia(d.tong)}</td>
                                         </tr>
                                     );

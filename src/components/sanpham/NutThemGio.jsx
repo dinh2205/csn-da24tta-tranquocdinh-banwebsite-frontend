@@ -1,11 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useGioHang } from '../../context/GioHangContext';
+import { MAU_NUT } from '../../data/mauNut';
 
-// Nút "Thêm vào giỏ" dùng chung (trang chi tiết, thanh mua điện thoại, trang Xem demo).
-// Bấm là gọi themVaoGio: mẫu mới thì thêm, đã có trong giỏ thì chỉ hiện thông báo (ThongBaoGioHang.jsx).
-// Riêng mẫu đã mua thì đổi hẳn thành nút xanh lá "Đã mua · Xem đơn hàng".
-// kieu: class kích thước của nút (mỗi chỗ một cỡ), chu: chữ trên nút
 function NutThemGio({ mau, kieu = '', chu = 'Thêm vào giỏ' }) {
   const { daMua } = useDonHang();
   const { themVaoGio } = useGioHang();
@@ -13,14 +10,14 @@ function NutThemGio({ mau, kieu = '', chu = 'Thêm vào giỏ' }) {
 
   if (daMua(mau.id)) {
     return (
-      <Link to="/tai-khoan/don-hang" className={`${chung} bg-emerald-500 text-white hover:bg-emerald-600`}>
+      <Link to="/tai-khoan/don-hang" className={`${chung} ${MAU_NUT.daMuaXemDon}`}>
         ✓ Đã mua · Xem đơn hàng
       </Link>
     );
   }
 
   return (
-    <button type="button" onClick={() => themVaoGio(mau)} className={`${chung} bg-cyan-400 text-blue-950 shadow-sm hover:bg-cyan-300`}>
+    <button type="button" onClick={() => themVaoGio(mau)} className={`${chung} ${MAU_NUT.nutChinh} shadow-sm`}>
       {chu}
     </button>
   );

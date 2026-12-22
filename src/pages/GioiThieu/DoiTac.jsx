@@ -1,13 +1,9 @@
-// 7. ĐỐI TÁC ĐỒNG HÀNH (dưới bản đồ văn phòng): khung bo góc nền xanh nhạt, 2 hàng logo chạy ngang ngược chiều nhau.
-// Logo lấy tạm từ đầu trang các mẫu website trong kho (đã cắt nền trong suốt, assets/doi-tac/<id mẫu>.webp).
-// Muốn thêm / bớt logo: chép ảnh vào assets/doi-tac rồi sửa danh sách HANG_1, HANG_2
 const tatCaLogo = import.meta.glob('../../assets/doi-tac/*.webp', { eager: true, import: 'default' });
 const logo = (id) => tatCaLogo[`../../assets/doi-tac/${id}.webp`];
 
 const HANG_1 = ['TTNhaTrang247', 'GTLumiSpa', 'BHExoSome', 'GTDaiKim', 'LDBacSi1', 'BHGlowSkin', 'GTVietPipe', 'LDHueTravel', 'BHTableHome', 'KhoaHocIelt'];
 const HANG_2 = ['BHMocVan', 'GTAnTam', 'LDNesiPhoto', 'BHBemiCro', 'GTSeoAio', 'LDAnNhien', 'BHTroNhanh', 'GTVerdon', 'LDKohi', 'BHElearn'];
 
-// 1 hàng logo chạy liên tục: danh sách lặp 2 lần, dịch -50% là về đúng chỗ cũ (không bị giật)
 function HangLogo({ ds, nguoc }) {
     return (
         <div className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">

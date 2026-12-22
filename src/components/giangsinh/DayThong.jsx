@@ -1,7 +1,3 @@
-// DÂY THÔNG trang trí mép trên thanh "Tìm thấy N mẫu" (chế độ Giáng Sinh), tự vẽ SVG:
-// dải lá kim xanh chạy ngang (co giãn theo bề ngang), nơ đỏ ở giữa, quả châu đỏ / trắng / xanh treo lủng lẳng, kẹo gậy + ngôi sao vàng + bông tuyết.
-// Đặt trong khung relative; không chặn chuột
-// Quả châu chỉ treo ở khoảng giữa thanh (bên trái là số kết quả, bên phải là ô sắp xếp) cho khỏi che chữ
 const CHAU = [
     { trai: '36%', mau: ['#ef4444', '#991b1b'], dai: 10 },
     { trai: '42%', mau: ['#f8fafc', '#94a3b8'], dai: 22 },
@@ -29,7 +25,6 @@ function QuaChau({ mau: [sang, toi], dai }) {
 function DayThong() {
     return (
         <div className="pointer-events-none absolute inset-x-0 -top-7 z-10 h-0" aria-hidden="true">
-            {/* dải lá kim: 2 lớp xanh đậm / xanh sáng, co giãn bề ngang */}
             <svg viewBox="0 0 1000 40" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-11 w-full drop-shadow-[0_3px_3px_rgb(0_0_0/0.25)]">
                 {Array.from({ length: 150 }, (_, i) => {
                     const x = i * 6.8;
@@ -42,13 +37,11 @@ function DayThong() {
                     );
                 })}
             </svg>
-            {/* quả châu treo */}
             {CHAU.map((c) => (
                 <span key={c.trai} className="absolute top-8 -translate-x-1/2" style={{ left: c.trai }}>
                     <QuaChau mau={c.mau} dai={c.dai} />
                 </span>
             ))}
-            {/* kẹo gậy + ngôi sao + bông tuyết trên dây */}
             <svg viewBox="0 0 40 50" className="absolute left-[30%] top-[-4px] h-11 w-9">
                 <path d="M28 46V16a10 10 0 0 0-20 0v4" stroke="#fff" strokeWidth="7" strokeLinecap="round" fill="none" />
                 <path d="M28 46V16a10 10 0 0 0-20 0v4" stroke="#dc2626" strokeWidth="7" strokeLinecap="round" strokeDasharray="5 5" fill="none" />
@@ -59,7 +52,6 @@ function DayThong() {
             {['left-[24%]', 'left-[56%]', 'left-[86%]'].map((v) => (
                 <span key={v} className={`absolute top-1 text-lg leading-none text-white drop-shadow ${v}`}>❄</span>
             ))}
-            {/* nơ đỏ giữa */}
             <svg viewBox="0 0 120 80" className="absolute left-1/2 top-[-10px] h-16 w-24 -translate-x-1/2 drop-shadow-md">
                 <path d="M60 30C40 4 8 6 10 26s34 20 50 4Z" fill="#dc2626" />
                 <path d="M60 30C80 4 112 6 110 26S76 46 60 30Z" fill="#dc2626" />

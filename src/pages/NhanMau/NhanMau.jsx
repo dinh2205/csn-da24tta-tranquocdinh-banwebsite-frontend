@@ -3,15 +3,12 @@ import { Link, useParams } from 'react-router-dom';
 import { timMau } from '../../data/mauWeb';
 import { layDonTheoMa } from '../../data/thanhToan';
 
-// TRANG NHẬN MẪU (/nhan-mau/:ma): nút trong email xác nhận thanh toán dẫn tới đây. Không cần đăng nhập, mở ở máy nào cũng được
-// (mã đơn ngẫu nhiên nên khó đoán). Hỏi máy chủ theo mã: đơn đã thanh toán mới hiện nút tải mã nguồn.
-// Email trỏ về trang này thay vì link .zip trực tiếp, vì thư có link file nén dễ bị đưa vào Thư rác
 const NUT = 'rounded-xl bg-[#1863ff] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0f52e0]';
 
 function NhanMau() {
     const { ma } = useParams();
-    const [lan, setLan] = useState(0); // bấm "Thử lại" thì hỏi lại
-    const [kq, setKq] = useState(null); // null = đang tải
+    const [lan, setLan] = useState(0);
+    const [kq, setKq] = useState(null);
     useEffect(() => {
         let bo = false;
         setKq(null);

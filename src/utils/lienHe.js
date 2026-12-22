@@ -1,17 +1,10 @@
 import { doc, ghi } from './luuTru';
 
-// YÊU CẦU LIÊN HỆ (khung "Để lại lời nhắn" ở trang Liên hệ) – lưu RIÊNG, không vào Tin nhắn hỗ trợ.
-// Admin xem ở Tổng quan quản trị (dưới bảng đơn hàng mới nhất), đánh dấu "Đã liên hệ" khi gọi / email xong.
-//   wd_lien_he: [{ ma, luc, hoTen, sdt, email, dichVu, mau: { id, ten } | null, ghiChu, emailTaiKhoan, trangThai: 'moi' | 'da-lien-he' }]
-// Chưa có máy chủ nên yêu cầu chỉ lưu trên trình duyệt nơi khách gửi.
 export const KHOA_LIEN_HE = 'wd_lien_he';
-// Yêu cầu GẤP: khách đã mua mà gặp lỗi (không tải được, lỗi, hết hạn link, hoàn tiền...) → đẩy lên đầu, tô đỏ (Việc cần làm + bảng Yêu cầu liên hệ)
 const TU_GAP = /không tải|tải không|lỗi|hết hạn|không mở|không vào|hoàn tiền|mất tiền|chưa nhận/i;
 export const laGapLienHe = (x) => x.trangThai !== 'da-lien-he' && TU_GAP.test(`${x.dichVu} ${x.ghiChu}`);
 export const SU_KIEN_LIEN_HE = 'wd-lien-he-doi';
 
-// DỮ LIỆU MẪU (giả) để bảng có nội dung khi chạy demo: chỉ nạp 1 lần khi trình duyệt chưa có khóa wd_lien_he
-// (admin xóa hết thì không nạp lại). Email đuôi example.com, số 0900 000 xxx – không phải người thật. duLieuMau: true
 const GIO = 3600000;
 const taoMau = () => {
     const bayGio = Date.now();
@@ -38,7 +31,6 @@ const ghiDs = (ds) => {
     return ok;
 };
 
-// Thêm 1 yêu cầu, trả về mã (vd LH003) hoặc null nếu không lưu được
 export const themLienHe = (duLieu) => {
     const ds = docLienHe();
     const ma = `LH${String(ds.length + 1).padStart(3, '0')}`;
@@ -47,14 +39,8 @@ export const themLienHe = (duLieu) => {
 
 export const doiTrangThaiLienHe = (ma, trangThai) => ghiDs(docLienHe().map((x) => (x.ma === ma ? { ...x, trangThai } : x)));
 export const xoaLienHe = (ma) => ghiDs(docLienHe().filter((x) => x.ma !== ma));
-// Xóa nhiều yêu cầu một lần (admin tick chọn)
 export const xoaNhieuLienHe = (dsMa) => ghiDs(docLienHe().filter((x) => !dsMa.includes(x.ma)));
 
-// CHỐNG SPAM khung liên hệ: mỗi số điện thoại
-//  - cách nhau ít nhất GIAN_CACH_GUI giây giữa 2 lần gửi
-//  - tối đa TOI_DA_MOI_NGAY yêu cầu trong 24 giờ
-//  - không gửi lại y hệt nội dung (cùng dịch vụ + mẫu + ghi chú) đang chờ liên hệ
-// Trả về câu báo lỗi, hoặc null nếu được gửi
 export const GIAN_CACH_GUI = 120;
 export const TOI_DA_MOI_NGAY = 3;
 export const kiemTraSpam = ({ sdt, dichVu, mau, ghiChu }) => {

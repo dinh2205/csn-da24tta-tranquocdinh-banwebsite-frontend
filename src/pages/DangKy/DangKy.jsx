@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import KhungXacThuc from '../../components/bieumau/KhungXacThuc';
 import TruongNhap from '../../components/bieumau/TruongNhap';
@@ -9,18 +9,15 @@ import NutGoogle from '../../components/bieumau/NutGoogle';
 
 const formBanDau = { hoTen: '', email: '', sdt: '', matKhau: '', xacNhan: '' };
 
-// Trang Đăng ký (/dang-ky)
 function DangKy() {
     const navigate = useNavigate();
     const { dangKy } = useTaiKhoan();
-    // from: trang bị chặn lúc đầu (vd /gio-hang), chuyền tiếp qua trang Đăng nhập
     const { state } = useLocation();
 
     const [f, setF] = useState(formBanDau);
     const [dongY, setDongY] = useState(false);
     const [loi, setLoi] = useState({});
 
-    // Trả về onChange cho 1 ô, đồng thời xóa lỗi của ô đó
     const doi = (truong) => (e) => {
         setF({ ...f, [truong]: e.target.value });
         setLoi({ ...loi, [truong]: '' });
@@ -29,7 +26,6 @@ function DangKy() {
     const gui = (e) => {
         e.preventDefault();
 
-        // 1. Kiểm tra từng ô
         const l = {};
         if (!f.hoTen.trim()) l.hoTen = 'Vui lòng nhập họ và tên';
         if (!/^\S+@\S+\.\S+$/.test(f.email)) l.email = 'Email không hợp lệ';
@@ -40,7 +36,6 @@ function DangKy() {
         setLoi(l);
         if (Object.keys(l).length > 0) return;
 
-        // 2. Lưu tài khoản (email hoặc số điện thoại đã có thì báo lỗi ở ô tương ứng), xong sang Đăng nhập với email điền sẵn
         const kq = dangKy(f);
         if (!kq.ok) {
             setLoi({ [kq.truong ?? 'email']: kq.loi });
@@ -51,10 +46,8 @@ function DangKy() {
 
     return (
         <KhungXacThuc>
-            {/* 1. TIÊU ĐỀ */}
             <h1 className="text-2xl font-extrabold leading-tight text-slate-900">Tạo tài khoản mới</h1>
 
-            {/* 2. FORM: nhãn ẩn, chữ gợi ý nằm trong ô cho gọn */}
             <form onSubmit={gui} className="mt-5 space-y-3.5" noValidate>
                 <TruongNhap
                     id="hoTen"
@@ -67,7 +60,6 @@ function DangKy() {
                     autoComplete="name"
                 />
 
-                {/* Email + số điện thoại: chung 1 hàng trên máy tính, ô email rộng hơn (số điện thoại chỉ 10 số) */}
                 <div className="grid gap-3.5 sm:grid-cols-[3fr_2fr]">
                     <TruongNhap
                         id="email"
@@ -93,7 +85,6 @@ function DangKy() {
                     />
                 </div>
 
-                {/* 2.2 Mật khẩu + thanh độ mạnh */}
                 <div>
                     <TruongMatKhau
                         id="matKhau"
@@ -118,7 +109,6 @@ function DangKy() {
                     autoComplete="new-password"
                 />
 
-                {/* 2.3 Đồng ý điều khoản */}
                 <div>
                     <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
                         <input
@@ -131,7 +121,7 @@ function DangKy() {
                             className="h-4 w-4 accent-blue-600"
                         />
                         <span>
-                            Tôi đồng ý với <span className="font-semibold text-slate-900 underline">Điều khoản sử dụng</span>
+                            Tôi đồng ý với <Link to="/chinh-sach/dieu-khoan" target="_blank" rel="noreferrer" className="font-semibold text-slate-900 underline hover:text-blue-600">Điều khoản sử dụng</Link>
                         </span>
                     </label>
                     {loi.dongY && <p className="mt-1 text-xs text-red-500">{loi.dongY}</p>}
@@ -145,7 +135,6 @@ function DangKy() {
                 </button>
             </form>
 
-            {/* 3. ĐĂNG KÝ BẰNG GOOGLE */}
             <NutGoogle />
 
         </KhungXacThuc>

@@ -4,13 +4,9 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import logo from '../../assets/logo-website-design.webp';
 import XacMinhNguoi from '../../components/bieumau/XacMinhNguoi';
 
-// Ô nhập tông tối
 const O = 'w-full rounded-xl border bg-white/[0.06] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:bg-white/[0.09] focus:ring-2';
 const oLoi = (loi) => (loi ? 'border-red-400/70 focus:ring-red-400/30' : 'border-white/10 focus:border-sky-400/70 focus:ring-sky-400/25');
 
-// ĐĂNG NHẬP QUẢN TRỊ (/admin/dang-nhap): cùng nền với màn hình khởi động khu quản trị (nền tối, lưới chấm, quầng sáng xanh, logo).
-// Chỉ nhận tài khoản quản trị: tài khoản khách đăng nhập ở đây thì báo không có quyền (không đăng nhập vào).
-// Đăng nhập xong vào thẳng trang quản trị (hoặc trang quản trị vừa bị chặn: state.from), màn hình khởi động chạy như thường
 function DangNhapQuanTri() {
     const navigate = useNavigate();
     const { state } = useLocation();
@@ -19,18 +15,15 @@ function DangNhapQuanTri() {
     const [matKhau, setMatKhau] = useState('');
     const [hienMK, setHienMK] = useState(false);
     const [ghiNho, setGhiNho] = useState(false);
-    // Ô tích "Tôi không phải là người máy" (thay ô nhập mã chữ); đăng nhập sai thì phải tích lại
     const [daXacMinh, setDaXacMinh] = useState(false);
     const [loi, setLoi] = useState({});
     const doiMa = () => setDaXacMinh(false);
 
-    // Đang là admin rồi thì vào luôn
     if (user && laAdmin) return <Navigate to={state?.from ?? '/admin'} replace />;
 
     const gui = (e) => {
         e.preventDefault();
         const l = {};
-        // Nhập tên đăng nhập (vd adminws) hoặc email quản trị
         if (!email.trim()) l.email = 'Vui lòng nhập tài khoản quản trị';
         if (!matKhau) l.matKhau = 'Vui lòng nhập mật khẩu';
         if (!daXacMinh) l.ma = 'Vui lòng xác nhận bạn không phải là người máy';
@@ -44,7 +37,6 @@ function DangNhapQuanTri() {
             return;
         }
         if (!kq.laAdmin) {
-            // Tài khoản khách: không cho vào khu quản trị
             dangXuat();
             setLoi({ chung: 'Tài khoản này không có quyền quản trị. Khách hàng vui lòng đăng nhập ở trang Đăng nhập thường.' });
             doiMa();
@@ -55,7 +47,6 @@ function DangNhapQuanTri() {
 
     return (
         <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0b0e14] px-4 py-10 text-white">
-            {/* Nền giống màn hình khởi động: lưới chấm mờ + quầng sáng xanh */}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(96_165_250/0.18)_1px,transparent_1px)] bg-size-[24px_24px] [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]" aria-hidden="true" />
             <span className="kd-quang pointer-events-none absolute left-1/2 top-[18%] h-80 w-80 -translate-x-1/2 rounded-full bg-blue-500/25 blur-3xl" aria-hidden="true" />
             <span className="pointer-events-none absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true" />

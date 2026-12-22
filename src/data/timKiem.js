@@ -1,9 +1,5 @@
-// Từ khóa gợi ý "Tìm nhiều"
 export const tuKhoaTimNhieu = ['Landing page', 'Bán hàng', 'Y tế', 'Thời trang', 'Giáo dục'];
 
-// CHỦ ĐỀ LIÊN QUAN (tìm theo ý, không cần đúng chữ): gõ 1 từ thuộc chủ đề nào thì các mẫu thuộc lĩnh vực đó
-// + mẫu có tên / mô tả chứa từ cùng chủ đề cũng hiện ra (xếp sau các mẫu khớp đúng chữ).
-// nganh: mã lĩnh vực (data/danhmuc.js); tu: các từ / cụm thuộc chủ đề
 export const chuDeLienQuan = [
     { nganh: 'giao-duc', tu: ['giáo dục', 'học', 'học tập', 'trường', 'trường học', 'khóa học', 'ielts', 'toeic', 'tiếng anh', 'ngoại ngữ', 'trung tâm', 'đào tạo', 'giáo viên', 'giảng viên', 'học viên', 'học sinh', 'sinh viên', 'lớp', 'lớp học', 'luyện thi', 'thi', 'câu lạc bộ', 'clb', 'đại học', 'mầm non', 'kỹ năng', 'edu', 'thầy cô', 'tri ân', 'văn phòng phẩm', 'sách'] },
     { nganh: 'y-te', tu: ['y tế', 'sức khỏe', 'phòng khám', 'bệnh viện', 'bác sĩ', 'nha khoa', 'khám bệnh', 'thuốc', 'nhà thuốc', 'dược', 'điều trị', 'chăm sóc sức khỏe', 'medical', 'clinic'] },
@@ -16,7 +12,6 @@ export const chuDeLienQuan = [
     { nganh: 'du-lich', tu: ['du lịch', 'tour', 'khách sạn', 'homestay', 'resort', 'nghỉ dưỡng', 'văn hóa', 'di sản', 'travel', 'vé', 'đặt phòng'] },
 ];
 
-// Từ đồng nghĩa: gõ cụm bên trái thì tìm như cụm bên phải
 export const tuDongNghia = {
     'tiếng anh': 'ielts',
     'học tiếng anh': 'ielts',

@@ -9,19 +9,21 @@ import AnhDaiDien from './AnhDaiDien';
 import { useSoMoi } from '../../utils/yeuCauDichVu';
 import NutDanhMuc from './NutDanhMuc';
 import { datCheDoLe, useCheDoLe, useDauLe } from '../../utils/cheDoNoel';
-import { BAT_TET } from '../../utils/batTet';
+import { BAT_NOEL, BAT_TET } from '../../utils/batTet';
 import { chaoGiangSinh, roiGiangSinh } from '../../utils/amThanhGiangSinh';
 import NutNhacGiangSinh from '../giangsinh/NutNhacGiangSinh';
+import { MAU_NUT } from '../../data/mauNut';
 
 // 2 CÔNG TẮC LỄ cạnh logo (Noel, Tết): bật / tắt ở bất kỳ trang nào (nhớ trên máy), bật cái này thì cái kia tự tắt. Đang bật: đầu trang đổi tông
 // ở mọi trang, trang Mẫu website lọc ưu đãi của lễ đó, giỏ hàng / thanh toán đổi tông theo, phát nhạc (nút loa vẫn tắt được)
 const CONG_TAC_LE = [
   { le: 'noel', ten: 'Noel', hinh: <span className="text-[11px] leading-none">🎄</span>, nen: '#b91c1c', ranh: '#15803d' },
   { le: 'tet', ten: 'Tết', hinh: <img src={bongMai} alt="" className="h-3.5 w-3.5" />, nen: '#b3121a', ranh: '#ffe766' },
-].filter((c) => BAT_TET || c.le !== 'tet');
+].filter((c) => (BAT_TET || c.le !== 'tet') && (BAT_NOEL || c.le !== 'noel'));
 function NutLe() {
   const dangBat = useCheDoLe();
   useDauLe();
+  if (CONG_TAC_LE.length === 0) return null; // tắt cả Noel lẫn Tết thì bỏ luôn khung công tắc
   const doi = (le) => {
     datCheDoLe(dangBat === le ? '' : le);
     if (dangBat === le) roiGiangSinh();
@@ -250,7 +252,7 @@ function Header() {
                 </Link>
                 <Link
                   to="/dang-ky"
-                  className="hidden rounded-lg bg-cyan-400 px-3.5 py-2 text-sm font-bold text-blue-950 shadow-sm transition hover:bg-cyan-300 sm:block"
+                  className={`hidden rounded-lg ${MAU_NUT.nutChinh} px-3.5 py-2 text-sm font-bold shadow-sm transition sm:block`}
                 >
                   Đăng ký
                 </Link>
@@ -298,7 +300,7 @@ function Header() {
               <Link to="/dang-nhap" onClick={() => setMoMenu(false)} className="rounded-lg border border-white/20 py-2.5 text-center text-sm font-semibold text-white">
                 Đăng nhập
               </Link>
-              <Link to="/dang-ky" onClick={() => setMoMenu(false)} className="rounded-lg bg-cyan-400 py-2.5 text-center text-sm font-bold text-blue-950">
+              <Link to="/dang-ky" onClick={() => setMoMenu(false)} className={`rounded-lg ${MAU_NUT.nutChinh} py-2.5 text-center text-sm font-bold`}>
                 Đăng ký
               </Link>
             </div>
@@ -324,3 +326,4 @@ function Header() {
 }
 
 export default Header;
+  

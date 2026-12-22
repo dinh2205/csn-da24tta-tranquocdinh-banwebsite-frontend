@@ -1,10 +1,5 @@
 import { useCheDoLe } from '../../utils/cheDoNoel';
 
-// TUYẾT RƠI phủ màn hình: bông tuyết là ký tự ❄ (không tải ảnh), chạy bằng CSS transform (card đồ họa xử lý, không làm chậm trang).
-// Vị trí / tốc độ / độ lệch cố định theo chỉ số (không random mỗi lần vẽ). Không chặn chuột.
-// Nhẹ máy: điện thoại chỉ hiện nửa số bông (index.css), người dùng bật "giảm chuyển động" thì tắt hẳn.
-// Chế độ Tết: thay bông tuyết bằng cánh hoa mai (vàng) và hoa đào (hồng).
-// chung: bản đặt ở khung trang (MainLayout) khi bật chế độ Noel / Tết ở mọi trang. Bản riêng của từng trang tự ẩn lúc đó (tránh 2 lớp tuyết)
 const BONG = Array.from({ length: 36 }, (_, i) => ({
     trai: (i * 53) % 100,
     co: 8 + ((i * 7) % 14),

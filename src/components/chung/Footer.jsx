@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-website-design.webp';
 
-// Link footer: trang#id phần / câu hỏi (CuonTrang.jsx cuộn tới đúng chỗ)
 const cot = [
   {
     tieuDe: 'Về chúng tôi',
@@ -10,7 +9,7 @@ const cot = [
       ['Đội ngũ của chúng tôi', '/gioi-thieu#ve-chung-toi'],
       ['Hướng dẫn mua mẫu', '/gioi-thieu#huong-dan-mua'],
       ['Hỏi đáp nhanh', '/gioi-thieu#hoi-dap'],
-      ['Văn phòng', '/lien-he'],
+      ['Văn phòng', '/lien-he#van-phong'],
       ['Liên hệ', '/lien-he'],
     ],
   },
@@ -26,15 +25,14 @@ const cot = [
   {
     tieuDe: 'Chính sách',
     muc: [
-      ['Chính sách bảo mật', '/ho-tro#hoi-bao-mat'],
-      ['Điều khoản sử dụng', '/ho-tro#hoi-dieu-khoan'],
-      ['Bản quyền & giấy phép', '/ho-tro#hoi-ban-quyen'],
-      ['Chính sách hoàn tiền', '/ho-tro#hoi-hoan-tien'],
+      ['Chính sách bảo mật', '/chinh-sach/bao-mat'],
+      ['Điều khoản sử dụng', '/chinh-sach/dieu-khoan'],
+      ['Bản quyền & giấy phép', '/chinh-sach/ban-quyen'],
+      ['Chính sách hoàn tiền', '/chinh-sach/hoan-tien'],
     ],
   },
 ];
 
-// Icon nét mảnh cho dòng liên hệ
 function Icon({ d }) {
   return (
     <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 flex-none text-[#4fd8ff]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -49,16 +47,11 @@ const LIEN_HE = [
   { icon: 'M4 6h16v12H4zM4 7l8 6 8-6', noiDung: 'quocdinhvta@gmail.com', href: 'mailto:quocdinhvta@gmail.com' },
 ];
 
-// FOOTER (cảm hứng footer 2 nửa): trái = khối xanh dương đậm của web (logo, giới thiệu, liên hệ có icon),
-// mép phải cắt chéo với 2 vạch màu nhấn (xanh ngọc + vàng cam như logo); phải = nền trắng, 3 cột link,
-// tiêu đề chữ xanh in hoa + gạch nhấn vàng. Dưới cùng: dải navy đậm ghi bản quyền
 const Footer = () => {
   return (
     <footer className="relative overflow-hidden bg-white text-sm leading-relaxed">
       <div className="relative grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        {/* Nửa trái: nền xanh dương đậm, cắt chéo ở mép phải (máy tính) */}
         <div className="relative">
-          {/* 3 lớp cùng 1 đường cắt chéo, xếp chồng: vàng cam (dưới cùng, lệch phải nhiều) → xanh dương → xanh dương đậm (trên) */}
           <div className="absolute inset-y-0 left-0 right-[-1.75rem] z-0 hidden bg-[#f7b733] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
           <div className="absolute inset-y-0 left-0 right-[-0.875rem] z-[1] hidden bg-[#2563eb] lg:block lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
           <div className="absolute inset-0 z-[2] bg-[#08245e] lg:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]" aria-hidden="true" />
@@ -85,7 +78,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Nửa phải: nền trắng, 3 cột link */}
         <div className="grid gap-10 px-6 py-12 sm:grid-cols-3 sm:px-10 lg:py-14 lg:pl-16 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
           {cot.map((c) => (
             <div key={c.tieuDe}>
@@ -107,7 +99,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Dải bản quyền */}
       <div className="bg-[#051a45] px-6 py-4 text-center text-blue-100">
         © 2026 <b className="font-extrabold text-[#f7b733]">Website Design</b> · Đồ án Thiết kế frontend cho hệ thống bán website
       </div>

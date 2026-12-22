@@ -8,19 +8,12 @@ import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../uti
 import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils/phieuHoTro';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau } from '../../utils/yeuCauDichVu';
 
-// VIỆC CẦN LÀM (đầu trang Tổng quan quản trị): BẢN TÓM TẮT, không liệt kê lại từng dòng (chi tiết ở bảng / trang riêng).
-//   Mỗi ô 1 loại việc: số việc, việc chờ lâu nhất, nút đi tới chỗ xử lý (Yêu cầu liên hệ thì cuộn xuống bảng bên dưới).
-//   Yêu cầu liên hệ GẤP (khách đã mua mà gặp lỗi: không tải được, hết hạn link...) hiện riêng 1 dòng đỏ ở trên.
-// Hết việc thì thu gọn còn 1 dòng.
-
-// Đã chờ bao lâu: "25 phút", "5 giờ", "2 ngày"
 const daCho = (luc) => {
     const ph = Math.max(0, Math.floor((Date.now() - new Date(luc)) / 60000));
     if (ph < 60) return `${Math.max(1, ph)} phút`;
     if (ph < 1440) return `${Math.floor(ph / 60)} giờ`;
     return `${Math.floor(ph / 1440)} ngày`;
 };
-// Icon đặc (tô kín) cho ô việc, kiểu bộ icon Heroicons Solid
 const ICON_DAC = {
     dienThoai: 'M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z',
     the: 'M4.5 3.75a3 3 0 0 0-3 3v.75h21v-.75a3 3 0 0 0-3-3h-15ZM22.5 9.75h-21v7.5a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3v-7.5Zm-18 3.75a.75.75 0 0 1 .75-.75h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1-.75-.75Zm.75 2.25a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3Z',
@@ -31,7 +24,6 @@ const ICON_DAC = {
 const DONG_HO = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2';
 const MUI_PHAI = 'M9 6l6 6-6 6';
 const MUI_XUONG = 'M6 9l6 6 6-6';
-// IconDac: span bọc (className / style cho ô nền) + svg tô kín 55% ô; dùng làm icon nút thì className là cỡ icon
 function IconDac({ d, className, style }) {
     return (
         <span className={className} style={style} aria-hidden="true">
@@ -83,7 +75,6 @@ function ViecCanLam({ donChoXacNhan }) {
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{tong}</span>
             </div>
 
-            {/* Việc gấp: mỗi yêu cầu 1 dòng (khách đã mua mà gặp lỗi): gọi thẳng cho khách hoặc xem ở bảng */}
             {lhGap.map((x) => (
                 <div key={x.ma} className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                     <IconDac d={ICON_DAC.canhBao} className="grid h-10 w-10 flex-none place-items-center rounded-lg bg-orange-500/15 text-orange-500" />
@@ -112,7 +103,6 @@ function ViecCanLam({ donChoXacNhan }) {
                 </div>
             ))}
 
-            {/* Ô tóm tắt từng loại việc: icon đặc trên nền màu, số to, việc chờ lâu nhất, nút đi tới chỗ xử lý */}
             <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))]">
                 {nhom.map((n) => {
                     const Nut = n.href ? 'a' : Link;

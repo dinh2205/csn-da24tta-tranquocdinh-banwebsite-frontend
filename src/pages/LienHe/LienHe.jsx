@@ -7,11 +7,7 @@ import { kenhNhanh } from '../../data/hoTro';
 import { moChat } from '../../utils/phieuHoTro';
 import { kiemTraSpam, themLienHe } from '../../utils/lienHe';
 import { Choi, Hoa, May } from '../TrangChu/GocMeoVideo';
-// TRANG LIÊN HỆ (/lien-he): 1 hàng các cách liên hệ (gọi, Zalo, email, chat trên web, chỉ đường) + khung gửi lời nhắn + bản đồ văn phòng.
-// Bấm ô nào là mở thẳng cách liên hệ đó; khung lời nhắn (KhungLoiNhan) lưu thành phiếu hỗ trợ
-// Bấm ô phương thức nào là mở thẳng cách liên hệ đó; bên dưới có thêm khung gửi lời nhắn (KhungLoiNhan)
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
-// Điểm ghim bản đồ + nút "Chỉ đường": TOA_DO (vĩ độ, kinh độ) ghim đúng nhà nhất; để trống thì dùng địa chỉ dạng Google Maps nhận ra
 const TOA_DO = '';
 const VI_TRI_MAPS = '327 Bùi Hữu Nghĩa, Long Đức, Vĩnh Long';
 const MA_VI_TRI = encodeURIComponent(TOA_DO || VI_TRI_MAPS);
@@ -25,8 +21,6 @@ const Icon = ({ d, className = 'h-5 w-5' }) => (
 
 const ICON_GHIM = 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z';
 
-
-// Mỗi phương thức: tên, mô tả, chữ nút, nơi mở (href hoặc onClick), logo / icon, màu nền ô logo + màu nút
 const PHUONG_THUC = [
     { ten: 'Gọi hotline', moTa: '0989 264 583', nut: 'Gọi ngay', href: 'tel:0989264583', logo: kenhNhanh[0]?.logo, nen: '#dcfce7', mau: '#16a34a' },
     { ten: 'Nhắn Zalo', moTa: 'Phản hồi trong vài phút', nut: 'Mở Zalo', href: 'https://zalo.me/0989264583', ngoai: true, logo: kenhNhanh[1]?.logo, nen: '#e0f2fe', mau: '#0068ff' },
@@ -35,7 +29,6 @@ const PHUONG_THUC = [
     { ten: 'Ghé văn phòng', moTa: DIA_CHI, nut: 'Chỉ đường', href: LINK_CHI_DUONG, ngoai: true, icon: ICON_GHIM, nen: '#fef3c7', mau: '#d97706', rong: true },
 ];
 
-// Quả táo (tự vẽ): thân đỏ, vệt sáng, cuống nâu + lá nhỏ; (x, y) là tâm quả
 const QuaTao = ({ x, y, r = 7 }) => (
     <g>
         <path d={`M${x} ${y - r + 1}q1-4 3-5`} stroke="#78350f" strokeWidth="1.6" fill="none" strokeLinecap="round" />
@@ -44,9 +37,7 @@ const QuaTao = ({ x, y, r = 7 }) => (
         <circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.28} fill="#fff" opacity="0.55" />
     </g>
 );
-// Cây táo (tự vẽ) cho chỗ trống khung lời nhắn: tán lá đung đưa, vài quả lần lượt rơi xuống cỏ (index.css: .cay-du, .tao-rot)
 function CayTao({ className = '' }) {
-    // Quả rơi: vị trí trên tán + quãng rơi tới mặt cỏ + độ trễ để lệch nhịp
     const roi = [
         { x: 70, y: 112, rot: '98px', tre: '0s' },
         { x: 128, y: 104, rot: '106px', tre: '-2s' },
@@ -54,12 +45,9 @@ function CayTao({ className = '' }) {
     ];
     return (
         <svg viewBox="0 0 200 220" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
-            {/* Bóng dưới gốc */}
             <ellipse cx="100" cy="214" rx="56" ry="5" fill="#15803d" opacity="0.35" />
-            {/* Thân + cành */}
             <path d="M92 216c3-28 4-52 2-80l-16-18 6-4 14 14 2-24h8l1 26 14-16 6 4-17 22c-2 28-1 52 3 76Z" fill="#92400e" />
             <path d="M101 140c1 26 1 50 4 76h-6c-2-26-2-50-1-76Z" fill="#78350f" opacity="0.5" />
-            {/* Tán lá + quả trên cây (đung đưa nhẹ) */}
             <g className="cay-du">
                 <circle cx="100" cy="64" r="46" fill="#16a34a" />
                 <circle cx="58" cy="92" r="34" fill="#16a34a" />
@@ -76,7 +64,6 @@ function CayTao({ className = '' }) {
                 <QuaTao x={48} y={100} />
                 <QuaTao x={108} y={82} r={6} />
             </g>
-            {/* Quả rơi xuống cỏ, nảy nhẹ rồi mờ đi */}
             {roi.map((q) => (
                 <g key={q.x} className="tao-rot" style={{ '--rot': q.rot, animationDelay: q.tre }}>
                     <QuaTao x={q.x} y={q.y} />
@@ -86,16 +73,12 @@ function CayTao({ className = '' }) {
     );
 }
 
-// Dịch vụ khách quan tâm (ô chọn trong khung liên hệ)
 const DICH_VU = ['Tư vấn chọn mẫu', 'Mua mẫu website', 'Chỉnh sửa / tùy biến theo yêu cầu', 'Cài đặt & đưa website lên mạng', 'Hỗ trợ sau mua (lỗi, tải mã nguồn)', 'Thanh toán, đơn hàng', 'Hợp tác', 'Khác'];
 const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]';
-// Ô nội dung lời nhắn: bắt buộc, tối thiểu 20 từ
 const SO_TU_TOI_THIEU = 20;
 const demTu = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const vienO = (loi) => (loi ? 'border-red-400' : 'border-slate-300');
 
-// Ô TÌM MẪU: gõ tên / lĩnh vực → danh sách gợi ý (ảnh nhỏ, tên, giá); bấm chọn thì hiện thẻ mẫu đã chọn + nút bỏ.
-// Chưa gõ gì mà đã đăng nhập: gợi ý các mẫu đã mua trước (hay hỏi về mẫu đã mua)
 function OTimMau({ chon, onChon, mauDaMua }) {
     const [tu, setTu] = useState('');
     const [mo, setMo] = useState(false);
@@ -171,9 +154,7 @@ function KhungLoiNhan() {
     const [ghiChu, setGhiChu] = useState('');
     const [loi, setLoi] = useState({});
     const [daGui, setDaGui] = useState(null);
-    // Ô bẫy chống máy tự gửi (ẩn với người thật): có chữ là bot → bỏ qua
     const [bay, setBay] = useState('');
-    // Mẫu khách đã mua (gợi ý sẵn trong ô tìm mẫu)
     const { donCuaToi } = useDonHang();
     const mauDaMua = [...new Set(donCuaToi.flatMap((d) => d.items.map((it) => it.id)))].map(timMau).filter(Boolean);
     const doi = (setter, truong) => (e) => {
@@ -189,16 +170,13 @@ function KhungLoiNhan() {
         if (!hoTen.trim()) l.hoTen = 'Vui lòng nhập họ tên';
         if (!/^0\d{9}$/.test(so)) l.sdt = 'Số điện thoại gồm 10 số, bắt đầu bằng 0';
         if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) l.email = 'Email chưa đúng định dạng';
-        // Nội dung bắt buộc, tối thiểu SO_TU_TOI_THIEU từ để đội ngũ hiểu rõ nhu cầu (chặn gửi trống / gửi bừa)
         const soTu = demTu(ghiChu);
         if (soTu < SO_TU_TOI_THIEU) l.ghiChu = soTu ? `Nội dung cần ít nhất ${SO_TU_TOI_THIEU} từ (hiện có ${soTu} từ)` : 'Vui lòng nhập nội dung cần hỗ trợ';
         setLoi(l);
         if (Object.keys(l).length) return;
         if (bay) return;
-        // Chống spam: chờ 2 phút giữa 2 lần gửi, tối đa 3 yêu cầu / ngày / số điện thoại, không gửi trùng nội dung
         const spam = kiemTraSpam({ sdt: so, dichVu, mau: mauChon, ghiChu });
         if (spam) return setLoi({ chung: spam });
-        // Lưu vào danh sách YÊU CẦU LIÊN HỆ riêng (utils/lienHe.js), admin xem ở Tổng quan quản trị – không vào Tin nhắn hỗ trợ
         const ma = themLienHe({
             hoTen: hoTen.trim(),
             sdt: so,
@@ -216,7 +194,6 @@ function KhungLoiNhan() {
 
     return (
         <div className="relative grid overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            {/* Bên trái: nền trời xanh + đồi cỏ, lời mời để lại lời nhắn */}
             <div className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff] px-6 pb-28 pt-10 text-white sm:px-10 lg:pb-10">
                 <May className="right-[6%] top-6 w-28 opacity-90" />
                 <May className="-left-6 top-[46%] w-24 opacity-70" />
@@ -236,7 +213,6 @@ function KhungLoiNhan() {
                     <h2 className="mt-4 font-sticker text-4xl font-extrabold leading-tight text-white [-webkit-text-stroke:1.5px_#15803d] [paint-order:stroke_fill] drop-shadow-[0_3px_0_#15803d] sm:text-5xl">
                         Để lại lời nhắn
                     </h2>
-                    {/* Lời mời gọn, tông xanh lá: 1 câu ngắn + giờ làm việc ở dòng nhỏ có icon đồng hồ */}
                     <div className="mt-4 w-fit max-w-xs rounded-2xl bg-[#f0fdf4] px-4 py-3 shadow-[0_4px_0_#16a34a] ring-2 ring-[#86efac]">
                         <p className="text-sm font-semibold leading-snug text-[#14532d]">Ghi lại vấn đề, đội ngũ gọi hoặc email lại cho bạn trong ngày.</p>
                         <p className="mt-1.5 flex items-center gap-1.5 text-xs font-bold text-[#16a34a]">
@@ -247,9 +223,7 @@ function KhungLoiNhan() {
                 </div>
             </div>
 
-            {/* Bên phải: form */}
             <div className="p-6 sm:p-10">
-                {/* Form xếp dọc như mẫu: họ tên → SĐT / Zalo* + email → dịch vụ → tìm mẫu → ghi chú → nút; gửi xong hiện khung cảm ơn viền xanh ngay dưới */}
                 <form onSubmit={gui} noValidate className="space-y-4">
                     <input type="text" name="website" value={bay} onChange={(e) => setBay(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                     <label className="block text-sm font-bold text-slate-800">
@@ -284,7 +258,6 @@ function KhungLoiNhan() {
                     <label className="block text-sm font-bold text-slate-800">
                         Nội dung *
                         <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={4} aria-invalid={!!loi.ghiChu} placeholder={`Bạn cần hỗ trợ gì? (ít nhất ${SO_TU_TOI_THIEU} từ)`} className={`${O_NHAP} ${vienO(loi.ghiChu)} resize-y`} />
-                        {/* Số từ chỉ hiện khi đang gõ mà chưa đủ, đủ rồi thì ẩn cho gọn */}
                         {loi.ghiChu ? (
                             <span className="mt-1 block text-xs font-medium text-red-500">{loi.ghiChu}</span>
                         ) : (
@@ -310,11 +283,6 @@ function KhungLoiNhan() {
     );
 }
 
-// KHUNG SOẠN EMAIL (bấm ô "Gửi email"): kiểu cửa sổ soạn thư – Người gửi (email tài khoản đang đăng nhập, chưa đăng nhập thì tự nhập),
-// Người nhận (email Website Design, cố định), Tiêu đề, Nội dung. Bấm "Gửi":
-//  - lưu vào danh sách Yêu cầu liên hệ (admin xem ở Tổng quan quản trị)
-//  - mở Gmail soạn sẵn thư (đúng người nhận / tiêu đề / nội dung) để thư thật sự đi từ hộp thư của khách
-// Web chưa có máy chủ gửi thư nên không tự gửi được; thư đi từ Gmail của chính khách
 const EMAIL_NHAN = 'quocdinhvta@gmail.com';
 function KhungEmail({ onDong }) {
     const { user } = useTaiKhoan();
@@ -330,7 +298,6 @@ function KhungEmail({ onDong }) {
         if (noiDung.trim().length < 5) return setLoi('Nội dung quá ngắn');
         themLienHe({ hoTen: user?.hoTen ?? nguoiGui.trim(), sdt: user?.sdt ?? '', email: nguoiGui.trim(), dichVu: 'Email', mau: null, ghiChu: `${tieuDe.trim()} – ${noiDung.trim()}`, emailTaiKhoan: user?.email ?? null });
         const thanThu = `${noiDung.trim()}\n\n—\nGửi từ trang Liên hệ Website Design\nNgười gửi: ${user?.hoTen ? `${user.hoTen} ` : ''}<${nguoiGui.trim()}>`;
-        // authuser: trình duyệt đăng nhập nhiều Gmail thì mở đúng hộp thư ở ô "Từ", không lấy tài khoản mặc định (email khác Gmail thì bỏ qua)
         const hopThu = /@gmail\.com$/i.test(nguoiGui.trim()) ? `authuser=${encodeURIComponent(nguoiGui.trim())}&` : '';
         window.open(`https://mail.google.com/mail/?${hopThu}view=cm&fs=1&to=${EMAIL_NHAN}&su=${encodeURIComponent(tieuDe.trim())}&body=${encodeURIComponent(thanThu)}`, '_blank', 'noopener');
         setDaGui(true);
@@ -339,7 +306,6 @@ function KhungEmail({ onDong }) {
     return (
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-slate-950/40 p-4 backdrop-blur-sm sm:items-center" onClick={onDong}>
             <form onSubmit={gui} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Soạn email" className="tb-truot w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200">
-                {/* Thanh tiêu đề kiểu cửa sổ soạn thư */}
                 <div className="flex items-center gap-3 bg-[#0f1b45] px-4 py-3 text-white">
                     {kenhNhanh[2]?.logo && <img src={kenhNhanh[2].logo} alt="" className="h-6 w-6 rounded bg-white p-0.5" />}
                     <p className="flex-1 font-bold">Thư mới</p>
@@ -394,8 +360,6 @@ function LienHe() {
     const [moEmail, setMoEmail] = useState(false);
     return (
         <div className="bg-white">
-            {/* Đầu trang tông trời xanh + đồi cỏ xanh lá (cùng dải tư vấn / Góc mẹo làm web): mây trắng, hoa, chồi lá,
-                nhãn trắng chữ xanh lá + tiêu đề chữ trắng viền xanh lá */}
             <section className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff] px-5 pb-28 pt-12 text-center sm:pb-32 sm:pt-14">
                 <May className="left-[4%] top-6 w-32 opacity-90 sm:w-44" />
                 <May className="right-[5%] top-10 w-36 opacity-90 sm:w-48" />
@@ -425,9 +389,7 @@ function LienHe() {
                 </div>
             </section>
 
-            {/* Nền xanh lá rất nhạt (nối từ đồi cỏ) */}
             <div className="bg-[#f0fdf4]">
-                {/* Các cách liên hệ: xếp 1 hàng ngang (máy tính), không khung bao; mỗi ô bấm là mở ngay cách đó */}
                 <ul className="mx-auto grid max-w-trang grid-cols-1 gap-3 px-trang pb-10 pt-10 sm:grid-cols-2 lg:grid-cols-5">
                     {PHUONG_THUC.map((p) => {
                         const ben = (
@@ -461,14 +423,11 @@ function LienHe() {
 
                 {moEmail && <KhungEmail onDong={() => setMoEmail(false)} />}
 
-                {/* KHUNG GỬI LỜI NHẮN: rộng hết hàng như cụm 2 thẻ trên. Không cần đăng nhập; lời nhắn lưu thành phiếu hỗ trợ (loai "Liên hệ")
-                    → hiện ở Quản trị → Tin nhắn hỗ trợ để đội ngũ gọi / email lại */}
                 <div className="mx-auto max-w-trang px-trang pb-16">
                     <KhungLoiNhan />
                 </div>
 
-                {/* Bản đồ văn phòng */}
-                <div className="mx-auto max-w-trang px-trang pb-16">
+                <div id="van-phong" className="mx-auto max-w-trang scroll-mt-menu-ho px-trang pb-16">
                     <div className="overflow-hidden rounded-3xl ring-1 ring-slate-200">
                         <iframe
                             title="Bản đồ văn phòng Website Design"

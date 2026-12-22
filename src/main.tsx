@@ -8,8 +8,6 @@ import { DonHangProvider } from './context/DonHangContext'
 import { YeuThichProvider } from './context/YeuThichContext'
 import { GioHangProvider } from './context/GioHangContext'
 
-// Các Provider bọc ngoài App để mọi trang dùng chung dữ liệu (tài khoản, đơn hàng, yêu thích, giỏ hàng).
-// TaiKhoan phải nằm ngoài cùng vì DonHang và YeuThich cần biết ai đang đăng nhập
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>

@@ -2,9 +2,6 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import anhTuVan from '../../assets/gioi-thieu/tu-van-vien-laptop.webp';
 
-// HỎI ĐÁP NHANH: khung trái xanh đậm (tiêu đề + ảnh tư vấn viên), khung phải trắng gồm các câu hỏi mở / đóng (mở 1 câu 1 lúc).
-// id="hoi-dap" để footer link tới; link có #id của câu (vd /gioi-thieu#hd-nhan-gi) thì mở sẵn câu đó.
-// Nội dung khớp với câu hỏi thường gặp ở trang Hỗ trợ (data/hoTro.js)
 const CAU_HOI = [
     { id: 'hd-nhan-gi', hoi: 'Mua mẫu xong tôi nhận được gì?', dap: 'Bạn nhận 1 file .zip chứa toàn bộ mã nguồn website (React). Khi đơn đã thanh toán, vào Tài khoản → Lịch sử mua hàng và bấm "Tải xuống"; có thể tải lại bất cứ lúc nào.' },
     { id: 'hd-xem-truoc', hoi: 'Tôi có được xem trước mẫu không?', dap: 'Có. Mỗi mẫu đều có nút "Xem demo" để chạy thử website thật, kèm ảnh từng trang và thông tin chi tiết. Bạn xem kỹ rồi mới quyết định mua.' },
@@ -16,7 +13,6 @@ const CAU_HOI = [
 function HoiDapNhanh() {
     const { hash } = useLocation();
     const [mo, setMo] = useState(CAU_HOI[0].id);
-    // Bấm link có #id câu hỏi (vd từ footer) thì mở câu đó
     const [hashCu, setHashCu] = useState('');
     if (hash !== hashCu) {
         setHashCu(hash);
@@ -27,7 +23,6 @@ function HoiDapNhanh() {
     return (
         <section id="hoi-dap" className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#0b5ae0] to-[#0a4fc9] pb-16 pt-4 sm:pb-24">
             <div className="relative mx-auto grid max-w-trang items-start gap-6 px-trang lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-                {/* Khung trái */}
                 <div data-hien="trai" className="flex flex-col self-start rounded-[1.75rem] lg:sticky lg:top-28 bg-linear-to-br from-[#0d47c9] to-[#0a2f8f] p-6 shadow-[0_24px_60px_rgba(2,12,50,0.4)] ring-1 ring-white/10 sm:p-8">
                     <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffd45b]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -40,7 +35,6 @@ function HoiDapNhanh() {
                     <p className="mt-3 text-sm leading-relaxed text-blue-100 sm:text-base">
                         Những điều khách hay hỏi trước khi mua: nhận gì, xem trước ra sao, thanh toán thế nào và ai hỗ trợ chỉnh sửa.
                     </p>
-                    {/* Ảnh tư vấn viên (nền trong suốt) đứng thẳng trên nền xanh của khung, quầng sáng xanh nhạt phía sau + bong bóng chat */}
                     <div className="relative -mb-6 mt-4 flex min-h-72 flex-1 items-end justify-center sm:-mb-8">
                         <span aria-hidden="true" className="absolute bottom-6 left-1/2 h-3/4 w-3/4 -translate-x-1/2 rounded-full bg-[#38b6ff]/35 blur-3xl" />
                         <span aria-hidden="true" className="absolute right-[12%] top-[12%] flex h-12 w-16 items-center justify-center gap-1 rounded-2xl rounded-bl-sm bg-[#1863ff] shadow-lg">
@@ -52,7 +46,6 @@ function HoiDapNhanh() {
                     </div>
                 </div>
 
-                {/* Khung phải: câu hỏi mở / đóng */}
                 <div data-hien="phai" className="flex flex-col justify-center rounded-[1.75rem] bg-white p-5 shadow-[0_24px_60px_rgba(2,12,50,0.3)] sm:p-9">
                     <ul className="divide-y divide-slate-200">
                         {CAU_HOI.map((c, i) => {

@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 import logo from '../../assets/logo-website-design.webp';
 
-const THOI_GIAN = 1500; // ms logo chạy trước khi trang hiện ra
-const MO_DAN = 450; // ms mờ dần (khớp .kd-an trong index.css)
+const THOI_GIAN = 1500;
+const MO_DAN = 450;
 
-// Âm thanh khởi động tự tạo bằng Web Audio (không cần tệp nhạc): tiếng "vút" nhẹ lúc logo phóng ra
-// rồi chuông 2 nốt trong trẻo. Trình duyệt chặn âm thanh khi chưa có thao tác bấm (vd gõ thẳng địa chỉ) thì im lặng
-let lanPhatCuoi = 0; // chống phát 2 lần liền (React chạy effect 2 lần ở chế độ phát triển)
+let lanPhatCuoi = 0;
 function phatAmThanh() {
     if (Date.now() - lanPhatCuoi < 1500) return;
     lanPhatCuoi = Date.now();
@@ -20,7 +18,6 @@ function phatAmThanh() {
         tong.gain.value = 0.22;
         tong.connect(ac.destination);
 
-        // 1. "Vút": tiếng ồn trắng qua bộ lọc quét từ trầm lên cao
         const doDai = 0.7;
         const bo = ac.createBuffer(1, Math.floor(ac.sampleRate * doDai), ac.sampleRate);
         const du = bo.getChannelData(0);
@@ -40,7 +37,6 @@ function phatAmThanh() {
         on.start(t);
         on.stop(t + doDai);
 
-        // 2. Chuông: 2 nốt (Mi – Si) vang tắt dần, thêm bồi âm quãng 8 cho sáng
         [
             [659.25, 0.45],
             [987.77, 0.62],
@@ -61,16 +57,12 @@ function phatAmThanh() {
         });
         setTimeout(() => ac.close(), 2500);
     } catch {
-        // không phát được thì bỏ qua
     }
 }
 
-// Màn hình khởi động khi vừa vào khu quản trị: logo phóng ra có quầng sáng xanh, thanh tải chạy,
-// xong thì mờ dần để lộ trang (trang vẫn tải sẵn phía sau). Bấm vào màn hình để bỏ qua.
-// Người dùng tắt hiệu ứng chuyển động trong máy thì chạy rất nhanh. Có âm thanh khởi động ngắn (phatAmThanh)
 function ManHinhKhoiDong() {
     const nhanh = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const [giaiDoan, setGiaiDoan] = useState('chay'); // chay → an → xong
+    const [giaiDoan, setGiaiDoan] = useState('chay');
 
     useEffect(() => {
         phatAmThanh();
@@ -93,7 +85,6 @@ function ManHinhKhoiDong() {
             onClick={() => setGiaiDoan('an')}
             className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0e14] ${giaiDoan === 'an' ? 'kd-an' : ''}`}
         >
-            {/* Lưới chấm mờ phía sau cho có chiều sâu */}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(96_165_250/0.18)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(circle_at_center,black,transparent_65%)]" aria-hidden="true" />
             <div className="relative flex items-center justify-center">
                 <span className="kd-quang absolute h-56 w-56 rounded-full bg-blue-500/35 blur-3xl" aria-hidden="true" />

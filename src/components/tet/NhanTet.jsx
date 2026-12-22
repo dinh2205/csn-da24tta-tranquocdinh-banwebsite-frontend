@@ -1,6 +1,5 @@
 import dauDe from '../../assets/tet/dau-de.svg';
 
-// NHÃN TẾT góc phải ảnh thẻ mẫu: đầu dê nhô ra khỏi dải đỏ, bên cạnh là chữ "TẾT Đinh Mùi". Thẻ hẹp thì nhỏ lại cho khỏi đè nhãn % giảm
 function NhanTet() {
     return (
         <span className="pointer-events-none absolute right-2 top-2 flex items-center text-[16px] drop-shadow-md @max-[18rem]:text-[13px]" role="img" aria-label="Tết Đinh Mùi">

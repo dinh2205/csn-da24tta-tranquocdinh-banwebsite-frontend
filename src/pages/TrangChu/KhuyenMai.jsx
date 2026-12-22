@@ -1,22 +1,20 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import bannerKhuyenMai from '../../assets/banner-khuyen-mai.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
 import TheMau from '../../components/sanpham/TheMau';
+import BannerSieuSale from './BannerSieuSale';
 import { chaoGiangSinh } from '../../utils/amThanhGiangSinh';
 import { LE_CUA_UU_DAI, UU_DAI_CUA_SU_KIEN } from '../../utils/cheDoNoel';
 import { useDonHang } from '../../context/DonHangContext';
 import { chuTren, docSuaGoc, moc, nenKhoi, useSuKienKM } from '../../data/suKienKM';
 import { laBlackFriday, laDacBiet, soSanhBanChay, thoiGianBlackFriday, thoiGianSieuSale } from '../../utils/nhanMau';
 
-// Các sự kiện có sẵn của khối: mỗi sự kiện có banner, thời gian, cách chọn mẫu và bộ màu riêng.
-// Tính lại mỗi lần vẽ vì admin sửa được tên, banner, thời gian, tạm ẩn ở /admin/khuyen-mai (suaGoc: sieu-sale, black-friday)
 const laySuKienCoSan = () => [
     {
         id: 'khuyen-mai',
         suaGoc: 'sieu-sale',
         ten: 'Khuyến mãi',
-        anh: bannerKhuyenMai,
+        veBanner: true,
         altAnh: 'Siêu giảm giá mẫu website, ưu đãi đến 50%',
         rong: 2400,
         cao: 573,
@@ -51,16 +49,13 @@ const laySuKienCoSan = () => [
         },
     },
 ]
-    // Áp phần admin đã sửa: tên tab, banner (ảnh mới tỉ lệ 2400×573), bỏ sự kiện đang tạm ẩn
     .map((s) => {
         const sua = docSuaGoc(s.suaGoc);
         if (!sua) return s;
-        return { ...s, ten: sua.ten || s.ten, tat: !!sua.tat, ...(sua.anh && { anh: sua.anh, rong: 2400, cao: 573, altAnh: `Banner sự kiện ${sua.ten || s.ten}` }) };
+        return { ...s, ten: sua.ten || s.ten, tat: !!sua.tat, ...(sua.anh && { anh: sua.anh, veBanner: false, rong: 2400, cao: 573, altAnh: `Banner sự kiện ${sua.ten || s.ten}` }) };
     })
     .filter((s) => !s.tat);
 
-// Sự kiện admin tự tạo (data/suKienKM.js) đổi sang cùng dạng DS_SU_KIEN.
-// Màu do admin chọn (mã hex) nên đi bằng style: nen (nền khối), chon (tab đang chọn, ô đếm ngược, nút)
 const tuSuKienTuTao = (k) => {
     const { batDau, ketThuc } = moc(k);
     const chon = { background: k.mauNhan, color: chuTren(k.mauNhan) };
@@ -74,7 +69,6 @@ const tuSuKienTuTao = (k) => {
         batDau,
         het: ketThuc,
         locMau: (m) => (k.dsMau ?? []).includes(m.id),
-        // "Xem tất cả" → trang Mẫu website lọc sẵn sự kiện này (Giáng Sinh / Tết bật luôn chế độ lễ đó)
         link: `/mau-website?uudai=${UU_DAI_CUA_SU_KIEN[k.id] ?? k.id}`,
         tuTao: true,
         mau: { khung: '', tabChon: '', oSo: '', nut: '' },
@@ -82,8 +76,6 @@ const tuSuKienTuTao = (k) => {
     };
 };
 
-// Đồng hồ đếm ngược: tách riêng để mỗi giây chỉ vẽ lại phần này, không vẽ lại cả khối thẻ mẫu.
-// Sự kiện chưa tới ngày thì đếm tới lúc bắt đầu, đang diễn ra thì đếm tới lúc kết thúc
 function DemNguocSale({ suKien }) {
     const [bayGio, setBayGio] = useState(() => Date.now());
     useEffect(() => {
@@ -127,9 +119,6 @@ function DemNguocSale({ suKien }) {
     );
 }
 
-// KHUYẾN MÃI (ngay dưới banner đầu trang): tab sự kiện (2 sự kiện có sẵn + sự kiện admin tự tạo ở /admin/khuyen-mai), mỗi tab có đếm ngược + banner + tối đa 4 mẫu bán chạy nhất.
-// Sự kiện nào hết hạn thì mất tab đó; hết cả 2 thì ẩn cả khối
-// chon, onChon: tab đang mở (giữ ở TrangChu.jsx để banner ưu đãi bên phải đổi được); sự kiện đang chọn hết hạn thì tự về sự kiện còn lại
 function KhuyenMai({ chon, onChon }) {
     const { mauCoLuotBan } = useDonHang();
     const [luc] = useState(() => Date.now());
@@ -144,9 +133,7 @@ function KhuyenMai({ chon, onChon }) {
 
     return (
         <section id="khuyen-mai" className="scroll-mt-menu">
-            {/* Nền tràn sát hai mép màn hình, màu đổi theo sự kiện; nội dung bên trong thẳng hàng với cụm banner phía trên (max-w-trang + px-trang) */}
             <div className={`overflow-hidden pb-10 transition-colors duration-300 ${suKien.mau.khung}`} style={suKien.kieu?.khung}>
-                {/* Dải tiêu đề: bóng ở đáy để tách khỏi banner. Tab sự kiện bên trái, đếm ngược bên phải (điện thoại thì xếp chồng) */}
                 <div className="relative z-10">
                     <div className="mx-auto max-w-trang px-trang">
                     <div className="flex flex-col items-center gap-3 px-4 py-6 sm:px-6 lg:flex-row lg:justify-between">
@@ -174,7 +161,6 @@ function KhuyenMai({ chon, onChon }) {
                     </div>
                 </div>
 
-                {/* Khung banner cao bằng nhau ở mọi tab để chuyển tab không bị nhảy */}
                 <div className="mx-auto max-w-trang px-trang">
                     {suKien.tuTao ? (
                         <div className="aspect-[2400/573] overflow-hidden">
@@ -182,11 +168,14 @@ function KhuyenMai({ chon, onChon }) {
                         </div>
                     ) : (
                         <Link to={suKien.link} className="block aspect-[2400/573] overflow-hidden">
-                            <img src={suKien.anh} alt={suKien.altAnh} width={suKien.rong} height={suKien.cao} loading="lazy" className="block h-full w-full object-cover" />
+                            {suKien.veBanner ? (
+                                <BannerSieuSale className="block h-full w-full" />
+                            ) : (
+                                <img src={suKien.anh} alt={suKien.altAnh} width={suKien.rong} height={suKien.cao} loading="lazy" className="block h-full w-full object-cover" />
+                            )}
                         </Link>
                     )}
 
-                    {/* 4 thẻ kiểu nhỏ gọn: máy tính 1 hàng, màn nhỏ hơn 2 hàng */}
                     <div className="mx-auto mt-8 grid max-w-7xl grid-cols-2 gap-3 px-4 sm:gap-5 sm:px-8 lg:grid-cols-4">
                         {mauHien.map((m) => (
                             <TheMau key={m.id} mau={m} nho blackFriday={suKien.blackFriday} />
@@ -194,7 +183,6 @@ function KhuyenMai({ chon, onChon }) {
                     </div>
                 </div>
 
-                {/* Mọi sự kiện: "Xem tất cả" sang trang Mẫu website, lọc sẵn đúng sự kiện (khung này chỉ hiện 4 mẫu) */}
                 {tatCaMau.length > 4 && (
                     <div className="mt-8 text-center">
                         <Link

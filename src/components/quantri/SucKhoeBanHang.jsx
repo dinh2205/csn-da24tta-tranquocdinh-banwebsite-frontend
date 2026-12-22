@@ -6,22 +6,15 @@ import { NGAY_MO_BAN } from '../../data/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
 
-// SỨC KHỎE BÁN HÀNG (Tổng quan quản trị): 4 chỉ số giúp biết chỗ nào cần chú ý
-//   - Giá trị trung bình mỗi đơn (không tính đơn quà tặng 0 đ)
-//   - Doanh thu 30 ngày (so với 30 ngày trước đó) và số đơn hôm nay / 7 ngày qua (có đơn mấy ngày trong tuần → bán đều hay không)
-//   - Mẫu không bán được trong 30 ngày → nên làm mới ảnh / giá hoặc ẩn bớt
-// + bảng TỶ LỆ CHUYỂN ĐỔI xem → mua của từng mẫu (mẫu nhiều lượt xem mà ít người mua thì nên xem lại giá hoặc ảnh demo)
 const NGAY = 86400000;
-const NGUONG_THAP = 1; // % chuyển đổi dưới mức này thì cảnh báo
+const NGUONG_THAP = 1;
 
-// Ngày cách hôm nay n ngày, dạng '2026-12-08' (theo giờ máy, cùng dạng với ngày của đơn)
 const ngayTruoc = (n) => {
     const d = new Date();
     d.setDate(d.getDate() - n);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-// Ảnh thu nhỏ mẫu (16:10, cắt phần đầu trang) để nhận ra mẫu ngay trong bảng
 function AnhMau({ mau }) {
     return mau.anh?.[0] ? (
         <img src={mau.anh[0]} alt="" loading="lazy" className="h-10 w-16 flex-none rounded-md object-cover object-top ring-1 ring-slate-200" />
@@ -30,8 +23,6 @@ function AnhMau({ mau }) {
     );
 }
 
-// Ô chỉ số: tên + ⓘ (rê chuột / bấm giữ để xem giải thích), số to, 1 dòng phụ ngắn; children: phần hình ảnh hóa (thanh tỷ lệ...)
-// to: đi tới trang; onClick: mở hộp chi tiết ngay tại chỗ
 function OChiSo({ icon, ten, giaiThich, so, phu, mau, to, onClick, children }) {
     const Vo = onClick ? 'button' : Link;
     return (
@@ -45,7 +36,6 @@ function OChiSo({ icon, ten, giaiThich, so, phu, mau, to, onClick, children }) {
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true"><path d="M11 10h2v8h-2zM11 6h2v2h-2z" /></svg>
                 </span>
             </span>
-            {/* Số cùng kiểu với hàng KPI trên cùng (chữ chuyển sắc trắng → xanh nhạt, class so-bac tự đổi màu ở giao diện sáng) */}
             <span className="so-bac mt-2 w-fit whitespace-nowrap bg-clip-text pr-1 text-2xl font-extrabold text-transparent" style={{ backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #7cc4ff 100%)' }}>{so}</span>
             {children}
             <span className="mt-1 truncate text-xs text-slate-500">{phu}</span>
@@ -54,35 +44,29 @@ function OChiSo({ icon, ten, giaiThich, so, phu, mau, to, onClick, children }) {
 }
 
 function SucKhoeBanHang({ donDaTra, thongKeMau }) {
-    // Giá trị TB / đơn: đơn đã thanh toán, bỏ đơn quà tặng
     const donBan = donDaTra.filter((d) => !d.quaTang);
     const tongTien = donBan.reduce((t, d) => t + d.tong, 0);
     const tbDon = donBan.length ? Math.round(tongTien / donBan.length) : 0;
-    // Đơn từ n ngày trước đến m ngày trước (tính cả 2 đầu, 0 = hôm nay)
     const donTrong = (tu, den) => donBan.filter((d) => d.ngay.slice(0, 10) >= ngayTruoc(tu) && d.ngay.slice(0, 10) <= ngayTruoc(den));
     const thu30 = donTrong(29, 0).reduce((t, d) => t + d.tong, 0);
     const thu30Truoc = donTrong(59, 30).reduce((t, d) => t + d.tong, 0);
     const tang30 = thu30 >= thu30Truoc;
     const don7 = donTrong(6, 0);
     const soNgayCoDon = new Set(don7.map((d) => d.ngay.slice(0, 10))).size;
-    // Kỳ trước có phần nằm trước ngày mở bán → chưa đủ 30 ngày, ghi rõ ở ⓘ để khỏi hiểu nhầm %
     const thieuKyTruoc = ngayTruoc(59) < NGAY_MO_BAN;
     const [moDsKhongBan, setMoDsKhongBan] = useState(false);
-    // Lần bán gần nhất của từng mẫu (đơn trên web)
     const banGanNhat = {};
     donBan.forEach((d) => {
         const t = new Date(d.lucDat ?? d.ngay).getTime();
         d.items.forEach((it) => (banGanNhat[it.id] = Math.max(banGanNhat[it.id] ?? 0, t)));
     });
 
-    // Mẫu không có đơn trong 30 ngày qua, mẫu tổng lượt bán ít nhất xếp trước
     const moc = Date.now() - 30 * NGAY;
     const daBan30 = new Set(donBan.filter((d) => new Date(d.lucDat ?? d.ngay).getTime() >= moc).flatMap((d) => d.items.map((it) => it.id)));
     const khongBan = thongKeMau
         .filter((m) => !daBan30.has(m.mau.id))
         .sort((a, b) => a.luot - b.luot);
 
-    // Tỷ lệ chuyển đổi: lượt bán / lượt xem (cùng cách tính lượt bán với thẻ Mẫu hot và Bảng xếp hạng)
     const xemThat = docLuotXem();
     const chuyenDoi = thongKeMau
         .map((m) => {
@@ -90,8 +74,7 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
             return { mau: m.mau, luot: m.luot, xem, tyLe: xem ? (m.luot / xem) * 100 : 0 };
         })
         .filter((m) => m.xem > 0);
-    const [xep, setXep] = useState('thap'); // thap: tỷ lệ thấp nhất trước (cần chỉnh) | xem: nhiều lượt xem nhất
-    // Mẫu có lượt xem mà chưa bán (0%): gom thành 1 dòng tóm tắt, không chiếm từng dòng bảng
+    const [xep, setXep] = useState('thap');
     const chuaBan = chuyenDoi.filter((m) => m.luot === 0).sort((a, b) => b.xem - a.xem);
     const dsCD = [...chuyenDoi]
         .filter((m) => m.luot > 0)
@@ -102,7 +85,6 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
 
     return (
         <div className="relative z-[1] space-y-5">
-            {/* 4 chỉ số: chú thích ngắn, giải thích đầy đủ ở ⓘ */}
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <OChiSo
                     to="/admin/don-hang"
@@ -148,14 +130,12 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
                     so={`${khongBan.length} / ${thongKeMau.length} mẫu`}
                     phu="Bấm để xem danh sách"
                 >
-                    {/* Thanh tỷ lệ: phần tím = mẫu chưa có đơn, phần xanh = mẫu có đơn trong 30 ngày */}
                     <span className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-emerald-500/70" aria-hidden="true">
                         <span className="h-full bg-[#a855f7]" style={{ width: `${(khongBan.length / Math.max(1, thongKeMau.length)) * 100}%` }} />
                     </span>
                 </OChiSo>
             </div>
 
-            {/* HỘP DANH SÁCH MẪU 30 NGÀY CHƯA CÓ ĐƠN: bán ít nhất trước, lần bán gần nhất, mở trang mẫu */}
             {moDsKhongBan && (
                 <div className="fixed inset-0 z-80 flex items-center justify-center bg-slate-900/60 p-4" onMouseDown={(e) => e.target === e.currentTarget && setMoDsKhongBan(false)} role="dialog" aria-modal="true" aria-label="Mẫu 30 ngày chưa có đơn">
                     <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl">
@@ -168,7 +148,6 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
                                 <Icon d="M6 6l12 12M18 6 6 18" className="h-5 w-5" />
                             </button>
                         </div>
-                        {/* 2 nhóm: chưa từng bán (đáng lo nhất) và từng bán nhưng 30 ngày nay không ai mua */}
                         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
                             {[
                                 { ten: 'Chưa từng bán', mo: 'Chưa có ai mua mẫu này', ds: khongBan.filter((m) => m.luot === 0), mau: 'bg-red-500' },
@@ -184,7 +163,6 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
                                         <ul className="space-y-1.5">
                                             {g.ds.map((m) => (
                                                 <li key={m.mau.id} className="flex items-center gap-1">
-                                                    {/* Bấm dòng: mở mẫu này ở trang Quản lý mẫu (tìm sẵn theo tên) để sửa ảnh / giá hoặc ẩn */}
                                                     <Link to={`/admin/mau-website?tim=${encodeURIComponent(m.mau.ten.split(' – ')[0])}`} title="Mở ở Quản lý mẫu để sửa / ẩn" className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2 transition hover:bg-slate-100">
                                                         <AnhMau mau={m.mau} />
                                                         <span className="min-w-0 flex-1">
@@ -213,7 +191,6 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
                 </div>
             )}
 
-            {/* Tỷ lệ chuyển đổi xem → mua */}
             <section className={`min-w-0 p-5 ${THE}`}>
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -245,7 +222,6 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
                             return (
                                 <tr key={m.mau.id}>
                                     <td className="max-w-0 py-2 pr-2">
-                                        {/* Ảnh thu nhỏ + tên đầy đủ + mã mẫu (tên ngắn bị trùng, vd có 3 mẫu VitaCare) */}
                                         <Link to={`/mau-website/${m.mau.id}`} target="_blank" className="flex items-center gap-3" title={m.mau.ten}>
                                             <AnhMau mau={m.mau} />
                                             <span className="min-w-0">

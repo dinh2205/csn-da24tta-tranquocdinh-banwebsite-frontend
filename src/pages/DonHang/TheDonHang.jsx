@@ -6,14 +6,12 @@ import { tinhTienDon } from '../../data/donHang';
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import DanhGiaSao from './DanhGiaSao';
 import { mauNhanTheoLoai } from '../MauWeb/bannerDanhMuc';
+import { MAU_NUT } from '../../data/mauNut';
 
-// Mỗi đơn hiện tối đa 3 mẫu / trang, nhiều hơn thì chuyển trang bằng nút nhỏ ở góc dưới phải thẻ
 const SO_MAU_HIEN = 3;
 
-// Gửi kèm khi mở chi tiết / demo từ đây: nút "Quay lại" bên đó sẽ về trang Đơn hàng
 const TU_DON_HANG = { quayVe: { to: '/tai-khoan/don-hang', ten: 'đơn hàng' } };
 
-// Icon trong thẻ đơn
 const ICON = {
     gio: 'M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2M9 19.5h.01M17 19.5h.01',
     lich: 'M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z',
@@ -24,25 +22,17 @@ const ICON = {
     xuong: 'M6 9l6 6 6-6',
 };
 
-// 3. THẺ 1 ĐƠN HÀNG: thanh đầu thẻ (mã, ngày, tổng tiền); bấm vào thanh thì mới mở / đóng danh sách mẫu trong đơn
-// (kể cả khi đang tìm / lọc: chỉ hiện thanh các đơn khớp, mở ra thì thấy các mẫu khớp)
-// itemsHien: mẫu còn lại sau khi lọc, tổng tiền vẫn tính cả đơn
 function TheDonHang({ don }) {
     const tien = tinhTienDon(don);
     const [mo, setMo] = useState(false);
-    // Menu "…" của từng mẫu (id mẫu đang mở menu, '' = đóng)
     const [menuMau, setMenuMau] = useState('');
     const hienMau = mo;
-    // Đang tìm / lọc làm ẩn bớt mẫu: có nút "Xem cả đơn" để hiện đủ mọi mẫu trong đơn (bỏ mẫu đã bị xóa)
     const [xemCaDon, setXemCaDon] = useState(false);
     const caDon = don.items.filter((it) => it.mau);
     const biAn = don.itemsHien.length < caDon.length;
     const dsMau = xemCaDon ? caDon : don.itemsHien;
 
-    // Phân trang mẫu trong đơn (lọc làm ít mẫu đi thì tự lùi về trang cuối còn mẫu)
     const [trangMau, setTrangMau] = useState(1);
-    // Đổi trang mẫu trong đơn: cuộn mượt về đầu thẻ đơn này để thấy ngay các mẫu của trang mới
-    // (cuộn sau khi trang mới đã vẽ xong, để trang nào, kể cả quay về trang 1, cũng lên đúng đầu thẻ)
     const theDon = useRef(null);
     const canCuon = useRef(false);
     const doiTrangMau = (so) => {
@@ -61,7 +51,6 @@ function TheDonHang({ don }) {
 
     return (
         <section ref={theDon} className="scroll-mt-24 overflow-hidden rounded-2xl bg-white shadow-md shadow-blue-900/10">
-            {/* 3.1 Thanh đầu thẻ: bấm để mở / đóng */}
             <button
                 type="button"
                 onClick={() => setMo(!hienMau)}
@@ -98,10 +87,8 @@ function TheDonHang({ don }) {
                 </div>
             </button>
 
-            {/* 3.2 Từng mẫu trong đơn (chỉ hiện khi mở) */}
             {hienMau && (
             <>
-            {/* Đang lọc: dòng báo + nút xem cả đơn / chỉ mẫu khớp */}
             {(biAn || xemCaDon) && (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-100 px-4 py-2 text-sm text-slate-600">
                     <span>
@@ -119,10 +106,8 @@ function TheDonHang({ don }) {
                     </button>
                 </div>
             )}
-            {/* Từng mẫu trong đơn, ngăn nhau bằng vạch xanh nhạt */}
             <div className="divide-y divide-cyan-100">
                 {mauTrangNay.map(({ id, gia, mau }) => (
-                    // Máy tính: nút nằm bên phải cùng hàng
                     <div key={id} className="relative flex flex-col gap-4 p-4 md:flex-row md:items-center">
                         <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-center">
                             <Link
@@ -144,7 +129,6 @@ function TheDonHang({ don }) {
                                 <span className={`mt-1.5 inline-block rounded-lg px-2.5 py-1 text-xs font-semibold ${mauNhanTheoLoai[mau.loai] ?? 'bg-blue-100 text-blue-700'}`}>
                                     {loaiList.find((l) => l.id === mau.loai)?.ten}
                                 </span>
-                                {/* Giá lúc mua | đánh giá sao */}
                                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                                     <p className="flex items-center gap-1.5 text-base font-extrabold text-red-600">
                                         <Icon d={ICON.nhan} />
@@ -156,19 +140,16 @@ function TheDonHang({ don }) {
                             </div>
                         </div>
 
-                        {/* 3.3 Nút xem demo + tải mã nguồn; video hướng dẫn nằm trong menu "…" góc phải trên */}
                         <div className="flex flex-col gap-2 md:w-56 md:flex-none md:justify-center">
-                            {/* Hàng 1: Mở website + nút "…" ngang hàng */}
                             <div className="flex gap-2">
                             <Link
                                 to={`/mau-website/${id}/demo`}
                                 state={TU_DON_HANG}
-                                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-blue-950 shadow-sm shadow-cyan-500/30 transition hover:bg-cyan-300"
+                                className={`flex flex-1 items-center justify-center gap-2 rounded-xl ${MAU_NUT.nutChinh} px-4 py-2.5 text-sm font-bold shadow-sm ${MAU_NUT.bongNutChinh} transition`}
                             >
                                 <Icon d={ICON.moRa} />
                                 Mở website
                             </Link>
-                            {/* Menu "…": bấm ra ngoài thì đóng */}
                             <div
                                 className="relative flex-none"
                                 onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenuMau('')}
@@ -201,7 +182,6 @@ function TheDonHang({ don }) {
                                 )}
                             </div>
                             </div>
-                            {/* download: tải file về thay vì mở tab */}
                             <a
                                 href={mau.nguonZip}
                                 download={`${id}.zip`}
@@ -214,7 +194,6 @@ function TheDonHang({ don }) {
                     </div>
                 ))}
             </div>
-            {/* Chuyển trang mẫu: góc dưới phải thẻ (chỉ hiện khi đơn quá 3 mẫu) */}
             {soTrang > 1 && (
                 <div className="flex items-center justify-end border-t border-cyan-100 bg-white px-4 py-2">
                     <div className="flex items-center gap-1">

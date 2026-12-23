@@ -120,7 +120,7 @@
   },
   {
     "id": "PLLoran",
-    "name": "Loran. – Portfolio scrapbook",
+    "name": "Loran. – Portfolio kiểu sổ cắt dán",
     "category": "Portfolio",
     "list_price": 300000,
     "published_at": "2026-06-29T19:26:00+07:00"
@@ -232,7 +232,7 @@
   },
   {
     "id": "GTAquaVista",
-    "name": "AquaVista – Resort & Villas",
+    "name": "AquaVista – Khu nghỉ dưỡng & biệt thự",
     "category": "Website giới thiệu",
     "list_price": 550000,
     "published_at": "2026-08-17T14:40:00+07:00"
@@ -260,7 +260,7 @@
   },
   {
     "id": "GTSeoAio",
-    "name": "SEO AIO – Agency SEO & AI",
+    "name": "SEO AIO – Dịch vụ SEO & AI",
     "category": "Website giới thiệu",
     "list_price": 650000,
     "published_at": "2026-08-30T09:09:00+07:00"
@@ -407,21 +407,21 @@
   },
   {
     "id": "PLQuocDinh",
-    "name": "Quoc Dinh – Creative Developer Portfolio",
+    "name": "Quoc Dinh – Portfolio lập trình viên sáng tạo",
     "category": "Portfolio",
     "list_price": 350000,
     "published_at": "2026-10-07T11:34:00+07:00"
   },
   {
     "id": "PLMinhChau",
-    "name": "Minh Châu – Editorial Media Portfolio",
+    "name": "Minh Châu – Portfolio biên tập truyền thông",
     "category": "Portfolio",
     "list_price": 400000,
     "published_at": "2026-10-01T13:51:00+07:00"
   },
   {
     "id": "PLMinhKhoa",
-    "name": "Minh Khoa – Pop Art Creative Portfolio",
+    "name": "Minh Khoa – Portfolio sáng tạo phong cách Pop Art",
     "category": "Portfolio",
     "list_price": 350000,
     "published_at": "2026-10-06T14:34:00+07:00"
@@ -456,14 +456,14 @@
   },
   {
     "id": "LDAnNhien",
-    "name": "An Nhiên – Landing page Beauty Spa",
+    "name": "An Nhiên – Landing page làm đẹp & spa",
     "category": "Landing page",
     "list_price": 300000,
     "published_at": "2026-10-19T14:08:00+07:00"
   },
   {
     "id": "GTLumiSpa",
-    "name": "LumiSpa – Website Beauty & Spa",
+    "name": "LumiSpa – Website làm đẹp & spa",
     "category": "Landing page",
     "list_price": 350000,
     "published_at": "2026-10-13T17:26:00+07:00"
@@ -519,7 +519,7 @@
   },
   {
     "id": "PLBaoNgoc",
-    "name": "Bảo Ngọc Portfolio – Designer & Illustrator",
+    "name": "Bảo Ngọc Portfolio – Nhà thiết kế & họa sĩ minh họa",
     "category": "Portfolio",
     "list_price": 400000,
     "published_at": "2026-10-25T15:56:00+07:00"

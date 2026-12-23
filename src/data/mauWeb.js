@@ -491,7 +491,7 @@ export const mauGoc = [
   },
   {
     id: 'PLLoran',
-    ten: 'Loran. – Portfolio scrapbook',
+    ten: 'Loran. – Portfolio kiểu sổ cắt dán',
     luotBanCoSan: 12,
     loai: 'portfolio',
     nganh: 'khac',
@@ -967,7 +967,7 @@ export const mauGoc = [
   },
   {
     id: 'GTAquaVista',
-    ten: 'AquaVista – Resort & Villas',
+    ten: 'AquaVista – Khu nghỉ dưỡng & biệt thự',
     luotBanCoSan: 3,
     loai: 'gioi-thieu',
     nganh: 'du-lich',
@@ -1089,7 +1089,7 @@ export const mauGoc = [
   },
   {
     id: 'GTSeoAio',
-    ten: 'SEO AIO – Agency SEO & AI',
+    ten: 'SEO AIO – Dịch vụ SEO & AI',
     luotBanCoSan: 3,
     loai: 'gioi-thieu',
     nganh: 'khac',
@@ -1722,7 +1722,7 @@ export const mauGoc = [
   },
   {
     id: 'PLQuocDinh',
-    ten: 'Quoc Dinh – Creative Developer Portfolio',
+    ten: 'Quoc Dinh – Portfolio lập trình viên sáng tạo',
     luotBanCoSan: 3,
     loai: 'portfolio',
     nganh: 'khac',
@@ -1750,7 +1750,7 @@ export const mauGoc = [
   },
   {
     id: 'PLMinhChau',
-    ten: 'Minh Châu – Editorial Media Portfolio',
+    ten: 'Minh Châu – Portfolio biên tập truyền thông',
     luotBanCoSan: 3,
     loai: 'portfolio',
     nganh: 'khac',
@@ -1779,7 +1779,7 @@ export const mauGoc = [
   },
   {
     id: 'PLMinhKhoa',
-    ten: 'Minh Khoa – Pop Art Creative Portfolio',
+    ten: 'Minh Khoa – Portfolio sáng tạo phong cách Pop Art',
     luotBanCoSan: 3,
     loai: 'portfolio',
     nganh: 'khac',
@@ -1930,7 +1930,7 @@ export const mauGoc = [
   },
   {
     id: 'LDAnNhien',
-    ten: 'An Nhiên – Landing page Beauty Spa',
+    ten: 'An Nhiên – Landing page làm đẹp & spa',
     luotBanCoSan: 2,
     loai: 'landing-page',
     nganh: 'lam-dep',
@@ -1959,7 +1959,7 @@ export const mauGoc = [
   },
   {
     id: 'GTLumiSpa',
-    ten: 'LumiSpa – Website Beauty & Spa',
+    ten: 'LumiSpa – Website làm đẹp & spa',
     luotBanCoSan: 2,
     loai: 'landing-page',
     nganh: 'lam-dep',
@@ -2195,7 +2195,7 @@ export const mauGoc = [
   },
   {
     id: 'PLBaoNgoc',
-    ten: 'Bảo Ngọc Portfolio – Designer & Illustrator',
+    ten: 'Bảo Ngọc Portfolio – Nhà thiết kế & họa sĩ minh họa',
     luotBanCoSan: 2,
     loai: 'portfolio',
     nganh: 'khac',

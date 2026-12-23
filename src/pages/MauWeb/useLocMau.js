@@ -21,9 +21,9 @@ const cachSapXep = {
 };
 
 const MAU_GHIM_DAU = [
-    'LDBacSi1', 'LDNoiThat', 'GTLauAnVien', 'GTHamsura', 'PLBaoNgoc', 'PLHiros', 'PLPortaFolio', 'GTDaiKim', 'GTVietRoof',
-    'LDFashion', 'PLQuocDinh', 'PLMinhChau', 'TTNhaTrang247', 'GTLumiSpa', 'LDTechZone', 'PLMinhKhoa', 'GTTrangAn', 'GTVietPipe',
-    'BHLocoFashion', 'LDSonMinhPhat', 'BHLunaFashion', 'GTTvuClub', 'GTNovaMode', 'GTVerdon', 'GTElysian', 'BHGlowSkin', 'BHMocVan',
+    'LDBacSi1', 'LDNoiThat', 'GTLauAnVien', 'GTVerdon', 'LDFashion', 'PLQuocDinh', 'PLPortaFolio', 'GTDaiKim', 'GTVietRoof',
+    'PLBaoNgoc', 'PLHiros', 'PLMinhChau', 'TTNhaTrang247', 'GTLumiSpa', 'LDTechZone', 'PLMinhKhoa', 'GTTrangAn', 'GTVietPipe',
+    'BHLocoFashion', 'LDSonMinhPhat', 'BHLunaFashion', 'GTTvuClub', 'GTNovaMode', 'GTHamsura', 'GTElysian', 'BHGlowSkin', 'BHMocVan',
     'DBclb', 'VanPhongPham', 'GTMekong', 'LDAnNhien',
 ];
 const thuTuGhim = (m, ds = MAU_GHIM_DAU) => {

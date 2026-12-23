@@ -140,14 +140,9 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                             <p className="mt-3 rounded-xl bg-amber-50 px-4 py-2.5 text-xs leading-relaxed text-amber-800 ring-1 ring-amber-200">
                                 Giữ đúng nội dung <b>{noiDung}</b> để đơn được xác nhận. Sau khi nhận được tiền, đơn chuyển sang "Đã thanh toán" và bạn tải được mã nguồn.
                             </p>
-                            <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
-                                <button type="button" onClick={() => onXong(false)} className={`rounded-xl py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.98] ${mauLe.nut}`}>
-                                    Tôi đã chuyển khoản
-                                </button>
-                                <button type="button" onClick={onHuy} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
-                                    Để sau
-                                </button>
-                            </div>
+                            <button type="button" onClick={() => onXong(false)} className="mt-4 w-full rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                                Để sau
+                            </button>
                         </div>
                     </div>
                 </div>

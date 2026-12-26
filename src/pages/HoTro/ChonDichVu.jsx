@@ -4,7 +4,7 @@ import { dichVuThem, ICON_HT } from '../../data/noidung/hoTro';
 import IconDichVu from './IconDichVu';
 import { daChotGia } from '../../utils/hotro/yeuCauDichVu';
 import { moChat } from '../../utils/hotro/phieuHoTro';
-import anhTuVan from '../../assets/gioi-thieu/tu-van-vien-laptop.webp';
+import anhTuVan from '../../assets/gioi-thieu/tu-van-vien-laptop.avif';
 
 const ICON_CHAT = 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12ZM8 10h8M8 14h5';
 const DAU_TICH = 'm5 13 4 4L19 7';

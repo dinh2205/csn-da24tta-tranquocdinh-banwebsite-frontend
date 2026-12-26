@@ -1,6 +1,6 @@
-import banner2011 from '../../assets/su-kien/banner-20-11.webp';
-import bannerGiangSinh from '../../assets/su-kien/banner-giang-sinh.webp';
-import bannerTet from '../../assets/su-kien/banner-tet.webp';
+import banner2011 from '../../assets/su-kien/banner-20-11.avif';
+import bannerGiangSinh from '../../assets/su-kien/banner-giang-sinh.avif';
+import bannerTet from '../../assets/su-kien/banner-tet.avif';
 import dauDe from '../../assets/tet/dau-de.svg';
 
 export const MAU_20_11 = ['KhoaHocIelt', 'BHElearn', 'LDHaneul', 'LDKohi', 'GTThanDong', 'GTTvuClub', 'TTBanTinClb', 'TTClbHocThuat'];

@@ -1,4 +1,4 @@
-import banner from '../../assets/ho-tro/banner.webp';
+import banner from '../../assets/ho-tro/banner.avif';
 import CauHoiThuongGap from './CauHoiThuongGap';
 import DichVuHoTro from './DichVuHoTro';
 import GocMeoVideo from '../TrangChu/GocMeoVideo';

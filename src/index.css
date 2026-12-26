@@ -278,7 +278,7 @@
 }
 
 .bang-chuyen {
-  animation: chu-chay 25s linear infinite;
+  animation: chu-chay 36s linear infinite;
 }
 .bang-chuyen:has(:focus-visible) {
   animation-play-state: paused;
@@ -458,10 +458,11 @@
 }
 
 @keyframes chat-song {
-  0% { box-shadow: 0 0 0 0 rgb(59 130 246 / 0.55), 0 8px 16px -4px rgb(29 78 216 / 0.45); }
-  70%, 100% { box-shadow: 0 0 0 18px rgb(59 130 246 / 0), 0 8px 16px -4px rgb(29 78 216 / 0.45); }
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
 }
-.chat-song { animation: chat-song 2.2s ease-out infinite; }
+.chat-song { box-shadow: 0 8px 16px -4px rgb(29 78 216 / 0.45); }
+.chat-song::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #3b82f6; pointer-events: none; animation: chat-song 2.2s ease-out infinite; }
 @keyframes chat-lac {
   0%, 82%, 100% { transform: rotate(0) scale(1); }
   85% { transform: rotate(-14deg) scale(1.12); }
@@ -471,7 +472,8 @@
 }
 .chat-lac { display: inline-flex; animation: chat-lac 4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .chat-song, .chat-lac { animation: none; }
+  .chat-song::before { display: none; }
+  .chat-lac { animation: none; }
 }
 
 @keyframes cham-soan {
@@ -972,9 +974,15 @@ aside.thanh-ben .day-menu button:focus-visible { box-shadow: 0 0 0 2px #ffffff !
 .gio-giang-sinh.gio-tet { background: #8f0a10 url('./assets/tet/nen-tet.svg') 0 0 / auto max(100%, 78vw) no-repeat !important; }
 .gio-tet.gio-tet .grid.lg\:grid-cols-3 > *::before, .gio-tet.gio-tet .tc-hien::before { display: none; }
 
-/* Thẻ Siêu sale: bầu trời có mây, cùng tông với banner Siêu giảm giá */
-.than-sieu-sale {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90'%3E%3Cg fill='%23fff'%3E%3Cg opacity='.13'%3E%3Ccircle cx='190' cy='60' r='30'/%3E%3Ccircle cx='226' cy='44' r='38'/%3E%3Ccircle cx='268' cy='52' r='34'/%3E%3Ccircle cx='300' cy='40' r='36'/%3E%3Crect x='165' y='60' width='140' height='40'/%3E%3C/g%3E%3Cg opacity='.12'%3E%3Ccircle cx='0' cy='82' r='26'/%3E%3Ccircle cx='34' cy='74' r='26'/%3E%3Ccircle cx='70' cy='84' r='22'/%3E%3Ccircle cx='150' cy='90' r='20'/%3E%3Ccircle cx='182' cy='80' r='26'/%3E%3Ccircle cx='222' cy='78' r='30'/%3E%3Ccircle cx='262' cy='84' r='26'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom / 100% auto no-repeat,
-    linear-gradient(160deg, #0f68e0 0%, #1a7eec 55%, #2a90f5 100%);
+.lv-quang, .lv-quang-2, .lv-lua, .bang-chuyen, .chu-chay { will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .lv-quang { animation: lv-troi 11s ease-in-out infinite alternate; }
+  .lv-quang-2 { animation: lv-troi 14s ease-in-out infinite alternate-reverse; }
+  .lv-lua { animation: lv-lua 16s ease-in-out infinite alternate; }
 }
+:is([data-ngoai], [inert]) :is(.lv-quang, .lv-quang-2, .lv-lua, .bang-chuyen, .chu-chay, .chay-logo, .bang-uu-dai, .troi-noi, .sao-lap-lanh, .den-nhay, .loa-rung, .vet-no, .den-robot, .bot-nuoc, .nv-nhun, .bong-noi, .cua-ngo, .den-long, .chuong-lac, .robot-mat, .robot-den),
+:is([data-ngoai], [inert]).nen-chay::before,
+:is([data-ngoai], [inert]) :is(.nen-chay, .the-loang)::before,
+:is([data-ngoai], [inert]) :is(.the-hot, .the-loang, .robot-quet)::after { animation-play-state: paused !important; }
+@keyframes lv-troi { from { transform: translate(-7%, -4%) scale(0.94); } to { transform: translate(7%, 5%) scale(1.08); } }
+@keyframes lv-lua { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }

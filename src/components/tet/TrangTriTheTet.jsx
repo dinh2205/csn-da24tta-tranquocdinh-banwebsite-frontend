@@ -1,4 +1,4 @@
-import banhTraiTet from '../../assets/tet/banh-trai-tet.webp';
+import banhTraiTet from '../../assets/tet/banh-trai-tet.avif';
 
 function TrangTriTheTet() {
     return (

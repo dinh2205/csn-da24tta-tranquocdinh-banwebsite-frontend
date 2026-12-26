@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import logo from '../../assets/logo-website-design.webp';
+import logo from '../../assets/logo-website-design.avif';
 
-const tatCaAnh = Object.values(import.meta.glob('../../assets/mau-noi-bat/*.webp', { eager: true, import: 'default' }));
+const tatCaAnh = Object.values(import.meta.glob('../../assets/mau-noi-bat/*.{avif,webp}', { eager: true, import: 'default' }));
 
 const SO_COT = 6;
 const anhNen = tatCaAnh.filter((_, i) => i % 3 === 0);

@@ -1,5 +1,5 @@
-const tatCaLogo = import.meta.glob('../../assets/doi-tac/*.webp', { eager: true, import: 'default' });
-const logo = (id) => tatCaLogo[`../../assets/doi-tac/${id}.webp`];
+const tatCaLogo = import.meta.glob('../../assets/doi-tac/*.{avif,webp}', { eager: true, import: 'default' });
+const logo = (id) => tatCaLogo[`../../assets/doi-tac/${id}.avif`] ?? tatCaLogo[`../../assets/doi-tac/${id}.webp`];
 
 const HANG_1 = ['TTNhaTrang247', 'GTLumiSpa', 'BHExoSome', 'GTDaiKim', 'LDBacSi1', 'BHGlowSkin', 'GTVietPipe', 'LDHueTravel', 'BHTableHome', 'KhoaHocIelt'];
 const HANG_2 = ['BHMocVan', 'GTAnTam', 'LDNesiPhoto', 'BHBemiCro', 'GTSeoAio', 'LDAnNhien', 'BHTroNhanh', 'GTVerdon', 'LDKohi', 'BHElearn'];

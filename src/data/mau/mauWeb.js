@@ -3,9 +3,9 @@ import { apGiaFlash } from '../../utils/khuyenmai/flashSale';
 import { apGiaBlackFriday } from '../../utils/khuyenmai/nhanMau';
 import { KHOA_SUA_GOC, KHOA_SU_KIEN, SU_KIEN_DOI_SK, apGiaSuKien } from '../khuyenmai/suKienKM';
 
-const tatCaAnh = import.meta.glob('../../assets/mau-noi-bat/*.webp', { eager: true, import: 'default' });
+const tatCaAnh = import.meta.glob('../../assets/mau-noi-bat/*.{avif,webp}', { eager: true, import: 'default' });
 
-const layAnh = (id) => tatCaAnh[`../../assets/mau-noi-bat/${id}.webp`] ?? '#';
+const layAnh = (id) => tatCaAnh[`../../assets/mau-noi-bat/${id}.avif`] ?? tatCaAnh[`../../assets/mau-noi-bat/${id}.webp`] ?? '#';
 
 export const mauGoc = [
   {

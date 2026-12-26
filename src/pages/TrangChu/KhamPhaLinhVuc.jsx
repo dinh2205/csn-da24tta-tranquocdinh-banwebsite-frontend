@@ -1,30 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
-import { nganhList } from '../../data/mau/danhmuc';
-import anhGiaoDuc from '../../assets/linh-vuc/giao-duc.webp';
-import anhCongNghe from '../../assets/linh-vuc/cong-nghe.webp';
-import anhDuLich from '../../assets/linh-vuc/du-lich.webp';
-import anhThoiTrang from '../../assets/linh-vuc/thoi-trang.webp';
-import anhLamDep from '../../assets/linh-vuc/lam-dep.webp';
-import anhNoiThat from '../../assets/linh-vuc/noi-that.webp';
-import anhXayDung from '../../assets/linh-vuc/xay-dung.webp';
-import anhAmThuc from '../../assets/linh-vuc/am-thuc.webp';
-import anhYTe from '../../assets/linh-vuc/y-te.webp';
-import anhKhac from '../../assets/linh-vuc/khac.webp';
-
-const LINH_VUC = {
-    'giao-duc': { anh: anhGiaoDuc, mau: '#15803d', viTri: '68%', moTa: 'Trung tâm, khóa học, câu lạc bộ' },
-    'cong-nghe': { anh: anhCongNghe, mau: '#4338ca', viTri: '40%', moTa: 'Điện thoại, laptop, phụ kiện' },
-    'du-lich': { anh: anhDuLich, mau: '#0e7490', viTri: '50%', moTa: 'Tour, khu nghỉ dưỡng, làng nghề' },
-    'thoi-trang': { anh: anhThoiTrang, mau: '#c2410c', viTri: '55%', moTa: 'Cửa hàng quần áo, thương hiệu' },
-    'lam-dep': { anh: anhLamDep, mau: '#be185d', viTri: '46%', moTa: 'Spa, mỹ phẩm, chăm sóc da' },
-    'noi-that': { anh: anhNoiThat, mau: '#78350f', viTri: '38%', moTa: 'Sofa, bàn ghế, thiết kế nhà' },
-    'xay-dung': { anh: anhXayDung, mau: '#1e3a8a', viTri: '44%', moTa: 'Nhà thầu, vật liệu, bất động sản' },
-    'am-thuc': { anh: anhAmThuc, mau: '#a16207', viTri: '50%', moTa: 'Nhà hàng, quán ăn, đặt món' },
-    'y-te': { anh: anhYTe, mau: '#0369a1', viTri: '78%', moTa: 'Phòng khám, bác sĩ, đặt lịch' },
-    khac: { ten: 'Lĩnh vực khác', anh: anhKhac, mau: '#6d28d9', viTri: '20%', moTa: 'Ô tô, đồ uống, báo điện tử, chụp ảnh' },
-};
+import MenuLinhVuc from '../../components/sanpham/MenuLinhVuc';
+import { linhVucList } from '../../data/mau/linhVuc';
 
 const MuiTen = ({ className }) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -32,89 +10,114 @@ const MuiTen = ({ className }) => (
     </svg>
 );
 
-function DaiNganh({ nganh, dangMo, onMo }) {
-    const mau = nganh.mau ?? '#0f1b45';
-    const bam = (e) => {
-        if (dangMo || !window.matchMedia('(min-width: 64rem)').matches) return;
-        e.preventDefault();
-        onMo();
-    };
+const tatCaBia = import.meta.glob('../../assets/bia-mau/*.{avif,webp}', { eager: true, import: 'default' });
+
+const biaCua = (id) => tatCaBia[`../../assets/bia-mau/${id}.avif`] ?? tatCaBia[`../../assets/bia-mau/${id}.webp`];
+
+const VI_TRI = [
+    'z-30 left-[27%] top-[13%] w-[46%] lg:left-[33%] lg:top-[9%] lg:w-[34%]',
+    'z-20 left-[4%] top-[27%] w-[38%] lg:left-[14%] lg:top-[21%] lg:w-[28%]',
+    'z-20 right-[4%] top-[27%] w-[38%] lg:right-[14%] lg:top-[21%] lg:w-[28%]',
+    'z-10 left-[-1%] top-[35%] w-[24%] max-lg:hidden',
+    'z-10 right-[-1%] top-[35%] w-[24%] max-lg:hidden',
+];
+
+const DAI_LUA = Array.from({ length: 26 }, (_, i) => {
+    const t = i / 25;
+    const y = (a, b) => Math.round(a + (b - a) * t);
+    return `M-60 ${y(430, 250)} C 220 ${y(610, 330)}, 380 ${y(60, 330)}, 690 ${y(250, 210)} S 1130 ${y(560, 60)}, 1460 ${y(120, 330)}`;
+});
+
+function HieuUngNen() {
     return (
-        <Link
-            to={`/mau-website?nganh=${nganh.id}#khu-loc`}
-            aria-label={`Xem ${nganh.soMau} mẫu website lĩnh vực ${nganh.ten}`}
-            onMouseEnter={onMo}
-            onFocus={onMo}
-            onClick={bam}
-            className={`group relative block h-44 min-w-0 overflow-hidden rounded-xl transition-[flex-grow] duration-500 ease-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1863ff] motion-reduce:transition-none sm:h-60 lg:h-full lg:basis-0 ${dangMo ? 'lg:grow-[5.4]' : 'lg:grow'}`}
-            style={{ background: mau }}
+        <span className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            <span className="lv-quang absolute -top-1/4 right-[8%] aspect-square h-[150%] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.38),rgb(255_255_255/0.12)_45%,transparent)]" />
+            <span className="lv-quang-2 absolute -bottom-1/2 -left-[6%] aspect-square h-full rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.2),transparent)]" />
+            <span className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.28)_1px,transparent_1.5px)] bg-size-[22px_22px] mask-[linear-gradient(115deg,#000,transparent_38%)]" />
+            <svg viewBox="0 0 1400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" strokeWidth="1.2" className="lv-lua absolute inset-y-0 -left-[4%] h-full w-[108%]">
+                {DAI_LUA.map((d, i) => (
+                    <path key={d} d={d} strokeOpacity={0.08 + 0.2 * Math.abs(Math.sin(i * 0.32))} />
+                ))}
+            </svg>
+        </span>
+    );
+}
+
+function KhungLinhVuc({ nganh, hien }) {
+    const { mau } = nganh;
+    return (
+        <div
+            inert={!hien}
+            className={`absolute inset-0 flex items-end bg-linear-to-br transition-[opacity,visibility] motion-reduce:transition-none ${mau} ${nganh.nen} ${hien ? 'z-10 duration-300' : 'pointer-events-none invisible opacity-0 delay-300 duration-0'}`}
         >
-            {nganh.anh && <img src={nganh.anh} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${nganh.viTri} 50%` }} />}
-            <span className="absolute inset-0" style={{ background: `linear-gradient(to top, ${mau} 8%, color-mix(in srgb, ${mau} 78%, transparent) 34%, transparent 72%)` }} />
+            <HieuUngNen />
 
-            <span className="absolute inset-x-3 bottom-3 text-white lg:hidden">
-                <span className="block text-xs font-semibold text-white/85">{nganh.soMau} mẫu</span>
-                <span className="block font-extrabold leading-tight sm:text-xl">{nganh.ten}</span>
-            </span>
+            <div className="absolute inset-0 lg:left-[37%]">
+                {nganh.banChay.map((m, i) => (
+                    <Link
+                        key={m.id}
+                        to={`/mau-website/${m.id}`}
+                        aria-label={`Xem mẫu ${m.ten}`}
+                        title={m.ten}
+                        style={hien ? { transitionDelay: `${i * 70}ms` } : undefined}
+                        className={`group/trang absolute bottom-0 outline-none transition motion-reduce:transition-none ${VI_TRI[i]} ${hien ? 'duration-700 ease-out' : 'translate-y-16 opacity-0 delay-300 duration-0'}`}
+                    >
+                        <span className="block h-full overflow-hidden rounded-t-lg bg-white shadow-[0_18px_40px_-8px_rgb(0_0_0/0.5)] transition duration-300 group-hover/trang:-translate-y-2 group-focus-visible/trang:outline-3 group-focus-visible/trang:outline-white lg:rounded-t-xl">
+                            <img src={biaCua(m.id) ?? m.anh[0]} alt="" loading="lazy" decoding="async" className="block w-full" />
+                        </span>
+                    </Link>
+                ))}
+            </div>
+            <span className="pointer-events-none absolute inset-0 z-30 bg-linear-to-t from-current from-28% via-current/85 via-42% to-transparent to-62% lg:hidden" aria-hidden="true" />
 
-            <span className={`absolute inset-x-0 bottom-5 hidden flex-col items-center gap-4 text-white transition-opacity duration-200 lg:flex ${dangMo ? 'opacity-0' : 'opacity-100 delay-200'}`}>
-                <span className="rotate-180 whitespace-nowrap text-lg font-extrabold [writing-mode:vertical-rl] xl:text-xl">{nganh.ten}</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-extrabold tabular-nums" style={{ color: mau }}>{nganh.soMau}</span>
-            </span>
-
-            {dangMo && (
-                <span className="hien-trang-bst absolute inset-x-5 bottom-5 hidden text-white lg:block xl:inset-x-6 xl:bottom-6">
-                    <span className="block whitespace-nowrap text-2xl font-extrabold leading-tight xl:text-4xl">{nganh.ten}</span>
-                    <span className="mt-1 block whitespace-nowrap text-sm text-white/90 xl:text-base">{nganh.moTa}</span>
-                    <span className="mt-4 grid grid-cols-3 gap-2 xl:gap-3">
-                        {nganh.banChay.map((m) => (
-                            <img key={m.id} src={m.anh[0]} alt="" className="aspect-[16/10] w-full rounded-md object-cover object-top ring-2 ring-white" />
-                        ))}
-                    </span>
-                    <span className="mt-4 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-bold" style={{ color: mau }}>
-                        Xem {nganh.soMau} mẫu
-                        <MuiTen className="h-4 w-4 transition group-hover:translate-x-1" />
-                    </span>
-                </span>
-            )}
-        </Link>
+            <div className="pointer-events-none relative z-40 w-full p-5 text-white sm:p-7 lg:w-[40%] lg:self-center xl:p-12">
+                <h3 className="text-3xl font-extrabold leading-tight sm:text-4xl xl:text-[3.25rem] xl:leading-[1.15]">{nganh.ten}</h3>
+                <p className="mt-2 text-white/90 xl:mt-3 xl:text-xl">{nganh.moTa}</p>
+                <Link to={`/mau-website?nganh=${nganh.id}#khu-loc`} className={`group/nganh pointer-events-auto mt-5 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-bold transition duration-300 hover:shadow-lg active:scale-95 xl:mt-8 xl:px-8 xl:py-3.5 xl:text-base ${mau}`}>
+                    Xem {nganh.soMau} mẫu
+                    <MuiTen className="h-4 w-4 transition group-hover/nganh:translate-x-1" />
+                </Link>
+            </div>
+        </div>
     );
 }
 
 function KhamPhaLinhVuc() {
     const { mauCoLuotBan } = useDonHang();
     const [moId, setMoId] = useState(null);
-    const dsMau = mauCoLuotBan.filter((m) => m.loai !== 'admin-dashboard');
-    const dsNganh = nganhList
+    const [napHet, setNapHet] = useState(false);
+    const dsMau = mauCoLuotBan.filter((m) => m.loai !== 'admin-dashboard' && !m.daAn);
+    const dsNganh = linhVucList
         .map((n) => {
             const cua = dsMau.filter((m) => m.nganh === n.id).sort((a, b) => b.luotBan - a.luotBan);
-            return { ...n, ...LINH_VUC[n.id], soMau: cua.length, banChay: cua.slice(0, 3) };
+            return { ...n, soMau: cua.length, banChay: cua.slice(0, 5) };
         })
-        .filter((n) => n.soMau > 0)
-        .sort((a, b) => (a.id === 'khac') - (b.id === 'khac') || b.soMau - a.soMau);
+        .filter((n) => n.soMau > 0);
 
     if (dsNganh.length === 0) return null;
-    const dangMo = moId ?? dsNganh[0].id;
-    const dangXem = dsNganh.find((n) => n.id === moId);
-    const mauNhan = dangXem?.mau ?? '#1863ff';
+    const dangXem = dsNganh.find((n) => n.id === moId) ?? dsNganh[0];
 
     return (
-        <section className="khung-giap py-10 sm:py-14">
+        <section className="khung-giap py-10 sm:py-14" onPointerEnter={() => setNapHet(true)} onFocus={() => setNapHet(true)}>
             <div className="mx-auto max-w-trang px-trang">
                 <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0f1b45] sm:text-4xl xl:text-5xl xl:leading-tight">
+                    <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-blue-950 sm:text-4xl xl:text-5xl xl:leading-tight">
                         Mẫu web cho{' '}
-                        <span className="inline-block transition-colors duration-300" style={{ color: mauNhan }}>mọi ngành nghề</span>
+                        <span className={`inline-block transition-colors duration-300 ${dangXem.mau}`}>mọi ngành nghề</span>
                     </h2>
-                    <Link to="/mau-website#khu-loc" className="group/xem inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-bold text-white transition duration-300 hover:brightness-110 active:scale-95" style={{ background: mauNhan }}>
-                        Xem tất cả {dsMau.length} mẫu
-                        <MuiTen className="h-4 w-4 transition group-hover/xem:translate-x-1" />
+                    <Link to="/mau-website#khu-loc" className={`group/xem rounded-full bg-current px-6 py-3 text-sm font-bold transition duration-300 hover:brightness-110 active:scale-95 ${dangXem.mau}`}>
+                        <span className="inline-flex items-center gap-2.5 text-white">
+                            Xem tất cả {dsMau.length} mẫu
+                            <MuiTen className="h-4 w-4 transition group-hover/xem:translate-x-1" />
+                        </span>
                     </Link>
                 </div>
 
-                <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 lg:flex lg:h-[28rem] lg:gap-2">
-                    {dsNganh.map((n) => (
-                        <DaiNganh key={n.id} nganh={n} dangMo={n.id === dangMo} onMo={() => setMoId(n.id)} />
+                <MenuLinhVuc ds={dsNganh} dangChon={dangXem.id} onChon={setMoId} className="-mx-(--le-trang) mt-6 px-trang sm:mt-8 lg:mx-0 lg:px-0" />
+
+                <div className="relative isolate mt-4 h-[27rem] overflow-hidden rounded-2xl sm:h-[30rem] lg:mt-5 lg:h-[26rem] xl:h-[31rem]">
+                    {dsNganh.filter((n) => napHet || n.id === dangXem.id).map((n) => (
+                        <KhungLinhVuc key={n.id} nganh={n} hien={n.id === dangXem.id} />
                     ))}
                 </div>
             </div>

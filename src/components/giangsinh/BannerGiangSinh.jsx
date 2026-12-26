@@ -80,7 +80,7 @@ function HinhGiangSinh() {
     );
 }
 
-import anhOngNoel from '../../assets/giang-sinh/ong-noel.webp';
+import anhOngNoel from '../../assets/giang-sinh/ong-noel.avif';
 
 const RANG_CUA = Array.from({ length: 32 }, (_, i) => {
     const g = (i * Math.PI) / 16;

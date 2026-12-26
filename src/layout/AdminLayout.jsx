@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import logo from '../assets/logo-website-design.webp';
+import logo from '../assets/logo-website-design.avif';
 import HopXacNhan from '../components/chung/HopXacNhan';
 import ManHinhKhoiDong from '../components/quantri/ManHinhKhoiDong';
 import ThanhTrenAdmin from '../components/quantri/ThanhTrenAdmin';

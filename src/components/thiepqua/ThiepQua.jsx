@@ -6,7 +6,7 @@ import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import mauWeb from '../../data/mau/mauWeb';
 import { chonQua, moHopQua, moLaThu } from '../../utils/amthanh/amThanhQua';
 import { tungGiay } from '../../utils/hieuung/tungGiay';
-import logo from '../../assets/logo-website-design.webp';
+import logo from '../../assets/logo-website-design.avif';
 import nenMoQua from '../../assets/nen-gio-hang.webp';
 import { batNhacThienNhien, tatNhacThienNhien } from '../../utils/amthanh/nhacThienNhien';
 import { tamDungGiangSinh, tiepTucGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';

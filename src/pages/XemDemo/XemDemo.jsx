@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import logo from '../../assets/logo-website-design.webp';
+import logo from '../../assets/logo-website-design.avif';
 import Icon from '../../components/chung/Icon';
 import NutThemGio from '../../components/sanpham/NutThemGio';
 import ThongBaoGioHang from '../../components/bocuc/ThongBaoGioHang';

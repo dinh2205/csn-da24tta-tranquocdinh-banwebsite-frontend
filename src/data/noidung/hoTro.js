@@ -1,4 +1,4 @@
-import logoGmail from '../../assets/ho-tro/logo-gmail.webp';
+import logoGmail from '../../assets/ho-tro/logo-gmail.avif';
 import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
 import iconHotline from '../../assets/ho-tro/icon-hotline.svg';
 import videoBai1 from '../../assets/ho-tro/bai-1-tai-ve-va-mo-website.mp4';
@@ -7,12 +7,12 @@ import videoBai3 from '../../assets/ho-tro/bai-3-che-do-chinh-sua.mp4';
 import videoBai4 from '../../assets/ho-tro/bai-4-thay-chu-hinh-anh.mp4';
 import videoBai5 from '../../assets/ho-tro/bai-5-sao-luu-chuyen-may.mp4';
 import videoBai6 from '../../assets/ho-tro/bai-6-dua-len-mang-vercel.mp4';
-import anhNoiDung from '../../assets/ho-tro/ket-qua-noi-dung.webp';
-import anhBanner from '../../assets/ho-tro/ket-qua-banner.webp';
-import anhLogo from '../../assets/ho-tro/ket-qua-logo.webp';
-import anhTenMien from '../../assets/ho-tro/ket-qua-ten-mien.webp';
-import anhTinhNang from '../../assets/ho-tro/ket-qua-tinh-nang.webp';
-import anhSeo from '../../assets/ho-tro/ket-qua-seo.webp';
+import anhNoiDung from '../../assets/ho-tro/ket-qua-noi-dung.avif';
+import anhBanner from '../../assets/ho-tro/ket-qua-banner.avif';
+import anhLogo from '../../assets/ho-tro/ket-qua-logo.avif';
+import anhTenMien from '../../assets/ho-tro/ket-qua-ten-mien.avif';
+import anhTinhNang from '../../assets/ho-tro/ket-qua-tinh-nang.avif';
+import anhSeo from '../../assets/ho-tro/ket-qua-seo.avif';
 
 export const ICON_HT = {
     dienThoai: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z',

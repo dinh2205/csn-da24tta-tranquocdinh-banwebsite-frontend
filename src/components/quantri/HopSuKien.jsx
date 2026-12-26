@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import bannerSieuSale from '../../assets/banner-sieu-sale-trang-chu.webp';
-import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
-import bannerFlashSale from '../../assets/banner-flash-sale.webp';
+import bannerSieuSale from '../../assets/banner-sieu-sale-trang-chu.avif';
+import bannerBlackFriday from '../../assets/banner-black-friday-ngang.avif';
+import bannerFlashSale from '../../assets/banner-flash-sale.avif';
 import mauWeb from '../../data/mau/mauWeb';
 import { chuTren, chuaKetThuc, docSuKien, luuSuaGoc, luuSuKien, nenAnh, nenKhoi } from '../../data/khuyenmai/suKienKM';
 

@@ -13,7 +13,7 @@ import TheDiemThuong from './TheDiemThuong';
 import { SU_KIEN_MO_CHON_QUA, SU_KIEN_MO_THIEP } from '../../components/thiepqua/ThiepQua';
 import { GIA_MAU_QUA, GIAM_SINH_NHAT, MOC_CHI_TIEU, nhanVoucherSinhNhat, quaConNo, quaDaNhan } from '../../data/khuyenmai/quaTang';
 import PosterLienHe from './PosterLienHe';
-import bannerUuDaiNgang from '../../assets/banner-mau-website.webp';
+import BannerSieuSale from '../TrangChu/BannerSieuSale';
 import anhDonHang from '../../assets/tai-khoan/don-hang.svg';
 import anhMauDaMua from '../../assets/tai-khoan/mau-da-mua.svg';
 import anhYeuThich from '../../assets/tai-khoan/yeu-thich.svg';
@@ -266,7 +266,7 @@ function TongQuan() {
                     to="/mau-website?uudai=dacBiet"
                     className="block overflow-hidden rounded-2xl shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                    <img src={bannerUuDaiNgang} alt="Siêu giảm giá mẫu website, xem các mẫu Siêu sale" width={2560} height={801} loading="lazy" className="block h-auto w-full" />
+                    <BannerSieuSale kieu="mauWebsite" className="block h-auto w-full" />
                 </Link>
             </div>
 

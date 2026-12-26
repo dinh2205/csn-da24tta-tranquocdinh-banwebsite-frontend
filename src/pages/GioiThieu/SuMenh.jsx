@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import laptop from '../../assets/gioi-thieu/thiet-bi-laptop.webp';
-import mayTinhBang from '../../assets/gioi-thieu/thiet-bi-may-tinh-bang.webp';
-import dienThoai from '../../assets/gioi-thieu/thiet-bi-dien-thoai.webp';
+import laptop from '../../assets/gioi-thieu/thiet-bi-laptop.avif';
+import mayTinhBang from '../../assets/gioi-thieu/thiet-bi-may-tinh-bang.avif';
+import dienThoai from '../../assets/gioi-thieu/thiet-bi-dien-thoai.avif';
 import { MangXanh, SongDuoi } from './HoaVanNen';
 
 const thietBi = [

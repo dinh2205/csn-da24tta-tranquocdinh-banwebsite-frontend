@@ -50,7 +50,7 @@ function DaiThongBao() {
   if (soNgay === 0) return null;
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-r from-[#1a6fe0] via-[#0f63d6] to-[#0b57c7] text-white">
+    <div data-theo-doi className="relative overflow-hidden bg-gradient-to-r from-[#1a6fe0] via-[#0f63d6] to-[#0b57c7] text-white">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -top-4 bottom-[-1rem] left-[34%] w-[3px] rotate-[24deg] bg-sky-300/80 shadow-[0_0_10px_2px_rgba(125,211,252,0.7)]" />
         <div className="absolute -top-4 bottom-[-1rem] left-[36%] w-24 rotate-[24deg] bg-gradient-to-r from-white/10 to-transparent" />

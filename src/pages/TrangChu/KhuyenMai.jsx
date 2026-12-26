@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
+import bannerBlackFriday from '../../assets/banner-black-friday-ngang.avif';
 import TheMau from '../../components/sanpham/TheMau';
 import BannerSieuSale from './BannerSieuSale';
 import { chaoGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';
@@ -22,10 +22,10 @@ const laySuKienCoSan = () => [
         link: '/mau-website?uudai=dacBiet',
         locMau: laDacBiet,
         mau: {
-            khung: 'bg-gradient-to-b from-[#0f66e6] via-[#0c57d0] to-[#0a45ad]',
-            tabChon: 'bg-white text-[#0b57c7]',
-            oSo: 'bg-white text-[#0b57c7]',
-            nut: 'from-[#a8ffc5] to-[#3fe08a] text-[#073a8c] hover:from-[#c2ffd7] hover:to-[#5cea9d]',
+            khung: 'bg-linear-to-b from-sky-600 to-blue-700',
+            tabChon: 'bg-white text-blue-700',
+            oSo: 'bg-white text-blue-700',
+            nut: 'from-yellow-300 to-yellow-400 text-blue-950 hover:from-yellow-200 hover:to-yellow-300',
         },
     },
     {

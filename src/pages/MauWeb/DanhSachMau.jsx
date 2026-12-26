@@ -54,7 +54,7 @@ function DanhSachMau({ ketQua, uuDai, onBoUuDai, tuKhoa, onXoaTuKhoa, sapXep, se
                         <button
                             type="button"
                             onClick={onBoUuDai}
-                            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${uuDai === 'flashSale' ? 'border-[#fbd43b] bg-[#fbd43b] font-bold text-[#1f277d] hover:border-amber-300 hover:bg-amber-300' : uuDai === 'blackFriday' ? 'border-[#22e3ff] bg-[#22e3ff] font-bold text-[#03185a] hover:border-[#5aecff] hover:bg-[#5aecff]' : 'border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:text-red-600'}`}
+                            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${uuDai === 'dacBiet' ? 'border-yellow-400 bg-yellow-400 font-bold text-red-700 hover:border-yellow-300 hover:bg-yellow-300' : uuDai === 'flashSale' ? 'border-[#fbd43b] bg-[#fbd43b] font-bold text-[#1f277d] hover:border-amber-300 hover:bg-amber-300' : uuDai === 'blackFriday' ? 'border-[#22e3ff] bg-[#22e3ff] font-bold text-[#03185a] hover:border-[#5aecff] hover:bg-[#5aecff]' : 'border-slate-300 bg-white text-slate-600 hover:border-red-300 hover:text-red-600'}`}
                         >
                             Ưu đãi: {tenUuDai(uuDai)} ✕
                         </button>

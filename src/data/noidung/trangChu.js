@@ -1,9 +1,9 @@
-import anhLandingPage from '../../assets/danh-muc/landing-page.webp';
-import anhGioiThieu from '../../assets/danh-muc/gioi-thieu.webp';
-import anhBanHang from '../../assets/danh-muc/ban-hang.webp';
-import anhTinTuc from '../../assets/danh-muc/tin-tuc.webp';
-import anhPortfolio from '../../assets/danh-muc/portfolio.webp';
-import anhAdminDashboard from '../../assets/danh-muc/admin-dashboard.webp';
+import anhLandingPage from '../../assets/danh-muc/landing-page.avif';
+import anhGioiThieu from '../../assets/danh-muc/gioi-thieu.avif';
+import anhBanHang from '../../assets/danh-muc/ban-hang.avif';
+import anhTinTuc from '../../assets/danh-muc/tin-tuc.avif';
+import anhPortfolio from '../../assets/danh-muc/portfolio.avif';
+import anhAdminDashboard from '../../assets/danh-muc/admin-dashboard.avif';
 
 export const moTaDanhMuc = {
     'landing-page': {

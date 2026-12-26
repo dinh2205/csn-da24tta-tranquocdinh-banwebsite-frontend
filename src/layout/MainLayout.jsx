@@ -4,6 +4,7 @@ import DaiThongBao from '../components/bocuc/DaiThongBao'
 import Header from '../components/bocuc/Header'
 import Footer from '../components/bocuc/Footer'
 import CuonTrang from '../components/bocuc/CuonTrang'
+import TamDungHieuUng from '../components/bocuc/TamDungHieuUng'
 import ThongBaoGioHang from '../components/bocuc/ThongBaoGioHang'
 import NutLenDau from '../components/bocuc/NutLenDau'
 import KhungChat from '../components/trochuyen/KhungChat'
@@ -16,6 +17,7 @@ function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <CuonTrang />
+      <TamDungHieuUng />
       {le && <TuyetRoi chung />}
       <DaiThongBao />
       <Header />

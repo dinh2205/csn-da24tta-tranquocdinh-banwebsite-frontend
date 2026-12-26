@@ -1,4 +1,4 @@
-import banhTraiTet from '../../assets/tet/banh-trai-tet.webp';
+import banhTraiTet from '../../assets/tet/banh-trai-tet.avif';
 import bongMai from '../../assets/tet/bong-mai.svg';
 
 const HOA = [[16, 186, 38], [24, 219, 24], [452, 224, 40], [484, 236, 24], [420, 242, 20]];

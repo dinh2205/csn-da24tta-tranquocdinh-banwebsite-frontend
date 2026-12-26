@@ -1,8 +1,8 @@
-import lanAnh from '../../assets/khach-mau/lan-anh.webp';
+import lanAnh from '../../assets/khach-mau/lan-anh.avif';
 import minhTuan from '../../assets/khach-mau/minh-tuan.webp';
 import thuTrang from '../../assets/khach-mau/thu-trang.webp';
-import quocBao from '../../assets/khach-mau/quoc-bao.webp';
-import hoaiThu from '../../assets/khach-mau/hoai-thu.webp';
+import quocBao from '../../assets/khach-mau/quoc-bao.avif';
+import hoaiThu from '../../assets/khach-mau/hoai-thu.avif';
 import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU } from '../../utils/hotro/phieuHoTro';
 import { KHOA_YEU_CAU, SU_KIEN_DOI, docYeuCau } from '../../utils/hotro/yeuCauDichVu';
 import { doc, ghi } from '../../utils/luuTru';

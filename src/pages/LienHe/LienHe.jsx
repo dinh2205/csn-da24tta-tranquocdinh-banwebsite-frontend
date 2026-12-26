@@ -7,9 +7,9 @@ import { kenhNhanh } from '../../data/noidung/hoTro';
 import { moChat } from '../../utils/hotro/phieuHoTro';
 import { kiemTraSpam, themLienHe } from '../../utils/hotro/lienHe';
 import { Choi, Hoa, May } from '../TrangChu/GocMeoVideo';
-import posterRong from '../../assets/lien-he/poster-rong.webp';
-import posterVua from '../../assets/lien-he/poster-vua.webp';
-import posterHep from '../../assets/lien-he/poster-hep.webp';
+import posterRong from '../../assets/lien-he/poster-rong.avif';
+import posterVua from '../../assets/lien-he/poster-vua.avif';
+import posterHep from '../../assets/lien-he/poster-hep.avif';
 
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
 const TOA_DO = '';

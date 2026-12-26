@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import logo from '../../assets/logo-website-design.webp';
+import logo from '../../assets/logo-website-design.avif';
 import bongMai from '../../assets/tet/bong-mai.svg';
 import { useGioHang } from '../../context/GioHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';

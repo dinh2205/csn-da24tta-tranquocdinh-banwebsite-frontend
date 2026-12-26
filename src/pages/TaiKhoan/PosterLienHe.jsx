@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
-import poster from '../../assets/poster-kho-mau.webp';
+import poster from '../../assets/poster-kho-mau.avif';
 
 const ICON_TAI_NGHE = 'M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2v-2Zm16 0a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2v-2ZM17 18a4 4 0 0 1-4 3h-1';
 const ICON_DIEN_THOAI = 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z';

@@ -228,9 +228,6 @@ Vào Google Cloud → **Audience → Publish app**. Chưa bấm thì chỉ các 
 
 ## Nguồn ảnh khối "Mẫu web cho mọi ngành nghề"
 
-- Du lịch: [Ha Long Bay, Vietnam3](https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam3.jpg) của Mustang Joe (CC0), ghép với [ảnh máy bay Vietnam Airlines](https://commons.wikimedia.org/wiki/File:191A0408.jpg) của Chu Gia Minh ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), đã cắt nền và ghép lại
-- Poster trang Liên hệ: cùng ảnh vịnh Hạ Long ở trên của Mustang Joe (CC0), đã phủ tông xanh
-- Banner Siêu giảm giá: [Blue Sky White Clouds 17](https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds17.jpg) (CC0), đã tách mây và phối lại màu
-- Thời trang: [Unsplash](https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5) (Unsplash License)
-- Lĩnh vực khác (máy ảnh): [Unsplash](https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f) (Unsplash License)
-- Xây dựng, Ẩm thực: StockSnap (CC0) - [Construction Zone](https://stocksnap.io/photo/construction-zone-6EAB6C3900), [Fresh Rolls](https://stocksnap.io/photo/fresh-rolls-YJIGVWFX9L)
+- Ảnh bìa 10 lĩnh vực: ghép từ ảnh chụp toàn trang của các mẫu trong `public/mau-web`
+- Poster trang Liên hệ: [Ha Long Bay, Vietnam3](https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam3.jpg) của Mustang Joe (CC0), đã phủ tông xanh
+- Banner Giảm giá website: dựng 3D bằng Blender, bầu trời [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) của Poly Haven (CC0), chữ [Sigmar](https://fonts.google.com/specimen/Sigmar) (OFL)

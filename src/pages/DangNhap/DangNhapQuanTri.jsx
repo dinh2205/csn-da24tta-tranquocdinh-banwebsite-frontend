@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import logo from '../../assets/logo-website-design.webp';
+import logo from '../../assets/logo-website-design.avif';
 import XacMinhNguoi from '../../components/bieumau/XacMinhNguoi';
 
 const O = 'w-full rounded-xl border bg-white/[0.06] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:bg-white/[0.09] focus:ring-2';

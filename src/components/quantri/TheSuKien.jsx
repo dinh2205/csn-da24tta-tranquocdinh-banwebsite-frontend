@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import bannerSieuSale from '../../assets/banner-sieu-sale-trang-chu.webp';
-import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
-import bannerFlashSale from '../../assets/banner-flash-sale.webp';
+import bannerSieuSale from '../../assets/banner-sieu-sale-trang-chu.avif';
+import bannerBlackFriday from '../../assets/banner-black-friday-ngang.avif';
+import bannerFlashSale from '../../assets/banner-flash-sale.avif';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { phanTramGiam } from '../../utils/khuyenmai/nhanMau';
 
@@ -14,7 +14,7 @@ const TT = {
 };
 const SO_HIEN = 4;
 const MAU_DEM = {
-    'sieu-sale': ['linear-gradient(90deg, #22b8f0, #0a6ce8)', '#0a6ce8'],
+    'sieu-sale': ['linear-gradient(90deg, var(--color-green-600), var(--color-green-800))', 'var(--color-green-700)'],
     'black-friday': ['linear-gradient(90deg, #0b47c4, #04206b)', '#04206b'],
     'flash-sale': ['linear-gradient(90deg, #2440aa, #1f277d)', '#1f277d'],
 };

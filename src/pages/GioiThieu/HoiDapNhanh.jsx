@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import anhTuVan from '../../assets/gioi-thieu/tu-van-vien-laptop.webp';
+import anhTuVan from '../../assets/gioi-thieu/tu-van-vien-laptop.avif';
 
 const CAU_HOI = [
     { id: 'hd-nhan-gi', hoi: 'Mua mẫu xong tôi nhận được gì?', dap: 'Bạn nhận 1 file .zip chứa toàn bộ mã nguồn website (React). Khi đơn đã thanh toán, vào Tài khoản → Lịch sử mua hàng và bấm "Tải xuống"; có thể tải lại bất cứ lúc nào.' },

@@ -3,8 +3,6 @@ import { useDonHang } from '../../context/DonHangContext';
 import { soSanhBanChay } from '../../utils/khuyenmai/nhanMau';
 import TheMau from './TheMau';
 
-const MAU_KHUNG = 'bg-[#17327a]';
-
 // eslint-disable-next-line no-unused-vars
 function ConCaMapCu({ className = '' }) {
   return (
@@ -31,9 +29,9 @@ function ConCaMapCu({ className = '' }) {
   );
 }
 
-function KhungBanChay({ soLuong = 6 }) {
+function KhungBanChay({ soLuong = 8 }) {
   const { mauCoLuotBan } = useDonHang();
-  const top = [...mauCoLuotBan].sort(soSanhBanChay).slice(0, soLuong);
+  const top = [...mauCoLuotBan].filter((m) => !m.daAn).sort(soSanhBanChay).slice(0, soLuong);
   const nhieuNhat = top[0]?.luotBan;
 
   const dai = useRef(null);
@@ -42,35 +40,35 @@ function KhungBanChay({ soLuong = 6 }) {
   });
 
   return (
-    <div className="mx-auto max-w-trang px-trang pb-16 pt-16 lg:pb-20 lg:pt-20">
-      <div className="flex">
-        <h2 className={`relative rounded-t-xl px-4 py-4 text-3xl font-black tracking-tight text-white sm:px-6 sm:py-6 sm:text-4xl lg:text-5xl ${MAU_KHUNG}`}>
-          <span className="pointer-events-none absolute bottom-0 left-full h-3 w-3 bg-[radial-gradient(circle_at_100%_0,transparent_11.5px,#17327a_12px)]" aria-hidden="true" />
-          <span className="relative z-10 block rounded-full border-[5px] border-[#1d4ed8] bg-[#0a1d47] px-6 py-2 ring-2 ring-white sm:px-12 sm:py-3">
-            Mẫu <span className="text-[#4fd8ff]">bán chạy</span>
+    <div className="pb-12 lg:pb-16">
+      <div className="relative mx-auto h-16 w-80 sm:h-20 sm:w-[30rem] lg:h-24 lg:w-[38rem]">
+        <svg viewBox="0 0 608 96" preserveAspectRatio="none" className="absolute inset-x-0 -top-0.5 h-full w-full text-[#e9edf3]" fill="currentColor" aria-hidden="true">
+          <path d="M0 0h608c-26 0-38 10-48 28l-26 46c-8 15-18 22-36 22H110c-18 0-28-7-36-22L48 28C38 10 26 0 0 0Z" />
+        </svg>
+        <h2 className="relative flex h-full items-center justify-center pb-1 text-3xl font-black tracking-tight text-blue-950 sm:text-4xl lg:text-5xl">
+          <span>
+            Mẫu <span className="text-blue-600">bán chạy</span>
           </span>
         </h2>
       </div>
 
-      <div className={`rounded-xl rounded-tl-none p-3 sm:p-5 ${MAU_KHUNG}`}>
-        <div className="khung-bang-chuyen -my-1.5 overflow-hidden py-1.5 [container-type:inline-size]">
-          <ol ref={dai} className="bang-chuyen flex w-max">
-            {[...top, ...top].map((m, i) => (
-              <li
-                key={`${m.id}-${i}`}
-                aria-hidden={i >= top.length || undefined}
-                className="flex w-[calc((100cqw+0.75rem)/2)] flex-none flex-col pr-3 sm:w-[calc((100cqw+1rem)/3)] sm:pr-4 lg:w-[calc((100cqw+1rem)/5)]"
-              >
-                <p className={`flex h-9 items-center justify-center ${m.luotBan === nhieuNhat ? 'text-xl font-black text-[#4fd8ff]' : 'text-sm font-medium text-blue-100'}`}>
-                  {m.luotBan} đã bán
-                </p>
-                <div className="mt-1 min-h-0 flex-1">
-                  <TheMau mau={m} nho />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <div className="khung-bang-chuyen mt-6 overflow-hidden py-1.5 [container-type:inline-size] lg:mt-8">
+        <ol ref={dai} className="bang-chuyen flex w-max">
+          {[...top, ...top].map((m, i) => (
+            <li
+              key={`${m.id}-${i}`}
+              aria-hidden={i >= top.length || undefined}
+              className="flex w-[calc(100cqw/1.9)] flex-none flex-col pr-3 sm:w-[calc(100cqw/3.2)] sm:pr-4 lg:w-[calc(100cqw/5.2)] 2xl:w-[calc(100cqw/6.2)]"
+            >
+              <p className={`mb-2 flex h-8 items-center justify-center gap-1.5 whitespace-nowrap text-sm font-semibold sm:text-base ${m.luotBan === nhieuNhat ? 'text-yellow-300' : 'text-white'}`}>
+                <span className="text-xl font-black sm:text-2xl">{m.luotBan}</span> đã bán
+              </p>
+              <div className="min-h-0 flex-1">
+                <TheMau mau={m} nho />
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );

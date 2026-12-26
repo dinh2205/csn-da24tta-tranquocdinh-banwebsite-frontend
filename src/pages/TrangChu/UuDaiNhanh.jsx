@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import bannerFlashSale from '../../assets/banner-flash-sale.webp';
-import bannerBlackFriday from '../../assets/banner-black-friday.webp';
+import bannerFlashSale from '../../assets/banner-flash-sale.avif';
+import bannerBlackFriday from '../../assets/banner-black-friday.avif';
 import { useDonHang } from '../../context/DonHangContext';
 import { chuaKetThuc, useSuKienKM } from '../../data/khuyenmai/suKienKM';
 import { anGoc, laFlashSale } from '../../utils/khuyenmai/nhanMau';
@@ -102,7 +102,7 @@ function UuDaiNhanh({ onChonSuKien }) {
       )}
 
       {cuon && (
-        <div className="khung-uu-dai relative hidden overflow-hidden lg:block" style={{ '--o': 'calc((100% - 2rem) / 3)' }}>
+        <div data-theo-doi className="khung-uu-dai relative hidden overflow-hidden lg:block" style={{ '--o': 'calc((100% - 2rem) / 3)' }}>
           <style>{`@keyframes bang-uu-dai{${css}} .bang-uu-dai{animation:bang-uu-dai ${vong}s ease-in-out infinite} @media (prefers-reduced-motion:reduce){.bang-uu-dai{animation:none}}`}</style>
           <div className="bang-uu-dai absolute inset-x-0 top-0 flex h-full flex-col gap-4">
             {[...tatCa, ...tatCa.slice(0, 3)].map((b, i) => (

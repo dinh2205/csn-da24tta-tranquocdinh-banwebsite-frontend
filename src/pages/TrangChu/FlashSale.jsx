@@ -52,7 +52,7 @@ function TheFlash({ mau, banNhieuNhat }) {
     return (
         <Link to={`/mau-website/${mau.id}`} className="group flex h-full flex-col overflow-hidden rounded-lg bg-white transition hover:-translate-y-0.5">
             <span className="block overflow-hidden">
-                <img src={mau.anh[0]} alt={mau.ten} loading="lazy" className="block aspect-16/10 w-full object-cover object-top transition duration-300 group-hover:scale-105" />
+                <img src={mau.anh[0]} alt={mau.ten} loading="lazy" decoding="async" className="block aspect-16/10 w-full object-cover object-top transition duration-300 group-hover:scale-105" />
             </span>
             <span className="flex flex-1 flex-col p-2.5">
                 <span className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-slate-800 group-hover:text-blue-700">{mau.ten}</span>

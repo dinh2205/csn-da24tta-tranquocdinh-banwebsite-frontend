@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
 import banner2 from '../../assets/banner-mau-website1.webp';
-import banner3 from '../../assets/banner-mau-website2.webp';
-import bannerQR from '../../assets/banner-thanh-toan-qr.webp';
-import bannerMeo from '../../assets/banner-meo-lam-web.webp';
+import banner3 from '../../assets/banner-mau-website2.avif';
+import bannerQR from '../../assets/banner-thanh-toan-qr.avif';
+import bannerMeo from '../../assets/banner-meo-lam-web.avif';
+
 import BannerGiangSinhChinh from '../../components/giangsinh/BannerGiangSinhChinh';
 import BannerTetChinh from '../../components/tet/BannerTetChinh';
 import { useCheDoLe } from '../../utils/ngayle/cheDoNoel';
@@ -13,12 +14,17 @@ import { chaoGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';
 import { MAU_NUT } from '../../data/mauNut';
 
 const bannerList = [
+    
     { giangSinh: true, src: 'giang-sinh', alt: 'Merry Christmas – mẫu web mùa Giáng Sinh' },
     { tet: true, src: 'tet', alt: 'Xuân Đinh Mùi 2027 – mẫu web đón Tết' },
     { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
     { src: bannerMeo, alt: 'Góc mẹo làm web: video miễn phí về màu sắc, hình ảnh, chữ và tốc độ', nut: { chu: 'Xem mẹo ngay', den: '/ho-tro#meo-hay', viTri: 'right-[3%] bottom-[8%]', mau: 'bg-[#16a34a] text-white ring-4 ring-white/70 hover:bg-[#15803d]' } },
     { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
     { src: bannerQR, alt: 'Quét mã QR thanh toán nhanh, nhận mẫu website ngay' },
+   
+
+
+
 ].filter((b) => (BAT_TET || !b.tet) && (BAT_NOEL || !b.giangSinh));
 const ANH_DAU = bannerList.findIndex((b) => !b.giangSinh && !b.tet);
 
@@ -66,7 +72,7 @@ function BannerTrangChu() {
         >
             <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${hienTai * 100}%)` }}>
                 {bannerList.map((b, i) => (
-                    <div key={b.src} className={`relative w-full flex-none transition-[visibility] duration-700 ${i === hienTai ? 'visible' : 'invisible'}`} aria-hidden={i !== hienTai}>
+                    <div key={b.src} className={`relative w-full flex-none transition-[visibility] duration-700 ${i === hienTai ? 'visible' : 'invisible'}`} aria-hidden={i !== hienTai} data-ngoai={i === hienTai ? undefined : ''}>
                         {b.giangSinh ? (
                             <BannerGiangSinhChinh>
                                 <Link
@@ -109,7 +115,7 @@ function BannerTrangChu() {
             <NutChuyenBanner huong="trai" onClick={() => chuyen(-1)} />
             <NutChuyenBanner huong="phai" onClick={() => chuyen(1)} />
 
-            <div className="absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 items-center rounded-full bg-black/30 px-1 backdrop-blur-sm sm:bottom-3">
+            <div className="absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 items-center rounded-full bg-black/35 px-1 sm:bottom-3">
                 {bannerList.map((b, i) => (
                     <button key={b.src} type="button" onClick={() => setHienTai(i)} aria-label={`Xem banner ${i + 1}`} aria-current={i === hienTai} className="group/cham p-1 sm:p-1.5">
                         <span className={`block h-1.5 rounded-full transition-all duration-300 sm:h-2 ${i === hienTai ? 'w-5 bg-white sm:w-6' : 'w-1.5 bg-white/55 group-hover/cham:bg-white/90 sm:w-2'}`} />

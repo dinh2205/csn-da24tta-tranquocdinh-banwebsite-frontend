@@ -1,4 +1,4 @@
-import anhOngNoel from '../../assets/giang-sinh/ong-noel.webp';
+import anhOngNoel from '../../assets/giang-sinh/ong-noel.avif';
 
 const MAU_DEN = ['#facc15', '#ef4444', '#38bdf8', '#4ade80', '#f472b6'];
 

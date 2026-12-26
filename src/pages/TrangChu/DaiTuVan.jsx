@@ -1,5 +1,5 @@
 import { Choi, Hoa, May } from './GocMeoVideo';
-import nhanVien from '../../assets/nhan-vien-tu-van.webp';
+import nhanVien from '../../assets/nhan-vien-tu-van.avif';
 import { IconChatLa } from '../../components/trochuyen/KhungChat';
 import { moChat } from '../../utils/hotro/phieuHoTro';
 
@@ -13,6 +13,7 @@ function DaiTuVan() {
                 src={nhanVien}
                 alt="Nhân viên tư vấn Website Design"
                 loading="lazy"
+                decoding="async"
                 className="nv-nhun pointer-events-none absolute bottom-4 right-[6%] hidden h-[80%] max-h-[30rem] w-auto object-contain object-bottom md:block lg:right-[9%]"
             />
             <div className="bong-noi absolute right-[calc(6%+22rem)] top-[26%] z-10 hidden xl:block">
@@ -51,7 +52,7 @@ function DaiTuVan() {
                     <h2 className="mt-3 font-sticker text-[clamp(1.75rem,3.4vw,2.75rem)] font-extrabold leading-tight tracking-tight text-white [-webkit-text-stroke:1.5px_#15803d] [paint-order:stroke_fill] drop-shadow-[0_3px_0_#15803d]">
                         Chưa chọn được mẫu ưng ý? Để chúng tôi tư vấn!
                     </h2>
-                    <p className="mt-3 max-w-2xl rounded-2xl bg-white/80 px-4 py-3 font-medium text-[#14532d] ring-1 ring-white backdrop-blur-sm sm:text-lg">
+                    <p className="mt-3 max-w-2xl rounded-2xl bg-white/85 px-4 py-3 font-medium text-[#14532d] ring-1 ring-white sm:text-lg">
                         Nhắn cho đội ngũ lĩnh vực và ngân sách của bạn ngay trong khung chat ở góc dưới màn hình, chúng tôi sẽ gợi ý mẫu phù hợp và hướng dẫn cài đặt miễn phí.
                     </p>
                 </div>

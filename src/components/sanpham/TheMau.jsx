@@ -13,6 +13,7 @@ import NhanTet from '../tet/NhanTet';
 import TrangTriTheTet from '../tet/TrangTriTheTet';
 import { leCuaMau } from '../../utils/ngayle/cheDoNoel';
 import { MAU_NUT } from '../../data/mauNut';
+import anhCo from '../../assets/co-khuyen-mai.avif';
 
 function NhanSuKien({ mau, children }) {
   return (
@@ -27,9 +28,12 @@ function NhanSuKien({ mau, children }) {
 }
 
 const TOC_DO_CUON = 220;
+const banXemNhanh = (src) => (src.startsWith('/mau-web/') ? src.replace(/may-tinh\.webp$/, 'xem-nhanh.avif') : src);
+
 function AnhCuon({ src, dangRe }) {
   const khung = useRef(null);
   const [doDai, setDoDai] = useState(0);
+  const [loiNho, setLoiNho] = useState(false);
   const doKhoangCuon = (e) => {
     const k = khung.current;
     if (k) setDoDai(Math.max(0, e.currentTarget.offsetHeight - k.offsetHeight));
@@ -37,9 +41,11 @@ function AnhCuon({ src, dangRe }) {
   return (
     <span ref={khung} className={`pointer-events-none absolute inset-0 overflow-hidden bg-white transition-opacity duration-150 ${dangRe && doDai ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
       <img
-        src={src}
+        src={loiNho ? src : banXemNhanh(src)}
         alt=""
+        decoding="async"
         onLoad={doKhoangCuon}
+        onError={() => setLoiNho(true)}
         className="block w-full ease-linear motion-reduce:!translate-y-0"
         style={{
           transform: `translateY(${dangRe ? -doDai : 0}px)`,
@@ -101,6 +107,7 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
             src={mau.anh[0]}
             alt={mau.ten}
             loading="lazy"
+            decoding="async"
             className={`aspect-[16/10] w-full object-cover object-top transition duration-300 ${anhToanTrang ? '' : 'group-hover:scale-105'}`}
           />
           {anhToanTrang && daRe && <AnhCuon src={anhToanTrang} dangRe={dangRe} />}
@@ -119,8 +126,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           )}
 
           {dacBiet && (
-            <NhanSuKien mau="bg-gradient-to-br from-white to-[#c9ecff]">
-              <span className="text-[#0a6ce8]">SIÊU</span> <span className="text-[#0b3fa8]">SALE</span>
+            <NhanSuKien mau="bg-yellow-400">
+              <span className="text-red-600">SIÊU</span> <span className="text-blue-950">SALE</span>
             </NhanSuKien>
           )}
 
@@ -165,11 +172,12 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           </Link>
         </div>
       </div>
-      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${le ? 'than-giang-sinh' : ''} ${tet ? 'than-tet' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'than-sieu-sale' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
+      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${le ? 'than-giang-sinh' : ''} ${tet ? 'than-tet' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'relative bg-linear-to-b from-green-600 to-green-800' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
+        {dacBiet && !le && <img src={anhCo} alt="" decoding="async" className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full -translate-y-2/5" />}
         {le && (tet ? <TrangTriTheTet /> : <TrangTriTheGiangSinh />)}
-        <div className="flex items-start justify-between gap-2">
+        <div className="relative flex items-start justify-between gap-2">
           <h3 className={`line-clamp-2 font-bold ${nho ? 'text-sm leading-snug' : 'min-h-[2lh]'} ${sangMau ? 'text-[#0b1f4d]' : nenToi ? 'text-white' : 'text-slate-900'}`}>
-            <Link to={`/mau-website/${mau.id}`} className={sangMau ? 'hover:text-blue-700' : dacBiet ? 'hover:text-cyan-100' : flash ? 'hover:text-[#fbd43b]' : blackFriday ? 'hover:text-cyan-300' : 'hover:text-blue-600'}>
+            <Link to={`/mau-website/${mau.id}`} className={sangMau ? 'hover:text-blue-700' : dacBiet ? 'hover:text-yellow-300' : flash ? 'hover:text-[#fbd43b]' : blackFriday ? 'hover:text-cyan-300' : 'hover:text-blue-600'}>
               {mau.ten}
             </Link>
           </h3>
@@ -191,19 +199,19 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
         <div className={`mt-auto flex gap-x-3 gap-y-1 ${tet ? 'flex-col items-start' : 'flex-wrap items-center justify-between'} ${nho ? 'pt-2' : 'pt-3'}`}>
           <p className={`flex flex-wrap items-center ${nho ? 'gap-x-1.5' : 'gap-x-2'}`}>
             <span
-              className={`whitespace-nowrap font-bold text-red-600 ${nho ? 'text-base' : 'text-lg'} ${sangMau || nenToi ? `rounded-lg bg-white py-0.5 font-extrabold ${nho ? 'px-1.5' : 'px-2.5'}` : ''}`}
+              className={`whitespace-nowrap font-bold ${dacBiet ? 'text-red-700' : 'text-red-600'} ${nho ? 'text-base' : 'text-lg'} ${sangMau || nenToi ? `rounded-lg ${dacBiet ? 'bg-yellow-400' : 'bg-white'} py-0.5 font-extrabold ${nho ? 'px-1.5' : 'px-2.5'}` : ''}`}
             >
               {dinhDangGia(mau.gia)}
             </span>
             {khuyenMai && (
-              <span className={`whitespace-nowrap line-through ${nho ? 'text-xs' : 'text-sm'} ${sangMau ? 'font-medium text-[#0b1f4d]/55' : nenToi ? 'font-medium text-white/60' : 'text-slate-400'}`}>
+              <span className={`whitespace-nowrap line-through ${nho ? 'text-xs' : 'text-sm'} ${sangMau ? 'font-medium text-[#0b1f4d]/55' : nenToi ? 'font-medium text-white/75' : 'text-slate-400'}`}>
                 {dinhDangGia(mau.giaGoc)}
               </span>
             )}
           </p>
           {tet && !danhGia.luot && <span className="h-5" aria-hidden="true" />}
           {danhGia.luot > 0 && (
-            <p className={`flex items-center gap-1 ${tet ? 'h-5' : ''} ${nho ? 'text-xs' : 'text-sm'} ${sangMau ? 'text-[#0b1f4d]/70' : nenToi ? 'text-white/70' : 'text-slate-500'}`}>
+            <p className={`flex items-center gap-1 ${tet ? 'h-5' : ''} ${nho ? 'text-xs' : 'text-sm'} ${sangMau ? 'text-[#0b1f4d]/70' : nenToi ? 'text-white/80' : 'text-slate-500'}`}>
               <svg viewBox="0 0 24 24" className="h-4 w-4 text-amber-400" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z" />
               </svg>

@@ -1,5 +1,5 @@
 import Icon from '../../components/chung/Icon';
-import { loaiList } from '../../data/danhmuc';
+import { loaiList } from '../../data/mau/danhmuc';
 
 const nutList = [{ id: '', ten: 'Tất cả' }, ...loaiList];
 

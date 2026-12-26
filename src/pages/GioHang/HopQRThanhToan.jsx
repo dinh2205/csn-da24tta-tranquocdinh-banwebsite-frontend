@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Icon from '../../components/chung/Icon';
-import { NGAN_HANG, kiemTraThanhToan, linkQR, noiDungCK } from '../../data/thanhToan';
+import { NGAN_HANG, kiemTraThanhToan, linkQR, noiDungCK } from '../../data/donhang/thanhToan';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import hoaBIDV from '../../assets/thanh-toan/hoa-bidv.png';
-import { useCheDoLe } from '../../utils/cheDoNoel';
+import { useCheDoLe } from '../../utils/ngayle/cheDoNoel';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
 import { MAU_NUT } from '../../data/mauNut';
 

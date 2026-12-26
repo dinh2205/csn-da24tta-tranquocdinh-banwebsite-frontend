@@ -1,15 +1,15 @@
 // TẠO DỮ LIỆU MẪU cho trang quản trị (bán mẫu website), giai đoạn 01/10/2026 – 05/12/2026 19:00 (giờ VN, +07:00).
 // Chạy:  node scripts/tao-du-lieu-mau.mjs
-// Ghi 8 file JSON vào src/data/du-lieu-mau-admin/ và in bảng kiểm tra. Có seed cố định nên chạy lại ra đúng dữ liệu cũ.
+// Ghi 8 file JSON vào scripts/du-lieu-mau-admin/ và in bảng kiểm tra. Có seed cố định nên chạy lại ra đúng dữ liệu cũ.
 //
 // Nguyên tắc: lượt bán / doanh thu của mẫu KHÔNG lưu sẵn ở templates, chỉ tính từ order_items của đơn đã thanh toán.
-// Danh sách 89 mẫu (id, tên, danh mục, ngày đăng) lấy từ src/data/mauWeb.js để khớp với web.
+// Danh sách 89 mẫu (id, tên, danh mục, ngày đăng) lấy từ src/data/mau/mauWeb.js để khớp với web.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const GOC = join(dirname(fileURLToPath(import.meta.url)), '..');
-const THU_MUC_RA = join(GOC, 'src/data/du-lieu-mau-admin');
+const THU_MUC_RA = join(GOC, 'scripts/du-lieu-mau-admin');
 
 // ---------- Ngẫu nhiên có seed (mulberry32) ----------
 let hat = 20261205;
@@ -53,7 +53,7 @@ const DANH_MUC = {
     portfolio: 'Portfolio',
     'admin-dashboard': 'Admin dashboard',
 };
-const nguonMau = readFileSync(join(GOC, 'src/data/mauWeb.js'), 'utf8');
+const nguonMau = readFileSync(join(GOC, 'src/data/mau/mauWeb.js'), 'utf8');
 const reMau = /\{\s*\n\s*id: '([^']+)',\s*\n\s*ten: '([^']+)',[\s\S]*?loai: '([^']+)',[\s\S]*?gia: (\d+)[\s\S]*?ngayTao: '([^']+)'/g;
 const templates = [];
 for (let m; (m = reMau.exec(nguonMau)); ) {

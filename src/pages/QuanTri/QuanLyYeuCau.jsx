@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu, timPhieuCuaYeuCau } from '../../utils/phieuHoTro';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu, timPhieuCuaYeuCau } from '../../utils/hotro/phieuHoTro';
 import AnhKhach from '../../components/quantri/AnhKhach';
 import ChamDo from '../../components/quantri/ChamDo';
 import { OThongKe, PhanTrangGon, TabLoc } from '../../components/quantri/BoKhungDanhSach';
 import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
-import { useDongBo } from '../../utils/useDongBo';
-import { KHOA_YEU_CAU, SU_KIEN_DOI, daChotGia, daXong, danhDauDaXem, docYeuCau, tienYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
+import { useDongBo } from '../../utils/hooks/useDongBo';
+import { KHOA_YEU_CAU, SU_KIEN_DOI, daChotGia, daXong, danhDauDaXem, docYeuCau, tienYeuCau, tinhDoanhThuDichVu } from '../../utils/hotro/yeuCauDichVu';
 import ChiTietYeuCau from './ChiTietYeuCau';
 import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';

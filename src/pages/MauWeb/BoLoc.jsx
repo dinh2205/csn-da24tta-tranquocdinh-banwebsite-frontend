@@ -1,9 +1,9 @@
-import { GIA_TOI_DA, mauList, loaiList } from '../../data/danhmuc';
+import { GIA_TOI_DA, mauList, loaiList } from '../../data/mau/danhmuc';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { GIAM_DAC_BIET } from '../../utils/nhanMau';
+import { GIAM_DAC_BIET } from '../../utils/khuyenmai/nhanMau';
 import { MAU_CHON } from './bannerDanhMuc';
 import bongMai from '../../assets/tet/bong-mai.svg';
-import { BAT_NOEL, BAT_TET } from '../../utils/batTet';
+import { BAT_NOEL, BAT_TET } from '../../utils/ngayle/batTet';
 
 const BUOC_GIA = 50000;
 

@@ -3,10 +3,10 @@ import { useDonHang } from '../../context/DonHangContext';
 import { useGioHang } from '../../context/GioHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { useYeuThich } from '../../context/YeuThichContext';
-import { tongHopDanhGia } from '../../data/chiTietMau';
-import { loaiList, nganhList } from '../../data/danhmuc';
+import { tongHopDanhGia } from '../../data/mau/chiTietMau';
+import { loaiList, nganhList } from '../../data/mau/danhmuc';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
+import { laKhuyenMai, laMoi, phanTramGiam } from '../../utils/khuyenmai/nhanMau';
 import { MAU_NUT } from '../../data/mauNut';
 
 const tenLoai = (id) => loaiList.find((l) => l.id === id)?.ten ?? '';

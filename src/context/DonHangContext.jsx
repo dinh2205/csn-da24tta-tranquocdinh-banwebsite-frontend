@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
-import { tinhTienDon } from '../data/donHang';
-import mauWeb, { layPhienBanMau, ngheThayDoiMau } from '../data/mauWeb';
-import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, kiemTraThanhToan, layDonTheoMa, layTatCaDonMay, luuKhoaQuanTri, taoMaDon } from '../data/thanhToan';
+import { tinhTienDon } from '../data/donhang/donHang';
+import mauWeb, { layPhienBanMau, ngheThayDoiMau } from '../data/mau/mauWeb';
+import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, kiemTraThanhToan, layDonTheoMa, layTatCaDonMay, luuKhoaQuanTri, taoMaDon } from '../data/donhang/thanhToan';
 import { doc, ghi } from '../utils/luuTru';
-import { useDongBo } from '../utils/useDongBo';
+import { useDongBo } from '../utils/hooks/useDongBo';
 import { useTaiKhoan } from './TaiKhoanContext';
-import { DON_CO_SAN, dungMaSinhNhat, taoDonQua } from '../data/quaTang';
-import { danhDauDaDung } from '../utils/voucherDiem';
+import { DON_CO_SAN, dungMaSinhNhat, taoDonQua } from '../data/khuyenmai/quaTang';
+import { danhDauDaDung } from '../utils/khuyenmai/voucherDiem';
 
 export const daThanhToan = (d) => d.trangThai !== 'cho-xac-nhan' && d.trangThai !== 'da-huy';
 const SU_KIEN_DON = 'wd-don-hang-doi';

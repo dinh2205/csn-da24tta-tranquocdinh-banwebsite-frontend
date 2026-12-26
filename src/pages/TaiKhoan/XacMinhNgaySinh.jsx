@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { GIAM_SINH_NHAT } from '../../data/quaTang';
-import { datEmailSinhNhat } from '../../data/thanhToan';
+import { GIAM_SINH_NHAT } from '../../data/khuyenmai/quaTang';
+import { datEmailSinhNhat } from '../../data/donhang/thanhToan';
 
 const CANH_TOI_DA = 1200;
 

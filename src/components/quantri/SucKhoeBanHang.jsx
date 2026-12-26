@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../chung/Icon';
 import { THE } from '../../pages/QuanTri/mauQuanTri';
-import { NGAY_MO_BAN } from '../../data/thongKe';
+import { NGAY_MO_BAN } from '../../data/quantri/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
+import { docLuotXem, luotXemQuanTri } from '../../utils/khuyenmai/flashSale';
 
 const NGAY = 86400000;
 const NGUONG_THAP = 1;
@@ -51,8 +51,10 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
     const thu30 = donTrong(29, 0).reduce((t, d) => t + d.tong, 0);
     const thu30Truoc = donTrong(59, 30).reduce((t, d) => t + d.tong, 0);
     const tang30 = thu30 >= thu30Truoc;
-    const don7 = donTrong(6, 0);
-    const soNgayCoDon = new Set(don7.map((d) => d.ngay.slice(0, 10))).size;
+    const soDonCuaKhach = {};
+    donBan.forEach((d) => (soDonCuaKhach[d.email] = (soDonCuaKhach[d.email] ?? 0) + 1));
+    const soKhach = Object.keys(soDonCuaKhach).length;
+    const khachMuaLai = Object.values(soDonCuaKhach).filter((n) => n >= 2).length;
     const thieuKyTruoc = ngayTruoc(59) < NGAY_MO_BAN;
     const [moDsKhongBan, setMoDsKhongBan] = useState(false);
     const banGanNhat = {};
@@ -70,7 +72,7 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
     const xemThat = docLuotXem();
     const chuyenDoi = thongKeMau
         .map((m) => {
-            const xem = luotXemQuanTri(m.mau, xemThat);
+            const xem = luotXemQuanTri(m.mau, xemThat, m.luot);
             return { mau: m.mau, luot: m.luot, xem, tyLe: xem ? (m.luot / xem) * 100 : 0 };
         })
         .filter((m) => m.xem > 0);
@@ -113,13 +115,13 @@ function SucKhoeBanHang({ donDaTra, thongKeMau }) {
                     }
                 />
                 <OChiSo
-                    to="/admin/don-hang"
+                    to="/admin/khach-hang"
                     mau="#f59e0b"
-                    icon="M3 4h2l2.4 11h11l2-8H6.2M9 20h.01M18 20h.01"
-                    ten="Đơn hôm nay / 7 ngày"
-                    giaiThich="Số đơn đã thanh toán hôm nay và trong 7 ngày qua (tính cả hôm nay). Dòng dưới cho biết mấy ngày có đơn: càng gần 7 thì shop bán càng đều."
-                    so={`${donTrong(0, 0).length} / ${don7.length} đơn`}
-                    phu={`Có đơn ${soNgayCoDon}/7 ngày qua`}
+                    icon="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"
+                    ten="Khách mua lại"
+                    giaiThich="Số khách đã mua từ 2 đơn trở lên. Càng nhiều thì khách càng hài lòng với mẫu của shop."
+                    so={`${khachMuaLai} khách`}
+                    phu={`Trong ${soKhach} khách đã mua, chiếm ${soKhach ? Math.round((khachMuaLai / soKhach) * 100) : 0}%`}
                 />
                 <OChiSo
                     onClick={() => setMoDsKhongBan(true)}

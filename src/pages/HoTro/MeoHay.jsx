@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import Icon from '../../components/chung/Icon';
-import { chuDeMeo } from '../../data/hoTro';
+import { chuDeMeo } from '../../data/noidung/hoTro';
 
 export const NUT_PLAY = 'M7 4.5v15l12-7.5-12-7.5Z';
 const NGAY_MOI = 14;

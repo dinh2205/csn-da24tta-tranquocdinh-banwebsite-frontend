@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { timMau } from '../../data/mauWeb';
-import { layDonTheoMa } from '../../data/thanhToan';
+import { timMau } from '../../data/mau/mauWeb';
+import { layDonTheoMa } from '../../data/donhang/thanhToan';
 
 const NUT = 'rounded-xl bg-[#1863ff] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0f52e0]';
 

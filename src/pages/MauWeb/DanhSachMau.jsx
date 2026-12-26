@@ -2,10 +2,10 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import DayThong from '../../components/giangsinh/DayThong';
 import DayMai from '../../components/tet/DayMai';
-import { LE_CUA_UU_DAI } from '../../utils/cheDoNoel';
-import { docSuKien } from '../../data/suKienKM';
+import { LE_CUA_UU_DAI } from '../../utils/ngayle/cheDoNoel';
+import { docSuKien } from '../../data/khuyenmai/suKienKM';
 import TheMau from '../../components/sanpham/TheMau';
-import { sapXepList } from '../../data/danhmuc';
+import { sapXepList } from '../../data/mau/danhmuc';
 import { MAU_CHON, MAU_THANH, MAU_THANH_UU_DAI } from './bannerDanhMuc';
 import { MAU_NUT } from '../../data/mauNut';
 

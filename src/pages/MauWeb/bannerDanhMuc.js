@@ -1,4 +1,4 @@
-import { loaiList } from '../../data/danhmuc';
+import { loaiList } from '../../data/mau/danhmuc';
 
 const bannerTheoLoai = import.meta.glob('../../assets/banner-danh-muc/*.webp', { eager: true, import: 'default' });
 

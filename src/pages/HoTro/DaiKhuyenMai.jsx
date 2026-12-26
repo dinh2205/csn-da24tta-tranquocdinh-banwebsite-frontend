@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
-import { GIAM_FLASH_TOI_DA, laFlashSale } from '../../utils/nhanMau';
+import { GIAM_FLASH_TOI_DA, laFlashSale } from '../../utils/khuyenmai/nhanMau';
 import { DemNguocTrongNgay } from '../TrangChu/FlashSale';
 
 function DaiKhuyenMai() {

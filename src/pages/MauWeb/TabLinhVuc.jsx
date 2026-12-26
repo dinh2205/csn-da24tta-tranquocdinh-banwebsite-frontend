@@ -1,4 +1,4 @@
-import { nganhList } from '../../data/danhmuc';
+import { nganhList } from '../../data/mau/danhmuc';
 import { MAU_CHON } from './bannerDanhMuc';
 
 const tabList = [{ id: '', ten: 'Tất cả' }, ...nganhList];

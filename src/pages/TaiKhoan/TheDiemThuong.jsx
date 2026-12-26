@@ -3,9 +3,9 @@ import HopXacNhan from '../../components/chung/HopXacNhan';
 import Icon from '../../components/chung/Icon';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { tinhTienDon } from '../../data/donHang';
+import { tinhTienDon } from '../../data/donhang/donHang';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { GIA_TRI_VOUCHER, MOC_DOI_QUA, doiVoucher, voucherCuaToi } from '../../utils/voucherDiem';
+import { GIA_TRI_VOUCHER, MOC_DOI_QUA, doiVoucher, voucherCuaToi } from '../../utils/khuyenmai/voucherDiem';
 import nenDiem from '../../assets/nen-diem-thuong.webp';
 
 const ngayVN = (iso) => iso.split('-').reverse().join('/');
@@ -55,7 +55,7 @@ function TheDiemThuong() {
                             style={{ width: `${Math.min(diem / MOC_DOI_QUA, 1) * 100}%` }}
                         />
                     </div>
-                    <p className="mx-auto mt-2 text-[11px] font-semibold leading-snug text-white drop-shadow">
+                    <p className="mx-auto mt-2 text-balance text-[11px] font-semibold leading-snug text-white drop-shadow">
                         {duDiem ? `Đủ điểm đổi 1 voucher ${dinhDangGia(GIA_TRI_VOUCHER)}!` : `Còn ${MOC_DOI_QUA - diem} điểm nữa để đổi voucher ${dinhDangGia(GIA_TRI_VOUCHER)}.`}
                         <br />
                         1.000 đ chi tiêu = 1 điểm

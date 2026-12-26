@@ -7,9 +7,9 @@ import bannerQR from '../../assets/banner-thanh-toan-qr.webp';
 import bannerMeo from '../../assets/banner-meo-lam-web.webp';
 import BannerGiangSinhChinh from '../../components/giangsinh/BannerGiangSinhChinh';
 import BannerTetChinh from '../../components/tet/BannerTetChinh';
-import { useCheDoLe } from '../../utils/cheDoNoel';
-import { BAT_NOEL, BAT_TET } from '../../utils/batTet';
-import { chaoGiangSinh } from '../../utils/amThanhGiangSinh';
+import { useCheDoLe } from '../../utils/ngayle/cheDoNoel';
+import { BAT_NOEL, BAT_TET } from '../../utils/ngayle/batTet';
+import { chaoGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';
 import { MAU_NUT } from '../../data/mauNut';
 
 const bannerList = [

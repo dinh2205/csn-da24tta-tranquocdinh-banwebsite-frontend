@@ -1,19 +1,9 @@
-import { chotDonNhap, coKho, lenh, timMaDon } from './_luuTru.js';
-import { guiEmailNeuDaTra, tongDon } from './_guiEmail.js';
-
-// ĐƠN HÀNG CHUNG trên máy chủ (kho Upstash): khách mua ở máy nào thì admin ở máy khác cũng thấy.
-//   POST  /api/don-hang                   khách gửi đơn vừa tạo (luôn lưu là 'cho-xac-nhan', không tin trạng thái từ trình duyệt)
-//         thêm { nhap: true }             khách vừa mở mã QR: lưu đơn nháp, tiền về mới thành đơn (xem _luuTru.js)
-//   GET   /api/don-hang?ma=DH..,DH..      khách xem lại đơn của mình theo mã (mã ngẫu nhiên nên người khác khó đoán)
-//   GET   /api/don-hang?tatCa=1           admin xem tất cả đơn          ┐ cần header "x-khoa-quan-tri" đúng
-//   PATCH /api/don-hang {ma, trangThai}   admin chốt tay / hủy đơn       ┘ biến môi trường ADMIN_API_KEY
-// Trạng thái "đã thanh toán" tính ở máy chủ: admin đã chốt tay, hoặc SePay đã báo nhận đủ tiền (khóa tt:<mã>)
-// Kho: hash "don" (mã → đơn dạng JSON), tt:<mã> do api/sepay-webhook.js ghi
+import { chotDonNhap, coKho, lenh, timMaDon } from './_luu-tru.js';
+import { guiEmailNeuDaTra, tongDon } from './_gui-email.js';
 
 const TRANG_THAI_ADMIN = ['da-thanh-toan', 'da-huy', 'cho-xac-nhan'];
 const laAdmin = (req) => !!process.env.ADMIN_API_KEY && req.headers['x-khoa-quan-tri'] === process.env.ADMIN_API_KEY;
 
-// Gắn trạng thái thật cho danh sách đơn: đơn chưa chốt tay thì xem SePay đã báo đủ tiền chưa
 async function ganTrangThai(ds) {
     const cho = ds.filter((d) => d.trangThai === 'cho-xac-nhan');
     if (cho.length === 0) return ds;
@@ -52,7 +42,6 @@ export default async function handler(req, res) {
         };
         if (than.nhap) {
             await lenh('SET', `nhap:${ma}`, JSON.stringify(sach), 'EX', 60 * 60 * 24 * 7);
-            // Tiền về nhanh hơn cả tin này thì chốt luôn
             if (await lenh('GET', `tt:${ma}`)) {
                 await chotDonNhap(ma);
                 await guiEmailNeuDaTra(ma);
@@ -60,7 +49,6 @@ export default async function handler(req, res) {
             return res.status(200).json({ ok: true });
         }
         await lenh('HSETNX', 'don', ma, JSON.stringify(sach));
-        // Trả tự động: tiền về trước, web gửi đơn lên sau → gửi email ở đây
         await guiEmailNeuDaTra(ma);
         return res.status(200).json({ ok: true });
     }
@@ -91,7 +79,7 @@ export default async function handler(req, res) {
         if (!cu) return res.status(404).json({ loi: 'Không có đơn' });
         const moi = { ...JSON.parse(cu), trangThai: than.trangThai, ...(than.trangThai === 'da-thanh-toan' && { ngayXacNhan: new Date().toISOString() }) };
         await lenh('HSET', 'don', ma, JSON.stringify(moi));
-        await guiEmailNeuDaTra(ma); // admin chốt tay
+        await guiEmailNeuDaTra(ma);
         return res.status(200).json({ ok: true, don: moi });
     }
 

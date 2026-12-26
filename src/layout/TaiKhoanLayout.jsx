@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../components/chung/Icon';
 import { useTaiKhoan } from '../context/TaiKhoanContext';
-import { useSoMoi } from '../utils/yeuCauDichVu';
+import { useSoMoi } from '../utils/hotro/yeuCauDichVu';
+import { doc, ghi } from '../utils/luuTru';
 
 const MENU = [
     { to: '/tai-khoan', ten: 'Tổng quan', end: true, icon: 'M3.5 10.5 12 4l8.5 6.5M5.5 9v10a1 1 0 0 0 1 1H10v-5.5h4V20h3.5a1 1 0 0 0 1-1V9' },
@@ -17,6 +18,8 @@ const MENU = [
 ];
 
 const ICON_DANG_XUAT = 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4';
+
+const KHOA_THU_GON = 'wd_tai_khoan_thu_gon';
 
 const kieuMuc = ({ isActive }) =>
     `relative flex flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-[15px] font-semibold transition ${isActive
@@ -33,6 +36,12 @@ function TaiKhoanLayout() {
     const [hoiDangXuat, setHoiDangXuat] = useState(false);
     const [khuRong, setKhuRong] = useState(null);
     const [moMenu, setMoMenu] = useState(false);
+    const [thuGon, setThuGon] = useState(() => doc(KHOA_THU_GON, false));
+    const doiThuGon = () => {
+        ghi(KHOA_THU_GON, !thuGon);
+        setThuGon(!thuGon);
+    };
+    const anChu = `transition-opacity duration-200 ${thuGon ? 'lg:pointer-events-none lg:opacity-0' : 'opacity-100 delay-100'}`;
     const [trangCu, setTrangCu] = useState(pathname);
     if (pathname !== trangCu) {
         setTrangCu(pathname);
@@ -44,7 +53,7 @@ function TaiKhoanLayout() {
 
     return (
         <div className="bg-[#0f1b45] lg:flex">
-            <aside className="border-b border-white/10 bg-[#0b163a] lg:w-64 lg:flex-none lg:border-b-0 lg:border-r">
+            <aside className={`border-b border-white/10 bg-[#0b163a] transition-[width] duration-300 lg:flex-none lg:overflow-x-clip lg:border-b-0 lg:border-r ${thuGon ? 'lg:w-[5.3125rem]' : 'lg:w-64'}`}>
                 <nav className="flex flex-col p-3 lg:h-full lg:p-4">
                     <button
                         type="button"
@@ -65,24 +74,37 @@ function TaiKhoanLayout() {
                     </button>
                     <div id="menu-tai-khoan" className={`${moMenu ? 'mt-2 flex border-t border-white/10 pt-2' : 'hidden'} flex-col gap-1 lg:mt-0 lg:flex lg:flex-1 lg:border-0 lg:pt-0`}>
                         {MENU.map((m) => (
-                            <NavLink key={m.to} to={m.to} end={m.end} className={kieuMuc}>
+                            <NavLink key={m.to} to={m.to} end={m.end} title={thuGon ? m.ten : undefined} aria-label={m.ten} className={kieuMuc}>
                                 <Icon d={m.icon} className="h-5 w-5 flex-none" strokeWidth={1.8} />
-                                {m.ten}
+                                <span className={anChu}>{m.ten}</span>
                                 {m.chamDo && soMoi[m.chamDo] > 0 && (
-                                    <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white" title={`${soMoi[m.chamDo]} mục có cập nhật mới`}>
+                                    <span className={`ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ${thuGon ? 'lg:absolute lg:left-7 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]' : ''}`} title={`${soMoi[m.chamDo]} mục có cập nhật mới`}>
                                         {soMoi[m.chamDo]}
                                     </span>
                                 )}
                             </NavLink>
                         ))}
+                        <button
+                            type="button"
+                            onClick={doiThuGon}
+                            title={thuGon ? 'Mở rộng menu' : undefined}
+                            aria-label={thuGon ? 'Mở rộng menu' : 'Thu gọn menu'}
+                            aria-expanded={!thuGon}
+                            className="relative mt-3 hidden flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-left text-[15px] font-semibold text-blue-100/75 transition before:absolute before:inset-x-0 before:-top-2 before:border-t before:border-white/10 hover:bg-white/5 hover:text-white lg:flex"
+                        >
+                            <Icon d={thuGon ? 'M13 6l6 6-6 6M5 6l6 6-6 6' : 'M11 18l-6-6 6-6M19 18l-6-6 6-6'} className="h-5 w-5 flex-none" strokeWidth={1.8} />
+                            <span className={anChu}>Thu gọn menu</span>
+                        </button>
                         <div className="mt-1 border-t border-white/10 pt-1 lg:mt-auto lg:pt-3" />
                         <button
                             type="button"
                             onClick={() => setHoiDangXuat(true)}
+                            title={thuGon ? 'Đăng xuất' : undefined}
+                            aria-label="Đăng xuất"
                             className="flex flex-none items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 text-left text-[15px] font-semibold text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
                         >
                             <Icon d={ICON_DANG_XUAT} className="h-5 w-5 flex-none" strokeWidth={1.8} />
-                            Đăng xuất
+                            <span className={anChu}>Đăng xuất</span>
                         </button>
                     </div>
                 </nav>

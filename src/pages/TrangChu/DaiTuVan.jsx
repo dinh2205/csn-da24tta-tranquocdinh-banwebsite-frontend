@@ -1,7 +1,7 @@
 import { Choi, Hoa, May } from './GocMeoVideo';
 import nhanVien from '../../assets/nhan-vien-tu-van.webp';
-import { IconChatLa } from '../../components/chung/KhungChat';
-import { moChat } from '../../utils/phieuHoTro';
+import { IconChatLa } from '../../components/trochuyen/KhungChat';
+import { moChat } from '../../utils/hotro/phieuHoTro';
 
 function DaiTuVan() {
     return (

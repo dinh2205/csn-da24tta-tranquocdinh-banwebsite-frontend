@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
-import { loaiList } from '../../data/danhmuc';
-import { moTaDanhMuc } from '../../data/trangChu';
+import { loaiList } from '../../data/mau/danhmuc';
+import { moTaDanhMuc } from '../../data/noidung/trangChu';
 
 const THE_DM = {
     'landing-page': { ngan: 'Một trang, chốt khách nhanh', nen: '#ede9fe', mau: '#7c3aed', icon: 'M4 4h16v16H4zM4 9h16M8 13h8M8 16h5' },

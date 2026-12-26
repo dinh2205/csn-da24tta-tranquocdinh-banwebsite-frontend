@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import Icon from '../chung/Icon';
 import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
 import { THE } from '../../pages/QuanTri/mauQuanTri';
-import { useDongBo } from '../../utils/useDongBo';
-import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../utils/lienHe';
-import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils/phieuHoTro';
-import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau } from '../../utils/yeuCauDichVu';
+import { useDongBo } from '../../utils/hooks/useDongBo';
+import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../utils/hotro/lienHe';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils/hotro/phieuHoTro';
+import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau } from '../../utils/hotro/yeuCauDichVu';
 
 const daCho = (luc) => {
     const ph = Math.max(0, Math.floor((Date.now() - new Date(luc)) / 60000));

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import HopXacNhan from '../chung/HopXacNhan';
-import { loaiList, mauList, nganhList } from '../../data/danhmuc';
-import { suaMau, themMau } from '../../data/quanLyMau';
+import { loaiList, mauList, nganhList } from '../../data/mau/danhmuc';
+import { suaMau, themMau } from '../../data/mau/quanLyMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
 const thuNhoAnh = (file, rong = 1200, chatLuong = 0.8) =>

@@ -2,17 +2,17 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data/thongKe';
+import { layDonHang, layKhachHang, layThongKeMau, tinhThongKe } from '../../data/quantri/thongKe';
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
-import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/yeuCauDichVu';
-import { useDongBo } from '../../utils/useDongBo';
-import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils/phieuHoTro';
-import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, doiTrangThaiLienHe, laGapLienHe, xoaLienHe, xoaNhieuLienHe } from '../../utils/lienHe';
-import { anhKhachMau } from '../../data/khachMau';
+import { KHOA_YEU_CAU, SU_KIEN_DOI, daXong, docYeuCau, tinhDoanhThuDichVu } from '../../utils/hotro/yeuCauDichVu';
+import { useDongBo } from '../../utils/hooks/useDongBo';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, chuaTraLoi, docPhieu } from '../../utils/hotro/phieuHoTro';
+import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, doiTrangThaiLienHe, laGapLienHe, xoaLienHe, xoaNhieuLienHe } from '../../utils/hotro/lienHe';
+import { anhKhachMau } from '../../data/quantri/khachMau';
 import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
-import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
-import mauWeb from '../../data/mauWeb';
-import { chuongTrinhNoiBat } from '../../utils/chuongTrinhKM';
+import { docLuotXem, luotXemQuanTri } from '../../utils/khuyenmai/flashSale';
+import mauWeb from '../../data/mau/mauWeb';
+import { chuongTrinhNoiBat } from '../../utils/khuyenmai/chuongTrinhKM';
 import { THE } from './mauQuanTri';
 import HopXacNhan from '../../components/chung/HopXacNhan';
 import BangXepHang3D from '../../components/quantri/BangXepHang3D';
@@ -184,7 +184,7 @@ function TheViec({ icon, ten, so, chuSo, mau, to, chuXem, trong, rong, children 
 function TheMauHot({ thongKeMau }) {
     const xemThat = docLuotXem();
     const hot = thongKeMau
-        .map((m) => ({ ...m, xem: luotXemQuanTri(m.mau, xemThat) }))
+        .map((m) => ({ ...m, xem: luotXemQuanTri(m.mau, xemThat, m.luot) }))
         .sort((x, y) => y.luot - x.luot || y.doanhSo - x.doanhSo || y.xem - x.xem)[0];
     if (!hot) return null;
     const xemGon = hot.xem >= 1000 ? `${(hot.xem / 1000).toFixed(1).replace('.', ',')}k` : hot.xem;
@@ -525,7 +525,7 @@ function TongQuanQuanTri() {
                         <p className="mt-3 text-xl font-extrabold leading-snug text-slate-900">{ctNoiBat ? ctNoiBat.ten : 'Chưa có khuyến mãi'}</p>
                         {ctNoiBat && <p className="mt-1 text-sm text-slate-500">Giảm đến {ctNoiBat.giam} · {conLai(ctNoiBat)}</p>}
                         {hieuQuaKM && (
-                            <span className="mt-3 grid w-full grid-cols-3 divide-x divide-slate-200 rounded-xl bg-slate-50 py-2 text-center">
+                            <span className="mt-3 grid w-full grid-cols-[1fr_2.2fr_1fr] divide-x divide-slate-200 rounded-xl bg-slate-50 py-2 text-center">
                                 <span>
                                     <span className="block text-base font-extrabold text-slate-900">{hieuQuaKM.soDon}</span>
                                     <span className="block text-[11px] text-slate-500">đơn</span>

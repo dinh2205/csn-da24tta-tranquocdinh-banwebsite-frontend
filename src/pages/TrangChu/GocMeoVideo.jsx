@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { chuDeMeo, meoHay } from '../../data/hoTro';
+import { chuDeMeo, meoHay } from '../../data/noidung/hoTro';
 import { AnhBia, HopXemVideo, NGUON, NUT_PLAY, chuDeTheoId, dinhDangNgay } from '../HoTro/MeoHay';
 
 export function May({ className }) {

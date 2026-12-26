@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
-import { soSanhBanChay } from '../../utils/nhanMau';
+import { soSanhBanChay } from '../../utils/khuyenmai/nhanMau';
 import TheMau from './TheMau';
 
 const MAU_KHUNG = 'bg-[#17327a]';

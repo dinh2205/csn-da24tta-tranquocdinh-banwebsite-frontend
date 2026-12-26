@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { tinhTienDon } from '../../data/donHang';
+import { tinhTienDon } from '../../data/donhang/donHang';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { useDonHang } from '../../context/DonHangContext';
-import { timMau } from '../../data/mauWeb';
-import { loaiList, nganhList } from '../../data/danhmuc';
+import { timMau } from '../../data/mau/mauWeb';
+import { loaiList, nganhList } from '../../data/mau/danhmuc';
 import { boDau } from '../../utils/chuyenDoi';
 import TieuDeTrang from '../TaiKhoan/TieuDeTrang';
 import TimLocDon from './TimLocDon';

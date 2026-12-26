@@ -1,5 +1,5 @@
-import { loaiList } from '../../data/danhmuc';
-import mauWeb from '../../data/mauWeb';
+import { loaiList } from '../../data/mau/danhmuc';
+import mauWeb from '../../data/mau/mauWeb';
 import { useDonHang } from '../../context/DonHangContext';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 

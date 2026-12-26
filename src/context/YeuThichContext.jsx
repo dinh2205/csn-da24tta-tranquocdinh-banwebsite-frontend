@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import mauWeb from '../data/mauWeb';
+import mauWeb from '../data/mau/mauWeb';
 import { doc, ghi } from '../utils/luuTru';
 import { useTaiKhoan } from './TaiKhoanContext';
 

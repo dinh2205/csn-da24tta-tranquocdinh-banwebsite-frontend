@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-website-design.webp';
 import { useDonHang } from '../../context/DonHangContext';
-import { nganhList } from '../../data/danhmuc';
+import { nganhList } from '../../data/mau/danhmuc';
 
 const tenNganh = (id) => (nganhList.find((n) => n.id === id)?.ten ?? 'Khác').split(' – ')[0];
 

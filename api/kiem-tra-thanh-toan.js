@@ -1,7 +1,5 @@
-import { coKho, lenh, timMaDon } from './_luuTru.js';
+import { coKho, lenh, timMaDon } from './_luu-tru.js';
 
-// Web hỏi: GET /api/kiem-tra-thanh-toan?ma=DH7K3F9Q → { daTra, soTien }.
-// Chỉ trả lời có / không và số tiền đã nhận, không lộ thông tin gì khác. Mã đơn ngẫu nhiên nên khó đoán
 export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     const ma = timMaDon(req.query?.ma);

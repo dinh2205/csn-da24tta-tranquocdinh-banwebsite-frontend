@@ -5,10 +5,10 @@ import HopXacNhan from '../components/chung/HopXacNhan';
 import ManHinhKhoiDong from '../components/quantri/ManHinhKhoiDong';
 import ThanhTrenAdmin from '../components/quantri/ThanhTrenAdmin';
 import { useTaiKhoan } from '../context/TaiKhoanContext';
-import { useSoPhieuMoi } from '../utils/phieuHoTro';
-import { useSoMoi } from '../utils/yeuCauDichVu';
+import { useSoPhieuMoi } from '../utils/hotro/phieuHoTro';
+import { useSoMoi } from '../utils/hotro/yeuCauDichVu';
 import { doc, ghi } from '../utils/luuTru';
-import { themYeuCauMauMotLan } from '../data/khachMau';
+import { themYeuCauMauMotLan } from '../data/quantri/khachMau';
 
 function Icon({ d, className = 'h-5 w-5' }) {
   return (

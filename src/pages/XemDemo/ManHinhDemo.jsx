@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { thietBiList } from '../../data/xemDemo';
-import { giaLapCamUng } from '../../utils/camUng';
+import { thietBiList } from '../../data/noidung/xemDemo';
+import { giaLapCamUng } from '../../utils/hieuung/camUng';
 
 const VIEN_MAY = 12;
 const LE = 24;

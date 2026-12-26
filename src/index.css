@@ -329,6 +329,9 @@
 }
 
 @layer base {
+  h1, h2, h3, p {
+    text-wrap: pretty;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -537,7 +540,8 @@
 .admin-toi main.trang-con :is(.text-slate-700, .text-slate-600)  { color: #c3cad5; }
 .admin-toi main.trang-con .text-slate-500  { color: #aab3c0; }
 .admin-toi main.trang-con .text-slate-400  { color: #8f99a8; }
-.admin-toi main.trang-con .so-tien  { font-style: italic; font-weight: 900; color: transparent; background-image: linear-gradient(180deg, #ffffff 0%, #c1cad8 100%); -webkit-background-clip: text; background-clip: text; padding-right: 0.15em; }
+.admin-toi main.trang-con .so-tien  { font-style: italic; font-weight: 900; color: transparent; background-image: linear-gradient(180deg, #ffffff 0%, #c1cad8 100%); -webkit-background-clip: text; background-clip: text; }
+.admin-toi main.trang-con .so-tien:not(td)  { padding-right: 0.15em; }
 
 .admin-toi main.vung-noi-dung.khu-sang { background-color: #ffffff; color: #1e293b; }
 
@@ -663,17 +667,6 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 @keyframes bong-noi { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
 @media (prefers-reduced-motion: reduce) { .nv-nhun, .bong-noi { animation: none; } }
 
-.cay-du { transform-box: fill-box; transform-origin: 50% 100%; animation: cay-du 5s ease-in-out infinite; }
-@keyframes cay-du { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
-.tao-rot { transform-box: fill-box; animation: tao-rot 6s ease-in infinite; }
-@keyframes tao-rot {
-  0%, 50% { transform: translateY(0); opacity: 1; }
-  68% { transform: translateY(var(--rot)); }
-  73% { transform: translateY(calc(var(--rot) - 7px)); }
-  78%, 90% { transform: translateY(var(--rot)); opacity: 1; }
-  100% { transform: translateY(var(--rot)); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .cay-du, .tao-rot { animation: none; } }
 
 .thiep-hien { animation: thiep-hien 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
 @keyframes thiep-hien { from { opacity: 0; transform: translateY(30px) scale(0.9) rotate(-2deg); } }
@@ -978,3 +971,10 @@ aside.thanh-ben .day-menu button:focus-visible { box-shadow: 0 0 0 2px #ffffff !
 
 .gio-giang-sinh.gio-tet { background: #8f0a10 url('./assets/tet/nen-tet.svg') 0 0 / auto max(100%, 78vw) no-repeat !important; }
 .gio-tet.gio-tet .grid.lg\:grid-cols-3 > *::before, .gio-tet.gio-tet .tc-hien::before { display: none; }
+
+/* Thẻ Siêu sale: bầu trời có mây, cùng tông với banner Siêu giảm giá */
+.than-sieu-sale {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90'%3E%3Cg fill='%23fff'%3E%3Cg opacity='.13'%3E%3Ccircle cx='190' cy='60' r='30'/%3E%3Ccircle cx='226' cy='44' r='38'/%3E%3Ccircle cx='268' cy='52' r='34'/%3E%3Ccircle cx='300' cy='40' r='36'/%3E%3Crect x='165' y='60' width='140' height='40'/%3E%3C/g%3E%3Cg opacity='.12'%3E%3Ccircle cx='0' cy='82' r='26'/%3E%3Ccircle cx='34' cy='74' r='26'/%3E%3Ccircle cx='70' cy='84' r='22'/%3E%3Ccircle cx='150' cy='90' r='20'/%3E%3Ccircle cx='182' cy='80' r='26'/%3E%3Ccircle cx='222' cy='78' r='30'/%3E%3Ccircle cx='262' cy='84' r='26'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom / 100% auto no-repeat,
+    linear-gradient(160deg, #0f68e0 0%, #1a7eec 55%, #2a90f5 100%);
+}

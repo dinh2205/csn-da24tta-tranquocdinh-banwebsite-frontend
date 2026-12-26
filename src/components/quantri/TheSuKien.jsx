@@ -4,7 +4,7 @@ import bannerSieuSale from '../../assets/banner-sieu-sale-trang-chu.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
 import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { phanTramGiam } from '../../utils/nhanMau';
+import { phanTramGiam } from '../../utils/khuyenmai/nhanMau';
 
 const BANNER = { 'sieu-sale': bannerSieuSale, 'black-friday': bannerBlackFriday, 'flash-sale': bannerFlashSale };
 const TT = {

@@ -1,15 +1,15 @@
-import { nganhList } from '../../data/danhmuc';
+import { nganhList } from '../../data/mau/danhmuc';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
-import { GIA_TOI_DA } from '../../data/danhmuc';
+import { GIA_TOI_DA } from '../../data/mau/danhmuc';
 import { locTheoTuKhoa } from './timKiemMau';
-import { daHetBlackFriday, laBlackFriday, laDacBiet, laFlashSale } from '../../utils/nhanMau';
+import { daHetBlackFriday, laBlackFriday, laDacBiet, laFlashSale } from '../../utils/khuyenmai/nhanMau';
 import { docDanhSach, luuDanhSach, useLaQuayLai } from './nhoDanhSach';
-import { docSuKien } from '../../data/suKienKM';
-import { BAT_NOEL, BAT_TET } from '../../utils/batTet';
-import { MAU_GIANG_SINH, MAU_TET } from '../../data/suKienCoSan';
-import { cheDoLe, datCheDoLe, LE_CUA_UU_DAI, UU_DAI_CUA_LE, UU_DAI_CUA_SU_KIEN, useCheDoLe } from '../../utils/cheDoNoel';
+import { docSuKien } from '../../data/khuyenmai/suKienKM';
+import { BAT_NOEL, BAT_TET } from '../../utils/ngayle/batTet';
+import { MAU_GIANG_SINH, MAU_TET } from '../../data/khuyenmai/suKienCoSan';
+import { cheDoLe, datCheDoLe, LE_CUA_UU_DAI, UU_DAI_CUA_LE, UU_DAI_CUA_SU_KIEN, useCheDoLe } from '../../utils/ngayle/cheDoNoel';
 
 const boLocBanDau = { nganh: '', mau: '', giaToiThieu: 0, giaToiDa: GIA_TOI_DA, uuDai: '' };
 

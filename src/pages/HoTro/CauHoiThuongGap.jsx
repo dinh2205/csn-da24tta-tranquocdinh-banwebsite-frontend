@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { cauHoi, nhomCauHoi } from '../../data/hoTro';
+import { cauHoi, nhomCauHoi } from '../../data/noidung/hoTro';
 import TieuDeHoTro from './TieuDeHoTro';
 
 function CauHoiThuongGap() {

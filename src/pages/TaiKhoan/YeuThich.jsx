@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
 import TheMau from '../../components/sanpham/TheMau';
 import { useYeuThich } from '../../context/YeuThichContext';
-import { loaiList, nganhList } from '../../data/danhmuc';
+import { loaiList, nganhList } from '../../data/mau/danhmuc';
 import { boDau } from '../../utils/chuyenDoi';
 import TimLocDon from '../DonHang/TimLocDon';
 import TieuDeTrang from './TieuDeTrang';

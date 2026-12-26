@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import KhungTraoDoi from '../../components/chung/KhungTraoDoi';
+import KhungTraoDoi from '../../components/trochuyen/KhungTraoDoi';
 import { boDau } from '../../utils/chuyenDoi';
-import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, TRANG_THAI_PHIEU, capNhatPhieu, danhDauDaXemPhieu, docPhieu, layTrangThaiPhieu, thuHoiTin } from '../../utils/phieuHoTro';
-import { useDongBo } from '../../utils/useDongBo';
-import { anhKhachMau, themKhachMauMotLan } from '../../data/khachMau';
-import { dichVuThem } from '../../data/hoTro';
-import { themYeuCau } from '../../utils/yeuCauDichVu';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, TRANG_THAI_PHIEU, capNhatPhieu, danhDauDaXemPhieu, docPhieu, layTrangThaiPhieu, thuHoiTin } from '../../utils/hotro/phieuHoTro';
+import { useDongBo } from '../../utils/hooks/useDongBo';
+import { anhKhachMau, themKhachMauMotLan } from '../../data/quantri/khachMau';
+import { dichVuThem } from '../../data/noidung/hoTro';
+import { themYeuCau } from '../../utils/hotro/yeuCauDichVu';
 
 const LOAI_DV = ['Trò chuyện', ...dichVuThem.map((d) => d.ten)];
 

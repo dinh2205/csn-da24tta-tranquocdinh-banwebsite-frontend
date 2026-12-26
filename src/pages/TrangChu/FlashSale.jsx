@@ -2,8 +2,8 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { GIAM_FLASH_TOI_DA, anGoc, laFlashSale, phanTramGiam } from '../../utils/nhanMau';
-import { docSuaGoc, useSuKienKM } from '../../data/suKienKM';
+import { GIAM_FLASH_TOI_DA, anGoc, laFlashSale, phanTramGiam } from '../../utils/khuyenmai/nhanMau';
+import { docSuaGoc, useSuKienKM } from '../../data/khuyenmai/suKienKM';
 
 const LINK_FLASH = '/mau-website?uudai=flashSale';
 

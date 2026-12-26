@@ -78,11 +78,21 @@ csn-da24tta-tranquocdinh-banwebsite-frontend/
 │   ├── assets/               Hình ảnh (banner, danh mục, mẫu, giới thiệu, hỗ trợ...)
 │   ├── components/
 │   │   ├── bieumau/          Ô nhập, captcha, nút Google, khung đăng nhập / đăng ký
-│   │   ├── chung/            Header, Footer, nút lên đầu trang, phân trang...
+│   │   ├── bocuc/            Header, Footer, nút danh mục, dải thông báo, nút lên đầu trang...
+│   │   ├── chung/            Icon, ảnh đại diện, hộp xác nhận, phân trang, nút chuyển banner
 │   │   ├── quantri/          Bảng và hộp sửa của trang quản trị
-│   │   └── sanpham/          Thẻ mẫu, khung bán chạy, ô tìm kiếm, nút thêm giỏ
+│   │   ├── sanpham/          Thẻ mẫu, khung bán chạy, ô tìm kiếm, nút thêm giỏ
+│   │   ├── taikhoan/         Chặn trang cần đăng nhập, đăng xuất
+│   │   ├── thiepqua/         Thiệp và quà tặng khách
+│   │   └── trochuyen/        Khung chat hỗ trợ
 │   ├── context/              Tài khoản, giỏ hàng, đơn hàng, yêu thích
-│   ├── data/                 Dữ liệu khai báo sẵn (mẫu, danh mục, mã giảm, hỗ trợ...)
+│   ├── data/                 Dữ liệu khai báo sẵn
+│   │   ├── mau/              Mẫu website, danh mục, chi tiết mẫu, từ khóa tìm kiếm
+│   │   ├── khuyenmai/        Mã giảm, quà tặng, sự kiện khuyến mãi
+│   │   ├── donhang/          Tính tiền đơn, thanh toán
+│   │   ├── quantri/          Thống kê, khách mẫu cho trang quản trị
+│   │   ├── noidung/          Chính sách, hỗ trợ, trang chủ, xem demo
+│   │   └── mauNut.js         Màu nút dùng chung
 │   ├── layout/               Bố cục chung, bố cục tài khoản, bố cục quản trị
 │   ├── pages/
 │   │   ├── TrangChu/         Trang chủ
@@ -98,9 +108,13 @@ csn-da24tta-tranquocdinh-banwebsite-frontend/
 │   │   ├── HoTro/            Hỗ trợ và form báo lỗi
 │   │   └── QuanTri/          Trang quản trị
 │   ├── utils/
+│   │   ├── amthanh/          Nhạc Giáng sinh, nhạc nền, âm thanh mở quà
+│   │   ├── ngayle/           Bật / tắt và chế độ Noel, Tết
+│   │   ├── khuyenmai/        Flash Sale, nhãn mẫu, chương trình khuyến mãi, voucher điểm
+│   │   ├── hotro/            Liên hệ, phiếu hỗ trợ, yêu cầu dịch vụ
+│   │   ├── hooks/            Các hook dùng lại (useDongBo, useGiongNoi, useHienKhiCuon)
+│   │   ├── hieuung/          Tung giấy màu, giả lập cảm ứng
 │   │   ├── dangNhapNgoai.js  Đăng nhập Google
-│   │   ├── flashSale.js      Chọn 5 mẫu Flash Sale mỗi ngày
-│   │   ├── nhanMau.js        Điều kiện mẫu Flash Sale (giảm từ 29% trở xuống)
 │   │   ├── luuTru.js         Đọc / ghi localStorage
 │   │   └── chuyenDoi.js      Định dạng giá tiền...
 │   ├── App.tsx               Khai báo đường dẫn các trang
@@ -211,3 +225,12 @@ Vào Google Cloud → **Audience → Publish app**. Chưa bấm thì chỉ các 
 ## Hình ảnh giao diện
 
 [Chèn ảnh chụp màn hình trang chủ, danh mục, mẫu nổi bật...]
+
+## Nguồn ảnh khối "Mẫu web cho mọi ngành nghề"
+
+- Du lịch: [Ha Long Bay, Vietnam3](https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam3.jpg) của Mustang Joe (CC0), ghép với [ảnh máy bay Vietnam Airlines](https://commons.wikimedia.org/wiki/File:191A0408.jpg) của Chu Gia Minh ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), đã cắt nền và ghép lại
+- Poster trang Liên hệ: cùng ảnh vịnh Hạ Long ở trên của Mustang Joe (CC0), đã phủ tông xanh
+- Banner Siêu giảm giá: [Blue Sky White Clouds 17](https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds17.jpg) (CC0), đã tách mây và phối lại màu
+- Thời trang: [Unsplash](https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5) (Unsplash License)
+- Lĩnh vực khác (máy ảnh): [Unsplash](https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f) (Unsplash License)
+- Xây dựng, Ẩm thực: StockSnap (CC0) - [Construction Zone](https://stocksnap.io/photo/construction-zone-6EAB6C3900), [Fresh Rolls](https://stocksnap.io/photo/fresh-rolls-YJIGVWFX9L)

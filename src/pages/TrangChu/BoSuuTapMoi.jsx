@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import TheMau from '../../components/sanpham/TheMau';
-import { Choi, Hoa } from './GocMeoVideo';
 import { useDonHang } from '../../context/DonHangContext';
 
 const SO_MAU = 12;
@@ -20,19 +19,13 @@ function BoSuuTapMoi() {
     if (mauMoi.length === 0) return null;
 
     return (
-        <section className="relative z-10 flow-root overflow-x-clip bg-linear-to-b from-[#86efac] via-[#4ade80] to-[#22c55e]">
-            <Hoa className="left-[4%] top-[30%] h-6 w-6" />
-            <Hoa className="right-[3%] top-[45%] h-5 w-5" mau="#fef9c3" />
-            <Hoa className="bottom-10 left-[2%] h-5 w-5" mau="#fef9c3" />
-            <Hoa className="bottom-16 right-[5%] h-6 w-6" />
-            <Choi className="bottom-0 left-[3%] hidden h-20 w-20 lg:block" />
-            <Choi className="bottom-0 right-[2%] hidden h-24 w-24 -scale-x-100 lg:block" />
-            <div className="relative mx-auto max-w-trang px-trang pb-20 pt-0">
-                <div className="relative mt-10 w-fit sm:mt-12">
-                    <h2 className="rounded-2xl bg-white px-5 py-2.5 text-2xl font-extrabold tracking-tight text-[#15803d] ring-4 ring-[#bbf7d0] sm:px-7 sm:py-3 sm:text-3xl">Bộ sưu tập mới nhất</h2>
+        <section className="relative z-10 -mt-px flow-root overflow-x-clip khung-giap">
+            <div className="relative mx-auto max-w-trang px-trang pb-14 pt-2">
+                <div className="relative mt-6 w-fit sm:mt-8">
+                    <h2 className="rounded-2xl bg-[#16a34a] px-5 py-2.5 text-2xl font-extrabold tracking-tight text-white sm:px-7 sm:py-3 sm:text-3xl">Bộ sưu tập mới nhất</h2>
                 </div>
 
-                <div className="mt-5 rounded-3xl bg-white/85 p-4 ring-4 ring-white/70 backdrop-blur-sm sm:p-6 lg:p-7">
+                <div className="mt-5">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                         {soTrang > 1 &&
@@ -76,17 +69,13 @@ function BoSuuTapMoi() {
 
                 <ul key={trangHien} className="hien-trang-bst grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                     {mauMoi.slice(trangHien * MOI_TRANG, (trangHien + 1) * MOI_TRANG).map((m) => (
-                        <li key={m.id}>
+                        <li key={m.id} className="[&_.the-mau]:ring-1 [&_.the-mau]:ring-slate-200">
                             <TheMau mau={m} />
                         </li>
                     ))}
                 </ul>
                 </div>
             </div>
-            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] h-8 w-full sm:h-12" aria-hidden="true">
-                <path d="M0 0H1440V30C1320 54 1200 22 1080 38C960 54 840 26 720 42C600 58 480 24 360 40C240 56 120 28 0 44Z" fill="#16a34a" />
-                <path d="M0 0H1440V18C1300 42 1180 10 1040 26C900 42 780 12 640 28C500 44 380 14 240 30C140 40 60 22 0 30Z" fill="#22c55e" />
-            </svg>
         </section>
     );
 }

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
-import { loaiList } from '../../data/danhmuc';
-import { tinhTienDon } from '../../data/donHang';
+import { loaiList } from '../../data/mau/danhmuc';
+import { tinhTienDon } from '../../data/donhang/donHang';
 import { dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import DanhGiaSao from './DanhGiaSao';
 import { mauNhanTheoLoai } from '../MauWeb/bannerDanhMuc';

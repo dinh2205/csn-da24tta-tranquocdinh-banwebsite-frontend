@@ -3,13 +3,13 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import logo from '../../assets/logo-website-design.webp';
 import Icon from '../../components/chung/Icon';
 import NutThemGio from '../../components/sanpham/NutThemGio';
-import ThongBaoGioHang from '../../components/chung/ThongBaoGioHang';
+import ThongBaoGioHang from '../../components/bocuc/ThongBaoGioHang';
 import { useGioHang } from '../../context/GioHangContext';
-import { timMau } from '../../data/mauWeb';
+import { timMau } from '../../data/mau/mauWeb';
 import { useDonHang } from '../../context/DonHangContext';
-import { thietBiList } from '../../data/xemDemo';
+import { thietBiList } from '../../data/noidung/xemDemo';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { ghiLuotXem } from '../../utils/flashSale';
+import { ghiLuotXem } from '../../utils/khuyenmai/flashSale';
 import ManHinhDemo from './ManHinhDemo';
 import { MAU_NUT } from '../../data/mauNut';
 

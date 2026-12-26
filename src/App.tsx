@@ -21,8 +21,8 @@ const YeuThich = lazy(() => import('./pages/TaiKhoan/YeuThich'))
 const YeuCauDichVu = lazy(() => import('./pages/TaiKhoan/YeuCauDichVu'))
 const GioHang = lazy(() => import('./pages/GioHang/GioHang'))
 const NhanMau = lazy(() => import('./pages/NhanMau/NhanMau'))
-import CanDangNhap from './components/chung/CanDangNhap'
-import DangXuat from './components/chung/DangXuat'
+import CanDangNhap from './components/taikhoan/CanDangNhap'
+import DangXuat from './components/taikhoan/DangXuat'
 const AdminLayout = lazy(() => import('./layout/AdminLayout'))
 const TongQuanQuanTri = lazy(() => import('./pages/QuanTri/TongQuanQuanTri'))
 const QuanLyMau = lazy(() => import('./pages/QuanTri/QuanLyMau'))

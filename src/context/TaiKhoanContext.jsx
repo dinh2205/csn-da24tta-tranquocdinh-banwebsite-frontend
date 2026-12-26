@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from 'react';
 import { doc, ghi, xoa } from '../utils/luuTru';
-import { TAI_KHOAN_DEMO } from '../data/quaTang';
+import { TAI_KHOAN_DEMO } from '../data/khuyenmai/quaTang';
 
 const KHOA_TAI_KHOAN = 'wd_tai_khoan';
 const KHOA_DANG_NHAP = 'wd_dang_nhap';

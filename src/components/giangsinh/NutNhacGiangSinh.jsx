@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useCheDoLe } from '../../utils/cheDoNoel';
-import { chaoGiangSinh, daTatTieng, datTatTieng, dungAmThanh, roiGiangSinh } from '../../utils/amThanhGiangSinh';
+import { useCheDoLe } from '../../utils/ngayle/cheDoNoel';
+import { chaoGiangSinh, daTatTieng, datTatTieng, dungAmThanh, roiGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';
 
 function NutNhacGiangSinh({ chung = false }) {
     const le = useCheDoLe();

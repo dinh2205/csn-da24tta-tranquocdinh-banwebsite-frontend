@@ -4,12 +4,12 @@ import HopXacNhan from '../../components/chung/HopXacNhan';
 import HopSuaMau from '../../components/quantri/HopSuaMau';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { danhGiaQuanTri } from '../../data/chiTietMau';
-import { loaiList, nganhList } from '../../data/danhmuc';
-import { anMau, banLaiMau } from '../../data/quanLyMau';
-import { layDonHang, layThongKeMau } from '../../data/thongKe';
+import { danhGiaQuanTri } from '../../data/mau/chiTietMau';
+import { loaiList, nganhList } from '../../data/mau/danhmuc';
+import { anMau, banLaiMau } from '../../data/mau/quanLyMau';
+import { layDonHang, layThongKeMau } from '../../data/quantri/thongKe';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
+import { laKhuyenMai, laMoi, phanTramGiam } from '../../utils/khuyenmai/nhanMau';
 import { O_NHAP, THE } from './mauQuanTri';
 
 const NEN_LOAI = {
@@ -20,7 +20,7 @@ const NEN_LOAI = {
     portfolio: 'bg-[#0f6b2c]/90',
     'admin-dashboard': 'bg-[#1c1a78]/90',
 };
-import { docLuotXem, luotXemQuanTri } from '../../utils/flashSale';
+import { docLuotXem, luotXemQuanTri } from '../../utils/khuyenmai/flashSale';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 
 const TOP = 12;
@@ -120,7 +120,7 @@ function QuanLyMau() {
             giaLuot: so.luot ? so.doanhSo / so.luot : 0,
             diem: dg.diem,
             soDG: dg.luot,
-            xem: luotXemQuanTri(m.mau, xemThat),
+            xem: luotXemQuanTri(m.mau, xemThat, m.luot),
         };
     });
     const duTuoi = (m) => tuoi === 'tat' || bayGio - new Date(m.mau.ngayTao).getTime() >= Number(tuoi) * NGAY;

@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import Icon from '../../components/chung/Icon';
-import { dichVuThem, ICON_HT, videoHuongDan } from '../../data/hoTro';
+import { videoHuongDan } from '../../data/noidung/hoTro';
+import ChonDichVu from './ChonDichVu';
 import HopDatDichVu from './HopDatDichVu';
 import TieuDeHoTro from './TieuDeHoTro';
-import { useDongBo } from '../../utils/useDongBo';
+import { useDongBo } from '../../utils/hooks/useDongBo';
 import { doc, ghi } from '../../utils/luuTru';
-import { batNhacNen, tatNhacNen } from '../../utils/nhacNenVideo';
-import { KHOA_YEU_CAU, SU_KIEN_DOI, cuaKhach, daChotGia, daXong, docYeuCau } from '../../utils/yeuCauDichVu';
+import { batNhacNen, tatNhacNen } from '../../utils/amthanh/nhacNenVideo';
+import { KHOA_YEU_CAU, SU_KIEN_DOI, cuaKhach, daXong, docYeuCau } from '../../utils/hotro/yeuCauDichVu';
 
 const NUT_PLAY = 'M7 4.5v15l12-7.5-12-7.5Z';
 const TONG_PHUT = Math.round(videoHuongDan.reduce((t, v) => { const [p, g] = v.thoiLuong.split(':').map(Number); return t + p * 60 + g; }, 0) / 60);
@@ -178,7 +179,7 @@ function DichVuHoTro() {
                                         <Icon d={O_KHOA} className="h-7 w-7 text-white" />
                                     </span>
                                     <p className="mt-4 text-xl font-extrabold sm:text-2xl">Video dành cho khách đã mua mẫu</p>
-                                    <p className="mt-2 max-w-md text-sm text-blue-100/80">
+                                    <p className="mt-2 max-w-md text-balance text-sm text-blue-100/80">
                                         {user ? 'Mua bất kỳ mẫu website nào để mở khóa toàn bộ video hướng dẫn.' : 'Đăng nhập tài khoản đã mua mẫu để xem video hướng dẫn.'}
                                     </p>
                                     <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -309,52 +310,12 @@ function DichVuHoTro() {
                     giua
                     icon="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"
                     nhan="Dịch vụ làm thêm"
-                    truoc="Không có thời gian? Để chúng tôi"
-                    nhanManh="làm giúp"
-                    moTa="Chọn dịch vụ, gửi yêu cầu và theo dõi tiến độ ở Tài khoản → Yêu cầu dịch vụ."
+                    truoc="Website của bạn"
+                    nhanManh="đang cần gì?"
+                    moTa="Chọn điều bạn đang gặp để xem dịch vụ phù hợp. Theo dõi tiến độ trong Tài khoản, mục Yêu cầu dịch vụ."
                 />
 
-                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {dichVuThem.map((d) => {
-                        const yc = dangDat(d.ten);
-                        return (
-                        <article
-                            key={d.ten}
-                            className="group relative flex flex-col overflow-hidden rounded-2xl p-6 text-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
-                        >
-                            <img src={d.nen} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
-                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/15" aria-hidden="true" />
-
-                            {yc && (
-                                <span className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-lg shadow-black/20">
-                                    <span className={`h-2 w-2 animate-pulse rounded-full ${daChotGia(yc) ? 'bg-amber-500' : 'bg-blue-500'}`} aria-hidden="true" />
-                                    {yc.ma} · {daChotGia(yc) ? 'Đang xử lý' : 'Chờ chốt giá'}
-                                </span>
-                            )}
-                            <div className="relative flex flex-1 flex-col">
-                                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-lg shadow-black/15 ${d.chuNut}`}>
-                                    <Icon d={d.icon} className="h-6 w-6" strokeWidth={1.8} />
-                                </span>
-                                <h3 className="mt-4 text-xl font-black tracking-tight [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">{d.ten}</h3>
-                                <p className="mt-1.5 flex-1 text-sm font-medium leading-relaxed text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/0.2)]">{d.moTa}</p>
-                                <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/30 pt-4">
-                                    <p className="text-sm font-medium text-white/90">
-                                        Từ <span className="text-xl font-black text-white">{d.gia}</span>
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => setDvDangDat(d)}
-                                        className={`inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-bold shadow-sm transition hover:bg-white/90 active:scale-95 ${d.chuNut}`}
-                                    >
-                                        {yc ? 'Xem yêu cầu' : 'Đặt dịch vụ'}
-                                        <Icon d={ICON_HT.muiTen} />
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                        );
-                    })}
-                </div>
+                <ChonDichVu timYeuCau={dangDat} onDat={setDvDangDat} />
                 {dvDangDat && <HopDatDichVu dichVu={dvDangDat} onDong={() => setDvDangDat(null)} />}
             </section>
         </>

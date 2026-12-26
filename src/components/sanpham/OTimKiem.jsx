@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
-import { loaiList } from '../../data/danhmuc';
-import { tuKhoaTimNhieu } from '../../data/timKiem';
+import { loaiList } from '../../data/mau/danhmuc';
+import { tuKhoaTimNhieu } from '../../data/mau/timKiem';
 import { MUC_LIEN_QUAN, locTheoTuKhoa } from '../../pages/MauWeb/timKiemMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { useGiongNoi } from '../../utils/useGiongNoi';
+import { useGiongNoi } from '../../utils/hooks/useGiongNoi';
 import { MAU_NUT } from '../../data/mauNut';
 
 function NutMic({ dangNghe, onBam, className = '' }) {

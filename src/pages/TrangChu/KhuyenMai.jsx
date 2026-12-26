@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import bannerBlackFriday from '../../assets/banner-black-friday-ngang.webp';
 import TheMau from '../../components/sanpham/TheMau';
 import BannerSieuSale from './BannerSieuSale';
-import { chaoGiangSinh } from '../../utils/amThanhGiangSinh';
-import { LE_CUA_UU_DAI, UU_DAI_CUA_SU_KIEN } from '../../utils/cheDoNoel';
+import { chaoGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';
+import { LE_CUA_UU_DAI, UU_DAI_CUA_SU_KIEN } from '../../utils/ngayle/cheDoNoel';
 import { useDonHang } from '../../context/DonHangContext';
-import { chuTren, docSuaGoc, moc, nenKhoi, useSuKienKM } from '../../data/suKienKM';
-import { laBlackFriday, laDacBiet, soSanhBanChay, thoiGianBlackFriday, thoiGianSieuSale } from '../../utils/nhanMau';
+import { chuTren, docSuaGoc, moc, nenKhoi, useSuKienKM } from '../../data/khuyenmai/suKienKM';
+import { laBlackFriday, laDacBiet, soSanhBanChay, thoiGianBlackFriday, thoiGianSieuSale } from '../../utils/khuyenmai/nhanMau';
 
 const laySuKienCoSan = () => [
     {
@@ -22,10 +22,10 @@ const laySuKienCoSan = () => [
         link: '/mau-website?uudai=dacBiet',
         locMau: laDacBiet,
         mau: {
-            khung: 'bg-[#41abff]',
+            khung: 'bg-gradient-to-b from-[#0f66e6] via-[#0c57d0] to-[#0a45ad]',
             tabChon: 'bg-white text-[#0b57c7]',
             oSo: 'bg-white text-[#0b57c7]',
-            nut: 'from-[#0f7ae5] to-[#0b57c7] text-white hover:from-[#1a86ee] hover:to-[#0f63d6]',
+            nut: 'from-[#a8ffc5] to-[#3fe08a] text-[#073a8c] hover:from-[#c2ffd7] hover:to-[#5cea9d]',
         },
     },
     {

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import nhanVien from '../../assets/gioi-thieu/nhan-vien-may-tinh-bang.webp';
-import mauWeb from '../../data/mauWeb';
-import { moChat } from '../../utils/phieuHoTro';
+import mauWeb from '../../data/mau/mauWeb';
+import { moChat } from '../../utils/hotro/phieuHoTro';
 import { MangXanh } from './HoaVanNen';
 
 function HinhThanh() {

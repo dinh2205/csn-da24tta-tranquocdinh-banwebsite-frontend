@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { layKhachHang } from '../../data/thongKe';
-import { tatCaMau } from '../../data/mauWeb';
+import { layKhachHang } from '../../data/quantri/thongKe';
+import { tatCaMau } from '../../data/mau/mauWeb';
 import { boDau, dinhDangGia } from '../../utils/chuyenDoi';
-import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu } from '../../utils/phieuHoTro';
-import { useDongBo } from '../../utils/useDongBo';
-import { KHOA_YEU_CAU, SU_KIEN_DOI, docYeuCau } from '../../utils/yeuCauDichVu';
-import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../utils/lienHe';
+import { KHOA_PHIEU, SU_KIEN_DOI_PHIEU, docPhieu } from '../../utils/hotro/phieuHoTro';
+import { useDongBo } from '../../utils/hooks/useDongBo';
+import { KHOA_YEU_CAU, SU_KIEN_DOI, docYeuCau } from '../../utils/hotro/yeuCauDichVu';
+import { KHOA_LIEN_HE, SU_KIEN_LIEN_HE, docLienHe, laGapLienHe } from '../../utils/hotro/lienHe';
 import AnhDaiDien from '../chung/AnhDaiDien';
 
 function Icon({ d, className = 'h-5 w-5' }) {

@@ -1,5 +1,5 @@
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
-import { chinhSach, EMAIL, HOTLINE, NGAY_CAP_NHAT } from '../../data/chinhSach';
+import { chinhSach, EMAIL, HOTLINE, NGAY_CAP_NHAT } from '../../data/noidung/chinhSach';
 
 function Icon({ d, className = 'h-5 w-5' }) {
     return (

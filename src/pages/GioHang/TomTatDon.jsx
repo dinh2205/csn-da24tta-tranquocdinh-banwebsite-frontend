@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { MA_GOI_Y } from '../../data/maGiam';
+import { MA_GOI_Y } from '../../data/khuyenmai/maGiam';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 import { MAU_NUT } from '../../data/mauNut';
 

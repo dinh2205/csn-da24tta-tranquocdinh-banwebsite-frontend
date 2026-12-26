@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import mauWeb from '../../data/mauWeb';
+import mauWeb from '../../data/mau/mauWeb';
 import { boDau } from '../../utils/chuyenDoi';
 import Icon from '../chung/Icon';
 

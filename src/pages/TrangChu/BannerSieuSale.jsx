@@ -1,6 +1,6 @@
 import bannerTrangChu from '../../assets/banner-khuyen-mai.webp';
 import bannerMauWebsite from '../../assets/banner-mau-website.webp';
-import { GIAM_DAC_BIET, thoiGianSieuSale } from '../../utils/nhanMau';
+import { GIAM_DAC_BIET, thoiGianSieuSale } from '../../utils/khuyenmai/nhanMau';
 
 const ngayThang = (ms) => {
     const d = new Date(ms);
@@ -8,11 +8,9 @@ const ngayThang = (ms) => {
 };
 
 const KIEU_BANNER = {
-    trangChu: { anh: bannerTrangChu, rong: 2400, cao: 655, nut: { x: 1122, y: 428, rong: 274, cao: 56, nghieng: -5, coChu: 35, dongChu: 13 } },
-    mauWebsite: { anh: bannerMauWebsite, rong: 2400, cao: 753, nut: { x: 1130, y: 525, rong: 312, cao: 62, nghieng: -7, coChu: 40, dongChu: 15 } },
+    trangChu: { anh: bannerTrangChu, rong: 2400, cao: 573, nut: { x: 1153, y: 414, rong: 274, cao: 58, nghieng: -7, coChu: 37, dongChu: 13, mau: '#ee4544' } },
+    mauWebsite: { anh: bannerMauWebsite, rong: 2400, cao: 661, nut: { x: 1153, y: 458, rong: 274, cao: 58, nghieng: -7, coChu: 37, dongChu: 13, mau: '#ee4544' } },
 };
-
-const MAU_NUT_NGAY = '#ee4544';
 
 function BannerSieuSale({ kieu = 'trangChu', className = '' }) {
     const { anh, rong: rongAnh, cao: caoAnh, nut } = KIEU_BANNER[kieu];
@@ -29,7 +27,7 @@ function BannerSieuSale({ kieu = 'trangChu', className = '' }) {
         >
             <image href={anh} width={rongAnh} height={caoAnh} />
             <g transform={`translate(${nut.x} ${nut.y}) rotate(${nut.nghieng})`}>
-                <rect x={-nut.rong / 2} y={-nut.cao / 2} width={nut.rong} height={nut.cao} rx={nut.cao / 2} fill={MAU_NUT_NGAY} />
+                <rect x={-nut.rong / 2} y={-nut.cao / 2} width={nut.rong} height={nut.cao} rx={nut.cao / 2} fill={nut.mau} />
                 <text
                     y={nut.dongChu}
                     textAnchor="middle"

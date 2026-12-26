@@ -3,10 +3,10 @@ import { useSearchParams } from 'react-router-dom';
 import { AnhChuCai, OThongKe, PhanTrangGon, TabLoc } from '../../components/quantri/BoKhungDanhSach';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { layDonHang } from '../../data/thongKe';
+import { layDonHang } from '../../data/quantri/thongKe';
 import { boDau, dinhDangGia, dinhDangNgay } from '../../utils/chuyenDoi';
 import HopXacNhan from '../../components/chung/HopXacNhan';
-import { noiDungCK } from '../../data/thanhToan';
+import { noiDungCK } from '../../data/donhang/thanhToan';
 import { O_NHAP, THE } from './mauQuanTri';
 import BannerQuanTri from '../../components/quantri/BannerQuanTri';
 

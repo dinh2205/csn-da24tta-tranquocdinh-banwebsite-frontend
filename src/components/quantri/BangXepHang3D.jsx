@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
-import { danhGiaQuanTri } from '../../data/chiTietMau';
-import { loaiList } from '../../data/danhmuc';
+import { danhGiaQuanTri } from '../../data/mau/chiTietMau';
+import { loaiList } from '../../data/mau/danhmuc';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
 const TAB = [

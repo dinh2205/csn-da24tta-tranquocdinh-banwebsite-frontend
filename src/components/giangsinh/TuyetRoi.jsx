@@ -1,4 +1,4 @@
-import { useCheDoLe } from '../../utils/cheDoNoel';
+import { useCheDoLe } from '../../utils/ngayle/cheDoNoel';
 
 const BONG = Array.from({ length: 36 }, (_, i) => ({
     trai: (i * 53) % 100,

@@ -3,7 +3,7 @@ import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
 import { tatCaBannerDanhMuc } from './bannerDanhMuc';
 import BannerGiangSinh from '../../components/giangsinh/BannerGiangSinh';
 import BannerTet from '../../components/tet/BannerTet';
-import { BAT_NOEL, BAT_TET } from '../../utils/batTet';
+import { BAT_NOEL, BAT_TET } from '../../utils/ngayle/batTet';
 
 const THOI_GIAN = 3000;
 const SO_BANNER_LE = (BAT_NOEL ? 1 : 0) + (BAT_TET ? 1 : 0);

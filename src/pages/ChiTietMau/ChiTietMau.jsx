@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
-import { timMau } from '../../data/mauWeb';
+import { timMau } from '../../data/mau/mauWeb';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import KhungXemTruoc from './KhungXemTruoc';
@@ -14,9 +14,9 @@ import KhoMauCuoi from './KhoMauCuoi';
 import ThanhMuaDienThoai from './ThanhMuaDienThoai';
 import MauLienQuan from './MauLienQuan';
 import { docDanhSach } from '../MauWeb/nhoDanhSach';
-import { ghiLuotXem } from '../../utils/flashSale';
+import { ghiLuotXem } from '../../utils/khuyenmai/flashSale';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
-import { leCuaMau, useCheDoLe, useDauLe } from '../../utils/cheDoNoel';
+import { leCuaMau, useCheDoLe, useDauLe } from '../../utils/ngayle/cheDoNoel';
 import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 import { MAU_NUT } from '../../data/mauNut';
 

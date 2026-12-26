@@ -1,5 +1,5 @@
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import { anhKhachMau } from '../../data/khachMau';
+import { anhKhachMau } from '../../data/quantri/khachMau';
 
 function AnhKhach({ email, ten = '', className = 'h-9 w-9' }) {
     const { taiKhoan } = useTaiKhoan();

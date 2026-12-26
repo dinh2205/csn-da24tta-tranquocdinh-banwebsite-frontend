@@ -4,7 +4,7 @@ import { dinhDangGia } from '../../utils/chuyenDoi';
 import ThanhBuoc from './ThanhBuoc';
 import nenGioHang from '../../assets/nen-gio-hang.webp';
 import anhThanhCong from '../../assets/gio-hang/thanh-toan-thanh-cong.svg';
-import { tingThanhToan } from '../../utils/amThanhQua';
+import { tingThanhToan } from '../../utils/amthanh/amThanhQua';
 import TuyetRoi from '../../components/giangsinh/TuyetRoi';
 import NutNhacGiangSinh from '../../components/giangsinh/NutNhacGiangSinh';
 import { MAU_NUT } from '../../data/mauNut';

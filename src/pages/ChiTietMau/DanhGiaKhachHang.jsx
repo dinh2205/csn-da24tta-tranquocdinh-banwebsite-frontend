@@ -1,5 +1,5 @@
 import { useDonHang } from '../../context/DonHangContext';
-import { danhGiaMau, tongHopDanhGia } from '../../data/chiTietMau';
+import { danhGiaMau, tongHopDanhGia } from '../../data/mau/chiTietMau';
 import { dinhDangNgay } from '../../utils/chuyenDoi';
 
 function Sao({ diem, className = 'h-4 w-4' }) {

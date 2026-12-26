@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../../components/chung/Icon';
+import IconDichVu from './IconDichVu';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { useDonHang } from '../../context/DonHangContext';
 import ChonMau from '../../components/bieumau/ChonMau';
-import mauWeb from '../../data/mauWeb';
-import { ZALO, cuaKhach, daXong, docYeuCau, themYeuCau, tinNhanZalo } from '../../utils/yeuCauDichVu';
+import mauWeb from '../../data/mau/mauWeb';
+import { ZALO, cuaKhach, daXong, docYeuCau, themYeuCau, tinNhanZalo } from '../../utils/hotro/yeuCauDichVu';
 import logoZalo from '../../assets/ho-tro/logo-zalo.svg';
-import { moChat } from '../../utils/phieuHoTro';
+import { moChat } from '../../utils/hotro/phieuHoTro';
 
 const SO_YC_TOI_DA = 5;
 function HopDatDichVu({ dichVu, onDong }) {
@@ -60,15 +61,14 @@ function HopDatDichVu({ dichVu, onDong }) {
     return (
         <div className="fixed inset-0 z-70 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onDong()}>
             <div role="dialog" aria-modal="true" aria-labelledby="dat-dv-tieu-de" className="tb-truot w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl shadow-blue-950/30">
-                <div className="relative overflow-hidden px-5 py-4 text-white">
-                    <img src={dichVu.nen} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+                <div className="bg-[#0b2f86] px-5 py-4 text-white">
                     <div className="relative flex items-center gap-3">
-                        <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-white shadow-lg shadow-black/15 ${dichVu.chuNut}`}>
-                            <Icon d={dichVu.icon} className="h-6 w-6" strokeWidth={1.8} />
+                        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-white text-[#0b2f86]">
+                            <IconDichVu ten={dichVu.ten} className="h-8 w-8" />
                         </span>
                         <div className="min-w-0 flex-1">
                             <p className="text-xs font-bold uppercase tracking-wider text-white/85">Đặt dịch vụ</p>
-                            <h2 id="dat-dv-tieu-de" className="text-lg font-black leading-tight [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">
+                            <h2 id="dat-dv-tieu-de" className="text-lg font-black leading-tight">
                                 {dichVu.ten}
                             </h2>
                             <p className="text-sm font-medium text-white/95">Giá từ {dichVu.gia}</p>

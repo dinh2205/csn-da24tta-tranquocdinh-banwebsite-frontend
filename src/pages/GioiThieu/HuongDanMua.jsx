@@ -1,4 +1,4 @@
-import mauWeb from '../../data/mauWeb';
+import mauWeb from '../../data/mau/mauWeb';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
 const MAU_UU_TIEN = ['GTLauAnVien', 'BHNextech', 'LDMediCare'];

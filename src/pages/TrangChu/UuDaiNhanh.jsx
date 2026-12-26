@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import bannerFlashSale from '../../assets/banner-flash-sale.webp';
 import bannerBlackFriday from '../../assets/banner-black-friday.webp';
 import { useDonHang } from '../../context/DonHangContext';
-import { chuaKetThuc, useSuKienKM } from '../../data/suKienKM';
-import { anGoc, laFlashSale } from '../../utils/nhanMau';
+import { chuaKetThuc, useSuKienKM } from '../../data/khuyenmai/suKienKM';
+import { anGoc, laFlashSale } from '../../utils/khuyenmai/nhanMau';
 import BannerSieuSale from './BannerSieuSale';
 
 const SIEU_SALE = { cuonToi: 'khuyen-mai', suKien: 'khuyen-mai', Ve: BannerSieuSale, alt: 'Siêu giảm giá mẫu website, ưu đãi đến 50%', width: 2400, height: 573 };
@@ -24,7 +24,7 @@ function DaiAnh({ cuonToi, suKien, src, Ve, alt, width, height, onChonSuKien, cl
     <a href={`#${cuonToi}`} onClick={cuon} className={`group relative block ${className}`}>
       <span className="relative block overflow-hidden rounded-xl transition-[translate] duration-300 ease-out will-change-[translate] group-hover:-translate-y-1 lg:absolute lg:inset-0">
         {Ve ? (
-          <Ve className="block aspect-2400/640 h-auto w-full lg:absolute lg:inset-0 lg:h-full" />
+          <Ve kieu="mauWebsite" className="block aspect-2400/640 h-auto w-full lg:absolute lg:inset-0 lg:h-full" />
         ) : (
           <img src={src} alt={alt} width={width} height={height} decoding="async" className="block aspect-2400/640 h-auto w-full object-cover lg:absolute lg:inset-0 lg:h-full" />
         )}

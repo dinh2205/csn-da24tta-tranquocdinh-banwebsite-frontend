@@ -1,5 +1,5 @@
-import { loaiList, mauList, nganhList } from '../../data/danhmuc';
-import { chuDeLienQuan, tuDongNghia } from '../../data/timKiem';
+import { loaiList, mauList, nganhList } from '../../data/mau/danhmuc';
+import { chuDeLienQuan, tuDongNghia } from '../../data/mau/timKiem';
 import { boDau } from '../../utils/chuyenDoi';
 
 const TU_BO_QUA = [

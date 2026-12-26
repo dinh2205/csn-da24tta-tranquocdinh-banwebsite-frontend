@@ -4,14 +4,14 @@ import { useDonHang } from '../../context/DonHangContext';
 import { useGioHang } from '../../context/GioHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { useYeuThich } from '../../context/YeuThichContext';
-import { tongHopDanhGia } from '../../data/chiTietMau';
-import { chuTren } from '../../data/suKienKM';
+import { tongHopDanhGia } from '../../data/mau/chiTietMau';
+import { chuTren } from '../../data/khuyenmai/suKienKM';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { laDacBiet, laFlashSale, laKhuyenMai, laMoi, phanTramGiam } from '../../utils/nhanMau';
+import { laDacBiet, laFlashSale, laKhuyenMai, laMoi, phanTramGiam } from '../../utils/khuyenmai/nhanMau';
 import TrangTriTheGiangSinh from '../giangsinh/TrangTriTheGiangSinh';
 import NhanTet from '../tet/NhanTet';
 import TrangTriTheTet from '../tet/TrangTriTheTet';
-import { leCuaMau } from '../../utils/cheDoNoel';
+import { leCuaMau } from '../../utils/ngayle/cheDoNoel';
 import { MAU_NUT } from '../../data/mauNut';
 
 function NhanSuKien({ mau, children }) {
@@ -57,8 +57,8 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
   const sk = mau.suKienTuTao;
   const coMauSK = !!sk?.mauThe;
   const skToi = coMauSK && chuTren(sk.mauThe) === '#ffffff';
-  const nenToi = blackFriday || flash || skToi;
-  const sangMau = dacBiet || (coMauSK && !skToi);
+  const nenToi = dacBiet || blackFriday || flash || skToi;
+  const sangMau = coMauSK && !skToi;
   const coNhanSK = !!sk;
   const le = leCuaMau(mau);
   const tet = le === 'tet';
@@ -165,11 +165,11 @@ function TheMau({ mau, nho = false, blackFriday = false }) {
           </Link>
         </div>
       </div>
-      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${le ? 'than-giang-sinh' : ''} ${tet ? 'than-tet' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'bg-gradient-to-br from-cyan-300 to-cyan-400' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
+      <div style={coMauSK ? { background: `linear-gradient(135deg, color-mix(in srgb, ${sk.mauThe} 82%, white), ${sk.mauThe})` } : undefined} className={`than-the ${le ? 'than-giang-sinh' : ''} ${tet ? 'than-tet' : ''} flex flex-1 flex-col ${nho ? 'p-3' : 'p-4'} ${dacBiet ? 'than-sieu-sale' : blackFriday ? 'bg-gradient-to-br from-[#0b47c4] to-[#04206b]' : flash ? 'bg-gradient-to-br from-[#2440aa] to-[#1f277d]' : ''}`}>
         {le && (tet ? <TrangTriTheTet /> : <TrangTriTheGiangSinh />)}
         <div className="flex items-start justify-between gap-2">
           <h3 className={`line-clamp-2 font-bold ${nho ? 'text-sm leading-snug' : 'min-h-[2lh]'} ${sangMau ? 'text-[#0b1f4d]' : nenToi ? 'text-white' : 'text-slate-900'}`}>
-            <Link to={`/mau-website/${mau.id}`} className={sangMau ? 'hover:text-blue-700' : flash ? 'hover:text-[#fbd43b]' : blackFriday ? 'hover:text-cyan-300' : 'hover:text-blue-600'}>
+            <Link to={`/mau-website/${mau.id}`} className={sangMau ? 'hover:text-blue-700' : dacBiet ? 'hover:text-cyan-100' : flash ? 'hover:text-[#fbd43b]' : blackFriday ? 'hover:text-cyan-300' : 'hover:text-blue-600'}>
               {mau.ten}
             </Link>
           </h3>

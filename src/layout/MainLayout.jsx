@@ -1,15 +1,15 @@
 import { lazy, Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
-import DaiThongBao from '../components/chung/DaiThongBao'
-import Header from '../components/chung/Header'
-import Footer from '../components/chung/Footer'
-import CuonTrang from '../components/chung/CuonTrang'
-import ThongBaoGioHang from '../components/chung/ThongBaoGioHang'
-import NutLenDau from '../components/chung/NutLenDau'
-import KhungChat from '../components/chung/KhungChat'
-const ThiepQua = lazy(() => import('../components/chung/ThiepQua'))
+import DaiThongBao from '../components/bocuc/DaiThongBao'
+import Header from '../components/bocuc/Header'
+import Footer from '../components/bocuc/Footer'
+import CuonTrang from '../components/bocuc/CuonTrang'
+import ThongBaoGioHang from '../components/bocuc/ThongBaoGioHang'
+import NutLenDau from '../components/bocuc/NutLenDau'
+import KhungChat from '../components/trochuyen/KhungChat'
+const ThiepQua = lazy(() => import('../components/thiepqua/ThiepQua'))
 import TuyetRoi from '../components/giangsinh/TuyetRoi'
-import { useCheDoLe } from '../utils/cheDoNoel'
+import { useCheDoLe } from '../utils/ngayle/cheDoNoel'
 
 function MainLayout() {
   const le = useCheDoLe()

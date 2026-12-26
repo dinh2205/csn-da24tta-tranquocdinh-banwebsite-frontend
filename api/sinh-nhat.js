@@ -1,16 +1,8 @@
-import { coKho, lenh, timMaDon } from './_luuTru.js';
-import { coGmail, diaChiWeb, donDaTra, emailDung, guiThu, khungThu, sach } from './_guiEmail.js';
-
-// EMAIL CHÚC MỪNG SINH NHẬT
-//   POST /api/sinh-nhat { dsMa, ngaySinh, bat }   khách bật / tắt nhận email (Tài khoản → Thông tin cá nhân)
-//        Máy chủ không có đăng nhập nên dùng MÃ ĐƠN ĐÃ TRẢ để xác nhận: email lấy từ đơn đó, không nhận email từ trình duyệt
-//        (không ai đăng ký hộ email người khác được). Chỉ lưu ngày + tháng, không lưu năm sinh
-//   GET  /api/sinh-nhat                           Vercel Cron gọi mỗi sáng khoảng 8h (vercel.json), cần biến CRON_SECRET
-// Kho: hash "sn" (email → { ten, ngay: 'MM-DD' }), sn-gui:<email>:<năm> để mỗi năm chỉ gửi 1 lần
+import { coKho, lenh, timMaDon } from './_luu-tru.js';
+import { coGmail, diaChiWeb, donDaTra, emailDung, guiThu, khungThu, sach } from './_gui-email.js';
 
 function thuSinhNhat(ten) {
     const web = diaChiWeb();
-    // Quà giống data/quaTang.js (GIAM_SINH_NHAT, DON_TOI_THIEU_SN, SO_NGAY_TUAN_SN, GIA_MAU_QUA): đổi bên đó thì đổi ở đây
     const qua = 'Tài khoản đã xác minh ngày sinh được tặng 1 mẫu website (giá tới 300.000 đ) và voucher giảm 30% cho đơn từ 500.000 đ, nhận trong 7 ngày kể từ sinh nhật.';
     return {
         subject: `Chúc mừng sinh nhật ${ten}!`.replace(/[\r\n]+/g, ' '),
@@ -44,10 +36,9 @@ export default async function handler(req, res) {
         const khoa = process.env.CRON_SECRET;
         if (!khoa || req.headers.authorization !== `Bearer ${khoa}`) return res.status(401).json({ loi: 'Sai khóa' });
         if (!coGmail()) return res.status(503).json({ loi: 'Chưa cài Gmail' });
-        const vn = new Date(Date.now() + 7 * 3600000); // giờ Việt Nam
+        const vn = new Date(Date.now() + 7 * 3600000);
         const nam = vn.getUTCFullYear();
         const homNay = [vn.toISOString().slice(5, 10)];
-        // Sinh 29/2: năm không nhuận thì chúc ngày 1/3 (giống cách web tính tuần sinh nhật)
         if (homNay[0] === '03-01' && new Date(Date.UTC(nam, 1, 29)).getUTCMonth() !== 1) homNay.push('02-29');
 
         const phang = (await lenh('HGETALL', 'sn')) ?? [];

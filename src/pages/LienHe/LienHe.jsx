@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { useDonHang } from '../../context/DonHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
-import mauWeb, { timMau } from '../../data/mauWeb';
+import mauWeb, { timMau } from '../../data/mau/mauWeb';
 import { boDau } from '../../utils/chuyenDoi';
-import { kenhNhanh } from '../../data/hoTro';
-import { moChat } from '../../utils/phieuHoTro';
-import { kiemTraSpam, themLienHe } from '../../utils/lienHe';
+import { kenhNhanh } from '../../data/noidung/hoTro';
+import { moChat } from '../../utils/hotro/phieuHoTro';
+import { kiemTraSpam, themLienHe } from '../../utils/hotro/lienHe';
 import { Choi, Hoa, May } from '../TrangChu/GocMeoVideo';
+import posterRong from '../../assets/lien-he/poster-rong.webp';
+import posterVua from '../../assets/lien-he/poster-vua.webp';
+import posterHep from '../../assets/lien-he/poster-hep.webp';
+
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
 const TOA_DO = '';
 const VI_TRI_MAPS = '327 Bùi Hữu Nghĩa, Long Đức, Vĩnh Long';
@@ -25,56 +29,12 @@ const PHUONG_THUC = [
     { ten: 'Gọi hotline', moTa: '0989 264 583', nut: 'Gọi ngay', href: 'tel:0989264583', logo: kenhNhanh[0]?.logo, nen: '#dcfce7', mau: '#16a34a' },
     { ten: 'Nhắn Zalo', moTa: 'Phản hồi trong vài phút', nut: 'Mở Zalo', href: 'https://zalo.me/0989264583', ngoai: true, logo: kenhNhanh[1]?.logo, nen: '#e0f2fe', mau: '#0068ff' },
     { ten: 'Gửi email', moTa: 'quocdinhvta@gmail.com', nut: 'Viết thư', khungEmail: true, logo: kenhNhanh[2]?.logo, nen: '#fee2e2', mau: '#dc2626' },
-    { ten: 'Chat trên web', moTa: 'Trò chuyện ngay trong trang', nut: 'Chat ngay', onClick: () => moChat(), icon: 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z', nen: '#dcfce7', mau: '#15803d' },
+    { ten: 'Chat trên web', moTa: 'Trò chuyện ngay trong trang', nut: 'Chat ngay', onClick: () => moChat(), icon: 'M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z', nen: '#dbeafe', mau: '#0b5ce0' },
     { ten: 'Ghé văn phòng', moTa: DIA_CHI, nut: 'Chỉ đường', href: LINK_CHI_DUONG, ngoai: true, icon: ICON_GHIM, nen: '#fef3c7', mau: '#d97706', rong: true },
 ];
 
-const QuaTao = ({ x, y, r = 7 }) => (
-    <g>
-        <path d={`M${x} ${y - r + 1}q1-4 3-5`} stroke="#78350f" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-        <path d={`M${x + 2} ${y - r - 2}q5-3 8 0q-4 3-8 0Z`} fill="#22c55e" />
-        <circle cx={x} cy={y} r={r} fill="#ef4444" />
-        <circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.28} fill="#fff" opacity="0.55" />
-    </g>
-);
-function CayTao({ className = '' }) {
-    const roi = [
-        { x: 70, y: 112, rot: '98px', tre: '0s' },
-        { x: 128, y: 104, rot: '106px', tre: '-2s' },
-        { x: 100, y: 92, rot: '118px', tre: '-4s' },
-    ];
-    return (
-        <svg viewBox="0 0 200 220" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
-            <ellipse cx="100" cy="214" rx="56" ry="5" fill="#15803d" opacity="0.35" />
-            <path d="M92 216c3-28 4-52 2-80l-16-18 6-4 14 14 2-24h8l1 26 14-16 6 4-17 22c-2 28-1 52 3 76Z" fill="#92400e" />
-            <path d="M101 140c1 26 1 50 4 76h-6c-2-26-2-50-1-76Z" fill="#78350f" opacity="0.5" />
-            <g className="cay-du">
-                <circle cx="100" cy="64" r="46" fill="#16a34a" />
-                <circle cx="58" cy="92" r="34" fill="#16a34a" />
-                <circle cx="142" cy="92" r="34" fill="#16a34a" />
-                <circle cx="100" cy="104" r="34" fill="#16a34a" />
-                <circle cx="88" cy="52" r="30" fill="#22c55e" />
-                <circle cx="132" cy="70" r="26" fill="#22c55e" />
-                <circle cx="62" cy="84" r="24" fill="#22c55e" />
-                <circle cx="80" cy="40" r="12" fill="#4ade80" opacity="0.8" />
-                <circle cx="56" cy="76" r="9" fill="#4ade80" opacity="0.7" />
-                <QuaTao x={82} y={70} />
-                <QuaTao x={120} y={52} />
-                <QuaTao x={146} y={88} />
-                <QuaTao x={48} y={100} />
-                <QuaTao x={108} y={82} r={6} />
-            </g>
-            {roi.map((q) => (
-                <g key={q.x} className="tao-rot" style={{ '--rot': q.rot, animationDelay: q.tre }}>
-                    <QuaTao x={q.x} y={q.y} />
-                </g>
-            ))}
-        </svg>
-    );
-}
-
 const DICH_VU = ['Tư vấn chọn mẫu', 'Mua mẫu website', 'Chỉnh sửa / tùy biến theo yêu cầu', 'Cài đặt & đưa website lên mạng', 'Hỗ trợ sau mua (lỗi, tải mã nguồn)', 'Thanh toán, đơn hàng', 'Hợp tác', 'Khác'];
-const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#22c55e] focus:ring-4 focus:ring-[#dcfce7]';
+const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#1572ff] focus:ring-4 focus:ring-[#dbeafe]';
 const SO_TU_TOI_THIEU = 20;
 const demTu = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const vienO = (loi) => (loi ? 'border-red-400' : 'border-slate-300');
@@ -86,7 +46,7 @@ function OTimMau({ chon, onChon, mauDaMua }) {
     const ds = k ? mauWeb.filter((m) => !m.daAn && boDau(`${m.ten} ${m.moTa ?? ''}`).includes(k)).slice(0, 6) : mauDaMua.slice(0, 6);
     if (chon)
         return (
-            <div className="mt-1.5 flex items-center gap-3 rounded-xl border border-[#86efac] bg-[#f0fdf4] p-2 pr-3">
+            <div className="mt-1.5 flex items-center gap-3 rounded-xl border border-[#93c5fd] bg-[#eff6ff] p-2 pr-3">
                 <img src={chon.anh?.[0]} alt="" className="h-11 w-16 flex-none rounded-lg object-cover object-top" />
                 <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-[#0f1b45]">{chon.ten}</span>
@@ -127,7 +87,7 @@ function OTimMau({ chon, onChon, mauDaMua }) {
                                     setTu('');
                                     setMo(false);
                                 }}
-                                className="flex w-full items-center gap-3 rounded-lg p-1.5 text-left transition hover:bg-[#f0fdf4]"
+                                className="flex w-full items-center gap-3 rounded-lg p-1.5 text-left transition hover:bg-[#eff6ff]"
                             >
                                 <img src={m.anh?.[0]} alt="" loading="lazy" className="h-10 w-14 flex-none rounded-md object-cover object-top" />
                                 <span className="min-w-0 flex-1">
@@ -194,36 +154,16 @@ function KhungLoiNhan() {
 
     return (
         <div className="relative grid overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="relative overflow-hidden bg-linear-to-b from-[#1d9bf0] via-[#6cc0f7] to-[#cdeeff] px-6 pb-28 pt-10 text-white sm:px-10 lg:pb-10">
-                <May className="right-[6%] top-6 w-28 opacity-90" />
-                <May className="-left-6 top-[46%] w-24 opacity-70" />
-                <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full" aria-hidden="true">
-                    <path d="M0 60C260 20 520 40 760 60s440 10 680-30V120H0Z" fill="#86efac" />
-                    <path d="M0 85C300 55 600 90 900 78s360-20 540-10V120H0Z" fill="#4ade80" />
-                    <path d="M0 105C320 92 720 112 1040 100s280-6 400-2V120H0Z" fill="#16a34a" />
-                </svg>
-                <Hoa className="bottom-3 left-[12%] h-5 w-5" />
-                <Choi className="bottom-0 right-[8%] h-16 w-16" />
-                <CayTao className="bottom-5 left-[30%] hidden h-60 w-auto lg:block" />
-                <div className="relative">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#15803d] ring-2 ring-[#bbf7d0]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden="true" />
-                        Khung liên hệ
-                    </span>
-                    <h2 className="mt-4 font-sticker text-4xl font-extrabold leading-tight text-white [-webkit-text-stroke:1.5px_#15803d] [paint-order:stroke_fill] drop-shadow-[0_3px_0_#15803d] sm:text-5xl">
-                        Để lại lời nhắn
-                    </h2>
-                    <div className="mt-4 w-fit max-w-xs rounded-2xl bg-[#f0fdf4] px-4 py-3 shadow-[0_4px_0_#16a34a] ring-2 ring-[#86efac]">
-                        <p className="text-sm font-semibold leading-snug text-[#14532d]">Ghi lại vấn đề, đội ngũ gọi hoặc email lại cho bạn trong ngày.</p>
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-bold text-[#16a34a]">
-                            <Icon d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2" className="h-3.5 w-3.5" />
-                            8:00 – 22:00, tất cả các ngày
-                        </p>
-                    </div>
-                </div>
-            </div>
+            <picture className="relative block bg-[#08235f]">
+                <source media="(min-width: 1360px)" srcSet={posterRong} />
+                <source media="(min-width: 1180px)" srcSet={posterVua} />
+                <source media="(min-width: 1024px)" srcSet={posterHep} />
+                <img src={posterRong} alt="Kênh hỗ trợ khách hàng Website Design qua Zalo, hotline 0989 264 583: tư vấn tận tâm, phản hồi trong ngày, hỗ trợ sau mua" className="block h-auto w-full lg:absolute lg:inset-0 lg:h-full lg:object-cover" />
+            </picture>
 
             <div className="p-6 sm:p-10">
+                <h2 className="text-2xl font-extrabold tracking-tight text-[#0f1b45] sm:text-3xl">Để lại lời nhắn</h2>
+                <p className="mb-6 mt-1.5 text-slate-600">Ghi lại vấn đề, đội ngũ gọi hoặc email lại cho bạn trong ngày.</p>
                 <form onSubmit={gui} noValidate className="space-y-4">
                     <input type="text" name="website" value={bay} onChange={(e) => setBay(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                     <label className="block text-sm font-bold text-slate-800">
@@ -266,15 +206,15 @@ function KhungLoiNhan() {
                     </label>
                     {loi.chung && <p role="alert" className="rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">{loi.chung}</p>}
                     <div className="flex flex-wrap items-center gap-4 pt-1">
-                        <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] px-8 py-3.5 text-base font-extrabold uppercase tracking-wide text-white shadow-[0_6px_0_#14532d] transition hover:bg-[#15803d] active:translate-y-0.5 active:shadow-none">
+                        <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#0b5ce0] px-8 py-3.5 text-base font-bold text-white transition hover:bg-[#0b46cf] active:scale-[0.98]">
                             Gửi yêu cầu
                             <Icon d="M4 12h15M13 6l6 6-6 6" className="h-4 w-4" />
                         </button>
                     </div>
                     {daGui && (
-                        <p role="status" className="rounded-xl border-2 border-[#22c55e] bg-[#f0fdf4] px-4 py-3 text-sm text-slate-700">
+                        <p role="status" className="rounded-xl border-2 border-[#60a5fa] bg-[#eff6ff] px-4 py-3 text-sm text-slate-700">
                             Cảm ơn bạn! Website Design đã nhận yêu cầu <b>#{daGui}</b> và sẽ liên hệ trong giờ làm việc. Cần gấp, gọi{' '}
-                            <a href="tel:0989264583" className="font-bold text-[#15803d] underline">0989 264 583</a>.
+                            <a href="tel:0989264583" className="font-bold text-[#0b5ce0] underline">0989 264 583</a>.
                         </p>
                     )}
                 </form>
@@ -315,14 +255,14 @@ function KhungEmail({ onDong }) {
                 </div>
                 {daGui ? (
                     <div className="px-6 py-10 text-center">
-                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#dcfce7] text-[#16a34a]">
+                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#dbeafe] text-[#0b5ce0]">
                             <Icon d="M5 12l5 5L20 7" className="h-7 w-7" />
                         </span>
                         <p className="mt-3 text-lg font-extrabold text-[#0f1b45]">Đã soạn xong thư!</p>
                         <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500">
                             Gmail đã mở ở tab mới với nội dung soạn sẵn, bạn bấm <b>Gửi</b> trong Gmail là xong. Đội ngũ cũng đã nhận yêu cầu của bạn.
                         </p>
-                        <button type="button" onClick={onDong} className="mt-5 rounded-xl bg-[#16a34a] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#15803d]">
+                        <button type="button" onClick={onDong} className="mt-5 rounded-xl bg-[#0b5ce0] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#0b46cf]">
                             Đóng
                         </button>
                     </div>
@@ -367,29 +307,29 @@ function LienHe() {
                 <span className="troi-noi pointer-events-none absolute left-[14%] top-[34%] hidden text-3xl sm:block" aria-hidden="true">📞</span>
                 <span className="troi-noi pointer-events-none absolute right-[16%] top-[42%] hidden text-3xl sm:block" style={{ animationDelay: '-1.5s' }} aria-hidden="true">💬</span>
                 <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full sm:h-20" aria-hidden="true">
-                    <path d="M0 60C260 20 520 40 760 60s440 10 680-30V120H0Z" fill="#86efac" />
-                    <path d="M0 85C300 55 600 90 900 78s360-20 540-10V120H0Z" fill="#4ade80" />
-                    <path d="M0 105C320 92 720 112 1040 100s280-6 400-2V120H0Z" fill="#16a34a" />
+                    <path d="M0 60C260 20 520 40 760 60s440 10 680-30V120H0Z" fill="#93c5fd" />
+                    <path d="M0 85C300 55 600 90 900 78s360-20 540-10V120H0Z" fill="#4d9bff" />
+                    <path d="M0 105C320 92 720 112 1040 100s280-6 400-2V120H0Z" fill="#0b5ce0" />
                 </svg>
                 <Hoa className="bottom-3 left-[10%] h-5 w-5" />
                 <Hoa className="bottom-6 left-[46%] h-4 w-4" mau="#fef9c3" />
                 <Hoa className="bottom-4 right-[12%] h-5 w-5" />
-                <Choi className="bottom-0 right-[4%] h-16 w-16 sm:h-20 sm:w-20" />
+                <Choi className="bottom-0 right-[4%] hue-rotate-[75deg] h-16 w-16 sm:h-20 sm:w-20" />
                 <div className="relative">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#15803d] ring-2 ring-[#bbf7d0]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#0b46cf] ring-2 ring-[#bfdbfe]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#1572ff]" aria-hidden="true" />
                         Luôn sẵn sàng hỗ trợ
                     </span>
-                    <h1 className="mt-4 font-sticker text-[clamp(2.75rem,6vw,4.75rem)] font-extrabold leading-tight tracking-tight text-white [-webkit-text-stroke:2px_#15803d] [paint-order:stroke_fill] drop-shadow-[0_4px_0_#15803d]">
+                    <h1 className="mt-4 font-sticker text-[clamp(2.75rem,6vw,4.75rem)] font-extrabold leading-tight tracking-tight text-white [-webkit-text-stroke:2px_#0b46cf] [paint-order:stroke_fill] drop-shadow-[0_4px_0_#0b46cf]">
                         Liên hệ với chúng tôi
                     </h1>
-                    <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-white/80 px-4 py-2.5 font-medium text-[#14532d] ring-1 ring-white backdrop-blur-sm">
+                    <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-white/80 px-4 py-2.5 font-medium text-[#0b2f86] ring-1 ring-white backdrop-blur-sm">
                         Cần tư vấn chọn mẫu hay hỗ trợ đơn hàng? Chọn cách liên hệ bạn thấy tiện nhất, chúng tôi phản hồi trong ngày.
                     </p>
                 </div>
             </section>
 
-            <div className="bg-[#f0fdf4]">
+            <div className="bg-[#eef5ff]">
                 <ul className="mx-auto grid max-w-trang grid-cols-1 gap-3 px-trang pb-10 pt-10 sm:grid-cols-2 lg:grid-cols-5">
                     {PHUONG_THUC.map((p) => {
                         const ben = (

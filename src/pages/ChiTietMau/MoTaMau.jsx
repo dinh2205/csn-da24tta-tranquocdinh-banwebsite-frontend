@@ -1,5 +1,5 @@
-import { nganhList } from '../../data/danhmuc';
-import { tinhNang } from '../../data/chiTietMau';
+import { nganhList } from '../../data/mau/danhmuc';
+import { tinhNang } from '../../data/mau/chiTietMau';
 
 function MoTaMau({ mau }) {
     const tenNganh = nganhList.find((n) => n.id === mau.nganh)?.ten ?? 'Khác';

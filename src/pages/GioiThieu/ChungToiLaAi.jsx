@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Icon from '../../components/chung/Icon';
-import VideoGioiThieu from './VideoGioiThieu';
+import TuongMau from './TuongMau';
 import nv1 from '../../assets/gioi-thieu/nhan-vat-1.webp';
 import nv2 from '../../assets/gioi-thieu/nhan-vat-2.webp';
 import nv3 from '../../assets/gioi-thieu/nhan-vat-3.webp';
@@ -139,7 +139,7 @@ function ChungToiLaAi() {
                 </div>
             </div>
 
-            <VideoGioiThieu />
+            <TuongMau />
         </section>
     );
 }

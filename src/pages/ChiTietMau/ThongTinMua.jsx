@@ -3,13 +3,13 @@ import NutThemGio from '../../components/sanpham/NutThemGio';
 import { useGioHang } from '../../context/GioHangContext';
 import { useTaiKhoan } from '../../context/TaiKhoanContext';
 import { useYeuThich } from '../../context/YeuThichContext';
-import { loaiList } from '../../data/danhmuc';
-import { taoThongSo } from '../../data/chiTietMau';
+import { loaiList } from '../../data/mau/danhmuc';
+import { taoThongSo } from '../../data/mau/chiTietMau';
 import { dinhDangGia } from '../../utils/chuyenDoi';
-import { laKhuyenMai, phanTramGiam } from '../../utils/nhanMau';
+import { laKhuyenMai, phanTramGiam } from '../../utils/khuyenmai/nhanMau';
 import TrangTriTheGiangSinh from '../../components/giangsinh/TrangTriTheGiangSinh';
 import TrangTriTheTet from '../../components/tet/TrangTriTheTet';
-import { leCuaMau, useCheDoLe } from '../../utils/cheDoNoel';
+import { leCuaMau, useCheDoLe } from '../../utils/ngayle/cheDoNoel';
 import { MAU_NUT } from '../../data/mauNut';
 
 function TraiTim({ dac }) {

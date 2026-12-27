@@ -4,7 +4,7 @@
 
 Website giới thiệu và bán các mẫu website dựng sẵn (landing page, website giới thiệu, website bán hàng, tin tức, portfolio, admin dashboard). Người dùng có thể xem mẫu theo danh mục, tìm kiếm mẫu phù hợp và đặt mua mẫu.
 
-Đồ án chỉ gồm phần **giao diện (frontend)**, không có backend. Dữ liệu mẫu website được khai báo sẵn trong mã nguồn; dữ liệu phát sinh khi sử dụng (tài khoản, giỏ hàng, đơn hàng...) được lưu trên trình duyệt bằng **localStorage**.
+Trọng tâm của đồ án là phần **giao diện (frontend)**. Dữ liệu mẫu website được khai báo sẵn trong mã nguồn, dữ liệu phát sinh khi sử dụng (tài khoản, giỏ hàng, yêu thích...) được lưu trên trình duyệt bằng **localStorage**. Phần máy chủ chỉ gồm vài API nhỏ trên Vercel để lưu đơn hàng, tự xác nhận thanh toán và gửi email.
 
 **Bản chạy thật:** https://csn-da24tta-tranquocdinh-banwebsite.vercel.app
 
@@ -16,9 +16,22 @@ Website giới thiệu và bán các mẫu website dựng sẵn (landing page, w
 | MSSV | 110124033 |
 | Lớp | DA24TTA |
 | Email | 110124033@st.tvu.edu.vn |
+| Điện thoại | [Điền số điện thoại] |
 | GitHub | dinh2205 (https://github.com/dinh2205) |
 
-**Giảng viên hướng dẫn:** Phạm Minh Đương
+**Giảng viên hướng dẫn:** ThS. Phạm Minh Đương
+
+## Tài liệu đồ án
+
+| Tài liệu | Đường dẫn |
+|---|---|
+| Quyển báo cáo | [Word](thesis/doc/csntranquocdinh.docx) · [PDF](thesis/pdf/csntranquocdinh.pdf) |
+| Slide báo cáo | [PowerPoint](thesis/abs/csntranquocdinh.pptx) |
+| Poster | [PDF](thesis/pdf/postercsntranquocdinh.pdf) |
+| Tài liệu tham khảo | [Danh sách](thesis/refs/tai-lieu-tham-khao.md) |
+| Báo cáo tiến độ | [progress-report](progress-report/) |
+| Cài đặt, sơ đồ triển khai, tài khoản thử | [setup](setup/README.md) |
+| Phần mềm sử dụng | [soft](soft/README.md) |
 
 ## Công nghệ sử dụng
 
@@ -28,12 +41,14 @@ Website giới thiệu và bán các mẫu website dựng sẵn (landing page, w
 - [Tailwind CSS v4](https://tailwindcss.com/): định dạng giao diện, responsive cho điện thoại và máy tính
 - localStorage / sessionStorage: lưu dữ liệu trên trình duyệt thay cho cơ sở dữ liệu
 - Google Identity Services: đăng nhập bằng tài khoản Google
-- Vercel: đưa website lên mạng
+- VietQR, SePay: tạo mã chuyển khoản và báo tiền vào
+- Upstash Redis: lưu đơn hàng
+- Vercel: đưa website lên mạng, chạy các API trong thư mục `api`
 - JavaScript / TypeScript
 
 ## Tiến độ
 
-Cập nhật ngày 08/11/2026.
+Cập nhật ngày 27/12/2026.
 
 Đã hoàn thành:
 
@@ -43,25 +58,24 @@ Cập nhật ngày 08/11/2026.
 - [x] Danh sách mẫu: lọc theo lĩnh vực, danh mục, màu sắc, khoảng giá; sắp xếp; phân trang
 - [x] Chi tiết mẫu: ảnh từng trang, mô tả, đánh giá khách hàng, mẫu liên quan, xem demo
 - [x] Flash Sale: mỗi ngày 5 mẫu, hết ngày tự đổi mẫu khác, mẫu không còn trong đợt trở về giá gốc
-- [x] Giỏ hàng, mã giảm giá, các bước thanh toán (mô phỏng)
+- [x] Giỏ hàng, mã giảm giá, thanh toán VietQR tự xác nhận khi tiền vào
 - [x] Đăng ký, đăng nhập có mã xác thực (captcha), đăng nhập bằng Google thật
 - [x] Tài khoản: tổng quan, thông tin cá nhân, đơn hàng, đánh giá đơn, yêu thích, mẫu đã mua, điểm thưởng
 - [x] Trang Giới thiệu
 - [x] Trang Hỗ trợ: dịch vụ, câu hỏi thường gặp, form báo lỗi / khó khăn, thông tin liên hệ
-- [x] Trang quản trị: tổng quan, quản lý mẫu, đơn hàng, khách hàng
+- [x] Trang quản trị: tổng quan, quản lý mẫu, đơn hàng, khách hàng, khuyến mãi, yêu cầu dịch vụ, tin nhắn hỗ trợ
 - [x] Tối ưu dung lượng ảnh banner
 
 Còn lại:
 
 - [ ] Google: bấm **Publish app** nếu chưa bấm (xem bước 5 ở mục [Đăng nhập Google](#đăng-nhập-google))
-- [ ] Trang quản trị xem các phiếu gửi từ form báo lỗi (hiện phiếu chỉ lưu trên trình duyệt người gửi)
+- [ ] Đưa phiếu hỗ trợ lên máy chủ (hiện quản trị viên chỉ thấy phiếu gửi từ cùng trình duyệt)
 - [ ] Chức năng Quên mật khẩu
 - [ ] Bố trí lại thông tin đơn hàng ở trang Hỗ trợ
-- [ ] Chèn ảnh chụp màn hình vào mục Hình ảnh giao diện
 
-Giới hạn vì chưa có backend:
+Giới hạn vì chưa có backend và cơ sở dữ liệu đầy đủ:
 
-- Tài khoản và đơn hàng chỉ nằm trên trình duyệt đang dùng. Đổi máy, đổi trình duyệt hoặc đổi địa chỉ web (`localhost` khác Vercel) sẽ là danh sách khác.
+- Tài khoản chỉ nằm trên trình duyệt đang dùng. Đổi máy, đổi trình duyệt hoặc đổi địa chỉ web (`localhost` khác Vercel) sẽ là danh sách khác.
 - Mật khẩu lưu thẳng trên trình duyệt, kết quả đăng nhập Google không được kiểm tra lại ở máy chủ. Web bán thật phải có backend làm hai việc này.
 
 ## Cấu trúc thư mục
@@ -69,16 +83,25 @@ Giới hạn vì chưa có backend:
 ```
 csn-da24tta-tranquocdinh-banwebsite-frontend/
 ├── progress-report/          Báo cáo tiến độ
-├── setup/                    Hướng dẫn cài đặt
+├── setup/                    Hướng dẫn cài đặt, sơ đồ triển khai, tài khoản thử
 ├── soft/                     Phần mềm, công cụ sử dụng
-├── theirs/                   Báo cáo đồ án (abs, doc, pdf, refs)
-├── public/                   File tĩnh
+├── thesis/                   Tài liệu đồ án
+│   ├── doc/                  Quyển báo cáo dạng Word
+│   ├── pdf/                  Quyển báo cáo và poster dạng PDF
+│   ├── html/                 Poster dạng web
+│   ├── abs/                  Slide báo cáo
+│   └── refs/                 Tài liệu tham khảo
+├── public/                   File tĩnh, bản xem thử và file ZIP của các mẫu
+├── api/                      API chạy trên Vercel (đơn hàng, thanh toán, email)
+├── scripts/                  Tạo dữ liệu mẫu
 │
 ├── src/
 │   ├── assets/               Hình ảnh (banner, danh mục, mẫu, giới thiệu, hỗ trợ...)
 │   ├── components/
 │   │   ├── bieumau/          Ô nhập, captcha, nút Google, khung đăng nhập / đăng ký
 │   │   ├── bocuc/            Header, Footer, nút danh mục, dải thông báo, nút lên đầu trang...
+│   │   ├── giangsinh/        Hiệu ứng Giáng sinh
+│   │   ├── tet/              Hiệu ứng Tết
 │   │   ├── chung/            Icon, ảnh đại diện, hộp xác nhận, phân trang, nút chuyển banner
 │   │   ├── quantri/          Bảng và hộp sửa của trang quản trị
 │   │   ├── sanpham/          Thẻ mẫu, khung bán chạy, ô tìm kiếm, nút thêm giỏ
@@ -106,6 +129,9 @@ csn-da24tta-tranquocdinh-banwebsite-frontend/
 │   │   ├── DangKy/           Đăng ký
 │   │   ├── GioiThieu/        Giới thiệu
 │   │   ├── HoTro/            Hỗ trợ và form báo lỗi
+│   │   ├── LienHe/           Liên hệ
+│   │   ├── ChinhSach/        Điều khoản, chính sách
+│   │   ├── NhanMau/          Nhận mẫu từ liên kết trong email
 │   │   └── QuanTri/          Trang quản trị
 │   ├── utils/
 │   │   ├── amthanh/          Nhạc Giáng sinh, nhạc nền, âm thanh mở quà
@@ -132,7 +158,7 @@ csn-da24tta-tranquocdinh-banwebsite-frontend/
 
 ## Cài đặt và chạy
 
-Yêu cầu: đã cài [Node.js](https://nodejs.org/) phiên bản 20 trở lên.
+Yêu cầu: đã cài [Node.js](https://nodejs.org/) từ phiên bản 20.19 (hoặc 22.12) trở lên.
 
 ```bash
 # 1. Tải mã nguồn
@@ -155,6 +181,8 @@ npm run build
 ```
 
 Kết quả nằm trong thư mục `dist/`.
+
+Tài khoản thử, sơ đồ triển khai và cách đưa lên Vercel xem ở [setup/README.md](setup/README.md).
 
 ## Đăng nhập Google
 
@@ -224,7 +252,21 @@ Vào Google Cloud → **Audience → Publish app**. Chưa bấm thì chỉ các 
 
 ## Hình ảnh giao diện
 
-[Chèn ảnh chụp màn hình trang chủ, danh mục, mẫu nổi bật...]
+**Trang chủ**
+
+![Trang chủ](thesis/html/anh/trangchu-hotro.jpg)
+
+**Kho mẫu và bộ lọc**
+
+![Kho mẫu và bộ lọc](thesis/html/anh/qt-1.jpg)
+
+**Xem demo trên 3 thiết bị**
+
+![Xem demo trên 3 thiết bị](thesis/html/anh/demo-3tb.jpg)
+
+**Trang quản trị**
+
+![Trang quản trị](thesis/html/anh/quantri.jpg)
 
 ## Nguồn ảnh khối "Mẫu web cho mọi ngành nghề"
 

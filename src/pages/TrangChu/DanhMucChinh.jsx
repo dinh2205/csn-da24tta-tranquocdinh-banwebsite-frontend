@@ -41,13 +41,13 @@ function DanhMucChinh() {
                                     </Link>
                                 </p>
 
-                                <Link to={`/mau-website?loai=${l.id}#khu-loc`} aria-label={`Xem mẫu ${l.ten}`} className="relative mx-auto mt-auto block w-[88%] translate-y-6 transition duration-500 group-hover:translate-y-2">
+                                <Link to={`/mau-website?loai=${l.id}#khu-loc`} aria-label={`Xem mẫu ${l.ten}`} className="relative mb-6 mt-auto block transition duration-500 group-hover:-translate-y-1">
                                     <span
                                         aria-hidden="true"
-                                        className="absolute left-1/2 top-0 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-4 ring-white transition duration-300 group-hover:scale-105"
+                                        className="absolute left-1/2 top-0 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-4 ring-white sm:h-16 sm:w-16 transition duration-300 group-hover:scale-105"
                                         style={{ background: t.nen, color: t.mau }}
                                     >
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-10 w-10">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-8 sm:w-8">
                                             <path d={t.icon} />
                                         </svg>
                                     </span>
@@ -55,7 +55,7 @@ function DanhMucChinh() {
                                         src={moTaDanhMuc[l.id]?.anh}
                                         alt={l.ten}
                                         loading="lazy"
-                                        className="aspect-video w-full rounded-t-lg object-cover object-top ring-1 ring-slate-200"
+                                        className="aspect-video w-full rounded-lg object-cover"
                                     />
                                 </Link>
                             </article>

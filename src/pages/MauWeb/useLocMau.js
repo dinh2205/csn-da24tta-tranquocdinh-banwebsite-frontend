@@ -20,8 +20,9 @@ const cachSapXep = {
     'gia-giam': (a, b) => b.gia - a.gia,
 };
 
+const MAU_CO_QUAN_TRI = ['LDBacSi1', 'LDNoiThat', 'GTVietRoof'];
 const MAU_GHIM_DAU = [
-    'LDBacSi1', 'LDNoiThat', 'GTLauAnVien', 'GTVerdon', 'LDFashion', 'PLQuocDinh', 'PLPortaFolio', 'GTDaiKim', 'GTVietRoof',
+    ...MAU_CO_QUAN_TRI, 'GTLauAnVien', 'GTVerdon', 'LDFashion', 'PLQuocDinh', 'PLPortaFolio', 'GTDaiKim',
     'PLBaoNgoc', 'PLHiros', 'PLMinhChau', 'TTNhaTrang247', 'GTLumiSpa', 'LDTechZone', 'PLMinhKhoa', 'GTTrangAn', 'GTVietPipe',
     'BHLocoFashion', 'LDSonMinhPhat', 'BHLunaFashion', 'GTTvuClub', 'GTNovaMode', 'GTHamsura', 'GTElysian', 'BHGlowSkin', 'BHMocVan',
     'DBclb', 'VanPhongPham', 'GTMekong', 'LDAnNhien',
@@ -32,6 +33,8 @@ const thuTuGhim = (m, ds = MAU_GHIM_DAU) => {
 };
 
 const MAU_GHIM_LOAI = {
+    'landing-page': MAU_CO_QUAN_TRI,
+    'gioi-thieu': MAU_CO_QUAN_TRI,
     'tin-tuc': ['TTNhaTrang247', 'TT001'],
     portfolio: ['PLBaoNgoc', 'PLHiros', 'PLPortaFolio'],
 };
@@ -48,6 +51,8 @@ const MAU_GHIM_NGANH = {
     'cong-nghe': ['BHNextech', 'BHPhoneHub', 'BHNovaTech'],
     'du-lich': ['GTVivago', 'LDVietJourney'],
     'am-thuc': ['GTLauAnVien', 'GTHamsura'],
+    'noi-that': MAU_CO_QUAN_TRI,
+    'xay-dung': MAU_CO_QUAN_TRI,
 };
 const MAU_CUOI_NGANH = {
     'y-te': ['LDThienAn'],

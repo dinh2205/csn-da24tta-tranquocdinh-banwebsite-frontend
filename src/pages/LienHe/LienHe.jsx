@@ -7,9 +7,8 @@ import { kenhNhanh } from '../../data/noidung/hoTro';
 import { moChat } from '../../utils/hotro/phieuHoTro';
 import { kiemTraSpam, themLienHe } from '../../utils/hotro/lienHe';
 import { Choi, Hoa, May } from '../TrangChu/GocMeoVideo';
-import posterRong from '../../assets/lien-he/poster-rong.avif';
-import posterVua from '../../assets/lien-he/poster-vua.avif';
-import posterHep from '../../assets/lien-he/poster-hep.avif';
+import anhHoTroDoc from '../../assets/lien-he/ho-tro-doc.avif';
+import anhHoTroNgang from '../../assets/lien-he/ho-tro-ngang.avif';
 
 const DIA_CHI = '327 Bùi Hữu Nghĩa, Khóm Long Đại, Phường Long Đức, Tỉnh Vĩnh Long';
 const TOA_DO = '';
@@ -34,7 +33,7 @@ const PHUONG_THUC = [
 ];
 
 const DICH_VU = ['Tư vấn chọn mẫu', 'Mua mẫu website', 'Chỉnh sửa / tùy biến theo yêu cầu', 'Cài đặt & đưa website lên mạng', 'Hỗ trợ sau mua (lỗi, tải mã nguồn)', 'Thanh toán, đơn hàng', 'Hợp tác', 'Khác'];
-const O_NHAP = 'mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#1572ff] focus:ring-4 focus:ring-[#dbeafe]';
+const O_NHAP = 'mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-[#1572ff] focus:ring-4 focus:ring-[#dbeafe]';
 const SO_TU_TOI_THIEU = 20;
 const demTu = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const vienO = (loi) => (loi ? 'border-red-400' : 'border-slate-300');
@@ -59,7 +58,7 @@ function OTimMau({ chon, onChon, mauDaMua }) {
         );
     return (
         <div className="relative">
-            <span className="pointer-events-none absolute left-3.5 top-[1.15rem] text-slate-400">
+            <span className="pointer-events-none absolute left-3.5 top-[1.05rem] text-slate-400">
                 <Icon d="M21 21l-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" className="h-4 w-4" />
             </span>
             <input
@@ -153,25 +152,23 @@ function KhungLoiNhan() {
     };
 
     return (
-        <div className="relative grid overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <picture className="relative block bg-[#08235f]">
-                <source media="(min-width: 1360px)" srcSet={posterRong} />
-                <source media="(min-width: 1180px)" srcSet={posterVua} />
-                <source media="(min-width: 1024px)" srcSet={posterHep} />
-                <img src={posterRong} alt="Kênh hỗ trợ khách hàng Website Design qua Zalo, hotline 0989 264 583: tư vấn tận tâm, phản hồi trong ngày, hỗ trợ sau mua" className="block h-auto w-full lg:absolute lg:inset-0 lg:h-full lg:object-cover" />
+        <div className="relative mx-auto grid max-w-5xl overflow-hidden rounded-2xl bg-white shadow-[0_18px_50px_-24px_rgba(15,27,69,0.35)] ring-1 ring-slate-200 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <picture className="relative block bg-[#1a6fe8]">
+                <source media="(min-width: 1024px)" srcSet={anhHoTroDoc} />
+                <img src={anhHoTroNgang} alt="Điện thoại đeo tai nghe đang mở khung trò chuyện hỗ trợ của Website Design" className="block h-auto w-full lg:absolute lg:inset-0 lg:h-full lg:object-cover" />
             </picture>
 
-            <div className="p-6 sm:p-10">
-                <h2 className="text-2xl font-extrabold tracking-tight text-[#0f1b45] sm:text-3xl">Để lại lời nhắn</h2>
-                <p className="mb-6 mt-1.5 text-slate-600">Ghi lại vấn đề, đội ngũ gọi hoặc email lại cho bạn trong ngày.</p>
-                <form onSubmit={gui} noValidate className="space-y-4">
+            <div className="p-5 sm:p-8">
+                <h2 className="text-2xl font-extrabold tracking-tight text-[#0f1b45]">Để lại lời nhắn</h2>
+                <p className="mb-5 mt-1 text-sm text-slate-600">Ghi lại vấn đề, đội ngũ gọi hoặc email lại cho bạn trong ngày.</p>
+                <form onSubmit={gui} noValidate className="space-y-3.5">
                     <input type="text" name="website" value={bay} onChange={(e) => setBay(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-                    <label className="block text-sm font-bold text-slate-800">
-                        Họ và tên *
-                        <input value={hoTen} onChange={doi(setHoTen, 'hoTen')} autoComplete="name" className={`${O_NHAP} ${vienO(loi.hoTen)}`} />
-                        {loi.hoTen && <span className="mt-1 block text-xs font-medium text-red-500">{loi.hoTen}</span>}
-                    </label>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-3.5 sm:grid-cols-2">
+                        <label className="block text-sm font-bold text-slate-800">
+                            Họ và tên *
+                            <input value={hoTen} onChange={doi(setHoTen, 'hoTen')} autoComplete="name" className={`${O_NHAP} ${vienO(loi.hoTen)}`} />
+                            {loi.hoTen && <span className="mt-1 block text-xs font-medium text-red-500">{loi.hoTen}</span>}
+                        </label>
                         <label className="block text-sm font-bold text-slate-800">
                             Số điện thoại / Zalo *
                             <input value={sdt} onChange={doi(setSdt, 'sdt')} type="tel" inputMode="numeric" autoComplete="tel" className={`${O_NHAP} ${vienO(loi.sdt)}`} />
@@ -182,22 +179,27 @@ function KhungLoiNhan() {
                             <input value={email} onChange={doi(setEmail, 'email')} type="email" autoComplete="email" className={`${O_NHAP} ${vienO(loi.email)}`} />
                             {loi.email && <span className="mt-1 block text-xs font-medium text-red-500">{loi.email}</span>}
                         </label>
+                        <label className="block text-sm font-bold text-slate-800">
+                            Dịch vụ quan tâm
+                            <span className="relative block">
+                                <select value={dichVu} onChange={doi(setDichVu, 'dichVu')} className={`${O_NHAP} ${vienO()} appearance-none truncate pr-10`}>
+                                    {DICH_VU.map((d) => (
+                                        <option key={d}>{d}</option>
+                                    ))}
+                                </select>
+                                <span className="pointer-events-none absolute right-3.5 top-[1.05rem] text-slate-500">
+                                    <Icon d="m6 9 6 6 6-6" className="h-4 w-4" />
+                                </span>
+                            </span>
+                        </label>
                     </div>
-                    <label className="block text-sm font-bold text-slate-800">
-                        Dịch vụ quan tâm
-                        <select value={dichVu} onChange={doi(setDichVu, 'dichVu')} className={`${O_NHAP} ${vienO()}`}>
-                            {DICH_VU.map((d) => (
-                                <option key={d}>{d}</option>
-                            ))}
-                        </select>
-                    </label>
                     <div className="text-sm font-bold text-slate-800">
                         Mẫu website muốn hỏi
                         <OTimMau chon={mauChon} onChon={setMauChon} mauDaMua={mauDaMua} />
                     </div>
                     <label className="block text-sm font-bold text-slate-800">
                         Nội dung *
-                        <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={4} aria-invalid={!!loi.ghiChu} placeholder={`Bạn cần hỗ trợ gì? (ít nhất ${SO_TU_TOI_THIEU} từ)`} className={`${O_NHAP} ${vienO(loi.ghiChu)} resize-y`} />
+                        <textarea value={ghiChu} onChange={doi(setGhiChu, 'ghiChu')} rows={3} aria-invalid={!!loi.ghiChu} placeholder={`Bạn cần hỗ trợ gì? (ít nhất ${SO_TU_TOI_THIEU} từ)`} className={`${O_NHAP} ${vienO(loi.ghiChu)} resize-y`} />
                         {loi.ghiChu ? (
                             <span className="mt-1 block text-xs font-medium text-red-500">{loi.ghiChu}</span>
                         ) : (
@@ -206,7 +208,7 @@ function KhungLoiNhan() {
                     </label>
                     {loi.chung && <p role="alert" className="rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">{loi.chung}</p>}
                     <div className="flex flex-wrap items-center gap-4 pt-1">
-                        <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#0b5ce0] px-8 py-3.5 text-base font-bold text-white transition hover:bg-[#0b46cf] active:scale-[0.98]">
+                        <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-[#0b5ce0] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0b46cf] active:scale-[0.98]">
                             Gửi yêu cầu
                             <Icon d="M4 12h15M13 6l6 6-6 6" className="h-4 w-4" />
                         </button>

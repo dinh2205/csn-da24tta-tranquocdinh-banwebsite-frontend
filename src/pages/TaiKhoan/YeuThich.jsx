@@ -48,16 +48,16 @@ function YeuThich() {
                 <>
                 <TimLocDon tuKhoa={tuKhoa} onDoiTuKhoa={setTuKhoa} loaiLoc={loaiLoc} onDoiLoai={setLoaiLoc} goiY="Tìm theo tên mẫu, danh mục hoặc lĩnh vực..." hong />
 
-                <section className="rounded-2xl border border-rose-200 bg-white p-5 shadow-sm sm:p-6">
+                <section className="rounded-2xl border border-rose-200 bg-[#fbe7ee] p-4 shadow-sm sm:p-6">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                         <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
                             <Icon d={ICON_TIM} className="h-5 w-5 text-rose-500" strokeWidth={1.8} />
                             Đang lưu
-                            <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-sm font-semibold text-rose-700">
+                            <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-semibold text-rose-700">
                                 {dsHien.length < dsYeuThich.length ? `${dsHien.length}/${dsYeuThich.length}` : dsYeuThich.length} mẫu
                             </span>
                         </h2>
-                        <Link to="/mau-website" className="text-sm font-semibold text-rose-600 hover:underline">
+                        <Link to="/mau-website" className="text-sm font-semibold text-rose-700 hover:underline">
                             Khám phá thêm mẫu
                         </Link>
                     </div>
@@ -76,7 +76,7 @@ function YeuThich() {
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 [&>article:not(.the-gs)]:rounded-xl [&>article:not(.the-gs)]:shadow-[0_8px_22px_-12px_rgba(136,19,55,0.4)] [&>article:not(.the-gs):hover]:shadow-[0_16px_30px_-12px_rgba(136,19,55,0.5)]">
                             {dsHien.map((m) => (
                                 <TheMau key={m.id} mau={m} nho />
                             ))}

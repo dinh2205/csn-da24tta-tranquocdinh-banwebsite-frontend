@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import NutChuyenBanner from '../../components/chung/NutChuyenBanner';
-import banner2 from '../../assets/banner-mau-website1.webp';
-import banner3 from '../../assets/banner-mau-website2.avif';
-import bannerQR from '../../assets/banner-thanh-toan-qr.avif';
+import banner2 from '../../assets/banner-thiet-bi-nen.avif';
+import banner3 from '../../assets/banner-ho-tro-nen.avif';
+import bannerQR from '../../assets/banner-qr-nen.avif';
 import bannerMeo from '../../assets/banner-meo-lam-web.avif';
 
 import BannerGiangSinhChinh from '../../components/giangsinh/BannerGiangSinhChinh';
@@ -12,16 +12,45 @@ import { useCheDoLe } from '../../utils/ngayle/cheDoNoel';
 import { BAT_NOEL, BAT_TET } from '../../utils/ngayle/batTet';
 import { chaoGiangSinh } from '../../utils/amthanh/amThanhGiangSinh';
 import { MAU_NUT } from '../../data/mauNut';
+import { DONG_PHU, TIEU_DE } from '../../data/kieuChuBanner';
+
+const chuHoTro = (
+    <div className={`absolute left-[7.4%] top-[28%] text-white ${TIEU_DE}`}>
+        <p>Hỗ trợ tận tâm</p>
+        <p className="text-[#b5f3ff]">
+            Đồng hành cùng <span className="text-[#3df5ff]">bạn</span>
+        </p>
+    </div>
+);
+
+const chuThietBi = (
+    <div className={`absolute left-[7.4%] top-[40%] text-center text-white ${TIEU_DE}`}>
+        <p className="text-[#4dbdff]">Tương thích</p>
+        <p>Trên mọi thiết bị</p>
+    </div>
+);
+
+const chuQR = (
+    <>
+        <div className="absolute left-[7.4%] top-[37.4%] flex h-[23.3%] flex-col justify-center">
+            <p className={`text-[#0a2f9e] ${DONG_PHU}`}>Thanh toán nhanh - mua mẫu website dễ dàng</p>
+            <p className={`text-[#0a78ff] ${TIEU_DE}`}>Quét mã thanh toán</p>
+        </div>
+        <p className={`absolute left-[7.4%] top-[64.4%] flex h-[19.3%] items-center text-white ${TIEU_DE}`}>Nhận mẫu website ngay</p>
+        <p className={`absolute left-[78.5%] top-[13%] -translate-x-1/2 rounded-[0.6em] bg-[#0033ac] px-[1.2em] py-[0.45em] text-white ${DONG_PHU}`}>Thanh toán QR tiện lợi</p>
+    </>
+);
 
 const bannerList = [
-    
+    { src: banner3, alt: 'Nhân viên tư vấn đang hỗ trợ khách hàng', chu: chuHoTro, nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
+    { src: bannerMeo, alt: 'Góc mẹo làm web: video miễn phí về màu sắc, hình ảnh, chữ và tốc độ', nut: { chu: 'Xem mẹo ngay', den: '/ho-tro#meo-hay', viTri: 'right-[3%] bottom-[8%]', mau: 'bg-[#16a34a] text-white ring-4 ring-white/70 hover:bg-[#15803d]' } },
+    { src: banner2, alt: 'Mẫu website trên máy tính bảng, laptop và điện thoại', chu: chuThietBi },
+    { src: bannerQR, alt: 'Điện thoại hiện mã QR thanh toán bên cạnh laptop mở website', chu: chuQR },
+
     { giangSinh: true, src: 'giang-sinh', alt: 'Merry Christmas – mẫu web mùa Giáng Sinh' },
     { tet: true, src: 'tet', alt: 'Xuân Đinh Mùi 2027 – mẫu web đón Tết' },
-    { src: banner3, alt: 'Hỗ trợ tận tâm, đồng hành cùng bạn', nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
-    { src: bannerMeo, alt: 'Góc mẹo làm web: video miễn phí về màu sắc, hình ảnh, chữ và tốc độ', nut: { chu: 'Xem mẹo ngay', den: '/ho-tro#meo-hay', viTri: 'right-[3%] bottom-[8%]', mau: 'bg-[#16a34a] text-white ring-4 ring-white/70 hover:bg-[#15803d]' } },
-    { src: banner2, alt: 'Mẫu website tương thích trên mọi thiết bị' },
-    { src: bannerQR, alt: 'Quét mã QR thanh toán nhanh, nhận mẫu website ngay' },
    
+
 
 
 
@@ -72,7 +101,7 @@ function BannerTrangChu() {
         >
             <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${hienTai * 100}%)` }}>
                 {bannerList.map((b, i) => (
-                    <div key={b.src} className={`relative w-full flex-none transition-[visibility] duration-700 ${i === hienTai ? 'visible' : 'invisible'}`} aria-hidden={i !== hienTai} data-ngoai={i === hienTai ? undefined : ''}>
+                    <div key={b.src} className={`@container relative w-full flex-none transition-[visibility] duration-700 ${i === hienTai ? 'visible' : 'invisible'}`} aria-hidden={i !== hienTai} data-ngoai={i === hienTai ? undefined : ''}>
                         {b.giangSinh ? (
                             <BannerGiangSinhChinh>
                                 <Link
@@ -107,6 +136,7 @@ function BannerTrangChu() {
                             className="block aspect-255/100 h-auto w-full object-cover"
                         />
                         )}
+                        {b.chu}
                         {b.nut && <NutTrenAnh nut={b.nut} hien={i === hienTai} />}
                     </div>
                 ))}

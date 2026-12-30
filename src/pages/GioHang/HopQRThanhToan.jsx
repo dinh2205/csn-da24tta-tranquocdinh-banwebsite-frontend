@@ -81,7 +81,12 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                             ))}
                             <div className="bg-white p-2 shadow-lg shadow-blue-950/15">
                                 {loiAnh ? (
-                                    <p className="flex aspect-square items-center justify-center p-4 text-sm text-slate-500">Không tải được mã QR. Bạn chuyển khoản theo thông tin bên cạnh nhé.</p>
+                                    <div className="flex aspect-square flex-col items-center justify-center gap-3 p-4 text-sm text-slate-500">
+                                        <p>Không tải được mã QR. Bạn kiểm tra mạng rồi thử lại nhé.</p>
+                                        <button type="button" onClick={() => setLoiAnh(false)} className="rounded-xl border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 transition hover:bg-slate-50">
+                                            Tải lại mã
+                                        </button>
+                                    </div>
                                 ) : (
                                     <div className="relative">
                                         <img src={linkQR(soTien, noiDung)} alt={`Mã QR chuyển khoản ${dinhDangGia(soTien)} cho đơn ${maDon}`} onError={() => setLoiAnh(true)} className="aspect-square w-full object-contain" />

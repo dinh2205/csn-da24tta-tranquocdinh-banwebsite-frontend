@@ -24,9 +24,11 @@ const chuHoTro = (
 );
 
 const chuThietBi = (
-    <div className={`absolute left-[7.4%] top-[40%] text-center text-white ${TIEU_DE}`}>
-        <p className="text-[#4dbdff]">Tương thích</p>
-        <p>Trên mọi thiết bị</p>
+    <div className={`absolute left-[7.4%] top-[28%] text-white ${TIEU_DE}`}>
+        <p>Tương thích</p>
+        <p className="text-[#b5f3ff]">
+            Trên mọi <span className="text-[#3df5ff]">thiết bị</span>
+        </p>
     </div>
 );
 
@@ -44,7 +46,7 @@ const chuQR = (
 const bannerList = [
     { src: banner3, alt: 'Nhân viên tư vấn đang hỗ trợ khách hàng', chu: chuHoTro, nut: { chu: 'Liên hệ ngay', den: '/ho-tro#lien-he', viTri: 'left-[7.4%] top-[60%]' } },
     { src: bannerMeo, alt: 'Góc mẹo làm web: video miễn phí về màu sắc, hình ảnh, chữ và tốc độ', nut: { chu: 'Xem mẹo ngay', den: '/ho-tro#meo-hay', viTri: 'right-[3%] bottom-[8%]', mau: 'bg-[#16a34a] text-white ring-4 ring-white/70 hover:bg-[#15803d]' } },
-    { src: banner2, alt: 'Mẫu website trên máy tính bảng, laptop và điện thoại', chu: chuThietBi },
+    { src: banner2, alt: 'Mẫu website trên máy tính bảng, laptop và điện thoại', chu: chuThietBi, nut: { chu: 'Xem mẫu', den: '/mau-website', viTri: 'left-[7.4%] top-[60%]' } },
     { src: bannerQR, alt: 'Điện thoại hiện mã QR thanh toán bên cạnh laptop mở website', chu: chuQR },
 
     { giangSinh: true, src: 'giang-sinh', alt: 'Merry Christmas – mẫu web mùa Giáng Sinh' },

@@ -5,11 +5,11 @@ import { loaiList } from '../../data/mau/danhmuc';
 import { dinhDangGia } from '../../utils/chuyenDoi';
 
 const TAB = [
-    { id: 'luot', ten: 'Bán chạy', mau: '#ff3b3b', sang: 'rgb(150 6 6 / 0.85)', sangNhat: 'rgb(254 202 202 / 0.75)', mauSang: '#dc2626', chuyen: 'linear-gradient(90deg, #ff2d2d, #ff7a2f)' },
-    { id: 'doanhSo', ten: 'Doanh thu', mau: '#22c55e', sang: 'rgb(6 110 50 / 0.8)', sangNhat: 'rgb(187 247 208 / 0.8)', mauSang: '#16a34a', chuyen: 'linear-gradient(90deg, #16d46a, #b6f23a)' },
-    { id: 'danhGia', ten: 'Đánh giá', mau: '#facc15', sang: 'rgb(150 100 0 / 0.8)', sangNhat: 'rgb(253 230 138 / 0.8)', mauSang: '#ca8a04', chuyen: 'linear-gradient(90deg, #ffd21f, #ff8a2b)' },
+    { id: 'luot', ten: 'Bán chạy', mau: '#ff3b3b', sang: 'rgb(150 6 6 / 0.85)', chuyen: 'linear-gradient(90deg, #ff2d2d, #ff7a2f)' },
+    { id: 'doanhSo', ten: 'Doanh thu', mau: '#22c55e', sang: 'rgb(6 110 50 / 0.8)', chuyen: 'linear-gradient(90deg, #16d46a, #b6f23a)' },
+    { id: 'danhGia', ten: 'Đánh giá', mau: '#facc15', sang: 'rgb(150 100 0 / 0.8)', chuyen: 'linear-gradient(90deg, #ffd21f, #ff8a2b)' },
 ];
-const VIEN = '#7dd3fc';
+const VIEN = 'var(--bxh-vien)';
 const RONG_THE = 'min(28rem, 72vw)';
 
 const VI_TRI = {
@@ -58,9 +58,8 @@ function BangXepHang3D({ thongKeMau }) {
         <section className="bxh tran-ngang relative -my-48 flex flex-col justify-center overflow-hidden px-4 py-56 text-center sm:px-8">
             <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 15rem, #000 calc(100% - 15rem), transparent)' }}>
                 <span className="bxh-nen absolute inset-0" style={{ background: '#0a0c12' }} />
-                <span className="bxh-quang absolute inset-0" style={{ '--q-toi': t.sang, '--q-sang': t.sangNhat, transition: 'background 0.5s' }} />
+                <span className="bxh-quang absolute inset-0" style={{ '--q-toi': t.sang, transition: 'background 0.5s' }} />
             </span>
-            <style>{`.khu-admin:not(.admin-toi) .bxh .bxh-tab-chon.bxh-tab-chon { color: ${t.mauSang} !important; }`}</style>
             {['top-0 origin-top rotate-x-[-62deg]', 'bottom-0 origin-bottom'].map((v, k) => (
                 <span
                     key={v}
@@ -99,7 +98,7 @@ function BangXepHang3D({ thongKeMau }) {
                         onClick={() => setLoai(l.id)}
                         aria-pressed={loai === l.id}
                         className="rounded-full px-2.5 py-0.5 text-xs font-bold transition"
-                        style={loai === l.id ? { background: t.mau, color: tab === 'danhGia' ? '#1f1300' : '#fff' } : { background: 'rgb(255 255 255 / 0.07)', color: '#a1a1aa' }}
+                        style={loai === l.id ? { background: `var(--bxh-nhan, ${t.mau})`, color: `var(--bxh-chu-nhan, ${tab === 'danhGia' ? '#1f1300' : '#fff'})` } : { background: 'rgb(255 255 255 / 0.07)', color: '#a1a1aa' }}
                     >
                         {l.ten}
                     </button>
@@ -127,24 +126,24 @@ function BangXepHang3D({ thongKeMau }) {
                                 >
                                     <span className="absolute inset-0 overflow-hidden" style={{ boxShadow: laGiua ? 'none' : '0 0 0 1px rgb(255 255 255 / 0.15)' }}>
                                         <img src={m.mau.anh?.[0]} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-                                        <span className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-black via-black/90 to-transparent px-[6%] pb-[5%] pt-[14%] text-left transition-opacity duration-500 ${laGiua ? 'opacity-100' : 'opacity-0'}`}>
-                                            <span className="line-clamp-1 text-xs text-[#a1a1aa] sm:text-sm">{m.mau.moTa}</span>
-                                            <span className="mt-2 inline-flex items-center gap-1.5 bg-white/[0.07] px-2 py-0.5 text-xs font-bold sm:text-sm" style={{ color: '#5eead4' }}>
+                                        <span className={`absolute inset-x-0 bottom-0 bxh-chu px-[6%] pb-[5%] text-left transition-opacity duration-500 ${laGiua ? 'opacity-100' : 'opacity-0'}`}>
+                                            <span className="bxh-mota line-clamp-1 text-xs sm:text-sm">{m.mau.moTa}</span>
+                                            <span className="bxh-loai mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-bold sm:text-sm">
                                                 ★ {loaiList.find((l) => l.id === m.mau.loai)?.ten}
                                             </span>
                                         </span>
                                     </span>
                                     <span aria-hidden="true" className={`pointer-events-none absolute -inset-[6px] transition-opacity duration-500 ${laGiua ? 'opacity-100' : 'opacity-0'}`}>
-                                        <span className="absolute inset-0" style={{ border: `2px solid ${VIEN}`, boxShadow: `0 0 18px rgb(125 211 252 / 0.45), inset 0 0 0 4px rgb(10 12 16 / 0.9), inset 0 0 0 5px rgb(255 255 255 / 0.18)` }} />
-                                        <span className="absolute left-1/2 top-[-2px] h-4 w-[28%] -translate-x-1/2" style={{ background: '#0a0c10', clipPath: 'polygon(0 0, 100% 0, 88% 100%, 12% 100%)' }} />
-                                        <span className="absolute left-1/2 top-[3px] h-[3px] w-[18%] -translate-x-1/2 rounded-full" style={{ background: t.mau, boxShadow: `0 0 12px ${t.mau}` }} />
-                                        <span className="absolute left-[30%] top-1 text-[10px] font-black tracking-[-2px] text-white/40">////</span>
-                                        <span className="absolute right-[30%] top-1 text-[10px] font-black tracking-[-2px] text-white/40">////</span>
-                                        <span className="absolute right-[-2px] top-[-2px] h-7 w-7" style={{ background: `linear-gradient(225deg, ${VIEN} 0 2px, #0a0c10 2px 50%, transparent 50%)` }} />
-                                        <span className="absolute bottom-[-2px] right-[-2px] h-7 w-7" style={{ background: `linear-gradient(315deg, ${VIEN} 0 2px, #0a0c10 2px 50%, transparent 50%)` }} />
-                                        <span className="absolute left-[-5px] top-1/2 h-[22%] w-[7px] -translate-y-1/2" style={{ background: 'linear-gradient(90deg, #cbd5e1, #64748b)', clipPath: 'polygon(0 12%, 100% 0, 100% 100%, 0 88%)' }} />
-                                        <span className="absolute right-[-5px] top-1/2 h-[22%] w-[7px] -translate-y-1/2" style={{ background: 'linear-gradient(270deg, #cbd5e1, #64748b)', clipPath: 'polygon(0 0, 100% 12%, 100% 88%, 0 100%)' }} />
-                                        <span className="absolute -bottom-[3px] left-1/2 h-[3px] w-[45%] -translate-x-1/2 rounded-full bg-white" style={{ boxShadow: '0 0 14px #fff' }} />
+                                        <span className="absolute inset-0" style={{ border: `2px solid ${VIEN}`, boxShadow: 'var(--bxh-bong)' }} />
+                                        <span className="absolute left-1/2 top-[-2px] h-4 w-[28%] -translate-x-1/2" style={{ background: 'var(--bxh-khac)', clipPath: 'polygon(0 0, 100% 0, 88% 100%, 12% 100%)' }} />
+                                        <span className="absolute left-1/2 top-[3px] h-[3px] w-[18%] -translate-x-1/2 rounded-full" style={{ background: `var(--bxh-nhan, ${t.mau})`, boxShadow: `0 0 12px var(--bxh-nhan, ${t.mau})` }} />
+                                        <span className="absolute left-[30%] top-1 text-[10px] font-black tracking-[-2px] text-[var(--bxh-gach)]">////</span>
+                                        <span className="absolute right-[30%] top-1 text-[10px] font-black tracking-[-2px] text-[var(--bxh-gach)]">////</span>
+                                        <span className="bxh-goc absolute right-[-2px] top-[-2px] h-7 w-7" style={{ background: `linear-gradient(225deg, ${VIEN} 0 2px, var(--bxh-khac) 2px 50%, transparent 50%)` }} />
+                                        <span className="bxh-goc absolute bottom-[-2px] right-[-2px] h-7 w-7" style={{ background: `linear-gradient(315deg, ${VIEN} 0 2px, var(--bxh-khac) 2px 50%, transparent 50%)` }} />
+                                        <span className="absolute left-[-5px] top-1/2 h-[22%] w-[7px] -translate-y-1/2" style={{ background: 'linear-gradient(90deg, var(--bxh-canh))', clipPath: 'polygon(0 12%, 100% 0, 100% 100%, 0 88%)' }} />
+                                        <span className="absolute right-[-5px] top-1/2 h-[22%] w-[7px] -translate-y-1/2" style={{ background: 'linear-gradient(270deg, var(--bxh-canh))', clipPath: 'polygon(0 0, 100% 12%, 100% 88%, 0 100%)' }} />
+                                        <span className="absolute -bottom-[3px] left-1/2 h-[3px] w-[45%] -translate-x-1/2 rounded-full" style={{ background: 'var(--bxh-day)', boxShadow: '0 0 14px var(--bxh-day)' }} />
                                     </span>
                                 </button>
                             );
@@ -156,8 +155,8 @@ function BangXepHang3D({ thongKeMau }) {
                         <NhanBen m={iTrai >= 0 ? ds[iTrai] : null} hang={iTrai + 1} so={so} ten={tenNgan} t={t} canh="left" onChon={() => setGiua(iTrai)} />
                         <div className="relative">
                             <svg viewBox="0 0 400 40" preserveAspectRatio="none" className="pointer-events-none absolute -top-3 left-[-18%] h-10 w-[136%]" aria-hidden="true">
-                                <path d="M0 2 H36 L64 34 H120" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-                                <path d="M400 2 H364 L336 34 H280" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                                <path d="M0 2 H36 L64 34 H120" fill="none" stroke="var(--bxh-net)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                                <path d="M400 2 H364 L336 34 H280" fill="none" stroke="var(--bxh-net)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                             </svg>
                             <div key={mGiua.mau.id} className="qua-hien pt-1">
                                 <p className="flex h-12 items-baseline justify-center gap-x-2.5 overflow-hidden whitespace-nowrap sm:h-14">
@@ -175,7 +174,7 @@ function BangXepHang3D({ thongKeMau }) {
                         <div className="relative mt-4 flex items-center justify-center gap-3">
                             <button type="button" onClick={() => setGiua((giua - 1 + n) % n)} aria-label="Mẫu trước" className="flex h-8 w-8 items-center justify-center rounded-full text-[#d4d4d8] ring-1 ring-white/20 transition hover:bg-white/10">‹</button>
                             {ds.map((m, i) => (
-                                <button key={m.mau.id} type="button" onClick={() => setGiua(i)} aria-label={`TOP ${i + 1}`} className="h-1.5 rounded-full transition-all" style={{ width: i === giua ? 28 : 10, background: i === giua ? t.mau : 'rgb(255 255 255 / 0.25)' }} />
+                                <button key={m.mau.id} type="button" onClick={() => setGiua(i)} aria-label={`TOP ${i + 1}`} className="h-1.5 rounded-full transition-all" style={{ width: i === giua ? 28 : 10, background: i === giua ? `var(--bxh-nhan, ${t.mau})` : 'var(--bxh-cham)' }} />
                             ))}
                             <button type="button" onClick={() => setGiua((giua + 1) % n)} aria-label="Mẫu kế tiếp" className="flex h-8 w-8 items-center justify-center rounded-full text-[#d4d4d8] ring-1 ring-white/20 transition hover:bg-white/10">›</button>
                         </div>
@@ -190,7 +189,7 @@ function ChuTop({ so, t, lon = false }) {
     return (
         <span className={`inline-flex items-baseline font-black italic leading-none tracking-tight ${lon ? 'text-3xl sm:text-4xl' : 'text-lg sm:text-xl'}`} style={{ transform: 'skewX(-8deg)' }}>
             <span className="chu-kim pr-0.5">TOP</span>
-            <span className="bg-clip-text pr-1 text-transparent" style={{ backgroundImage: t.chuyen, filter: `drop-shadow(0 0 10px ${t.sang})` }}>{so}</span>
+            <span className="bg-clip-text pr-1 text-transparent" style={{ backgroundImage: t.chuyen, filter: `var(--bxh-bong-so, drop-shadow(0 0 10px ${t.sang}))` }}>{so}</span>
         </span>
     );
 }

@@ -162,7 +162,7 @@ function TheViec({ icon, ten, so, chuSo, mau, to, chuXem, trong, rong, children 
     return (
         <div className={`flex min-h-[14rem] flex-1 flex-col p-4 ${THE}`}>
             <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 flex-none place-items-center rounded-lg" style={{ background: `${mau}22`, color: mau }}>
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-lg" style={{ background: `color-mix(in srgb, ${mau} 13%, transparent)`, color: mau }}>
                     <Icon d={icon} className="h-5 w-5" />
                 </span>
                 <p className="min-w-0 flex-1 text-sm font-bold text-slate-900">{ten}</p>
@@ -189,21 +189,21 @@ function TheMauHot({ thongKeMau }) {
     if (!hot) return null;
     const xemGon = hot.xem >= 1000 ? `${(hot.xem / 1000).toFixed(1).replace('.', ',')}k` : hot.xem;
     return (
-        <Link to={`/mau-website/${hot.mau.id}`} className="group relative block min-h-[14rem] flex-1 the-hot overflow-hidden rounded-xl bg-[#0c1528] transition hover:-translate-y-0.5">
+        <Link to={`/mau-website/${hot.mau.id}`} className="group relative block min-h-[14rem] flex-1 the-hot overflow-hidden transition hover:-translate-y-0.5">
             {hot.mau.anh?.[0] && <img src={hot.mau.anh[0]} alt="" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />}
-            <span className="absolute inset-0 bg-linear-to-t from-[#050b18] via-[#050b18]/70 via-45% to-[#050b18]/5" aria-hidden="true" />
-            <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-linear-to-b from-[#f8fafc] via-[#cbd5e1] to-[#94a3b8] py-1 pl-1.5 pr-3 text-[11px] font-black uppercase tracking-wider shadow-[0_0_14px_rgba(56,182,255,0.55)] ring-1 ring-white/70" style={{ color: '#0b3a8c' }}>
+            <span className="hot-phu absolute inset-0" aria-hidden="true" />
+            <span className="hot-nhan absolute left-3 top-3 flex items-center gap-1.5 rounded-full py-1 pl-1.5 pr-3 text-[11px] font-black uppercase tracking-wider">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                     <path d="M12 2c1 3.5-1.5 5-1.5 8 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2 2.3 1.6 4 4.3 4 7.2A7 7 0 0 1 12 23a7 7 0 0 1-7-6.5c0-4.6 4.4-6.9 5.5-10C11 5 11.5 3.5 12 2Z" />
                 </svg>
                 Mẫu hot nhất
             </span>
-            <span className="absolute inset-x-0 bottom-0 p-4">
-                <span className="block truncate text-lg font-extrabold leading-tight" style={{ color: '#fff' }}>{hot.mau.ten}</span>
+            <span className="hot-chu absolute inset-x-0 bottom-0 p-4">
+                <span className="hot-ten block truncate text-lg font-extrabold leading-tight">{hot.mau.ten}</span>
                 <span className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs font-bold">
-                    <span className="rounded-md bg-white/10 px-2 py-1 ring-1 ring-white/15 backdrop-blur-sm" style={{ color: '#e2e8f0' }}>{hot.luot} lượt bán</span>
-                    <span className="rounded-md bg-white/10 px-2 py-1 ring-1 ring-white/15 backdrop-blur-sm" style={{ color: '#e2e8f0' }}>{xemGon} lượt xem</span>
-                    <span className="rounded-md bg-[#38b6ff]/15 px-2 py-1 ring-1 ring-[#38b6ff]/40" style={{ color: '#7dd3fc' }}>Doanh thu: {dinhDangGia(hot.doanhSo)}</span>
+                    <span className="hot-the rounded-md px-2 py-1">{hot.luot} lượt bán</span>
+                    <span className="hot-the rounded-md px-2 py-1">{xemGon} lượt xem</span>
+                    <span className="hot-tien rounded-md px-2 py-1">Doanh thu: {dinhDangGia(hot.doanhSo)}</span>
                 </span>
             </span>
         </Link>
@@ -218,7 +218,7 @@ function TheTinNhan() {
         .sort((x, y) => lucCuoi(y) - lucCuoi(x))
         .slice(0, 2);
     return (
-        <TheViec icon="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" ten="Tin nhắn hỗ trợ" so={canTraLoi.length} chuSo="chưa trả lời" rong={ds.length === 0} mau="#38b6ff" to="/admin/phieu-ho-tro" chuXem="Trả lời khách" trong="Chưa có tin nhắn nào">
+        <TheViec icon="M8 10h8M8 14h5M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" ten="Tin nhắn hỗ trợ" so={canTraLoi.length} chuSo="chưa trả lời" rong={ds.length === 0} mau="var(--nhan-admin)" to="/admin/phieu-ho-tro" chuXem="Trả lời khách" trong="Chưa có tin nhắn nào">
             {ds.map((p) => {
                 const cuoi = p.traoDoi.at(-1);
                 return (
@@ -540,7 +540,7 @@ function TongQuanQuanTri() {
                                 </span>
                             </span>
                         )}
-                        <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#22d3ee] transition group-hover:gap-2">
+                        <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--lien-ket-km)] transition group-hover:gap-2">
                             Quản lý khuyến mãi
                             <Icon d="M9 6l6 6-6 6" className="h-4 w-4" />
                         </span>

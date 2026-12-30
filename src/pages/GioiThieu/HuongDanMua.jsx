@@ -7,8 +7,8 @@ const mauVi = [...MAU_UU_TIEN.map((id) => mauWeb.find((m) => m.id === id)), ...m
 
 function DienThoai({ children }) {
     return (
-        <div className="relative mx-auto w-[15.5rem] rounded-[2.4rem] bg-[#0b1530] p-2.5 shadow-[0_30px_60px_rgba(2,12,50,0.45)] ring-1 ring-white/15 transition duration-300 group-hover:-translate-y-2 group-hover:shadow-[0_36px_70px_rgba(2,12,50,0.55)]">
-            <div className="mx-auto mb-2 mt-1 h-1.5 w-12 rounded-full bg-white/25" aria-hidden="true" />
+        <div className="relative mx-auto w-[15.5rem] rounded-[2.4rem] bg-linear-to-b from-[#3b82ff] to-[#1863ff] p-2.5 transition duration-300 group-hover:-translate-y-2">
+            <div className="mx-auto mb-2 mt-1 h-1.5 w-12 rounded-full bg-white/50" aria-hidden="true" />
             <div className="overflow-hidden rounded-[1.8rem] bg-white">
                 <div className="flex items-center justify-between bg-[#0f1b45] px-4 py-2 text-[10px] font-bold">
                     <span className="flex items-center gap-1 tracking-wide text-[#4fd8ff]">
@@ -19,7 +19,7 @@ function DienThoai({ children }) {
                 </div>
                 <div className="h-[17.5rem] p-3 text-left text-[11px] leading-snug text-slate-700">{children}</div>
             </div>
-            <div className="mx-auto mb-1 mt-2 h-1 w-16 rounded-full bg-white/25" aria-hidden="true" />
+            <div className="mx-auto mb-1 mt-2 h-1 w-16 rounded-full bg-white/50" aria-hidden="true" />
         </div>
     );
 }
@@ -172,19 +172,19 @@ const BUOC = [
 
 function HuongDanMua() {
     return (
-        <section id="huong-dan-mua" className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#1f6bff] to-[#0b5ae0] py-16 sm:py-24">
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.06)_1px,transparent_1px)] bg-[size:44px_44px]" aria-hidden="true" />
+        <section id="huong-dan-mua" className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#eaf3ff] to-[#cfe3ff] py-16 sm:py-24">
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(24_99_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(24_99_255/0.07)_1px,transparent_1px)] bg-[size:44px_44px]" aria-hidden="true" />
             <div className="relative mx-auto max-w-trang px-trang text-center">
                 <div data-hien>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#ffd45b]">Mua mẫu dễ dàng</p>
-                    <h2 className="mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">Hướng dẫn mua mẫu website</h2>
-                    <p className="mt-3 text-base text-blue-100 sm:text-lg">4 bước đơn giản để có website của riêng bạn</p>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#1863ff]">Mua mẫu dễ dàng</p>
+                    <h2 className="mt-3 text-3xl font-black uppercase tracking-tight text-[#0f1b45] sm:text-5xl">Hướng dẫn mua mẫu website</h2>
+                    <p className="mt-3 text-base text-slate-600 sm:text-lg">4 bước đơn giản để có website của riêng bạn</p>
                 </div>
 
-                <ol className="mt-24 grid gap-x-6 gap-y-24 sm:grid-cols-2 lg:grid-cols-4">
+                <ol className="mt-36 grid gap-x-6 gap-y-36 sm:grid-cols-2 lg:grid-cols-4">
                     {BUOC.map(({ so, ten, moTa, man: Man }, i) => (
                         <li key={so} data-hien style={{ transitionDelay: `${i * 90}ms` }} className="group relative">
-                            <span className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 select-none text-[7rem] font-black leading-none text-white/15" aria-hidden="true">
+                            <span className="pointer-events-none absolute -top-[7.25rem] left-1/2 -translate-x-1/2 select-none text-[7rem] font-black leading-none text-[#1863ff]/25" aria-hidden="true">
                                 {so}
                             </span>
                             <div className="relative">
@@ -192,10 +192,10 @@ function HuongDanMua() {
                                     <Man />
                                 </DienThoai>
                             </div>
-                            <h3 className="relative mt-6 text-xl font-extrabold" style={{ color: '#fff' }}>
+                            <h3 className="relative mt-6 text-xl font-extrabold" style={{ color: '#0f1b45' }}>
                                 {so}. {ten}
                             </h3>
-                            <p className="relative mx-auto mt-2 max-w-[17rem] text-sm leading-relaxed" style={{ color: '#fff' }}>{moTa}</p>
+                            <p className="relative mx-auto mt-2 max-w-[17rem] text-sm leading-relaxed" style={{ color: '#475569' }}>{moTa}</p>
                         </li>
                     ))}
                 </ol>

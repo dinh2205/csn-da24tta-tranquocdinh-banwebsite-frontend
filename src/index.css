@@ -155,7 +155,11 @@
 @keyframes vien-hot {
   to { --goc-hot: 360deg; }
 }
+.khu-admin { --nhan-admin: #38b6ff; --lien-ket-km: #22d3ee; }
+.khu-admin:not(.admin-toi) { --nhan-admin: #2563eb; --lien-ket-km: #2563eb; }
 .the-hot {
+  border-radius: 0.75rem;
+  background-color: #0c1528;
   box-shadow: 0 0 0 1px rgb(56 182 255 / 0.55), 0 0 18px 2px rgb(37 99 235 / 0.55), 0 0 42px 4px rgb(56 182 255 / 0.18);
 }
 .the-hot::after {
@@ -174,6 +178,20 @@
 .the-hot:hover {
   box-shadow: 0 0 0 1px rgb(125 211 252 / 0.8), 0 0 26px 4px rgb(37 99 235 / 0.7), 0 0 60px 8px rgb(56 182 255 / 0.25);
 }
+.hot-phu { background: linear-gradient(to top, #050b18, rgb(5 11 24 / 0.7) 45%, rgb(5 11 24 / 0.05)); }
+.hot-nhan { color: #0b3a8c; background: linear-gradient(to bottom, #f8fafc, #cbd5e1, #94a3b8); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 14px rgb(56 182 255 / 0.55); }
+.hot-ten { color: #fff; }
+.hot-the { color: #e2e8f0; background: rgb(255 255 255 / 0.1); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15); backdrop-filter: blur(8px); }
+.hot-tien { color: #7dd3fc; background: rgb(56 182 255 / 0.15); box-shadow: 0 0 0 1px rgb(56 182 255 / 0.4); }
+.khu-admin:not(.admin-toi) .the-hot { border-radius: 1rem; background-color: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -16px rgb(15 23 42 / 0.18); }
+.khu-admin:not(.admin-toi) .the-hot:hover { box-shadow: 0 16px 32px -16px rgb(37 99 235 / 0.4); }
+.khu-admin:not(.admin-toi) .the-hot::after { padding: 1.5px; background: conic-gradient(from var(--goc-hot), #bfdbfe, #60a5fa, #2563eb, #60a5fa, #bfdbfe 40%, #dbeafe 70%, #bfdbfe); }
+.khu-admin:not(.admin-toi) .hot-phu { background: none; }
+.khu-admin:not(.admin-toi) .hot-nhan { color: #fff; background: #2563eb; box-shadow: 0 6px 14px -6px rgb(37 99 235 / 0.6); }
+.khu-admin:not(.admin-toi) .hot-chu { background: #fff; border-top: 1px solid #e2e8f0; }
+.khu-admin:not(.admin-toi) .hot-ten { color: #0f172a; }
+.khu-admin:not(.admin-toi) .hot-the { color: #475569; background: #f1f5f9; box-shadow: none; backdrop-filter: none; }
+.khu-admin:not(.admin-toi) .hot-tien { color: #1d4ed8; background: #eff6ff; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .the-hot::after { animation: none; }
 }
@@ -632,7 +650,19 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 .khu-admin.khu-admin.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article):not(.x)::before { height: 6px; left: 36%; width: 28%; }
 .khu-admin.khu-admin.khu-admin main .bg-white:is([class*="rounded-2xl"], [class*="rounded-3xl"]):not(article):not(.x)::after { height: 10px; left: 30%; width: 40%; }
 .admin-toi :is(.bg-slate-50\/60, .bg-slate-50\/70, .bg-slate-50\/80, .bg-slate-100\/60, .bg-slate-100\/80):not(.khu-sang *) { background-color: rgb(255 255 255 / 0.04); }
-.admin-toi { scrollbar-color: #334155 transparent; }
+@supports (-moz-appearance: none) { .khu-admin * { scrollbar-color: rgb(130 146 175 / 0.6) transparent; } }
+@supports not (-moz-appearance: none) {
+  .khu-admin :is(.overflow-y-auto, .overflow-x-auto):not([class*="scrollbar-width:none"]) { scrollbar-width: auto; scrollbar-color: auto; }
+}
+.khu-admin ::-webkit-scrollbar { width: 8px; height: 8px; }
+html:has(.khu-admin)::-webkit-scrollbar { width: 10px; }
+:is(html:has(.khu-admin), .khu-admin *)::-webkit-scrollbar-track, .khu-admin ::-webkit-scrollbar-corner { background: transparent; }
+:is(html:has(.khu-admin), .khu-admin *)::-webkit-scrollbar-thumb { background: rgb(130 146 175 / 0.6); border: 2px solid transparent; border-radius: 999px; background-clip: padding-box; }
+:is(html:has(.khu-admin), .khu-admin *)::-webkit-scrollbar-thumb:hover { background-color: rgb(130 146 175 / 0.95); }
+:is(html:has(.khu-admin), .khu-admin *)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+html:has(.khu-admin) { background-color: #eef2f8; }
+html:has(.admin-toi) { background-color: #0f1b45; }
+.khu-admin :is(header.thanh-tren, .bxh) :is(button, a):focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
 
 .khu-admin aside.thanh-ben.thanh-ben,
 .khu-admin aside.thanh-ben a.vung-logo { background: #0b163a; box-shadow: none; border-color: rgb(255 255 255 / 0.08); }
@@ -838,8 +868,15 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 .huy-hieu { background: #15803d; clip-path: polygon(50% 0, 61% 6%, 74% 3%, 80% 14%, 93% 17%, 92% 30%, 100% 40%, 94% 51%, 99% 63%, 89% 71%, 89% 84%, 76% 86%, 68% 97%, 56% 92%, 44% 100%, 35% 91%, 22% 94%, 18% 82%, 6% 77%, 9% 64%, 0 55%, 7% 44%, 2% 32%, 13% 25%, 15% 12%, 28% 11%, 36% 2%); filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.35)); transform: rotate(-8deg); }
 .combo-3d.combo-chon .huy-hieu { background: #facc15; color: #14532d; }
 
-.khung-noi { position: relative; isolation: isolate; }
+.khung-noi {
+  --kn-nen: linear-gradient(180deg, #181c23 0%, #0e1015 100%); --kn-nhan: var(--day); --kn-ten: #f1f5f9; --kn-phu: #8f99a8;
+  position: relative; isolation: isolate; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.khung-noi[aria-pressed="true"] { box-shadow: 0 0 0 2px #38b6ff, 0 0 22px -2px rgb(56 182 255 / 0.7); }
+.khu-admin:not(.admin-toi) .khung-noi { --kn-nen: #fff; --kn-nhan: var(--dam); --kn-ten: #0f172a; --kn-phu: #64748b; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -16px rgb(15 23 42 / 0.18); }
+.khu-admin:not(.admin-toi) .khung-noi[aria-pressed="true"] { box-shadow: 0 0 0 2px #2563eb, 0 12px 26px -14px rgb(37 99 235 / 0.5); }
 .khung-noi::before { content: ''; position: absolute; top: 0; left: 30%; width: 40%; height: 10px; clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); background: rgb(0 0 0 / 0.22); box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.25); pointer-events: none; }
+.khu-admin:not(.admin-toi) .khung-noi::before { background: rgb(37 99 235 / 0.06); box-shadow: inset 0 -1px 0 rgb(37 99 235 / 0.28); }
 .khung-noi::after { content: ''; position: absolute; bottom: 0; left: 40px; right: 40px; height: 7px; border-radius: 6px 6px 0 0; background: var(--day, #3b82f6); pointer-events: none; }
 .dai-hang::before { content: ''; position: absolute; top: 0; left: 32%; width: 36%; height: 7px; clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); background: rgb(0 0 0 / 0.22); pointer-events: none; }
 .dai-hang::after { content: ''; position: absolute; bottom: 0; left: 25%; width: 50%; height: 3px; border-radius: 3px 3px 0 0; background: var(--day); box-shadow: 0 0 8px var(--day); pointer-events: none; }
@@ -896,8 +933,26 @@ aside.thanh-ben .day-menu button:last-child:hover { background-color: rgb(255 25
 }
 .admin-toi main section[style*="--cn"] { border: 1px solid rgb(148 163 184 / 0.22); }
 
+.bxh {
+  --bxh-vien: #7dd3fc; --bxh-khac: #0a0c10; --bxh-gach: rgb(255 255 255 / 0.4); --bxh-canh: #cbd5e1, #64748b;
+  --bxh-day: #fff; --bxh-net: rgb(255 255 255 / 0.35); --bxh-cham: rgb(255 255 255 / 0.25);
+  --bxh-bong: 0 0 18px rgb(125 211 252 / 0.45), inset 0 0 0 4px rgb(10 12 16 / 0.9), inset 0 0 0 5px rgb(255 255 255 / 0.18);
+}
+.khu-admin:not(.admin-toi) .bxh {
+  --bxh-vien: #60a5fa; --bxh-khac: #f1f6ff; --bxh-gach: rgb(37 99 235 / 0.35); --bxh-canh: #bfdbfe, #3b82f6;
+  --bxh-day: #2563eb; --bxh-net: rgb(37 99 235 / 0.35); --bxh-cham: #cbd5e1; --bxh-nhan: #2563eb; --bxh-chu-nhan: #fff; --bxh-bong-so: none;
+  --bxh-bong: 0 24px 48px -24px rgb(37 99 235 / 0.45), inset 0 0 0 4px #fff, inset 0 0 0 5px rgb(37 99 235 / 0.18);
+}
+.khu-admin:not(.admin-toi) .bxh-goc { display: none; }
+.bxh-chu { padding-top: 14%; background: linear-gradient(to top, #000, rgb(0 0 0 / 0.9), transparent); }
+.bxh-mota { color: #a1a1aa; }
+.bxh-loai { color: #5eead4; background: rgb(255 255 255 / 0.07); }
+.khu-admin:not(.admin-toi) .bxh-chu { padding-top: 3.5%; background: #fff; border-top: 1px solid #dbeafe; }
+.khu-admin:not(.admin-toi) .bxh-mota { color: #475569; }
+.khu-admin:not(.admin-toi) .bxh-loai { color: #1d4ed8; background: #eff6ff; }
+.khu-admin:not(.admin-toi) .bxh .bxh-tab-chon.bxh-tab-chon { color: #1d4ed8 !important; }
 .bxh .bxh-quang { background: radial-gradient(ellipse 34% 55% at 50% 22%, var(--q-toi), transparent 75%); }
-.khu-admin:not(.admin-toi) .bxh .bxh-quang { background: radial-gradient(ellipse 42% 60% at 50% 18%, var(--q-sang), transparent 72%); }
+.khu-admin:not(.admin-toi) .bxh .bxh-quang { background: radial-gradient(ellipse 42% 60% at 50% 18%, rgb(191 219 254 / 0.7), transparent 72%); }
 .khu-admin:not(.admin-toi) .bxh .bxh-nen { background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 55%, #e4ecfb 100%) !important; }
 .khu-admin:not(.admin-toi) .bxh [data-luoi] { background-image: linear-gradient(rgb(37 99 235 / 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(37 99 235 / 0.1) 1px, transparent 1px) !important; }
 .khu-admin:not(.admin-toi) .bxh button[aria-label^="Xem TOP"] { filter: brightness(0.97) saturate(0.85) !important; }

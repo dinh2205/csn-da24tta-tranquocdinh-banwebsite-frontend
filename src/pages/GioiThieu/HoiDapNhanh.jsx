@@ -21,9 +21,9 @@ function HoiDapNhanh() {
     }
 
     return (
-        <section id="hoi-dap" className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#0b5ae0] to-[#0a4fc9] pb-16 pt-4 sm:pb-24">
+        <section id="hoi-dap" className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#cfe3ff] to-[#eaf3ff] pb-16 pt-4 sm:pb-24">
             <div className="relative mx-auto grid max-w-trang items-start gap-6 px-trang lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-                <div data-hien="trai" className="flex flex-col self-start rounded-[1.75rem] lg:sticky lg:top-28 bg-linear-to-br from-[#0d47c9] to-[#0a2f8f] p-6 shadow-[0_24px_60px_rgba(2,12,50,0.4)] ring-1 ring-white/10 sm:p-8">
+                <div data-hien="trai" className="flex flex-col self-start rounded-[1.75rem] lg:sticky lg:top-28 bg-linear-to-br from-[#0d47c9] to-[#0a2f8f] p-6 shadow-[0_24px_48px_rgba(18,58,140,0.28)] ring-1 ring-white/10 sm:p-8">
                     <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#ffd45b]">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
@@ -46,7 +46,7 @@ function HoiDapNhanh() {
                     </div>
                 </div>
 
-                <div data-hien="phai" className="flex flex-col justify-center rounded-[1.75rem] bg-white p-5 shadow-[0_24px_60px_rgba(2,12,50,0.3)] sm:p-9">
+                <div data-hien="phai" className="flex flex-col justify-center rounded-[1.75rem] bg-white p-5 shadow-[0_24px_48px_rgba(18,58,140,0.18)] sm:p-9">
                     <ul className="divide-y divide-slate-200">
                         {CAU_HOI.map((c, i) => {
                             const dangMo = mo === c.id;

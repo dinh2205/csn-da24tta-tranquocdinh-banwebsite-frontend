@@ -311,24 +311,25 @@ function QuanLyMau() {
                 )}
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
                     {[
-                        tongDS > 0 && { id: 'doanhSo', ten: 'Doanh thu cao nhất', m: dauDS, so: dinhDangGia(dauDS.doanhSo), phan: tongDS ? Math.round((dauDS.doanhSo / tongDS) * 100) : 0, phu: `${dauDS.luot} lượt bán`, mau: '#22c55e' },
-                        tongLuot > 0 && { id: 'luot', ten: tenThe2, m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff' },
-                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá · ${dauDG.luotTong} lượt bán`, mau: '#facc15' },
+                        tongDS > 0 && { id: 'doanhSo', ten: 'Doanh thu cao nhất', m: dauDS, so: dinhDangGia(dauDS.doanhSo), phan: tongDS ? Math.round((dauDS.doanhSo / tongDS) * 100) : 0, phu: `${dauDS.luot} lượt bán`, mau: '#22c55e', dam: '#15803d' },
+                        tongLuot > 0 && { id: 'luot', ten: tenThe2, m: dauLuot, so: `${dauLuot.luot} lượt bán`, phan: tongLuot ? Math.round((dauLuot.luot / tongLuot) * 100) : 0, phu: dinhDangGia(dauLuot.doanhSo), mau: '#4d9bff', dam: '#1d4ed8' },
+                        dauDG && { id: 'danhGia', ten: 'Đánh giá cao nhất', m: dauDG, so: dauDG.diem.toFixed(1), sao: true, chu: `${dauDG.soDG} lượt đánh giá · ${dauDG.luotTong} lượt bán`, mau: '#facc15', dam: '#a16207' },
                     ].filter(Boolean).map((o) => (
                         <button
                             key={o.id}
                             type="button"
                             onClick={() => { setTieuChi(o.id); setTang(false); setSoHien(SO_MOI_LAN); }}
-                            className="khung-noi flex items-center gap-4 rounded-2xl px-5 pb-6 pt-5 text-left shadow-lg transition hover:-translate-y-0.5"
-                            style={{ background: nenKhung('linear-gradient(180deg, #181c23 0%, #0e1015 100%)'), color: '#e2e8f0', '--day': o.mau, boxShadow: tieuChi === o.id && !tang ? '0 0 0 2px #38b6ff, 0 0 22px -2px rgb(56 182 255 / 0.7)' : undefined }}
+                            aria-pressed={tieuChi === o.id && !tang}
+                            className="khung-noi flex items-center gap-4 rounded-2xl px-5 pb-6 pt-5 text-left transition hover:-translate-y-0.5"
+                            style={{ background: nenKhung('var(--kn-nen)'), '--day': o.mau, '--dam': o.dam }}
                         >
                             <img src={o.m.mau.anh?.[0]} alt="" className="h-16 w-20 flex-none rounded-lg object-cover object-top ring-2 2xl:w-24" style={{ '--tw-ring-color': o.mau }} />
                             <span className="min-w-0 flex-1">
-                                <span className="block text-xs font-bold uppercase tracking-wider" style={{ color: o.mau }}>{o.ten}</span>
-                                <span className="mt-1 block truncate text-sm font-semibold" style={{ color: '#f1f5f9' }}>{o.m.mau.ten}</span>
+                                <span className="block text-xs font-bold uppercase tracking-wider text-[var(--kn-nhan)]">{o.ten}</span>
+                                <span className="mt-1 block truncate text-sm font-semibold text-[var(--kn-ten)]">{o.m.mau.ten}</span>
                                 <span className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
-                                    <span className="whitespace-nowrap text-2xl font-black italic tracking-tight" style={{ color: o.mau }}>{o.sao && '★ '}{o.so}</span>
-                                    <span className="text-xs" style={{ color: '#8f99a8' }}>{o.chu ?? `${o.phu} · chiếm ${o.phan}%`}</span>
+                                    <span className="whitespace-nowrap text-2xl font-black italic tracking-tight text-[var(--kn-nhan)]">{o.sao && '★ '}{o.so}</span>
+                                    <span className="text-xs text-[var(--kn-phu)]">{o.chu ?? `${o.phu} · chiếm ${o.phan}%`}</span>
                                 </span>
                             </span>
                         </button>

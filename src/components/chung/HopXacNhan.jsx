@@ -4,7 +4,7 @@ import { MAU_NUT } from '../../data/mauNut';
 const ICON_HOI = 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z';
 const ICON_CANH_BAO = 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z';
 
-function HopXacNhan({ tieuDe, noiDung, nutXacNhan = 'Xác nhận', nguyHiem = false, icon, onXacNhan, onHuy }) {
+function HopXacNhan({ tieuDe, noiDung, nutXacNhan = 'Xác nhận', nutDong = 'Hủy', nguyHiem = false, icon, onXacNhan, onHuy }) {
   useEffect(() => {
     const nhanPhim = (e) => e.key === 'Escape' && onHuy();
     document.addEventListener('keydown', nhanPhim);
@@ -33,7 +33,7 @@ function HopXacNhan({ tieuDe, noiDung, nutXacNhan = 'Xác nhận', nguyHiem = fa
             autoFocus
             className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
           >
-            Hủy
+            {nutDong}
           </button>
           <button
             type="button"

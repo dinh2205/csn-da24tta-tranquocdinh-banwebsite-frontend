@@ -19,6 +19,13 @@ export const doiVoucher = (email) => {
 
 export const timVoucher = (email, ma) => voucherCuaToi(email).find((v) => v.ma === ma) ?? null;
 
+export const traLaiVoucher = (email, ma, maDon) => {
+    const tat = docDoiQua();
+    if (!tat[email]) return;
+    tat[email] = tat[email].map((v) => (v.ma === ma && v.daDung?.maDon === maDon ? { ...v, daDung: undefined } : v));
+    ghi(KHOA_DOI_QUA, tat);
+};
+
 export const danhDauDaDung = (email, ma, maDon) => {
     const tat = docDoiQua();
     if (!tat[email]) return;

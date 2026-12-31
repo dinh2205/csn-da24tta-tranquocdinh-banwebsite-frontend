@@ -14,7 +14,7 @@ const MAU_LE = {
     tet: { nut: 'bg-[#b3121a] shadow-red-900/30 hover:bg-[#8f0a10]', chu: 'text-[#b3121a]', saoChep: 'text-[#b3121a] hover:bg-red-50' },
 };
 
-function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
+function HopQRThanhToan({ maDon, soTien, soMau, chuQuayLai = 'Quay lại giỏ hàng', onXong, onHuy }) {
     const noiDung = noiDungCK(maDon);
     const [daChep, setDaChep] = useState('');
     const [loiAnh, setLoiAnh] = useState(false);
@@ -111,7 +111,7 @@ function HopQRThanhToan({ maDon, soTien, soMau, onXong, onHuy }) {
                             className={`mb-4 inline-flex items-center gap-1.5 md:absolute md:bottom-full md:left-0 rounded-xl py-2.5 pl-3 pr-5 text-sm font-bold text-white shadow-md transition active:scale-[0.98] ${mauLe.nut}`}
                         >
                             <Icon d="M15 18l-6-6 6-6" className="h-5 w-5" strokeWidth={2.4} />
-                            Quay lại giỏ hàng
+                            {chuQuayLai}
                         </button>
                         <div className="rounded-3xl bg-white p-5 shadow-2xl shadow-blue-950/25 ring-1 ring-slate-100 sm:p-7">
                             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-slate-100 pb-4">

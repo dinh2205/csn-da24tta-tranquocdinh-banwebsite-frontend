@@ -71,6 +71,17 @@ export default async function handler(req, res) {
         return res.status(200).json({ don: await ganTrangThai(kq.filter(Boolean).map((x) => JSON.parse(x))) });
     }
 
+    if (req.method === 'PATCH' && than.khachHuy) {
+        const ma = timMaDon(than.ma);
+        const cu = ma && (await lenh('HGET', 'don', ma));
+        const don = cu && JSON.parse(cu);
+        if (!don || don.email !== than.email) return res.status(404).json({ loi: 'Không có đơn' });
+        if (don.trangThai === 'da-huy') return res.status(200).json({ ok: true });
+        if (don.trangThai !== 'cho-xac-nhan' || (await lenh('GET', `tt:${ma}`))) return res.status(409).json({ loi: 'Đơn đã có thanh toán' });
+        await lenh('HSET', 'don', ma, JSON.stringify({ ...don, trangThai: 'da-huy' }));
+        return res.status(200).json({ ok: true });
+    }
+
     if (req.method === 'PATCH') {
         if (!laAdmin(req)) return res.status(401).json({ loi: 'Sai khóa quản trị' });
         const ma = timMaDon(than.ma);

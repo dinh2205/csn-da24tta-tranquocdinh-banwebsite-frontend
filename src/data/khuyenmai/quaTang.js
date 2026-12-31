@@ -136,6 +136,12 @@ export const tangVoucherSinhNhat = (email) => {
 };
 export const daTangVoucherSN = (email) => voucherSinhNhat(email).some((v) => v.nam === new Date().getFullYear() && v.adminTang);
 
+export const traLaiMaSinhNhat = (email, ma, maDon) => {
+    const tat = docSN();
+    if (!tat[email]) return;
+    tat[email] = tat[email].map((v) => (v.ma === ma && v.daDung?.maDon === maDon ? { ...v, daDung: undefined } : v));
+    ghi(KHOA_SN, tat);
+};
 export const dungMaSinhNhat = (email, ma, maDon) => {
     const tat = docSN();
     if (!tat[email]) return;

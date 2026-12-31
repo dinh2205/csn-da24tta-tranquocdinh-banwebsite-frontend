@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { tinhTienDon } from '../../data/donhang/donHang';
-import { dinhDangGia } from '../../utils/chuyenDoi';
 import { useDonHang } from '../../context/DonHangContext';
 import { timMau } from '../../data/mau/mauWeb';
 import { loaiList, nganhList } from '../../data/mau/danhmuc';
@@ -10,6 +8,7 @@ import TimLocDon from './TimLocDon';
 import TheDonHang from './TheDonHang';
 import PhanTrang from '../../components/chung/PhanTrang';
 import ChuaCoDon from './ChuaCoDon';
+import DonChoThanhToan from './DonChoThanhToan';
 
 const SO_DON_MOI_TRANG = 5;
 
@@ -64,25 +63,14 @@ function DonHang() {
             <div>
                 <TieuDeTrang mau="ngoc-xam" ten="Lịch sử mua hàng" />
 
-                {donChoCuaToi.length > 0 && (
-                    <ul className="mt-6 space-y-2">
-                        {donChoCuaToi.map((d) => (
-                            <li key={d.ma} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-white px-5 py-3.5 shadow-sm">
-                                <span className="font-extrabold text-blue-700">#{d.ma}</span>
-                                <span className="text-sm text-slate-500">{d.items.length} mẫu · <b className="text-red-600">{dinhDangGia(tinhTienDon(d).tong)}</b></span>
-                                <span className="ml-auto flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
-                                    <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" aria-hidden="true" />
-                                    Chờ xác nhận thanh toán
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                <DonChoThanhToan />
 
                 {tatCaDon.length === 0 ? (
-                    <div className="mt-6">
-                        <ChuaCoDon />
-                    </div>
+                    donChoCuaToi.length === 0 && (
+                        <div className="mt-6">
+                            <ChuaCoDon />
+                        </div>
+                    )
                 ) : (
                     <>
                         <TimLocDon tuKhoa={tuKhoa} onDoiTuKhoa={doiTuKhoa} loaiLoc={loaiLoc} onDoiLoai={doiLoai} />

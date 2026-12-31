@@ -40,6 +40,7 @@ const goiApi = async (url, tuyChon = {}) => {
 export const guiDonLenMay = (don, nhap = false) => goiApi('/api/don-hang', { method: 'POST', keepalive: true, body: JSON.stringify({ don, nhap }) });
 export const datEmailSinhNhat = (dsMa, ngaySinh, bat) => goiApi('/api/sinh-nhat', { method: 'POST', body: JSON.stringify({ dsMa, ngaySinh, bat }) });
 export const layDonTheoMa = (dsMa) => goiApi(`/api/don-hang?ma=${encodeURIComponent(dsMa.join(','))}`);
+export const huyDonChuaTra = (ma, email) => goiApi('/api/don-hang', { method: 'PATCH', body: JSON.stringify({ ma, email, khachHuy: true }) });
 
 const KHOA_QT = 'wd_khoa_quan_tri';
 export const docKhoaQuanTri = () => {

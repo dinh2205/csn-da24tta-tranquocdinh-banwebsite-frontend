@@ -19,9 +19,9 @@ function ThanhCong({ don }) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (daKeu.current !== don.ma) {
             daKeu.current = don.ma;
-            tingThanhToan();
+            if (!don.choXacNhan) tingThanhToan();
         }
-    }, [don.ma]);
+    }, [don.ma, don.choXacNhan]);
 
     return (
         <div className={`relative bg-[#1c7fe8] bg-cover bg-center ${don.le ? 'gio-giang-sinh' : ''} ${don.le === 'tet' ? 'gio-tet' : ''}`} style={don.le ? undefined : { backgroundImage: `url(${nenGioHang})` }}>
@@ -31,7 +31,7 @@ function ThanhCong({ don }) {
                 <ThanhBuoc buoc={3} nenToi />
                 <div className="tc-hien mx-auto max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl shadow-blue-950/30 sm:p-10">
                     <div className="relative mx-auto h-28 w-28">
-                        {PHAO.map(([x, y, mau], i) => (
+                        {!don.choXacNhan && PHAO.map(([x, y, mau], i) => (
                             <span
                                 key={i}
                                 aria-hidden="true"
@@ -39,9 +39,18 @@ function ThanhCong({ don }) {
                                 style={{ background: mau, '--x': `${x}px`, '--y': `${y}px`, '--r': `${(i % 2 ? 1 : -1) * (180 + i * 40)}deg`, animationDelay: `${0.3 + (i % 3) * 0.05}s` }}
                             />
                         ))}
-                        <img src={anhThanhCong} alt="" aria-hidden="true" className="tc-nay relative h-28 w-28" />
+                        {don.choXacNhan ? (
+                            <span className="tc-nay relative flex h-28 w-28 items-center justify-center rounded-full bg-amber-100 text-amber-500" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" className="h-14 w-14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 7v5l3.5 2" />
+                                </svg>
+                            </span>
+                        ) : (
+                            <img src={anhThanhCong} alt="" aria-hidden="true" className="tc-nay relative h-28 w-28" />
+                        )}
                     </div>
-                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{don.choXacNhan ? 'Đã ghi nhận đơn hàng' : 'Thanh toán thành công'}</h1>
+                    <h1 className="mt-4 text-2xl font-extrabold text-slate-900">{don.choXacNhan ? 'Đơn hàng chưa thanh toán' : 'Thanh toán thành công'}</h1>
                     <div className="mx-auto mt-4 w-fit rounded-2xl bg-blue-50 px-6 py-3 ring-1 ring-blue-100">
                         <p className="text-xs font-semibold uppercase tracking-wider text-blue-500">Mã đơn hàng</p>
                         <p className="text-2xl font-black tracking-wide text-blue-700">#{don.ma}</p>
@@ -56,7 +65,7 @@ function ThanhCong({ don }) {
                         </p>
                     )}
                     <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900 ring-1 ring-amber-200">
-                        {don.choXacNhan ? 'Khi nhận được tiền, email xác nhận sẽ được gửi tới' : 'Email xác nhận được gửi tới'} <b className="wrap-anywhere">{don.email}</b>. Không thấy thư, bạn xem mục <b>Thư rác</b> nhé.
+                        {don.choXacNhan ? 'Bạn vào Đơn hàng, bấm Thanh toán ngay để mở lại mã QR. Khi nhận được tiền, email xác nhận sẽ được gửi tới' : 'Email xác nhận được gửi tới'} <b className="wrap-anywhere">{don.email}</b>. Không thấy thư, bạn xem mục <b>Thư rác</b> nhé.
                     </p>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2">
                         <Link to="/tai-khoan/don-hang" className={`rounded-xl ${MAU_NUT.nutChinh} px-5 py-3 text-sm font-bold shadow-md ${MAU_NUT.bongNutChinh} transition`}>

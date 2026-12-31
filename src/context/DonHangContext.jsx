@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { tinhTienDon } from '../data/donhang/donHang';
 import mauWeb, { layPhienBanMau, ngheThayDoiMau } from '../data/mau/mauWeb';
-import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, kiemTraThanhToan, layDonTheoMa, layTatCaDonMay, luuKhoaQuanTri, taoMaDon } from '../data/donhang/thanhToan';
+import { docKhoaQuanTri, doiTrangThaiDonMay, guiDonLenMay, huyDonChuaTra, kiemTraThanhToan, layDonTheoMa, layTatCaDonMay, luuKhoaQuanTri, taoMaDon } from '../data/donhang/thanhToan';
 import { doc, ghi } from '../utils/luuTru';
 import { useDongBo } from '../utils/hooks/useDongBo';
 import { useTaiKhoan } from './TaiKhoanContext';
-import { DON_CO_SAN, dungMaSinhNhat, taoDonQua } from '../data/khuyenmai/quaTang';
-import { danhDauDaDung } from '../utils/khuyenmai/voucherDiem';
+import { DON_CO_SAN, dungMaSinhNhat, taoDonQua, traLaiMaSinhNhat } from '../data/khuyenmai/quaTang';
+import { danhDauDaDung, traLaiVoucher } from '../utils/khuyenmai/voucherDiem';
 
 export const daThanhToan = (d) => d.trangThai !== 'cho-xac-nhan' && d.trangThai !== 'da-huy';
 const SU_KIEN_DON = 'wd-don-hang-doi';
@@ -156,6 +156,22 @@ export function DonHangProvider({ children }) {
         doiTrenMay(ma, 'da-huy');
     };
 
+    const khachTraTien = (ma) => datTrangThai(ma, 'da-thanh-toan', { tuDong: true });
+    const khachHuyDon = async (ma) => {
+        const don = donChoCuaToi.find((d) => d.ma === ma);
+        if (!don) return { ok: false, loi: `Đơn #${ma} không còn chờ thanh toán` };
+        const kq = await huyDonChuaTra(ma, don.email);
+        if (kq.maLoi === 409) return { ok: false, loi: `Đơn #${ma} đã có tiền chuyển vào nên không hủy được. Bạn chờ hệ thống cập nhật nhé.` };
+        const mayKhongCoDon = !kq.ok && [200, 404, 405, 503].includes(kq.maLoi);
+        if (!kq.ok && !mayKhongCoDon) return { ok: false, loi: 'Chưa hủy được đơn, bạn kiểm tra mạng rồi thử lại nhé.' };
+        datTrangThai(ma, 'da-huy');
+        if (don.maGiam) {
+            traLaiVoucher(don.email, don.maGiam, ma);
+            traLaiMaSinhNhat(don.email, don.maGiam, ma);
+        }
+        return { ok: true };
+    };
+
     const [danhGia, setDanhGia] = useState(() => doc(KHOA_DANH_GIA, {}));
     const chuan = (dg) => (typeof dg === 'number' ? { sao: dg, nhanXet: '' } : dg);
     const danhGiaCuaToi = (id) => {
@@ -186,7 +202,7 @@ export function DonHangProvider({ children }) {
         return don.ma;
     };
 
-    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, taoDonNhap, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia, tangMau }}>{children}</DonHangContext.Provider>;
+    return <DonHangContext.Provider value={{ donHang: tatCa, donCuaToi, daMua, mauCoLuotBan, taoDon, taoDonNhap, maDonTiep, donChoXacNhan, donDaHuy, donChoCuaToi, xacNhanDon, huyDon, khachTraTien, khachHuyDon, ketNoi, khoaQT, datKhoaQuanTri, danhGiaCuaToi, danhGiaCuaMau, guiDanhGia, tangMau }}>{children}</DonHangContext.Provider>;
 }
 
 export const useDonHang = () => useContext(DonHangContext);
